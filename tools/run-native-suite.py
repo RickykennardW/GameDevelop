@@ -13,7 +13,7 @@ name=sys.argv[1];assert re.fullmatch('test-[a-z-]+',name)
 sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
 profile=tempfile.TemporaryDirectory(prefix='native-suite-profile-',dir=W)
 resolved=Path(profile.name).resolve();assert resolved.parent==W.resolve() and resolved.name.startswith('native-suite-profile-')
-proc=subprocess.Popen(['C:/Program Files/Google/Chrome/Application/chrome.exe','--headless','--disable-extensions','--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run','--allow-file-access-from-files','--remote-debugging-port='+str(port),'--user-data-dir='+profile.name,'--window-size=1280,800',(W/'preview'/(name+'.html')).as_uri()],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+proc=subprocess.Popen([os.environ.get('GD_BROWSER','C:/Program Files/Google/Chrome/Application/chrome.exe'),'--headless','--disable-extensions','--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run','--allow-file-access-from-files','--remote-debugging-port='+str(port),'--user-data-dir='+profile.name,'--window-size=1280,800',(W/'preview'/(name+'.html')).as_uri()],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 async def run():
     target=None
     for _ in range(100):

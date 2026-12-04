@@ -17,7 +17,7 @@
   let U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-1');step(3);button(U.launch);await enter('Game Scene');await wait(150);step(2);
   const V=S.getVariables(),shop=S.__towerShopUI,L=shop.level,P=S.__freePlacement,meta=S.__chapterMap.config,map=S.getLayer(''),get=n=>S.getObjects(n),n=k=>V.get(k).getAsNumber();
   ok(meta.Chapter===chapter&&get('Monster_Path').length===1&&get('Monster_Path')[0].getAnimationName()===meta.Animation,'Selected chapter owns one native road '+chapter);
-  ok(S.__chapterMap.groundReady&&get('Ground_Map')[0].getRendererObject().texture===G.getImageManager().getPIXITexture(meta.Ground)&&get('Ground_Map')[0].getRendererObject().texture.width===128,'Selected seamless terrain is loaded without a fallback texture '+chapter);
+  ok(S.__chapterMap.groundReady&&get('Ground_Map')[0].getRendererObject().texture===G.getImageManager().getPIXITexture(meta.Ground)&&get('Ground_Map')[0].getRendererObject().texture.width>=128,'Selected seamless terrain is loaded without a fallback texture '+chapter);
   ok(L.width===60&&JSON.stringify(V.get('MonsterPathPoints').toJSObject())===JSON.stringify(L.points)&&L.points.length===n('MonsterPathPointCount'),'Rendering / movement / placement share one 60-unit centerline '+chapter);
   ok(S.__worldStyle.enemyVisualMultiplier===.9&&P.config('StarCannonTower').Radius===46&&P.config('NebulaBloomTower').Radius===68,'Render-only enemy reduction retains both tower footprints '+chapter);
   ok(get('Ground_Decoration').length===meta.Decorations.length&&P.blockers.filter(b=>b.owner.getName()==='Ground_Decoration').every(b=>!P.pathOverlaps(b.x,b.y,b.r)),'All actual blocking props clear the selected route '+chapter);

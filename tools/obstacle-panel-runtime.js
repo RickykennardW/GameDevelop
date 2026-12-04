@@ -7,20 +7,26 @@ if(!ui){
  ui.owner=()=>get('Ground_Decoration').find(o=>o.getUniqueId()===sv.get('SelectedObstacleId').getAsNumber()&&o.getVariables().get('EnvironmentCategory').getAsString()==='RemovableObstacle');
  ui.close=()=>{sv.get('SelectedObstacleId').setNumber(0);ui.message='';ui.screenRect=null;scene.getLayer('ObstacleUI').show(false);};
  ui.select=o=>{sv.get('SelectedTower').setNumber(0);sv.get('SelectedObstacleId').setNumber(o.getUniqueId());ui.message='';ui.render();};
+ // Campaign maps price each kind: mining costs gold up front and pays the vein's reward.
+ ui.spec=kind=>scene.__chapterMap?.economy?.[kind]||{Cost:250,Reward:0,Removable:true};
  ui.classify=()=>{
   const placement=scene.__freePlacement,outline=scene.__islandSurfacePolygon;if(!placement||!outline)return;
   const left=outline[0],top=outline[1],right=outline[2],bottom=outline[5];
   for(const o of get('Ground_Decoration')){
    const v=o.getVariables(),c=placement.blockedCircle(o),interior=c.x-c.r>=left+8&&c.x+c.r<=right-8&&c.y-c.r>=top+8&&c.y+c.r<=bottom-8;
    v.get('ObstacleId').setNumber(o.getUniqueId());
-   v.get('EnvironmentCategory').setString(v.get('Blocking').getAsBoolean()&&interior?'RemovableObstacle':'PermanentEnvironment');
+   const spec=ui.spec(v.get('Kind').getAsString());
+   v.get('EnvironmentCategory').setString(v.get('Blocking').getAsBoolean()&&interior&&spec.Removable!==false?'RemovableObstacle':'PermanentEnvironment');
   }
   for(const name of ['SpawnMarker','BaseMarker','Monster_Path','IslandCliffFrame','VoidBackdrop','Ground_Map'])for(const o of get(name))o.getVariables().get('EnvironmentCategory').setString('PermanentEnvironment');
  };
  ui.clear=()=>{
   const o=ui.owner();if(!o)return false;
-  if(sv.get('Money').getAsNumber()<250){ui.message='INSUFFICIENT GOLD';return false;}
-  const id=o.getUniqueId();sv.get('Money').sub(250);ui.close();
+  const spec=ui.spec(o.getVariables().get('Kind').getAsString()),cost=spec.Cost??250,reward=spec.Reward||0;
+  if(sv.get('Money').getAsNumber()<cost){ui.message='INSUFFICIENT GOLD';return false;}
+  const id=o.getUniqueId();sv.get('Money').sub(cost);if(reward)sv.get('Money').add(reward);ui.close();
+  scene.__mapFx?.burst?.(o.getCenterXInScene(),o.getCenterYInScene(),reward,spec.Badge==='aether'?0xc89bff:spec.Badge==='debris'?0xffc99a:0xffd45a);
+  scene.__mapFx?.shatter?.(o);
   o.deleteFromScene();const ring=scene.__blockedBuildRings?.get(id);if(ring){ring.deleteFromScene();scene.__blockedBuildRings.delete(id);}
   // Other owners' circles remain in the fresh blocker list, including overlaps.
   scene.__freePlacement.refresh();return true;
@@ -38,13 +44,13 @@ if(!ui){
   ui.screenRect={x,y,w:w*s,h:h*s};
   const panel=(k,x,y,w,h,name='SelectedPanelPlaque',color='255;255;255',z=2)=>{const o=ui.ensure(k,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.hide(false);};
   const text=(k,t,x,y,w,size,color='234;224;255',bold=false,align='left')=>{const o=ui.ensure(k,'SelectedPanelText',5);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(w);o.setString(t);o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.setTextAlignment(align);o.hide(false);};
-  const kind=owner.getVariables().get('Kind').getAsString(),title={Crystal:'ANCIENT CRYSTAL',Rock:'CELESTIAL ROCK',Ruin:'BROKEN RUINS'}[kind]||'SOLID OBSTACLE';
+  const kind=owner.getVariables().get('Kind').getAsString(),spec=ui.spec(kind),cost=spec.Cost??250,reward=spec.Reward||0,title=spec.Title||{Crystal:'ANCIENT CRYSTAL',Rock:'CELESTIAL ROCK',Ruin:'BROKEN RUINS'}[kind]||'SOLID OBSTACLE';
   panel('frame',0,0,w,h,'SelectedPanelBackground');panel('header',10,10,w-20,38);
   text('title',title,20,22,w-60,14,'236;225;255',true);text('close','X',w-34,22,18,13,'185;167;214',true);
-  text('description','This obstacle blocks tower placement.',20,62,w-40,13);
-  text('message',ui.message||'Clear this space for your defenses.',20,104,w-40,11,ui.message?'255;127;160':'174;161;199');
+  text('description',reward?'Mining clears this spot and returns '+reward+' gold (net +'+(reward-cost)+').':'This obstacle blocks tower placement.',20,60,w-40,13);
+  text('message',ui.message||(reward?'Clear the vein to build here.':'Clear this space for your defenses.'),20,106,w-40,11,ui.message?'255;127;160':'174;161;199');
   panel('clear',16,132,w-32,38,'SelectedPanelPlaque',ui.hover==='Clear'?'211;230;255':'255;255;255');
-  text('clearLabel','CLEAR  -  250 GOLD',24,145,w-48,13,'236;228;255',true,'center');
+  text('clearLabel',(reward?'MINE':'CLEAR')+'  -  '+cost+' GOLD',24,145,w-48,13,'236;228;255',true,'center');
   panel('cancel',16,180,w-32,28,'SelectedPanelPlaque','166;151;194');
   text('cancelLabel','CANCEL',24,188,w-48,11,'235;222;255',true,'center');
  };

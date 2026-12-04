@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "assets": {
+    "C01_ENV_DESTRUCTIBLE_ORE_001": {
+      "assetId": "C01_ENV_DESTRUCTIBLE_ORE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Emberfall Expanse destructible gold-bearing basalt deposit (intact / damaged / destroyed)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_DESTRUCTIBLE_ORE_001.blend",
+      "sourceCollection": "C01_ENV_DESTRUCTIBLE_ORE_001",
+      "profile": "prop256",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 3.2,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        256,
+        256
+      ],
+      "pivotPixels": [
+        128.0,
+        163.84
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "intact": {
+          "sourceCollection": "C01_ENV_DESTRUCTIBLE_ORE_001_intact",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_DESTRUCTIBLE_ORE_001/C01_ENV_DESTRUCTIBLE_ORE_001_intact.png",
+              "frame": null,
+              "width": 256,
+              "height": 256,
+              "alphaBounds": [
+                34,
+                89,
+                223,
+                248
+              ],
+              "opaqueFraction": 0.2672,
+              "sha256": "78cdcf209c8500ef226829d6b3f4703d7fa8afe327ce2e53671563f7085193a7"
+            }
+          ]
+        },
+        "damaged": {
+          "sourceCollection": "C01_ENV_DESTRUCTIBLE_ORE_001_damaged",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_DESTRUCTIBLE_ORE_001/C01_ENV_DESTRUCTIBLE_ORE_001_damaged.png",
+              "frame": null,
+              "width": 256,
+              "height": 256,
+              "alphaBounds": [
+                34,
+                101,
+                223,
+                222
+              ],
+              "opaqueFraction": 0.2591,
+              "sha256": "6f6dbd8a5d9ddd601c8286faf0887389e98ebc7ea8788dccd594a27b7615fa07"
+            }
+          ]
+        },
+        "destroyed": {
+          "sourceCollection": "C01_ENV_DESTRUCTIBLE_ORE_001_destroyed",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_DESTRUCTIBLE_ORE_001/C01_ENV_DESTRUCTIBLE_ORE_001_destroyed.png",
+              "frame": null,
+              "width": 256,
+              "height": 256,
+              "alphaBounds": [
+                52,
+                105,
+                214,
+                231
+              ],
+              "opaqueFraction": 0.1404,
+              "sha256": "e97291fb466f44c538a2b28cee8f28f52c5988e375758c88e2619e446ff28cc8"
+            }
+          ]
+        }
+      },
+      "sourceHash": "43c2594f0581e06112ee3ead0746fabb8ee3e66ecc07eabbb690074523c1d984",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T03:04:45",
+      "staleFiles": []
+    }
+  },
+  "updated": "2026-12-05T03:04:46"
+}

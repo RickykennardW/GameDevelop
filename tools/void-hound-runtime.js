@@ -19,7 +19,7 @@ if(!hound){
   const texture=new PIXI.Texture(sheet.baseTexture,new PIXI.Rectangle(...rect));hound.textures.set(key,texture);return texture;
  };
  hound.setAnimation=(e,name)=>{
-  const cx=e.getCenterXInScene(),cy=e.getCenterYInScene();e.setAnimationName(name);e.setWidth(48);e.setHeight(48);e.setPosition(cx-24,cy-24);
+  e._animationFrameDirty=true;const cx=e.getCenterXInScene(),cy=e.getCenterYInScene();e.setAnimationName(name);e._animationFrameDirty=true;e.setWidth(48);e.setHeight(48);e.setPosition(cx-24,cy-24);
  };
  hound.beginDeath=e=>{
   const state=hound.ensure(e);if(state.dying)return;

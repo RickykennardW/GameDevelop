@@ -4,7 +4,7 @@ const variables = scene.getVariables();
 // Independent world presentation controls; combat stats are deliberately separate.
 const style=scene.__worldStyle || (scene.__worldStyle={star:2.5,
  enemy:1.55,spawn:5.2,base:2.15,
- props:{Crystal:1.65,Rock:1.75,Ruin:2.30,Shrub:1.65},
+ props:{Crystal:1.65,Rock:1.75,Ruin:2.30,Shrub:1.65,GoldSmall:1,GoldLarge:1,Aether:1,Debris:1,Boulder:1,Landmark:1},
  footprints:{StarCannonTower:46},cliffUnit:.32});
 if(!scene.__worldStyleInitialized){
  for(const [name,radius] of Object.entries(style.footprints)){
@@ -97,10 +97,10 @@ if (!ui.level) {
   const campaign=game.__campaign,mission=campaign?.known.get(campaign.active);
   const chapter=mission&&campaign.config.Chapters.find(c=>c.Id===mission.Chapter);
   const maps=variables.get('ChapterMaps').toJSObject();
-  const selected=maps.Maps[chapter?.MapId||'emberfall'];
+  const selected=maps.Maps[mission?.MapId||chapter?.MapId||'1-1'];
   const layout=selected||variables.get("LabyrinthMap").toJSObject();
   if(selected){
-    scene.__chapterMap={config:selected,scale:maps.Scale};
+    scene.__chapterMap={config:selected,scale:maps.Scale,economy:maps.Economy||{}};
     style.enemyVisualMultiplier=maps.Scale.EnemyVisualMultiplier;
     const road=first('Monster_Path');road.setAnimationName(selected.Animation);
     road.setPosition(layout.Surface.left,layout.Surface.top);road.setWidth(layout.Surface.right-layout.Surface.left);road.setHeight(layout.Surface.bottom-layout.Surface.top);
@@ -112,13 +112,25 @@ if (!ui.level) {
       if(scene.__chapterMap!==owner||owner.disposed)return;
       ground.setTexture(selected.Ground,scene);owner.groundReady=true;
     });
-    if(!gdjs.__chapterTerrainCleanup){gdjs.__chapterTerrainCleanup=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>{if(s.__chapterMap)s.__chapterMap.disposed=true;});}
+    // The baked level picture is loaded on demand: only the selected level's image,
+    // never all 25, is decoded (keeps scene loading fast and memory bounded).
+    if(selected.Image){
+      road.setOpacity(0);
+      const rect=selected.ImageRect||{x:layout.Surface.left,y:layout.Surface.top,w:layout.Surface.right-layout.Surface.left,h:layout.Surface.bottom-layout.Surface.top};
+      game.getImageManager().loadResource(selected.Image).then(()=>{
+        if(scene.__chapterMap!==owner||owner.disposed)return;
+        const s=new PIXI.Sprite(game.getImageManager().getPIXITexture(selected.Image));
+        s.position.set(rect.x,rect.y);s.width=rect.w;s.height=rect.h;s.zIndex=selected.ImageZ??-1;s.interactive=false;
+        scene.getLayer('').getRenderer().getRendererObject().addChild(s);owner.mapSprite=s;owner.mapReady=true;
+      });
+    }
+    if(!gdjs.__chapterTerrainCleanup){gdjs.__chapterTerrainCleanup=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>{if(s.__chapterMap){s.__chapterMap.disposed=true;s.__chapterMap.mapSprite?.destroy({texture:false,baseTexture:false});}});}
     for(const [name,point]of [['SpawnMarker',layout.Points[0]],['BaseMarker',layout.Points.at(-1)]]){
       const object=first(name);object.setPosition(point.X-object.getWidth()/2,point.Y-object.getHeight()/2);
     }
     const props=get('Ground_Decoration').slice();
     props.forEach((object,i)=>{const spec=layout.Decorations[i];if(!spec){object.deleteFromScene();return;}
-      const [kind,x,y,scale]=spec;object.setPosition(x-32,y-32);object.getVariables().get('Kind').setString(kind);object.getVariables().get('LocalScale').setNumber(scale);object.getVariables().get('Blocking').setBoolean(kind!=='Shrub');
+      const [kind,x,y,scale]=spec;object.setPosition(x-32,y-32);object.getVariables().get('Kind').setString(kind);object.getVariables().get('LocalScale').setNumber(scale);object.getVariables().get('Blocking').setBoolean(kind!=='Shrub'&&kind!=='Decor');
     });
   }
   const surface=layout.Surface, unit=style.cliffUnit;

@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 const root=process.cwd(),dir=process.env.GD_VALIDATION_HOME||"C:\\Users\\My ASUS\\.codex\\visualizations\\2026\\10\\06\\01a11249-1cf3-7f03-9834-01083d6fb50c\\gdevelop-shop-rework-validation";
 require(path.join(dir,'libGD.js'))({locateFile:f=>path.join(dir,f)}).then(gd=>{try{
  gd.initializePlatforms();
- const runtime='C:/Users/My ASUS/AppData/Local/Programs/GDevelop/resources/GDJS/Runtime';
+ const runtime=process.env.GD_RUNTIME||'C:/Users/My ASUS/AppData/Local/Programs/GDevelop/resources/GDJS/Runtime';
  for(const name of ['TweenBehavior','TileMap','3D','Physics3DBehavior','Effects']){
   const mod=require(path.join(runtime,'Extensions',name,'JsExtension.js'));
   const native=mod.createExtension(x=>x,gd);gd.JsPlatform.get().addNewExtension(native);

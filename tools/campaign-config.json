@@ -9,7 +9,7 @@
       "Id": 1,
       "Name": "The Emberfall Expanse",
       "ShortName": "Emberfall",
-      "Description": "Celestial basalt terraces above geothermal channels. Learn cross-lane defense in generous clearings.",
+      "Description": "A scorched frontier of basalt and stellar magma. Molten seams glow beneath ancient roads.",
       "Background": "assets/ui/campaign/chapter_1.svg",
       "Boss": {
         "Name": "The Rift Devourer",
@@ -26,14 +26,14 @@
         "ReserveThreshold": 0.5,
         "Pattern": "Rift pulse: a telegraphed pause before fortification. Keep firing."
       },
-      "MapId": "emberfall",
+      "MapId": "1-1",
       "Status": "IMPLEMENTED"
     },
     {
       "Id": 2,
-      "Name": "The Nebula Frontier",
-      "ShortName": "Nebula",
-      "Description": "Violet nebula shelves, floating crystals and a displaced eastern return. Cover the outer approach and inner lanes.",
+      "Name": "The Abyssal Tidelands",
+      "ShortName": "Tidelands",
+      "Description": "A luminous seabed of coral, shells and drowned causeways lit by bioluminescent tides.",
       "Background": "assets/ui/campaign/chapter_2.svg",
       "Boss": {
         "Name": "The Nebula Warden",
@@ -50,14 +50,14 @@
         "ReserveThreshold": 0.5,
         "Pattern": "Nebula shield: a brief, visible defense after each cast."
       },
-      "MapId": "nebula",
+      "MapId": "2-1",
       "Status": "IMPLEMENTED"
     },
     {
       "Id": 3,
-      "Name": "The Frozen Reliquary",
-      "ShortName": "Reliquary",
-      "Description": "Cryogenic moon terraces, frost crystals and sealed alien vaults. Balance broad ice fields against hooked corridors.",
+      "Name": "The Verdant Aethergrove",
+      "ShortName": "Aethergrove",
+      "Description": "An overgrown sanctuary where starlight feeds ancient trees and mossy flagstone paths.",
       "Background": "assets/ui/campaign/chapter_3.svg",
       "Boss": {
         "Name": "The Astral Colossus",
@@ -79,14 +79,14 @@
         "ReserveThreshold": 0.5,
         "Pattern": "Ancient procession: reinforcements arrive once at half health."
       },
-      "MapId": "reliquary",
+      "MapId": "3-1",
       "Status": "IMPLEMENTED"
     },
     {
       "Id": 4,
-      "Name": "The Astral Ruins",
-      "ShortName": "Astral Ruins",
-      "Description": "Golden orbital sanctums, ancient pylons and temple courtyards. Develop several strongholds around offset avenues.",
+      "Name": "The Frostvoid Wastes",
+      "ShortName": "Frostvoid",
+      "Description": "Wind-carved snowfields and frozen reliquaries. Roads of cut ice cross the white waste.",
       "Background": "assets/ui/campaign/chapter_4.svg",
       "Boss": {
         "Name": "The Void Sovereign",
@@ -114,14 +114,14 @@
         "ReserveThreshold": 0.5,
         "Pattern": "Horizon surge: a telegraphed burst of speed after casting."
       },
-      "MapId": "astral",
+      "MapId": "4-1",
       "Status": "IMPLEMENTED"
     },
     {
       "Id": 5,
-      "Name": "The Shattered Belt",
-      "ShortName": "Shattered Belt",
-      "Description": "Fractured asteroid terraces, mining beacons and orbital debris. Hold dispersed defenses along broken switchbacks.",
+      "Name": "The Celestial Nexus",
+      "ShortName": "Celestial Nexus",
+      "Description": "Floating marble causeways inlaid with gold converge on the core of the Starfall.",
       "Background": "assets/ui/campaign/chapter_5.svg",
       "Boss": {
         "Name": "The Entropy Architect",
@@ -151,7 +151,7 @@
         "ReserveThreshold": 0.5,
         "Pattern": "Entropy convergence: shields, surges and one final reinforcement group."
       },
-      "MapId": "belt",
+      "MapId": "5-1",
       "Status": "IMPLEMENTED"
     }
   ],
@@ -161,7 +161,7 @@
       "Index": 1,
       "Chapter": 1,
       "Number": 1,
-      "Name": "First Contact",
+      "Name": "Scorched Gate",
       "StartingGold": 420,
       "StartingLives": 20,
       "Intermission": 5,
@@ -412,14 +412,16 @@
         "VoidGuard": 17,
         "VoidBrute": 23,
         "VoidGolem": 65
-      }
+      },
+      "MapId": "1-1",
+      "MapName": "Scorched Gate"
     },
     {
       "Id": "1-2",
       "Index": 2,
       "Chapter": 1,
       "Number": 2,
-      "Name": "Drifting Signals",
+      "Name": "Magma Bend",
       "StartingGold": 675,
       "StartingLives": 20,
       "Intermission": 5,
@@ -487,14 +489,16 @@
           "ExpectedGold": 100
         }
       ],
-      "ExpectedKillGold": 378
+      "ExpectedKillGold": 378,
+      "MapId": "1-2",
+      "MapName": "Magma Bend"
     },
     {
       "Id": "1-3",
       "Index": 3,
       "Chapter": 1,
       "Number": 3,
-      "Name": "Astral Crossing",
+      "Name": "Lava Crossing",
       "StartingGold": 750,
       "StartingLives": 20,
       "Intermission": 5,
@@ -580,14 +584,16 @@
           "ExpectedGold": 120
         }
       ],
-      "ExpectedKillGold": 569
+      "ExpectedKillGold": 569,
+      "MapId": "1-3",
+      "MapName": "Lava Crossing"
     },
     {
       "Id": "1-4",
       "Index": 4,
       "Chapter": 1,
       "Number": 4,
-      "Name": "Frontier Watch",
+      "Name": "Furnace Trail",
       "StartingGold": 825,
       "StartingLives": 20,
       "Intermission": 5,
@@ -678,7 +684,9 @@
           "ExpectedGold": 151
         }
       ],
-      "ExpectedKillGold": 683
+      "ExpectedKillGold": 683,
+      "MapId": "1-4",
+      "MapName": "Furnace Trail"
     },
     {
       "Id": "1-5",
@@ -797,14 +805,16 @@
           "ExpectedGold": 442
         }
       ],
-      "ExpectedKillGold": 1255
+      "ExpectedKillGold": 1255,
+      "MapId": "1-5",
+      "MapName": "Core Approach"
     },
     {
       "Id": "2-1",
       "Index": 6,
       "Chapter": 2,
       "Number": 1,
-      "Name": "Violet Passage",
+      "Name": "Reef Outpost",
       "StartingGold": 1200,
       "StartingLives": 18,
       "Intermission": 5,
@@ -900,14 +910,16 @@
           "ExpectedGold": 212
         }
       ],
-      "ExpectedKillGold": 920
+      "ExpectedKillGold": 920,
+      "MapId": "2-1",
+      "MapName": "Reef Outpost"
     },
     {
       "Id": "2-2",
       "Index": 7,
       "Chapter": 2,
       "Number": 2,
-      "Name": "Dust Runners",
+      "Name": "Coral Loop",
       "StartingGold": 1350,
       "StartingLives": 18,
       "Intermission": 5,
@@ -1020,14 +1032,16 @@
           "ExpectedGold": 247
         }
       ],
-      "ExpectedKillGold": 1298
+      "ExpectedKillGold": 1298,
+      "MapId": "2-2",
+      "MapName": "Coral Loop"
     },
     {
       "Id": "2-3",
       "Index": 8,
       "Chapter": 2,
       "Number": 3,
-      "Name": "Veil of Stone",
+      "Name": "Deep Trench",
       "StartingGold": 1500,
       "StartingLives": 18,
       "Intermission": 5,
@@ -1142,14 +1156,16 @@
           "ExpectedGold": 269
         }
       ],
-      "ExpectedKillGold": 1466
+      "ExpectedKillGold": 1466,
+      "MapId": "2-3",
+      "MapName": "Deep Trench"
     },
     {
       "Id": "2-4",
       "Index": 9,
       "Chapter": 2,
       "Number": 4,
-      "Name": "Nebula Vigil",
+      "Name": "Tide Terrace",
       "StartingGold": 1650,
       "StartingLives": 18,
       "Intermission": 5,
@@ -1279,7 +1295,9 @@
           "ExpectedGold": 325
         }
       ],
-      "ExpectedKillGold": 1888
+      "ExpectedKillGold": 1888,
+      "MapId": "2-4",
+      "MapName": "Tide Terrace"
     },
     {
       "Id": "2-5",
@@ -1416,14 +1434,16 @@
           "ExpectedGold": 767
         }
       ],
-      "ExpectedKillGold": 2470
+      "ExpectedKillGold": 2470,
+      "MapId": "2-5",
+      "MapName": "Leviathan Approach"
     },
     {
       "Id": "3-1",
       "Index": 11,
       "Chapter": 3,
       "Number": 1,
-      "Name": "Forgotten Beacon",
+      "Name": "Grove Entrance",
       "StartingGold": 2100,
       "StartingLives": 16,
       "Intermission": 5,
@@ -1536,14 +1556,16 @@
           "ExpectedGold": 337
         }
       ],
-      "ExpectedKillGold": 1718
+      "ExpectedKillGold": 1718,
+      "MapId": "3-1",
+      "MapName": "Grove Entrance"
     },
     {
       "Id": "3-2",
       "Index": 12,
       "Chapter": 3,
       "Number": 2,
-      "Name": "Temple Approach",
+      "Name": "Blooming Pass",
       "StartingGold": 2300,
       "StartingLives": 16,
       "Intermission": 5,
@@ -1671,14 +1693,16 @@
           "ExpectedGold": 364
         }
       ],
-      "ExpectedKillGold": 2306
+      "ExpectedKillGold": 2306,
+      "MapId": "3-2",
+      "MapName": "Blooming Pass"
     },
     {
       "Id": "3-3",
       "Index": 13,
       "Chapter": 3,
       "Number": 3,
-      "Name": "Ancient Procession",
+      "Name": "Rooted Bend",
       "StartingGold": 2500,
       "StartingLives": 16,
       "Intermission": 5,
@@ -1808,14 +1832,16 @@
           "ExpectedGold": 401
         }
       ],
-      "ExpectedKillGold": 2524
+      "ExpectedKillGold": 2524,
+      "MapId": "3-3",
+      "MapName": "Rooted Bend"
     },
     {
       "Id": "3-4",
       "Index": 14,
       "Chapter": 3,
       "Number": 4,
-      "Name": "Sanctum Siege",
+      "Name": "Ancient Gardens",
       "StartingGold": 2700,
       "StartingLives": 16,
       "Intermission": 5,
@@ -1961,7 +1987,9 @@
           "ExpectedGold": 485
         }
       ],
-      "ExpectedKillGold": 3231
+      "ExpectedKillGold": 3231,
+      "MapId": "3-4",
+      "MapName": "Ancient Gardens"
     },
     {
       "Id": "3-5",
@@ -2114,14 +2142,16 @@
           "ExpectedGold": 1293
         }
       ],
-      "ExpectedKillGold": 4209
+      "ExpectedKillGold": 4209,
+      "MapId": "3-5",
+      "MapName": "Arboreal Heart"
     },
     {
       "Id": "4-1",
       "Index": 16,
       "Chapter": 4,
       "Number": 1,
-      "Name": "Falling Light",
+      "Name": "Frostgate Descent",
       "StartingGold": 3300,
       "StartingLives": 14,
       "Intermission": 5,
@@ -2249,14 +2279,16 @@
           "ExpectedGold": 491
         }
       ],
-      "ExpectedKillGold": 3075
+      "ExpectedKillGold": 3075,
+      "MapId": "4-1",
+      "MapName": "Frostgate Descent"
     },
     {
       "Id": "4-2",
       "Index": 17,
       "Chapter": 4,
       "Number": 2,
-      "Name": "Gravity Wake",
+      "Name": "Glacier Rim",
       "StartingGold": 3600,
       "StartingLives": 14,
       "Intermission": 5,
@@ -2399,14 +2431,16 @@
           "ExpectedGold": 550
         }
       ],
-      "ExpectedKillGold": 3843
+      "ExpectedKillGold": 3843,
+      "MapId": "4-2",
+      "MapName": "Glacier Rim"
     },
     {
       "Id": "4-3",
       "Index": 18,
       "Chapter": 4,
       "Number": 3,
-      "Name": "Shadow Convergence",
+      "Name": "Shattered Floe",
       "StartingGold": 3900,
       "StartingLives": 14,
       "Intermission": 5,
@@ -2552,14 +2586,16 @@
           "ExpectedGold": 633
         }
       ],
-      "ExpectedKillGold": 4263
+      "ExpectedKillGold": 4263,
+      "MapId": "4-3",
+      "MapName": "Shattered Floe"
     },
     {
       "Id": "4-4",
       "Index": 19,
       "Chapter": 4,
       "Number": 4,
-      "Name": "Last Horizon",
+      "Name": "Frozen Reliquary",
       "StartingGold": 4200,
       "StartingLives": 14,
       "Intermission": 5,
@@ -2720,7 +2756,9 @@
           "ExpectedGold": 693
         }
       ],
-      "ExpectedKillGold": 5284
+      "ExpectedKillGold": 5284,
+      "MapId": "4-4",
+      "MapName": "Frozen Reliquary"
     },
     {
       "Id": "4-5",
@@ -2888,14 +2926,16 @@
           "ExpectedGold": 1834
         }
       ],
-      "ExpectedKillGold": 6691
+      "ExpectedKillGold": 6691,
+      "MapId": "4-5",
+      "MapName": "Heart of Winter"
     },
     {
       "Id": "5-1",
       "Index": 21,
       "Chapter": 5,
       "Number": 1,
-      "Name": "Celestial Fracture",
+      "Name": "Nexus Approach",
       "StartingGold": 9000,
       "StartingLives": 12,
       "Intermission": 5,
@@ -3038,14 +3078,16 @@
           "ExpectedGold": 773
         }
       ],
-      "ExpectedKillGold": 5796
+      "ExpectedKillGold": 5796,
+      "MapId": "5-1",
+      "MapName": "Nexus Approach"
     },
     {
       "Id": "5-2",
       "Index": 22,
       "Chapter": 5,
       "Number": 2,
-      "Name": "Convergent Stars",
+      "Name": "Rift Bend",
       "StartingGold": 11000,
       "StartingLives": 12,
       "Intermission": 5,
@@ -3203,14 +3245,16 @@
           "ExpectedGold": 863
         }
       ],
-      "ExpectedKillGold": 7037
+      "ExpectedKillGold": 7037,
+      "MapId": "5-2",
+      "MapName": "Rift Bend"
     },
     {
       "Id": "5-3",
       "Index": 23,
       "Chapter": 5,
       "Number": 3,
-      "Name": "Entropy Rising",
+      "Name": "Convergence Path",
       "StartingGold": 13000,
       "StartingLives": 12,
       "Intermission": 5,
@@ -3371,14 +3415,16 @@
           "ExpectedGold": 925
         }
       ],
-      "ExpectedKillGold": 7599
+      "ExpectedKillGold": 7599,
+      "MapId": "5-3",
+      "MapName": "Convergence Path"
     },
     {
       "Id": "5-4",
       "Index": 24,
       "Chapter": 5,
       "Number": 4,
-      "Name": "Bastion of Light",
+      "Name": "Orbital Crossing",
       "StartingGold": 15500,
       "StartingLives": 12,
       "Intermission": 5,
@@ -3554,7 +3600,9 @@
           "ExpectedGold": 1007
         }
       ],
-      "ExpectedKillGold": 8902
+      "ExpectedKillGold": 8902,
+      "MapId": "5-4",
+      "MapName": "Orbital Crossing"
     },
     {
       "Id": "5-5",
@@ -3753,7 +3801,9 @@
           "ExpectedGold": 3010
         }
       ],
-      "ExpectedKillGold": 12317
+      "ExpectedKillGold": 12317,
+      "MapId": "5-5",
+      "MapName": "The Final Nexus"
     }
   ],
   "ChapterCapacity": 8,

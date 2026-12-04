@@ -15,7 +15,7 @@ profile_path=Path(profile.name).resolve()
 assert profile_path.parent==W.resolve() and profile_path.name.startswith('balance-browser-profile-')
 def start_browser():
     page='clean-sidebar-release-check.html' if '--non-preview' in sys.argv else 'clean-sidebar-live.html'
-    return subprocess.Popen(['C:/Program Files/Google/Chrome/Application/chrome.exe', '--headless', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files', '--remote-debugging-port='+str(port), '--user-data-dir='+profile.name, '--window-size=1920,1080', '--hide-scrollbars', (W/'preview'/page).as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    return subprocess.Popen([os.environ.get('GD_BROWSER','C:/Program Files/Google/Chrome/Application/chrome.exe'), '--headless', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files', '--remote-debugging-port='+str(port), '--user-data-dir='+profile.name, '--window-size=1920,1080', '--hide-scrollbars', (W/'preview'/page).as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 proc = start_browser()
 
 async def main():

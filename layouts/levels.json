@@ -295,7 +295,7 @@
                 {
                   "name": "Description",
                   "type": "string",
-                  "value": "Celestial basalt terraces above geothermal channels. Learn cross-lane defense in generous clearings."
+                  "value": "A scorched frontier of basalt and stellar magma. Molten seams glow beneath ancient roads."
                 },
                 {
                   "name": "Background",
@@ -376,7 +376,7 @@
                 {
                   "name": "MapId",
                   "type": "string",
-                  "value": "emberfall"
+                  "value": "1-1"
                 },
                 {
                   "name": "Status",
@@ -397,17 +397,17 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Nebula Frontier"
+                  "value": "The Abyssal Tidelands"
                 },
                 {
                   "name": "ShortName",
                   "type": "string",
-                  "value": "Nebula"
+                  "value": "Tidelands"
                 },
                 {
                   "name": "Description",
                   "type": "string",
-                  "value": "Violet nebula shelves, floating crystals and a displaced eastern return. Cover the outer approach and inner lanes."
+                  "value": "A luminous seabed of coral, shells and drowned causeways lit by bioluminescent tides."
                 },
                 {
                   "name": "Background",
@@ -488,7 +488,7 @@
                 {
                   "name": "MapId",
                   "type": "string",
-                  "value": "nebula"
+                  "value": "2-1"
                 },
                 {
                   "name": "Status",
@@ -509,17 +509,17 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Frozen Reliquary"
+                  "value": "The Verdant Aethergrove"
                 },
                 {
                   "name": "ShortName",
                   "type": "string",
-                  "value": "Reliquary"
+                  "value": "Aethergrove"
                 },
                 {
                   "name": "Description",
                   "type": "string",
-                  "value": "Cryogenic moon terraces, frost crystals and sealed alien vaults. Balance broad ice fields against hooked corridors."
+                  "value": "An overgrown sanctuary where starlight feeds ancient trees and mossy flagstone paths."
                 },
                 {
                   "name": "Background",
@@ -621,7 +621,7 @@
                 {
                   "name": "MapId",
                   "type": "string",
-                  "value": "reliquary"
+                  "value": "3-1"
                 },
                 {
                   "name": "Status",
@@ -642,17 +642,17 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Astral Ruins"
+                  "value": "The Frostvoid Wastes"
                 },
                 {
                   "name": "ShortName",
                   "type": "string",
-                  "value": "Astral Ruins"
+                  "value": "Frostvoid"
                 },
                 {
                   "name": "Description",
                   "type": "string",
-                  "value": "Golden orbital sanctums, ancient pylons and temple courtyards. Develop several strongholds around offset avenues."
+                  "value": "Wind-carved snowfields and frozen reliquaries. Roads of cut ice cross the white waste."
                 },
                 {
                   "name": "Background",
@@ -784,7 +784,7 @@
                 {
                   "name": "MapId",
                   "type": "string",
-                  "value": "astral"
+                  "value": "4-1"
                 },
                 {
                   "name": "Status",
@@ -805,17 +805,17 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Shattered Belt"
+                  "value": "The Celestial Nexus"
                 },
                 {
                   "name": "ShortName",
                   "type": "string",
-                  "value": "Shattered Belt"
+                  "value": "Celestial Nexus"
                 },
                 {
                   "name": "Description",
                   "type": "string",
-                  "value": "Fractured asteroid terraces, mining beacons and orbital debris. Hold dispersed defenses along broken switchbacks."
+                  "value": "Floating marble causeways inlaid with gold converge on the core of the Starfall."
                 },
                 {
                   "name": "Background",
@@ -957,7 +957,7 @@
                 {
                   "name": "MapId",
                   "type": "string",
-                  "value": "belt"
+                  "value": "5-1"
                 },
                 {
                   "name": "Status",
@@ -999,7 +999,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "First Contact"
+                  "value": "Scorched Gate"
                 },
                 {
                   "name": "StartingGold",
@@ -2115,6 +2115,16 @@
                       "value": 65
                     }
                   ]
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "1-1"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Scorched Gate"
                 }
               ]
             },
@@ -2145,7 +2155,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Drifting Signals"
+                  "value": "Magma Bend"
                 },
                 {
                   "name": "StartingGold",
@@ -2442,6 +2452,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 378
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "1-2"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Magma Bend"
                 }
               ]
             },
@@ -2472,7 +2492,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Astral Crossing"
+                  "value": "Lava Crossing"
                 },
                 {
                   "name": "StartingGold",
@@ -2851,6 +2871,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 569
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "1-3"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Lava Crossing"
                 }
               ]
             },
@@ -2881,7 +2911,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Frontier Watch"
+                  "value": "Furnace Trail"
                 },
                 {
                   "name": "StartingGold",
@@ -3285,6 +3315,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 683
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "1-4"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Furnace Trail"
                 }
               ]
             },
@@ -3816,6 +3856,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 1255
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "1-5"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Core Approach"
                 }
               ]
             },
@@ -3846,7 +3896,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Violet Passage"
+                  "value": "Reef Outpost"
                 },
                 {
                   "name": "StartingGold",
@@ -4275,6 +4325,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 920
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "2-1"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Reef Outpost"
                 }
               ]
             },
@@ -4305,7 +4365,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Dust Runners"
+                  "value": "Coral Loop"
                 },
                 {
                   "name": "StartingGold",
@@ -4811,6 +4871,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 1298
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "2-2"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Coral Loop"
                 }
               ]
             },
@@ -4841,7 +4911,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Veil of Stone"
+                  "value": "Deep Trench"
                 },
                 {
                   "name": "StartingGold",
@@ -5357,6 +5427,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 1466
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "2-3"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Deep Trench"
                 }
               ]
             },
@@ -5387,7 +5467,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Nebula Vigil"
+                  "value": "Tide Terrace"
                 },
                 {
                   "name": "StartingGold",
@@ -5970,6 +6050,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 1888
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "2-4"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Tide Terrace"
                 }
               ]
             },
@@ -6583,6 +6673,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 2470
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "2-5"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Leviathan Approach"
                 }
               ]
             },
@@ -6613,7 +6713,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Forgotten Beacon"
+                  "value": "Grove Entrance"
                 },
                 {
                   "name": "StartingGold",
@@ -7119,6 +7219,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 1718
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "3-1"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Grove Entrance"
                 }
               ]
             },
@@ -7149,7 +7259,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Temple Approach"
+                  "value": "Blooming Pass"
                 },
                 {
                   "name": "StartingGold",
@@ -7722,6 +7832,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 2306
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "3-2"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Blooming Pass"
                 }
               ]
             },
@@ -7752,7 +7872,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Ancient Procession"
+                  "value": "Rooted Bend"
                 },
                 {
                   "name": "StartingGold",
@@ -8335,6 +8455,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 2524
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "3-3"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Rooted Bend"
                 }
               ]
             },
@@ -8365,7 +8495,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Sanctum Siege"
+                  "value": "Ancient Gardens"
                 },
                 {
                   "name": "StartingGold",
@@ -9020,6 +9150,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 3231
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "3-4"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Ancient Gardens"
                 }
               ]
             },
@@ -9705,6 +9845,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 4209
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "3-5"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Arboreal Heart"
                 }
               ]
             },
@@ -9735,7 +9885,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Falling Light"
+                  "value": "Frostgate Descent"
                 },
                 {
                   "name": "StartingGold",
@@ -10308,6 +10458,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 3075
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "4-1"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Frostgate Descent"
                 }
               ]
             },
@@ -10338,7 +10498,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Gravity Wake"
+                  "value": "Glacier Rim"
                 },
                 {
                   "name": "StartingGold",
@@ -10978,6 +11138,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 3843
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "4-2"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Glacier Rim"
                 }
               ]
             },
@@ -11008,7 +11178,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Shadow Convergence"
+                  "value": "Shattered Floe"
                 },
                 {
                   "name": "StartingGold",
@@ -11663,6 +11833,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 4263
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "4-3"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Shattered Floe"
                 }
               ]
             },
@@ -11693,7 +11873,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Last Horizon"
+                  "value": "Frozen Reliquary"
                 },
                 {
                   "name": "StartingGold",
@@ -12415,6 +12595,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 5284
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "4-4"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Frozen Reliquary"
                 }
               ]
             },
@@ -13167,6 +13357,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 6691
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "4-5"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Heart of Winter"
                 }
               ]
             },
@@ -13197,7 +13397,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Celestial Fracture"
+                  "value": "Nexus Approach"
                 },
                 {
                   "name": "StartingGold",
@@ -13837,6 +14037,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 5796
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "5-1"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Nexus Approach"
                 }
               ]
             },
@@ -13867,7 +14077,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Convergent Stars"
+                  "value": "Rift Bend"
                 },
                 {
                   "name": "StartingGold",
@@ -14574,6 +14784,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 7037
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "5-2"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Rift Bend"
                 }
               ]
             },
@@ -14604,7 +14824,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Entropy Rising"
+                  "value": "Convergence Path"
                 },
                 {
                   "name": "StartingGold",
@@ -15326,6 +15546,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 7599
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "5-3"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Convergence Path"
                 }
               ]
             },
@@ -15356,7 +15586,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "Bastion of Light"
+                  "value": "Orbital Crossing"
                 },
                 {
                   "name": "StartingGold",
@@ -16145,6 +16375,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 8902
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "5-4"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "Orbital Crossing"
                 }
               ]
             },
@@ -17036,6 +17276,16 @@
                   "name": "ExpectedKillGold",
                   "type": "number",
                   "value": 12317
+                },
+                {
+                  "name": "MapId",
+                  "type": "string",
+                  "value": "5-5"
+                },
+                {
+                  "name": "MapName",
+                  "type": "string",
+                  "value": "The Final Nexus"
                 }
               ]
             }

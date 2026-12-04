@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "exporterVersion": "1.0.0",
+  "blenderExecutable": "D:/blender.exe",
+  "paths": {
+    "projectRoot": "../../..",
+    "sourceRoot": "ArtSource/Blender",
+    "gdevelopProject": "Tower Defense.json",
+    "manifest": "ArtSource/Tools/BlenderPipeline/asset_manifest.json"
+  },
+  "idPattern": "^C0[1-8]_(ENV|TWR|PRJ|VFX)_[A-Z0-9_]+_[0-9]{3}$",
+  "categories": {
+    "ENV": {
+      "exportRoot": "assets/environment",
+      "label": "Environment"
+    },
+    "TWR": {
+      "exportRoot": "assets/towers/blender",
+      "label": "Tower"
+    },
+    "PRJ": {
+      "exportRoot": "assets/effects/blender/projectiles",
+      "label": "Projectile"
+    },
+    "VFX": {
+      "exportRoot": "assets/effects/blender/vfx",
+      "label": "Visual effect"
+    }
+  },
+  "fileNamePattern": "{asset}_{state}.png",
+  "frameNamePattern": "{asset}_{state}_{frame:04d}.png",
+  "camera": {
+    "note": "Orthographic, viewed 60 degrees above the ground, screen-up = world +Y. Matches ENVIRONMENT_ART_DIRECTION.md.",
+    "elevationDeg": 60.0,
+    "distance": 30.0,
+    "pivot": [
+      0.5,
+      0.64
+    ]
+  },
+  "profiles": {
+    "prop256": {
+      "resolution": [
+        256,
+        256
+      ],
+      "orthoScale": 3.2,
+      "samples": 256
+    },
+    "prop512": {
+      "resolution": [
+        512,
+        512
+      ],
+      "orthoScale": 3.2,
+      "samples": 256
+    },
+    "tower256": {
+      "resolution": [
+        256,
+        256
+      ],
+      "orthoScale": 2.4,
+      "samples": 256,
+      "elevationDeg": 90.0,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "fx128": {
+      "resolution": [
+        128,
+        128
+      ],
+      "orthoScale": 2.0,
+      "samples": 96,
+      "elevationDeg": 90.0,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "denoise": true,
+    "filmTransparent": true,
+    "filterSize": 1.2,
+    "viewTransform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "colorDepth": "8",
+    "compression": 15,
+    "shadowCatcher": true
+  },
+  "chapters": {
+    "C01": {
+      "name": "Emberfall Expanse",
+      "folder": "chapter01",
+      "world": {
+        "color": [
+          0.055,
+          0.03,
+          0.09
+        ],
+        "strength": 0.7
+      },
+      "key": {
+        "color": [
+          1.0,
+          0.9,
+          0.82
+        ],
+        "strength": 4.0,
+        "angleDeg": 4.0,
+        "direction": [
+          0.4,
+          -0.36,
+          -0.84
+        ]
+      },
+      "rim": {
+        "color": [
+          0.6,
+          0.38,
+          1.0
+        ],
+        "strength": 2.4,
+        "angleDeg": 8.0,
+        "direction": [
+          -0.4,
+          -0.7,
+          -0.6
+        ],
+        "castShadow": false
+      },
+      "bounce": {
+        "color": [
+          1.0,
+          0.36,
+          0.12
+        ],
+        "strength": 0.35,
+        "angleDeg": 30.0,
+        "direction": [
+          0.0,
+          0.2,
+          0.98
+        ],
+        "castShadow": false
+      }
+    },
+    "C02": {
+      "name": "Abyssal Tidelands",
+      "folder": "chapter02",
+      "world": {
+        "color": [
+          0.02,
+          0.06,
+          0.09
+        ],
+        "strength": 0.7
+      },
+      "key": {
+        "color": [
+          0.86,
+          0.95,
+          1.0
+        ],
+        "strength": 4.0,
+        "angleDeg": 6.0,
+        "direction": [
+          0.4,
+          -0.36,
+          -0.84
+        ]
+      },
+      "rim": {
+        "color": [
+          0.3,
+          0.85,
+          1.0
+        ],
+        "strength": 2.2,
+        "angleDeg": 10.0,
+        "direction": [
+          -0.4,
+          -0.7,
+          -0.6
+        ],
+        "castShadow": false
+      },
+      "bounce": {
+        "color": [
+          0.2,
+          0.9,
+          0.85
+        ],
+        "strength": 0.3,
+        "angleDeg": 30.0,
+        "direction": [
+          0.0,
+          0.2,
+          0.98
+        ],
+        "castShadow": false
+      }
+    },
+    "C03": {
+      "name": "Verdant Aethergrove",
+      "folder": "chapter03",
+      "world": {
+        "color": [
+          0.03,
+          0.05,
+          0.035
+        ],
+        "strength": 0.7
+      },
+      "key": {
+        "color": [
+          1.0,
+          0.95,
+          0.84
+        ],
+        "strength": 4.0,
+        "angleDeg": 5.0,
+        "direction": [
+          0.4,
+          -0.36,
+          -0.84
+        ]
+      },
+      "rim": {
+        "color": [
+          0.7,
+          0.45,
+          1.0
+        ],
+        "strength": 2.0,
+        "angleDeg": 10.0,
+        "direction": [
+          -0.4,
+          -0.7,
+          -0.6
+        ],
+        "castShadow": false
+      },
+      "bounce": {
+        "color": [
+          0.45,
+          0.9,
+          0.35
+        ],
+        "strength": 0.3,
+        "angleDeg": 30.0,
+        "direction": [
+          0.0,
+          0.2,
+          0.98
+        ],
+        "castShadow": false
+      }
+    },
+    "C04": {
+      "name": "Frostvoid Wastes",
+      "folder": "chapter04",
+      "world": {
+        "color": [
+          0.05,
+          0.06,
+          0.11
+        ],
+        "strength": 0.7
+      },
+      "key": {
+        "color": [
+          0.92,
+          0.96,
+          1.0
+        ],
+        "strength": 4.0,
+        "angleDeg": 5.0,
+        "direction": [
+          0.4,
+          -0.36,
+          -0.84
+        ]
+      },
+      "rim": {
+        "color": [
+          0.55,
+          0.55,
+          1.0
+        ],
+        "strength": 2.2,
+        "angleDeg": 10.0,
+        "direction": [
+          -0.4,
+          -0.7,
+          -0.6
+        ],
+        "castShadow": false
+      },
+      "bounce": {
+        "color": [
+          0.7,
+          0.85,
+          1.0
+        ],
+        "strength": 0.5,
+        "angleDeg": 30.0,
+        "direction": [
+          0.0,
+          0.2,
+          0.98
+        ],
+        "castShadow": false
+      }
+    },
+    "C05": {
+      "name": "Eclipse Dominion",
+      "folder": "chapter05",
+      "world": {
+        "color": [
+          0.045,
+          0.03,
+          0.09
+        ],
+        "strength": 0.7
+      },
+      "key": {
+        "color": [
+          1.0,
+          0.93,
+          0.85
+        ],
+        "strength": 4.0,
+        "angleDeg": 4.0,
+        "direction": [
+          0.4,
+          -0.36,
+          -0.84
+        ]
+      },
+      "rim": {
+        "color": [
+          0.62,
+          0.35,
+          1.0
+        ],
+        "strength": 2.8,
+        "angleDeg": 8.0,
+        "direction": [
+          -0.4,
+          -0.7,
+          -0.6
+        ],
+        "castShadow": false
+      },
+      "bounce": {
+        "color": [
+          0.95,
+          0.72,
+          0.3
+        ],
+        "strength": 0.25,
+        "angleDeg": 30.0,
+        "direction": [
+          0.0,
+          0.2,
+          0.98
+        ],
+        "castShadow": false
+      }
+    }
+  }
+}

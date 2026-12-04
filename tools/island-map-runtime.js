@@ -1,10 +1,10 @@
 // Original island border and terrain frame. The route sprite is authored in the scene.
 const scene=runtimeScene,get=n=>scene.getObjects(n);
-const environment=scene.__chapterMap?.config.Environment;
+const environment=scene.__chapterMap?.config.Environment,baked=scene.__chapterMap?.config.Baked;
 const kinds=["Crystal","Rock","Ruin","Shrub"];
 get("Ground_Decoration").forEach((o,i)=>{
   const kind=o.getVariables().get("Kind").getAsString()||kinds[i%4];
-  const pool=environment&&(kind==='Ruin'?environment.Structures:kind==='Shrub'?environment.Decorations:environment.Rocks),resource=pool?.[(i*5+(kind==='Crystal'?6:0))%pool.length];
+  const pool=!baked&&environment&&(kind==='Ruin'?environment.Structures:kind==='Shrub'?environment.Decorations:environment.Rocks),resource=pool?.[(i*5+(kind==='Crystal'?6:0))%pool.length];
   const asset=resource&&environment.Assets.find(a=>a.Resource===resource);
   const animation=asset?.Animation||scene.__chapterMap?.config.PropAnimations[kind]||kind;if(o.getAnimationName()!==animation)o.setAnimationName(animation);
   o.getVariables().get('EnvironmentAsset').setString(resource||'');
@@ -13,10 +13,11 @@ get("Ground_Decoration").forEach((o,i)=>{
 });
 let backdrop=scene.__voidBackdrop;
 if(!backdrop)backdrop=scene.__voidBackdrop=scene.createObject("VoidBackdrop");
-const ground=get("Ground_Map")[0];backdrop.setLayer("");backdrop.setZOrder(ground.getZOrder()-10);
+const ground=get("Ground_Map")[0];ground.setOpacity(baked?0:255);backdrop.setLayer("");backdrop.setZOrder(ground.getZOrder()-10);
 if(environment)backdrop.setAnimationName(environment.Assets.find(a=>a.Resource===environment.Backdrop).Animation);
+else if(baked&&scene.__chapterMap.config.BackdropAnimation)backdrop.setAnimationName(scene.__chapterMap.config.BackdropAnimation);
 backdrop.setPosition(ground.getX(),ground.getY());backdrop.setWidth(ground.getWidth());backdrop.setHeight(ground.getHeight());
-if(environment){const ratio=environment.Assets.find(a=>a.Resource===environment.Backdrop);const w=Math.max(ground.getWidth(),ground.getHeight()*ratio.Width/ratio.Height),h=w*ratio.Height/ratio.Width;backdrop.setWidth(w);backdrop.setHeight(h);backdrop.setPosition(ground.getCenterXInScene()-w/2,ground.getCenterYInScene()-h/2);}
+if(environment||baked){const ratio=environment?environment.Assets.find(a=>a.Resource===environment.Backdrop):{Width:1280,Height:720};const w=Math.max(ground.getWidth(),ground.getHeight()*ratio.Width/ratio.Height),h=w*ratio.Height/ratio.Width;backdrop.setWidth(w);backdrop.setHeight(h);backdrop.setPosition(ground.getCenterXInScene()-w/2,ground.getCenterYInScene()-h/2);}
 // Compose the existing frame as proportionally scaled perimeter pieces outside the road.
 // No full-frame stretch, no rocky art laid beneath the bottom road.
 if(scene.__islandCliffFrame){scene.__islandCliffFrame.deleteFromScene();scene.__islandCliffFrame=null;}
@@ -44,6 +45,7 @@ shadows.clear();
 for(const o of get('Ground_Decoration')){
  const kind=o.getVariables().get('Kind').getAsString(),scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get('LocalScale').getAsNumber()||1),w=o.getWidth()*scale;
  const x=o.getCenterXInScene(),y=o.getCenterYInScene()+w*.30;
+ if(kind==='Landmark')continue;
  shadows.beginFill(0x100c25,kind==='Shrub'?.16:.30).drawEllipse(x,y,w*.34,w*.08).endFill();
 }
 const regions=[];
@@ -54,6 +56,7 @@ for(const [i,d] of pieces.entries()){
  e.sprite.texture=e.texture;e.sprite.anchor.set(0);e.sprite.position.set(d.x,d.y);e.sprite.scale.set(unit,unit);e.sprite.tint=environment?0xffffff:scene.__chapterMap?.config.Palette.Cliff||0xffffff;
  regions.push([[d.x,d.y],[d.x+d.w,d.y],[d.x+d.w,d.y+d.h],[d.x,d.y+d.h]]);
 }
+for(const e of edges)e.sprite.visible=!baked; // baked levels carry their own chapter cliffs in the Blender render
 scene.__islandRockRegions=regions;
 // Buildable top surface is separate from the rocky frame. Terrain extends UNDER the
 // inner fringe so transparent pockets in the edge sprites cannot expose accidental holes.
@@ -65,7 +68,7 @@ if(scene.__islandSurfaceKey!==key){mask.clear().beginFill(0xffffff).drawRoundedR
 ground.setColor(scene.__chapterMap?'255;255;255':"192;195;218");
 // Static chapter ornament geometry is allocated once and sits behind the road.
 // Bright vents/crystals/reactors are confined to authored blocking prop clusters.
-if(scene.__chapterMap&&!environment&&!scene.__chapterEnvironment){
+if(scene.__chapterMap&&!environment&&!baked&&!scene.__chapterEnvironment){
  const meta=scene.__chapterMap.config,accent=parseInt(meta.Palette.Accent.slice(1),16),g=scene.__chapterEnvironment=new PIXI.Graphics();
  g.zIndex=-2;g.interactive=false;scene.getLayer('').getRenderer().getRendererObject().addChild(g);
  if(meta.Id==='emberfall'){
