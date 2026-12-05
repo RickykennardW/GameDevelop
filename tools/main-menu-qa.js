@@ -7,12 +7,12 @@
  ok(S.getName()==='MainMenu'&&G.getGameData().firstLayout==='MainMenu','MainMenu is configured startup scene');
  ok(!S.__starCannon&&!G.__fusionArchive&&!G.__celestialMonsterDiscoverySession,'gameplay does not run behind menu');
  ok(S.getObjects('MenuStart').length===1&&S.getObjects('MenuExit').length===1,'exactly one native button per action');
- ok(Math.abs(O.MenuTitle.getCenterXInScene()-W/2)<.1&&O.MenuTitle.getY()>0&&O.MenuTitle.getY()+O.MenuTitle.getHeight()<M.buttons[0].rect.y,'title centered above buttons without overlap');
- for(const b of M.buttons){ok(Math.abs(b.x-W/2)<.1&&b.rect.x>=0&&b.rect.y>=0&&b.rect.x+b.rect.w<=W&&b.rect.y+b.rect.h<=H,'button centered inside viewport: '+b.id);ok(Math.abs(b.frame.getScaleX()-b.frame.getScaleY())<.00001,'button artwork keeps aspect ratio: '+b.id);}
+ {const L=M.ui.title.getBounds(),B=M.ui.title2.getBounds(),T=M.ui.tagline.getBounds();ok(Math.abs(M.ui.title.x-M.columnX)<.1&&L.x>=0&&L.y>=0&&B.bottom<T.y&&T.bottom<M.buttons[0].rect.y,'logo, tagline and buttons stack in the command column without overlap');}
+ for(const b of M.buttons){ok(Math.abs(b.x-M.columnX)<.1&&b.rect.x>=0&&b.rect.y>=0&&b.rect.x+b.rect.w<=W&&b.rect.y+b.rect.h<=H,'button centered in the command column inside viewport: '+b.id);ok(Math.abs(b.frame.getScaleX()-b.frame.getScaleY())<.00001,'button artwork keeps aspect ratio: '+b.id);}
  ok(O.MenuBackground.getWidth()>=W-.1&&O.MenuBackground.getHeight()>=H-.1,'background covers viewport without stretching');
  const physical=G.getRenderer().getCanvas().getBoundingClientRect().width/W;
  ok(O.MenuStartLabel.getCharacterSize()*O.MenuStartLabel.getScaleX()*physical>=11.99&&O.MenuExitLabel.getCharacterSize()*O.MenuExitLabel.getScaleX()*physical>=10.99,'action labels preserve readable minimum font in small windows');
- ok(Math.abs(O.MenuBackground.getWidth()/O.MenuBackground.getHeight()-1672/941)<.002,'original background aspect ratio preserved');
+ ok(Math.abs(O.MenuBackground.getWidth()/O.MenuBackground.getHeight()-16/9)<.002,'title key art aspect ratio preserved');
  const layout=M.layoutCount;step(10);ok(M.layoutCount===layout,'unchanged viewport does not rebuild layout');
  const vw=gdjs.RuntimeGameRenderer.getWindowInnerWidth,vh=gdjs.RuntimeGameRenderer.getWindowInnerHeight;
  try{gdjs.RuntimeGameRenderer.getWindowInnerWidth=()=>0;gdjs.RuntimeGameRenderer.getWindowInnerHeight=()=>0;G.onWindowInnerSizeChanged();step(3);ok(G.getGameResolutionWidth()===W&&G.getGameResolutionHeight()===H&&M.layoutCount===layout,'zero/minimized viewport retains last valid layout');}finally{gdjs.RuntimeGameRenderer.getWindowInnerWidth=vw;gdjs.RuntimeGameRenderer.getWindowInnerHeight=vh;G.onWindowInnerSizeChanged();step();}
@@ -39,7 +39,7 @@
  const next=G.getSceneStack().getCurrentScene();ok(next.getName()==='Game Scene'&&next.__campaignRun?.level.Id==='1-1','explicit Launch Mission enters configured gameplay');
  next.renderAndStep(16.667);I.onFrameEnded();await wait(30);
  ok(M.disposed&&M.fade.destroyed&&M.particles.destroyed&&M.sceneRequests===1,'menu nodes/audio/listeners released and transition requested once');
- ok(next.getObjects('Monster_Path').length===1&&next.__towerShopUI.level.width===32&&next.__towerShopUI.cards.length===2&&next.getObjects('StarCannonTower').length===0,'Labyrinth and two small Tower cards initialize once');
+ ok(next.getObjects('Monster_Path').length===1&&next.__towerShopUI.level.width===60&&next.__towerShopUI.cards.length===2&&next.getObjects('StarCannonTower').length===0,'Labyrinth and two small Tower cards initialize once');
  ok(next.getVariables().get('Money').getAsNumber()===next.__campaignRun.level.StartingGold&&next.getVariables().get('Lives').getAsNumber()===next.__campaignRun.level.StartingLives&&next.getVariables().get('Wave').getAsNumber()===0,'gameplay uses chosen mission Gold/Lives/Wave initialization');
  ok(G.__fusionArchive.has('StarburstCannon')===(mode!=='regression')&&localStorage.getItem('starfallMenuUnrelatedCheck')==='preserve','Start preserves archive and unrelated saved progress');
  ok(next.__audio.unlocked,'trusted menu audio gesture transfers to existing gameplay mixer');

@@ -32,6 +32,34 @@ if(!menu){
  menu.fade=new PIXI.Graphics();menu.fade.interactive=false;menu.fade.zIndex=100;parent.addChild(menu.fade);
  menu.particles=new PIXI.Container();menu.particles.interactive=false;menu.particles.interactiveChildren=false;menu.particles.zIndex=1;parent.addChild(menu.particles);
  for(let i=0;i<18;i++){const star=new PIXI.Graphics();star.beginFill(i%3?0xc1b8ec:0xc4e5ff).drawCircle(0,0,i%4?1:1.5).endFill();menu.particles.addChild(star);}
+
+ // Title presentation: Blender key art (MenuBackground) + PIXI logo, command plates and starfall, in bundled fonts.
+ const TITLE="'Cinzel','Palatino Linotype',Georgia,serif",BODY="'Cormorant Garamond','Palatino Linotype',Georgia,serif";
+ const ui=menu.ui=new PIXI.Container();ui.interactive=false;ui.interactiveChildren=false;ui.zIndex=2;parent.addChild(ui);parent.sortableChildren=true;
+ const T=(style,ax=.5)=>{const t=new PIXI.Text('',style);t.anchor.set(ax,.5);ui.addChild(t);return t;};
+ const gold=(size,extra={})=>({fontFamily:TITLE,fontSize:size,fontWeight:'700',fill:['#fff4d2','#ecc97f','#a97b36'],fillGradientStops:[0,.5,1],dropShadow:true,dropShadowColor:'#000000',dropShadowBlur:10,dropShadowDistance:3,dropShadowAlpha:.85,...extra});
+ const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=128;{const g=glowCanvas.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);}
+ ui.glowTex=PIXI.Texture.from(glowCanvas);
+ try{const lift=new PIXI.ColorMatrixFilter();lift.brightness(1.3,false);const sat=new PIXI.ColorMatrixFilter();sat.saturate(.15,true);menu.objects.MenuBackground.getRendererObject().filters=[lift,sat];}catch(e){}
+ ui.shade=new PIXI.Graphics();ui.addChild(ui.shade);
+ ui.streaks=new PIXI.Graphics();ui.streaks.blendMode=PIXI.BLEND_MODES.ADD;ui.addChild(ui.streaks);ui.falling=[];ui.nextStar=1.2;
+ ui.logoGlow=new PIXI.Sprite(ui.glowTex);ui.logoGlow.anchor.set(.5);ui.logoGlow.tint=0xb07cff;ui.logoGlow.blendMode=PIXI.BLEND_MODES.ADD;ui.addChild(ui.logoGlow);
+ ui.kicker=T({fontFamily:TITLE,fontSize:13,fontWeight:'600',fill:'#d8bd85',letterSpacing:9,dropShadow:true,dropShadowBlur:4,dropShadowAlpha:.9,dropShadowDistance:1});ui.kicker.text='CELESTIAL DEFENSE COMMAND';
+ ui.title=T(gold(96,{fontWeight:'900',letterSpacing:4}));ui.title.text='STARFALL';
+ ui.title2=T(gold(44,{letterSpacing:26}));ui.title2.text='BASTION';
+ ui.sheenMask=new PIXI.Text('STARFALL',gold(96,{fontWeight:'900',letterSpacing:4,dropShadow:false}));ui.sheenMask.anchor.set(.5);ui.addChild(ui.sheenMask);
+ ui.sheen=new PIXI.Graphics();ui.sheen.blendMode=PIXI.BLEND_MODES.ADD;ui.sheen.mask=ui.sheenMask;ui.addChild(ui.sheen);
+ ui.ornament=new PIXI.Graphics();ui.addChild(ui.ornament);
+ ui.tagline=T({fontFamily:BODY,fontSize:22,fontStyle:'italic',fontWeight:'500',fill:'#e4dcf0',dropShadow:true,dropShadowBlur:6,dropShadowAlpha:1,dropShadowDistance:1});
+ ui.plates=menu.buttons.map(b=>{const c=new PIXI.Container();ui.addChild(c);const halo=new PIXI.Sprite(ui.glowTex);halo.anchor.set(.5);halo.tint=b.id==='Start'?0xffc463:0xb48cff;halo.blendMode=PIXI.BLEND_MODES.ADD;c.addChild(halo);
+  const plate=new PIXI.Sprite(PIXI.Texture.EMPTY);plate.anchor.set(.5);c.addChild(plate);const shine=new PIXI.Sprite(PIXI.Texture.EMPTY);shine.anchor.set(.5);shine.blendMode=PIXI.BLEND_MODES.ADD;shine.alpha=0;c.addChild(shine);
+  const marks=new PIXI.Graphics();c.addChild(marks);const label=new PIXI.Text('',gold(b.id==='Start'?24:19,{letterSpacing:5,dropShadowBlur:4,dropShadowDistance:1}));label.anchor.set(.5);c.addChild(label);return{button:b,c,halo,plate,shine,marks,label};});
+ ui.status=T({fontFamily:BODY,fontSize:18,fontStyle:'italic',fontWeight:'600',fill:'#ffd9a0',align:'center',wordWrap:true,wordWrapWidth:520,dropShadow:true,dropShadowBlur:4,dropShadowAlpha:1,dropShadowDistance:1});
+ ui.footer=T({fontFamily:TITLE,fontSize:10,fontWeight:'600',fill:'#8f87a8',letterSpacing:4},1);ui.footer.text='STARFALL BASTION';
+ const images=game.getImageManager(),plateArt='assets/ui/campaign/blender/ui_plate_back.png';
+ images.loadResource(plateArt).then(()=>{if(menu.disposed)return;const t=images.getPIXITexture(plateArt);for(const p of ui.plates){p.plate.texture=t;p.shine.texture=t;}menu.layoutKey='';}).catch(()=>{});
+ game.__starfallFonts||=(()=>{const v=scene.getVariables().has('UIFonts')?scene.getVariables().get('UIFonts').toJSObject():{},url=f=>{const r=game.getGameData().resources.resources.find(x=>x.name===f),file=r?r.file:f;return game.getResourceLoader?.().getFullUrl?.(file)||file;},faces=[['Cinzel',v.Title,{weight:'400 900'}],['Cormorant Garamond',v.Body,{weight:'300 700'}],['Cormorant Garamond',v.Italic,{weight:'300 700',style:'italic'}]].filter(f=>f[1]&&typeof FontFace!=='undefined').map(([n,f,d])=>new FontFace(n,'url("'+url(f)+'")',d).load().then(face=>{document.fonts.add(face);}).catch(()=>{}));return Promise.all(faces);})();
+ game.__starfallFonts.then(()=>{if(menu.disposed)return;const visit=n=>{if(n instanceof PIXI.Text)n.dirty=true;for(const c of n.children||[])visit(c);};visit(ui);menu.layoutKey='';});
  menu.begin=()=>{if(menu.transition)return;menu.clickSound();menu.transition={age:0};};
  menu.exit=()=>{
   if(menu.age<(menu.nextExit||0)||menu.transition)return;
@@ -45,7 +73,7 @@ if(!menu){
  menu.dispose=()=>{
   if(menu.disposed)return;menu.disposed=true;
   document.removeEventListener('pointerdown',menu.unlock);document.removeEventListener('keydown',menu.unlock);document.removeEventListener('touchstart',menu.unlock);
-  menu.audio.music?.stop();menu.fade.destroy();menu.particles.destroy({children:true});
+  menu.audio.music?.stop();menu.fade.destroy();menu.particles.destroy({children:true});menu.ui.sheen.mask=null;menu.ui.destroy({children:true});menu.ui.glowTex.destroy(true);
   const canvas=game.getRenderer().getCanvas();if(canvas)canvas.style.cursor='default';
  };
  if(!gdjs.__starfallMenuCallbacks){gdjs.__starfallMenuCallbacks=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>s.__mainMenu?.dispose());
@@ -66,6 +94,26 @@ const W=game.getGameResolutionWidth(),H=game.getGameResolutionHeight(),scale=Mat
 const layer=scene.getLayer('MenuUI');layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
 scene.getLayer('').setCameraZoom(1);scene.getLayer('').setCameraX(W/2);scene.getLayer('').setCameraY(H/2);
 const O=menu.objects;
+function layoutTitle(W,H,s,X,Y,CX){
+ const ui=menu.ui,min=(n,m)=>Math.max(n*s,m),g=ui.shade.clear();
+ // readability: darken the command column and the screen edges, keep the bastion bright
+ for(let k=0;k<24;k++){const x=X(760)*(k/24);g.beginFill(0x05030c,.03*(1-k/24)*1.6).drawRect(0,0,X(760)-x,H).endFill();}
+ for(let k=0;k<10;k++){g.beginFill(0x020108,.03).drawRect(0,H-(k+1)*H*.03,W,H*.03*(1+k)).endFill();g.beginFill(0x020108,.02).drawRect(0,0,W,H*.018*(10-k)).endFill();}
+ ui.kicker.style.fontSize=min(13,9);ui.kicker.position.set(CX,Y(142));
+ ui.title.style.fontSize=ui.sheenMask.style.fontSize=min(96,40);ui.title.position.set(CX,Y(214));ui.sheenMask.position.copyFrom(ui.title.position);
+ ui.title2.style.fontSize=min(44,18);ui.title2.style.letterSpacing=26*s;ui.title2.position.set(CX+13*s,Y(286));
+ ui.logoGlow.position.set(CX,Y(240));ui.logoGlow.width=760*s;ui.logoGlow.height=300*s;
+ const o=ui.ornament.clear(),hw=250*s,yy=Y(328);o.lineStyle(Math.max(1,1.2*s),0xc9a45e,.9);
+ for(const sg of [-1,1]){o.moveTo(CX+sg*18*s,yy).lineTo(CX+sg*hw,yy);o.lineStyle(0).beginFill(0xe6c47e).drawPolygon([CX+sg*hw,yy-3*s,CX+sg*(hw+7*s),yy,CX+sg*hw,yy+3*s,CX+sg*(hw-7*s),yy]).endFill();o.lineStyle(Math.max(1,1.2*s),0xc9a45e,.9);}
+ o.lineStyle(0).beginFill(0xf1d590).drawPolygon([CX,yy-7*s,CX+8*s,yy,CX,yy+7*s,CX-8*s,yy]).endFill();
+ {const kw=ui.kicker.width/2+16*s;for(const sg of [-1,1])o.lineStyle(Math.max(1,s),0x8e7547,.8).moveTo(CX+sg*kw,Y(142)).lineTo(CX+sg*(kw+70*s),Y(142));}
+ ui.tagline.text=O.MenuSubtitle.getString();ui.tagline.style.fontSize=min(22,14);ui.tagline.style.wordWrap=true;ui.tagline.style.wordWrapWidth=520*s;ui.tagline.style.align='center';ui.tagline.position.set(CX,Y(366));
+ for(const p of ui.plates){const b=p.button;p.c.position.set(b.x,b.y);const w=(b.id==='Start'?340:290)*s,h=(b.id==='Start'?66:56)*s;b.rect={x:b.x-w/2,y:b.y-h/2,w,h};
+  for(const sp of [p.plate,p.shine]){if(sp.texture.width>1){sp.width=w;sp.height=h;}else sp.scale.set(0);}
+  p.halo.width=w*1.35;p.halo.height=h*2.2;p.label.text=b.label.getString().toUpperCase();p.label.style.fontSize=min(b.id==='Start'?24:19,13);p.label.style.letterSpacing=5*s;p.w=w;p.h=h;}
+ ui.status.style.fontSize=min(18,12);ui.status.style.wordWrapWidth=560*s;ui.status.position.set(CX,Y(636));
+ ui.footer.style.fontSize=min(10,8);ui.footer.position.set(W-24*s,H-20*s);
+}
 if(menu.layoutKey!==key){
  menu.layoutKey=key;menu.layoutCount++;menu.geometry={w:W,h:H,scale};
  const displayScale=Math.min((menu.viewport?.w||W)/W,(menu.viewport?.h||H)/H);
@@ -75,11 +123,14 @@ if(menu.layoutKey!==key){
  O.MenuSubtitle.setCharacterSize(Math.max(10,Math.ceil(8/(scale*displayScale))));
  O.MenuStatus.setCharacterSize(Math.max(12,Math.ceil(11/(scale*displayScale))));
  O.MenuBackground.setScale(1);const fit=Math.max(W/O.MenuBackground.getWidth(),H/O.MenuBackground.getHeight());O.MenuBackground.setScale(fit);O.MenuBackground.setPosition((W-O.MenuBackground.getWidth())/2,(H-O.MenuBackground.getHeight())/2);
- O.MenuTitle.setScale(scale);O.MenuTitle.setPosition((W-O.MenuTitle.getWidth())/2,H/2-150*scale-O.MenuTitle.getHeight()/2);
- for(const button of menu.buttons){button.x=W/2;button.y=H/2+(button.id==='Start'?72:155)*scale;button.baseScale=scale;button.rect={x:button.x-160*scale,y:button.y-36*scale,w:320*scale,h:72*scale};}
+ const ox=(W-1280*scale)/2,oy=(H-720*scale)/2,X=x=>ox+x*scale,Y=y=>oy+y*scale,CX=X(370);menu.columnX=CX;
+ O.MenuTitle.setScale(scale);O.MenuTitle.setPosition(CX-O.MenuTitle.getWidth()/2,Y(222)-O.MenuTitle.getHeight()/2);
+ for(const button of menu.buttons){button.x=CX;button.y=Y(button.id==='Start'?448:528);button.baseScale=scale;button.rect={x:button.x-160*scale,y:button.y-36*scale,w:320*scale,h:72*scale};}
  for(const name of ['MenuSubtitle','MenuStatus']){const o=O[name];o.setScale(scale);o.setWrapping(true);o.setWrappingWidth(name==='MenuStatus'?600:500);o.setTextAlignment('center');}
- O.MenuSubtitle.setPosition(W/2-250*scale,H/2-62*scale);
- O.MenuStatus.setPosition(W/2-300*scale,H/2+218*scale);
+ O.MenuSubtitle.setPosition(CX-250*scale,Y(360));
+ O.MenuStatus.setPosition(CX-300*scale,Y(640));
+ for(const o of [O.MenuTitle,O.MenuStart,O.MenuExit,O.MenuStartLabel,O.MenuExitLabel,O.MenuSubtitle,O.MenuStatus])o.setOpacity(0);
+ layoutTitle(W,H,scale,X,Y,CX);
  menu.fade.clear().beginFill(0x030510).drawRect(0,0,W,H).endFill();
 }
 const mx=gdjs.evtTools.input.getCursorX(scene,'MenuUI',0),my=gdjs.evtTools.input.getCursorY(scene,'MenuUI',0),down=input.isMouseButtonPressed(0);
@@ -95,6 +146,23 @@ for(const b of menu.buttons){
  // Native wrapped Text centers in its unscaled wrapping width. Keep labels at
  // the viewport's base scale; only the frame receives animated hover scale.
  b.label.setWrapping(true);b.label.setWrappingWidth(320*b.baseScale);b.label.setTextAlignment('center');b.label.setScale(b.baseScale);b.label.setPosition(b.x-b.label.getWidth()/2,b.y-b.label.getHeight()/2);
+}
+
+{const ui=menu.ui,s=scale,t=menu.age,reduced2=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,intro=k=>{const e=Math.min(1,Math.max(0,(t-k)/.9));return 1-Math.pow(1-e,3);};
+ const a1=intro(.15),a2=intro(.45),a3=intro(.75);
+ for(const [o,a,dy] of [[ui.kicker,a1,10],[ui.title,a1,18],[ui.title2,a1,14],[ui.ornament,a2,0],[ui.tagline,a2,8]]){o.alpha=a;o.pivot.y=-(1-a)*dy*s;}
+ ui.logoGlow.alpha=a1*(.16+.05*Math.sin(t*.9));ui.sheenMask.pivot.y=ui.title.pivot.y;
+ const cyc=(t%7)/7,sx=ui.title.x+(cyc*2.2-1.1)*ui.title.width,sh=ui.sheen.clear();if(cyc<.45&&!reduced2){for(let k=0;k<6;k++)sh.beginFill(0xffffff,.09).drawPolygon([sx-60*s+k*8*s,ui.title.y-80*s,sx-20*s+k*8*s,ui.title.y-80*s,sx-60*s+k*8*s,ui.title.y+80*s,sx-100*s+k*8*s,ui.title.y+80*s]).endFill();}
+ ui.plates.forEach((p,i)=>{const b=p.button,hot=menu.hover===b.id,pressed=hot&&menu.pressed===b.id&&menu.down,a=intro(.75+i*.15),k=b.scale*(pressed?.97:1);
+  p.c.alpha=a;p.c.pivot.y=-(1-a)*14*s;p.c.scale.set(k);p.shine.alpha+=((hot?.32:0)-p.shine.alpha)*Math.min(1,dt*10);p.halo.alpha=(hot?.34:b.id==='Start'?.12+.06*Math.sin(t*2.1):0)*a;
+  p.label.style.fill=hot?['#fffbe9','#f7dc9a','#c79a4a']:['#fff4d2','#ecc97f','#a97b36'];
+  const m=p.marks.clear(),off=p.w/2+(hot?18:26)*s,al=hot?1:0;if(al){for(const sg of [-1,1]){m.beginFill(0xf0d08a,al).drawPolygon([sg*off,-6*s,sg*(off+9*s),0,sg*off,6*s,sg*(off-4*s),0]).endFill();}}});
+ const st=O.MenuStatus.getString();if(ui.status.text!==st)ui.status.text=st;ui.footer.alpha=a3*.8;
+ // falling stars: a few bright streaks crossing the sky toward the bastion
+ if(!reduced2){ui.nextStar-=dt;if(ui.nextStar<=0){ui.nextStar=1.6+Math.random()*2.6;ui.falling.push({x:W*(.25+Math.random()*.75),y:-20*s,vx:-(260+Math.random()*180)*s,vy:(170+Math.random()*120)*s,life:0,max:1.3+Math.random()*.6,len:(90+Math.random()*80)*s});}}
+ const g=ui.streaks.clear();ui.falling=ui.falling.filter(f=>{f.life+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;const k=Math.sin(Math.PI*Math.min(1,f.life/f.max)),n=Math.hypot(f.vx,f.vy),ux=f.vx/n,uy=f.vy/n;
+  for(let j=0;j<8;j++){const a=(1-j/8)*k;g.lineStyle(Math.max(1,(2.6-j*.25)*s),j<2?0xfff2d8:0xd8b8ff,.55*a).moveTo(f.x-ux*f.len*j/8,f.y-uy*f.len*j/8).lineTo(f.x-ux*f.len*(j+1)/8,f.y-uy*f.len*(j+1)/8);}
+  g.lineStyle(0).beginFill(0xffffff,.9*k).drawCircle(f.x,f.y,2.2*s).endFill().beginFill(0xffd9a0,.2*k).drawCircle(f.x,f.y,8*s).endFill();return f.life<f.max;});
 }
 const canvas=game.getRenderer().getCanvas();if(canvas)canvas.style.cursor=menu.hover&&!menu.transition?'pointer':'default';
 const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;

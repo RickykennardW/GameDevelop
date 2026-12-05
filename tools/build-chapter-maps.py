@@ -264,9 +264,17 @@ def build():
     for b in ('gold', 'aether', 'debris'): register(f'{OUT}/badges/badge_{b}.png')
     # Level-select backdrops keep their resource names; content becomes the chapter painting.
     for kid, kit in kits.items():
-        png = (ROOT / f'{OUT}/{kid}/backdrop.png').read_bytes()
-        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><image href="data:image/png;base64,' + base64.b64encode(png).decode()
-               + '" width="1280" height="720"/><rect width="1280" height="720" fill="#050b14" opacity=".35"/></svg>\n')
+        blender = ROOT / f'ArtSource/Blender/Renders/Campaign/C0{kit["Chapter"]}_campaign.png'
+        if blender.is_file():  # Blender campaign painting (campaign_backdrops.py); shading is drawn by levels-runtime.js
+            import io
+            from PIL import Image
+            buf = io.BytesIO(); Image.open(blender).convert('RGB').save(buf, 'JPEG', quality=88, optimize=True)
+            svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><image href="data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+                   + '" width="1920" height="1080"/></svg>\n')
+        else:
+            png = (ROOT / f'{OUT}/{kid}/backdrop.png').read_bytes()
+            svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><image href="data:image/png;base64,' + base64.b64encode(png).decode()
+                   + '" width="1280" height="720"/><rect width="1280" height="720" fill="#050b14" opacity=".35"/></svg>\n')
         (ROOT / f'assets/ui/campaign/chapter_{kit["Chapter"]}.svg').write_text(svg, encoding='utf-8')
     # Campaign links: each mission selects its own map.
     by_id = {m['Id']: m for m in maps}
