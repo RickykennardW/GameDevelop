@@ -197008,11 +197008,11 @@
           "effectType": "Outline",
           "name": "Outline",
           "doubleParameters": {
-            "padding": 3,
-            "thickness": 2
+            "padding": 2,
+            "thickness": 1.5
           },
           "stringParameters": {
-            "color": "135;228;255"
+            "color": "241;214;150"
           },
           "booleanParameters": {}
         }
@@ -209657,7 +209657,7 @@
       "effects": [],
       "behaviors": [],
       "string": "Text",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "left",
       "characterSize": 18,
       "color": {
@@ -209680,7 +209680,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "Text",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "left",
         "verticalTextAlignment": "top",
         "characterSize": 18,
@@ -209700,7 +209700,7 @@
       "effects": [],
       "behaviors": [],
       "string": "Text",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "left",
       "characterSize": 18,
       "color": {
@@ -209723,7 +209723,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "Text",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "left",
         "verticalTextAlignment": "top",
         "characterSize": 18,
@@ -209743,7 +209743,7 @@
       "effects": [],
       "behaviors": [],
       "string": "Text",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "left",
       "characterSize": 18,
       "color": {
@@ -209766,7 +209766,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "Text",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "left",
         "verticalTextAlignment": "top",
         "characterSize": 18,
@@ -209819,15 +209819,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 16,
+      "bottomMargin": 20,
       "height": 48,
-      "leftMargin": 16,
+      "leftMargin": 20,
       "name": "TowerShopBox",
       "persistentUuid": "94d2f2b3-aac5-4e2e-ba22-0061344da7d8",
-      "rightMargin": 16,
-      "texture": "assets/celestial_void/ui/frame.svg",
+      "rightMargin": 20,
+      "texture": "assets/ui/gameplay/gp_panel.png",
       "tiled": false,
-      "topMargin": 16,
+      "topMargin": 20,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -210705,15 +210705,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 28,
+      "bottomMargin": 0,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 0,
       "name": "AssetCardPanel",
       "persistentUuid": "1a259e48-6782-436b-a142-3bae7a2c4b43",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/card.svg",
+      "rightMargin": 0,
+      "texture": "assets/ui/gameplay/gp_card.png",
       "tiled": false,
-      "topMargin": 12,
+      "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [
@@ -210752,7 +210752,7 @@
       "effects": [],
       "behaviors": [],
       "string": "TOWERS",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 17,
       "color": {
@@ -210775,7 +210775,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "TOWERS",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 17,
@@ -210796,7 +210796,7 @@
       "effects": [],
       "behaviors": [],
       "string": "BUILD DEFENSE",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 10,
       "color": {
@@ -210819,7 +210819,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "BUILD DEFENSE",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 10,
@@ -210846,7 +210846,7 @@
       "effects": [],
       "behaviors": [],
       "string": "",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 11,
       "color": {
@@ -210869,7 +210869,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 11,
@@ -210896,7 +210896,7 @@
       "effects": [],
       "behaviors": [],
       "string": "0",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 13,
       "color": {
@@ -210919,7 +210919,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "0",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 13,
@@ -212175,7 +212175,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/coin.svg",
+                  "image": "assets/ui/campaign/blender/ui_icon_gold.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212217,7 +212217,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/coin.svg",
+                  "image": "assets/ui/campaign/blender/ui_icon_gold.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212246,7 +212246,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/heart.svg",
+                  "image": "assets/ui/gameplay/gp_icon_heart.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212275,7 +212275,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/flag.svg",
+                  "image": "assets/ui/campaign/blender/ui_icon_waves.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212298,15 +212298,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 10,
+      "bottomMargin": 14,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 14,
       "name": "HUDPanel",
       "persistentUuid": "eb5644b2-7f82-43c3-8b0e-db6a2313dc0f",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/plaque.svg",
+      "rightMargin": 14,
+      "texture": "assets/ui/gameplay/gp_panel_s.png",
       "tiled": false,
-      "topMargin": 10,
+      "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -212315,15 +212315,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 10,
+      "bottomMargin": 0,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 0,
       "name": "ShopPlayButton",
       "persistentUuid": "8e0f1d2c-6a04-4ed2-a3e2-129032e6db53",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/button.svg",
+      "rightMargin": 0,
+      "texture": "assets/ui/gameplay/gp_button_gold.png",
       "tiled": false,
-      "topMargin": 10,
+      "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -212356,7 +212356,7 @@
       "effects": [],
       "behaviors": [],
       "string": "PLAY",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 16,
       "color": {
@@ -212379,7 +212379,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "PLAY",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 16,
@@ -212408,7 +212408,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/play.svg",
+                  "image": "assets/ui/gameplay/gp_icon_play.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212437,7 +212437,65 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/manual-wave.svg",
+                  "image": "assets/ui/gameplay/gp_icon_play.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fast",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_fast.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Auto",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_auto.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -212460,15 +212518,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 10,
+      "bottomMargin": 0,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 0,
       "name": "ShopIndexButton",
       "persistentUuid": "206efb9c-0233-4ee3-9c1d-7af5c93c80dc",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/button.svg",
+      "rightMargin": 0,
+      "texture": "assets/ui/gameplay/gp_button_dark.png",
       "tiled": false,
-      "topMargin": 10,
+      "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -213751,7 +213809,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/celestial_void/Cosmic_Codex.png",
+                  "image": "assets/ui/gameplay/gp_icon_archive.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -213774,15 +213832,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 10,
+      "bottomMargin": 0,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 0,
       "name": "ShopHeaderPlaque",
       "persistentUuid": "b970de2e-90f2-4f76-9fd2-1755affe52e9",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/plaque.svg",
+      "rightMargin": 0,
+      "texture": "assets/ui/gameplay/gp_divider.png",
       "tiled": false,
-      "topMargin": 10,
+      "topMargin": 0,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -213791,15 +213849,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 10,
+      "bottomMargin": 14,
       "height": 48,
-      "leftMargin": 10,
+      "leftMargin": 14,
       "name": "ShopFooterFrame",
       "persistentUuid": "5bdee5a4-5523-433b-882a-fbe942aea58c",
-      "rightMargin": 10,
-      "texture": "assets/celestial_void/ui/well.svg",
+      "rightMargin": 14,
+      "texture": "assets/ui/gameplay/gp_panel_s.png",
       "tiled": false,
-      "topMargin": 10,
+      "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -213941,7 +213999,7 @@
       "effects": [],
       "behaviors": [],
       "string": "2x",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "center",
       "characterSize": 11,
       "color": {
@@ -213964,7 +214022,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "2x",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "center",
         "verticalTextAlignment": "top",
         "characterSize": 11,
@@ -223368,7 +223426,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/celestial_void/ui/track.svg",
+                  "image": "assets/ui/gameplay/gp_scroll_track.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -223410,7 +223468,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/celestial_void/ui/thumb.svg",
+                  "image": "assets/ui/gameplay/gp_scroll_thumb.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -223580,15 +223638,15 @@
     },
     {
       "assetStoreId": "",
-      "bottomMargin": 16,
+      "bottomMargin": 14,
       "height": 48,
-      "leftMargin": 16,
+      "leftMargin": 14,
       "name": "AudioPanel",
       "persistentUuid": "3a16c515-19ef-474d-a775-5d21ab597e22",
-      "rightMargin": 16,
-      "texture": "assets/celestial_void/ui/frame.svg",
+      "rightMargin": 14,
+      "texture": "assets/ui/gameplay/gp_panel_s.png",
       "tiled": false,
-      "topMargin": 16,
+      "topMargin": 14,
       "type": "PanelSpriteObject::PanelSprite",
       "width": 48,
       "variables": [],
@@ -223608,7 +223666,7 @@
       "effects": [],
       "behaviors": [],
       "string": "",
-      "font": "",
+      "font": "assets/fonts/Inter.woff2",
       "textAlignment": "left",
       "characterSize": 11,
       "color": {
@@ -223631,7 +223689,7 @@
         "smoothed": true,
         "underlined": false,
         "text": "",
-        "font": "",
+        "font": "assets/fonts/Inter.woff2",
         "textAlignment": "left",
         "verticalTextAlignment": "top",
         "characterSize": 11,
@@ -223702,7 +223760,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": true,
-                  "image": "assets/ui/audio_speaker.svg",
+                  "image": "assets/ui/gameplay/gp_icon_speaker.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -234146,6 +234204,309 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "UIOctagon",
+      "persistentUuid": "1f86313f-0777-5842-af55-c0a1fe235b7d",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "Frame",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_octagon.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "AudioIcon",
+      "persistentUuid": "f3691104-8b54-51ae-810e-60ba15b751a7",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "Master",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_speaker.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Music",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_music.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SFX",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_sfx.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "UI",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_layers.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Close",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_icon_close.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "UISliderHandle",
+      "persistentUuid": "e382864f-77ab-5b73-bd8b-3731b0185879",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "Handle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/ui/gameplay/gp_handle.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetStoreId": "",
+      "bottomMargin": 0,
+      "height": 48,
+      "leftMargin": 0,
+      "name": "AudioButtonFrame",
+      "persistentUuid": "500b0a36-55a4-5e23-b7c4-9f99105e719f",
+      "rightMargin": 0,
+      "texture": "assets/ui/gameplay/gp_button_wide.png",
+      "tiled": false,
+      "topMargin": 0,
+      "type": "PanelSpriteObject::PanelSprite",
+      "width": 48,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "bold": true,
+      "italic": false,
+      "name": "ShopIndexLabel",
+      "persistentUuid": "2d8d28ad-494b-5cf7-9368-8102929b2c4c",
+      "smoothed": true,
+      "type": "TextObject::Text",
+      "underlined": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "string": "PLAY",
+      "font": "assets/fonts/Inter.woff2",
+      "textAlignment": "center",
+      "characterSize": 16,
+      "color": {
+        "b": 255,
+        "g": 228,
+        "r": 237
+      },
+      "content": {
+        "bold": true,
+        "isOutlineEnabled": false,
+        "isShadowEnabled": false,
+        "italic": false,
+        "outlineColor": "255;255;255",
+        "outlineThickness": 2,
+        "shadowAngle": 90,
+        "shadowBlurRadius": 2,
+        "shadowColor": "0;0;0",
+        "shadowDistance": 4,
+        "shadowOpacity": 127,
+        "smoothed": true,
+        "underlined": false,
+        "text": "PLAY",
+        "font": "assets/fonts/Inter.woff2",
+        "textAlignment": "center",
+        "verticalTextAlignment": "top",
+        "characterSize": 16,
+        "lineHeight": 0,
+        "color": "237;228;255"
+      }
     }
   ],
   "objectsFolderStructure": {
@@ -234574,6 +234935,21 @@
             "objectName": "PrismaticSovereignArtSource"
           }
         ]
+      },
+      {
+        "objectName": "UIOctagon"
+      },
+      {
+        "objectName": "AudioIcon"
+      },
+      {
+        "objectName": "UISliderHandle"
+      },
+      {
+        "objectName": "AudioButtonFrame"
+      },
+      {
+        "objectName": "ShopIndexLabel"
       }
     ]
   },
@@ -234727,23 +235103,28 @@
             "}",
             "const width = game.getGameResolutionWidth();",
             "const height = game.getGameResolutionHeight();",
+            "// UI scale: the HUD and shop are designed on a 1280x720 canvas and grow with larger windows (capped so the",
+            "// battlefield keeps its space). UI layer units stay fixed, so every hit area keeps its logical geometry.",
+            "const uiScale = viewport.uiScale = Math.max(1, Math.min(1.35, width / 1280, height / 720));",
+            "const uiWidth = width / uiScale, uiHeight = height / uiScale;",
             "// UI uses a stable logical shop X outside the buildable world area. Its camera anchors it to screen right.",
             "const sidebarMargin = 8, mapSidebarGap = 10;",
-            "const sidebarScreenX = width - 224 - sidebarMargin;",
+            "const sidebarScreenX = width - (224 + sidebarMargin) * uiScale;",
             "const gameAreaRight = Math.max(1, sidebarScreenX - mapSidebarGap);",
-            "const offsetX = 1376 + sidebarMargin - width;",
+            "const offsetX = 1376 + sidebarMargin - uiWidth;   // UI-layer x shown at the left screen edge",
             "for (const layerName of [\"UI\", \"TowerShopList\"]) {",
             "  const layer = scene.getLayer(layerName);",
-            "  layer.setCameraZoom(1, 0);",
-            "  layer.setCameraX(width / 2 + offsetX, 0);",
-            "  layer.setCameraY(height / 2, 0);",
+            "  layer.setCameraZoom(uiScale, 0);",
+            "  layer.setCameraX(uiWidth / 2 + offsetX, 0);",
+            "  layer.setCameraY(uiHeight / 2, 0);",
             "}",
             "// One reference world, independent of monitor resolution. Fullscreen changes the",
             "// world camera, not route density. World units, footprints and combat ranges stay intact.",
             "const map = scene.getLayer(\"\");",
-            "const compactHUD = gameAreaRight < 348;",
-            "const hudHeight = compactHUD ? 104 : 44;",
-            "const safeTop = 16 + hudHeight + 20;",
+            "const hudFullWidth = 356;",
+            "const compactHUD = gameAreaRight < (hudFullWidth + 32) * uiScale;",
+            "const hudHeight = (compactHUD ? 104 : 44) * uiScale;",
+            "const safeTop = 16 * uiScale + hudHeight + 20;",
             "// HUD overlays the empty upper cliff margin; its input guard remains authoritative.",
             "// On narrow portrait windows reserve the taller HUD band explicitly.",
             "const frameTop = compactHUD ? safeTop : 16;",
@@ -234815,36 +235196,56 @@
             "if(ui.mapMaskKey!==maskKey){ui.mapMask.clear().beginFill(0xffffff).drawRect(min[0],min[1],max[0]-min[0],max[1]-min[1]).endFill();ui.mapMaskKey=maskKey;}",
             "ui.gameArea={left:0,top:0,right:gameAreaRight,bottom:height,sidebarX:sidebarScreenX,gap:mapSidebarGap,margin:sidebarMargin,frame:mapFrame};",
             "",
-            "ui.geometry = { rootX: 1152, rootY: sidebarMargin, panelHeight: height - sidebarMargin * 2, listX: 1168, listY: 72 + sidebarMargin, listWidth: 176 };",
+            "ui.geometry = { rootX: 1152, rootY: sidebarMargin, panelHeight: uiHeight - sidebarMargin * 2, listX: 1168, listY: 72 + sidebarMargin, listWidth: 176 };",
             "const geometry = ui.geometry;",
             "geometry.bottom = geometry.rootY + geometry.panelHeight;",
             "geometry.listHeight = Math.max(1, geometry.bottom - geometry.listY - 88);",
             "geometry.playY = geometry.bottom - 72;",
             "geometry.trackX = 1350;",
             "const rect = (name, x, y, w, h) => { const o = first(name); o.setPosition(x, y); if (w !== undefined) o.setWidth(w); if (h !== undefined) o.setHeight(h); };",
+            "// Text setters below always re-rasterise in GDevelop, so they are only called on an actual change.",
+            "const bold = (o, v) => { if (o && o.isBold() !== v) o.setBold(v); };",
+            "// Measured single-line labels: font size steps down until the text fits, then it is placed by its real size.",
+            "const label = (o, value, size, maxWidth, cx, cy, align = \"center\") => {",
+            "  if (!o) return o;",
+            "  // Fit only when the text or its limits change: restyling every frame would re-rasterise the text every frame.",
+            "  const key = value + \"|\" + size + \"|\" + maxWidth + \"|\" + (o.__tracking || 0);",
+            "  if (o.__labelKey !== key) {",
+            "    o.setWrapping(false); if (o.getString() !== value) o.setString(value);",
+            "    const pixi = o.getRendererObject && o.getRendererObject();",
+            "    if (pixi && pixi.style && pixi.style.letterSpacing !== (o.__tracking || 0)) pixi.style.letterSpacing = o.__tracking || 0;",
+            "    let s = size; if (o.getCharacterSize() !== s) o.setCharacterSize(s);",
+            "    while (o.getWidth() > maxWidth && s > 7) o.setCharacterSize(--s);",
+            "    o.__labelKey = key; o.__labelSize = [o.getWidth(), o.getHeight()];",
+            "  }",
+            "  const [w, h] = o.__labelSize;",
+            "  o.setPosition(align === \"left\" ? cx : align === \"right\" ? cx - w : cx - w / 2, cy - h / 2);",
+            "  return o;",
+            "};",
+            "ui.label = label;",
             "rect(\"TowerShopBox\", 1152, geometry.rootY, 224, geometry.panelHeight);",
-            "rect(\"ShopHeaderPlaque\", 1166, geometry.rootY + 10, 196, 48);",
+            "rect(\"ShopHeaderPlaque\", 1184, geometry.rootY + 58, 160, 6);",
             "rect(\"ShopFooterFrame\", 1160, geometry.playY - 4, 208, 72);",
-            "rect(\"AssetPanelTitle\", 1168, geometry.rootY + 16, 192, 24);",
-            "rect(\"AssetPanelSubtitle\", 1168, geometry.rootY + 37, 192, 16);",
             "rect(\"ShopIndexButton\", 1168, geometry.playY, 92, 60);",
+            "if (!first(\"ShopIndexLabel\")) { const label = scene.createObject(\"ShopIndexLabel\"); label.setLayer(\"UI\"); label.setZOrder(7); }",
             "",
             "rect(\"ShopPlayButton\", 1268, geometry.playY, 92, 60);",
-            "rect(\"ShopPlayIcon\", 1302, geometry.playY + 8, 24, 24);",
-            "rect(\"ShopPlayLabel\", 1268, geometry.playY + 36, 92, 20);",
-            "rect(\"ShopSpeedBadge\", 1332, geometry.playY + 8, 20, 14);",
             "rect(\"ShopScrollTrack\", geometry.trackX, geometry.listY, 8, geometry.listHeight);",
             "",
-            "// Keep the original HUD artwork. On narrow windows only its row arrangement changes.",
-            "const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight - 32)) : 316;",
-            "rect(\"HUDPanel\", offsetX + 16, 16, hudWidth, hudHeight);",
-            "get(\"HUDIcon\").forEach((o, i) => { o.setPosition(offsetX + (compactHUD ? 28 : [28,148,230][i]), compactHUD ? 26 + i * 30 : 26); o.setWidth(24); o.setHeight(24); });",
+            "// Resource HUD: three compartments (Gold / Lives / Wave) split by thin metal dividers (gameplay-ui-runtime.js).",
+            "// On narrow windows the compartments stack. All values stay dynamic (native Money / Lives / Wave text).",
+            "const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight / uiScale - 32)) : hudFullWidth;",
+            "rect(\"HUDPanel\", offsetX + 16, 16, hudWidth, hudHeight / uiScale);",
+            "ui.hudColumns = compactHUD ? null : [[16, 152], [152, 244], [244, hudFullWidth]];",
+            "const hudRowY = i => compactHUD ? 16 + 6 + 15 + i * 30 : 16 + 22;",
+            "get(\"HUDIcon\").forEach((o, i) => { o.setWidth(26); o.setHeight(26); o.setPosition(offsetX + 16 + (compactHUD ? 12 : [14,150,242][i]), hudRowY(i) - 13); });",
             "for (const [i,name] of [\"MoneyText\",\"LivesText\",\"WaveText\"].entries()) {",
-            "  rect(name, offsetX + (compactHUD ? 60 : [60,180,262][i]), compactHUD ? 25 + i * 30 : 25, compactHUD ? Math.max(1,hudWidth-52) : [80,40,62][i], 28);",
+            "  const text = first(name); bold(text, true);",
+            "  label(text, text.getString(), compactHUD ? 16 : 18, compactHUD ? hudWidth - 56 : [90,56,76][i], offsetX + 16 + (compactHUD ? 46 : [48,184,276][i]), hudRowY(i), \"left\");",
             "}",
             "const message = first(\"MessageText\");",
-            "message.setWidth(Math.max(1, gameAreaRight - 32));",
-            "message.setPosition(offsetX + 16, height / 2 - 20);",
+            "message.setWidth(Math.max(1, gameAreaRight / uiScale - 32));",
+            "message.setPosition(offsetX + 16, uiHeight / 2 - 20);",
             "// Prices have exactly one source: the existing costs migrated unchanged into TowerShopCatalog.",
             "const catalog = variables.get(\"TowerShopCatalog\").toJSObject();",
             "for (const name of [\"AssetCardPanel\", \"TileType_Button\", \"AssetTowerLabel\", \"AssetTowerPrice\", \"ShopCoin\"]) {",
@@ -234869,10 +235270,7 @@
             "  card.item = item;",
             "  card.icon.getVariables().get(\"TowerType\").setString(item.Type);",
             "  card.icon.getVariables().get(\"Cost\").setNumber(item.Cost);",
-            "  card.name.setString(item.Name);",
-            "  card.name.setCharacterSize(11);card.name.setWrapping(true);card.name.setWrappingWidth(76);card.name.setTextAlignment(\"center\");",
-            "  card.price.setCharacterSize(13);card.price.setWrapping(true);card.price.setWrappingWidth(46);card.price.setTextAlignment(\"center\");",
-            "  card.price.setString(String(item.Cost));",
+            "  bold(card.name, true); bold(card.price, true);",
             "}",
             "const contentHeight = Math.ceil(catalog.length / 2) * 120 - 8;",
             "const maxScroll = Math.max(0, contentHeight - geometry.listHeight);",
@@ -234890,7 +235288,7 @@
             "if (shopVisible && (inList || inTrack)) scroll = Math.max(0, Math.min(maxScroll, scroll - Math.sign(input.getMouseWheelDelta()) * 48));",
             "const hoveredIndex = () => {",
             "  if (!shopVisible || !inList) return -1;",
-            "  const x = mx - geometry.listX, y = my - geometry.listY + scroll;",
+            "  const x = mx - geometry.listX, y = my - geometry.listY + (ui.view ?? scroll);",
             "  const col = Math.floor(x / 92), row = Math.floor(y / 120), index = row * 2 + col;",
             "  return col < 2 && x % 92 < 84 && y % 120 < 112 && index < catalog.length ? index : -1;",
             "};",
@@ -234923,62 +235321,80 @@
             "}",
             "ui.wasDown = down;",
             "variables.get(\"TowerShopScroll\").setNumber(scroll);",
+            "// Smooth scrolling: the list eases toward the target; hit tests use the same displayed offset as the cards.",
+            "const frameSeconds = Math.min(.1, scene.getElapsedTime() / 1000 / Math.max(.001, scene.getTimeManager().getTimeScale()));",
+            "ui.view = ui.view === undefined || ui.dragging ? scroll : ui.view + (scroll - ui.view) * Math.min(1, frameSeconds * 16);",
+            "if (Math.abs(ui.view - scroll) < .25) ui.view = scroll;",
             "hovered = hoveredIndex();",
             "const listMaskKey=[geometry.listX,geometry.listY,geometry.listWidth,geometry.listHeight].join(':');",
             "if(ui.listMaskKey!==listMaskKey){ui.mask.clear().beginFill(0xffffff).drawRect(geometry.listX,geometry.listY,geometry.listWidth,geometry.listHeight).endFill();ui.listMaskKey=listMaskKey;}",
             "ui.cards.forEach((card, i) => {",
-            "  const x = geometry.listX + (i % 2) * 92, y = geometry.listY + Math.floor(i / 2) * 120 - scroll;",
+            "  const x = geometry.listX + (i % 2) * 92, y = geometry.listY + Math.floor(i / 2) * 120 - ui.view;",
             "  card.background.setPosition(x, y); card.background.setWidth(84); card.background.setHeight(112);",
             "  const pressed = down && ui.pressedCard === i && hovered === i;",
             "  const scale = pressed ? 0.94 : hovered === i ? 1.04 : 1;",
             "  card.icon.setWidth(card.iconWidth * scale); card.icon.setHeight(card.iconHeight * scale);",
-            "  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + ([\"StarCannonTower\",\"NebulaBloomTower\",\"SolarPrismTower\"].includes(card.item.Type) ? 57 : 51) - card.icon.getHeight()/2);",
-            "  card.name.setPosition(x + 4, y + 5); card.name.setWidth(76); card.name.setHeight(18);",
-            "  card.coin.setPosition(x + 13, y + 91); card.coin.setWidth(15); card.coin.setHeight(15);",
-            "  card.price.setPosition(x + 31, y + 91); card.price.setWidth(46); card.price.setHeight(20);",
+            "  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + ([\"StarCannonTower\",\"NebulaBloomTower\",\"SolarPrismTower\"].includes(card.item.Type) ? 55 : 51) - card.icon.getHeight()/2);",
+            "  card.name.__tracking = .6; label(card.name, card.item.Name.toUpperCase(), 9, 76, x + 42, y + 15);",
+            "  label(card.price, String(card.item.Cost), 12, 50, 0, y + 99, \"left\");",
+            "  const priceRow = 15 + 4 + card.price.getWidth(), priceX = x + 42 - priceRow / 2;",
+            "  card.coin.setWidth(15); card.coin.setHeight(15); card.coin.setPosition(priceX, y + 99 - 7.5);",
+            "  card.price.setX(priceX + 19);",
             "});",
-            "rect(\"ShopScrollThumb\", geometry.trackX, geometry.listY + (maxScroll > 0 ? scroll / maxScroll * (geometry.listHeight - thumbHeight) : 0), 8, thumbHeight);",
-            "ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay;",
+            "rect(\"ShopScrollThumb\", geometry.trackX, geometry.listY + (maxScroll > 0 ? ui.view / maxScroll * (geometry.listHeight - thumbHeight) : 0), 8, thumbHeight);",
+            "ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay; ui.overIndex = overIndex; ui.uiScale = uiScale;",
             "ui.refresh = () => {",
             "  const selectedTower = number(\"SelectedTower\") > 0;",
             "  const fusion = boolean('FusionActive');",
             "  scene.getLayer(\"TowerShopList\").show(!fusion);",
-            "  first('AssetPanelTitle').setString(fusion ? 'FUSION' : 'TOWERS');",
-            "  first('AssetPanelSubtitle').setString(fusion ? 'TACTICAL  /  '+scene.getTimeManager().getTimeScale()+'\\u00d7' : 'BUILD DEFENSE');",
+            "  const title = first('AssetPanelTitle'); bold(title, true); title.setColor(\"244;232;206\");",
+            "  title.__tracking = 2; label(title, fusion ? 'FUSION' : 'TOWERS', 17, 180, 1264, geometry.rootY + 25);",
+            "  const subtitle = first('AssetPanelSubtitle'); bold(subtitle, false); subtitle.setColor(\"168;156;190\");",
+            "  subtitle.__tracking = 1.2; label(subtitle, fusion ? 'TACTICAL  /  '+scene.getTimeManager().getTimeScale()+'\\u00d7' : 'BUILD YOUR DEFENSE', 9, 180, 1264, geometry.rootY + 45);",
             "  first('ShopScrollTrack').hide(fusion);first('ShopScrollThumb').hide(fusion);",
             "  const indicator = first(\"TilePlacement_Indicator\");",
             "  ui.cards.forEach((card, i) => {",
             "    const affordable = number(\"Money\") >= card.item.Cost;",
             "    const selected = !indicator.isHidden() && indicator.getAnimationName() === card.item.Type;",
             "    const pressed = ui.wasDown && ui.pressedCard === i && ui.hovered === i;",
-            "    card.background.setColor(selected ? \"188;237;255\" : pressed ? \"184;152;232\" : ui.hovered === i ? \"218;199;255\" : \"235;224;255\");",
-            "    if (card.background.hasBehavior(\"Effect\")) card.background.getBehavior(\"Effect\").enableEffect(\"Outline\", selected);",
-            "    card.background.setOpacity(affordable ? 255 : 220);",
-            "    card.icon.setOpacity(affordable ? 255 : 190);",
-            "    card.price.setColor(affordable ? \"244;232;255\" : \"255;120;155\");",
-            "    card.name.setColor(affordable ? \"245;233;255\" : \"173;150;203\");",
+            "    // Neutral metal tints; hover/selected/placement/insufficient/locked highlights are drawn by gameplay-ui-runtime.js.",
+            "    card.background.setColor(pressed ? \"214;206;196\" : ui.hovered === i || selected ? \"255;250;240\" : \"232;228;226\");",
+            "    if (card.background.hasBehavior(\"Effect\")) card.background.getBehavior(\"Effect\").enableEffect(\"Outline\", false);",
+            "    card.background.setOpacity(255);",
+            "    card.icon.setOpacity(affordable ? 255 : 150);",
+            "    card.price.setColor(affordable ? \"246;226;170\" : \"255;118;124\");",
+            "    card.name.setColor(affordable ? \"238;222;186\" : \"150;140;158\");",
             "    for (const part of [card.background,card.icon,card.name,card.price,card.coin]) part.hide(fusion);",
             "  });",
             "  syncWaveControl();",
             "  const ended = boolean(\"GameOver\"), current = mode();",
             "  const isAuto = autoMode(), isFast = fastMode();",
             "  const isManual = current === \"Manual\" || current === \"ManualFast\";",
-            "  first(\"ShopPlayButton\").setOpacity(ended ? 155 : 255);",
-            "  first(\"ShopPlayButton\").setColor(isFast ? \"149;234;255\" : ui.overPlay ? \"207;194;255\" : \"240;228;255\");",
-            "  if (first(\"ShopPlayButton\").hasBehavior(\"Effect\")) first(\"ShopPlayButton\").getBehavior(\"Effect\").enableEffect(\"Outline\", isFast && !ended);",
-            "  first(\"ShopPlayIcon\").hide(ended || isAuto);",
-            "  first(\"ShopPlayIcon\").setAnimationName(isManual ? \"Manual\" : \"Play\");",
-            "  first(\"ShopPlayLabel\").setCharacterSize(ended ? 12 : 14);",
-            "  first(\"ShopPlayLabel\").setString(ended ? (number(\"Lives\") > 0 ? \"COMPLETE\" : \"GAME OVER\") : isAuto ? \"AUTO\" : isManual ? \"MANUAL\" : \"PLAY\");",
-            "  first(\"ShopPlayLabel\").setY(geometry.playY + (ended || isAuto ? 22 : 36));",
-            "  first(\"ShopSpeedBadge\").hide(!isFast || ended);",
-            "  first(\"ShopIndexButton\").setColor(overIndex ? \"207;194;255\" : \"255;255;255\");",
+            "  // Play: gold primary button. Icon and label show the current wave control (Play / Manual / Auto, 2x badge).",
+            "  const playPressed = ui.wasDown && ui.pressedControl === \"Play\" && ui.overPlay;",
+            "  first(\"ShopPlayButton\").setOpacity(ended ? 150 : 255);",
+            "  first(\"ShopPlayButton\").setColor(ended ? \"170;160;150\" : playPressed ? \"214;196;160\" : ui.overPlay ? \"255;250;236\" : \"236;228;214\");",
+            "  if (first(\"ShopPlayButton\").hasBehavior(\"Effect\")) first(\"ShopPlayButton\").getBehavior(\"Effect\").enableEffect(\"Outline\", false);",
+            "  const playIcon = first(\"ShopPlayIcon\"), playLabel = first(\"ShopPlayLabel\"), playCY = geometry.playY + 30;",
+            "  playIcon.hide(ended); playIcon.setColor(playPressed ? \"36;22;6\" : \"52;34;10\");",
+            "  playIcon.setAnimationName(isAuto ? \"Auto\" : isFast ? \"Fast\" : \"Play\");",
+            "  bold(playLabel, true); playLabel.setColor(ended ? \"70;54;36\" : playPressed ? \"36;22;6\" : \"44;28;8\");",
+            "  playLabel.__tracking = 1; label(playLabel, ended ? (number(\"Lives\") > 0 ? \"COMPLETE\" : \"GAME OVER\") : isAuto ? \"AUTO\" : isManual ? \"MANUAL\" : \"PLAY\", 13, ended ? 80 : 58, 0, playCY + (playPressed ? 1 : 0), \"left\");",
+            "  const playIconSize = 16, playRow = ended ? playLabel.getWidth() : playIconSize + 6 + playLabel.getWidth(), playX = 1314 - playRow / 2;",
+            "  playIcon.setWidth(playIconSize); playIcon.setHeight(playIconSize); playIcon.setPosition(playX, playCY - playIconSize / 2 + (playPressed ? 1 : 0));",
+            "  playLabel.setX(ended ? playX : playX + playIconSize + 6);",
+            "  const badge = first(\"ShopSpeedBadge\"); badge.hide(!isFast || ended); badge.setColor(\"44;28;8\"); bold(badge, true);",
+            "  label(badge, \"2\\u00d7\", 9, 20, 1348, geometry.playY + 11);",
+            "  // Galactic Archives: dark secondary button, archive emblem above its label (both centred on the button).",
+            "  const indexPressed = ui.wasDown && ui.pressedControl === \"Index\" && overIndex;",
+            "  first(\"ShopIndexButton\").setColor(indexPressed ? \"200;196;210\" : overIndex ? \"255;255;255\" : \"236;234;244\");",
             "  const indexIcon = first(\"Index_logo\"), indexButton = first(\"ShopIndexButton\");",
-            "  const iconScale = overIndex ? (ui.wasDown && ui.pressedControl === \"Index\" ? 0.95 : 1.05) : 1;",
-            "  const iconSize = Math.min(indexButton.getWidth(), indexButton.getHeight()) * 0.90 * iconScale;",
+            "  const iconSize = indexPressed ? 24 : overIndex ? 28 : 26;",
             "  indexIcon.setWidth(iconSize); indexIcon.setHeight(iconSize);",
-            "  indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + (indexButton.getHeight() - iconSize) / 2);",
-            "  first(\"ShopScrollThumb\").setOpacity(maxScroll > 0 ? 255 : 110);",
+            "  indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + 23 - iconSize / 2);",
+            "  const indexLabel = first(\"ShopIndexLabel\");",
+            "  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? \"255;236;190\" : \"222;206;168\"); indexLabel.__tracking = .8; label(indexLabel, \"ARCHIVES\", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(fusion); }",
+            "  first(\"ShopScrollThumb\").setOpacity(maxScroll > 0 ? 255 : 0);   // a list that fits shows only the slim track",
             "};"
           ],
           "parameterObjects": "",
@@ -240201,6 +240617,140 @@
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "parameterObjects": "",
+          "useStrict": true,
+          "inlineCode": [
+            "// Gameplay UI presentation layer (runs after the native shop refresh). Draws only: HUD compartment dividers and",
+            "// resource feedback, tower card states, primary-button glow and header ornaments. No input, no gameplay state.",
+            "const scene = runtimeScene, sv = scene.getVariables(), shop = scene.__towerShopUI;",
+            "const get = name => scene.getObjects(name), first = name => get(name)[0];",
+            "if (shop && first(\"HUDPanel\")) {",
+            "  const uiLayer = scene.getLayer(\"UI\").getRenderer().getRendererObject();",
+            "  const listLayer = scene.getLayer(\"TowerShopList\").getRenderer().getRendererObject();",
+            "  let g = scene.__gameplayUI;",
+            "  if (!g || g.uiLayer !== uiLayer) {",
+            "    let family = \"serif\";",
+            "    try { family = scene.getGame().getFontManager().getFontFamily(\"assets/fonts/Inter.woff2\") || family; } catch (e) {}",
+            "    g = scene.__gameplayUI = { uiLayer, listLayer, family, cards: [], last: null, pulse: { gold: 0, lives: 0, wave: 0 }, time: 0 };",
+            "    g.hud = new PIXI.Graphics(); g.hud.zIndex = 5.5; uiLayer.addChild(g.hud);",
+            "    g.list = new PIXI.Graphics(); g.list.zIndex = 1000; listLayer.addChild(g.list);",
+            "    const label = (text, size, fill) => { const t = new PIXI.Text(text, { fontFamily: family, fontSize: size * 2, fontWeight: \"bold\", fill, letterSpacing: 1 }); t.scale.set(.5); t.anchor.set(.5, .5); t.zIndex = 1001; t.visible = false; listLayer.addChild(t); return t; };",
+            "    g.tags = [];",
+            "    g.tag = i => g.tags[i] || (g.tags[i] = { placing: label(\"PLACING\", 8, 0xf3dfa8), locked: label(\"LOCKED\", 8, 0xc9bfd6) });",
+            "    uiLayer.sortableChildren = true; listLayer.sortableChildren = true;",
+            "    if (!gdjs.__gameplayUICallbacks) { gdjs.__gameplayUICallbacks = true; gdjs.callbacksRuntimeSceneUnloading.push(s => { const u = s.__gameplayUI; if (u) { u.hud.destroy(); u.list.destroy(); u.tags.forEach(t => { t.placing.destroy(); t.locked.destroy(); }); s.__gameplayUI = null; } }); }",
+            "  }",
+            "  // Text is rasterised at the UI scale (and device pixel ratio) so labels stay sharp on large windows.",
+            "  const resolution = Math.min(4, Math.ceil((shop.uiScale || 1) * (window.devicePixelRatio || 1) * 2) / 2 + .5);",
+            "  g.textCheck = (g.textCheck || 0) + 1;            // re-check every 30 frames: audio labels are created lazily",
+            "  if (g.resolution !== resolution || g.textCheck % 30 === 1) {",
+            "    g.resolution = resolution;",
+            "    for (const name of [\"MoneyText\", \"LivesText\", \"WaveText\", \"AssetPanelTitle\", \"AssetPanelSubtitle\", \"ShopPlayLabel\", \"ShopSpeedBadge\", \"ShopIndexLabel\", \"AssetTowerLabel\", \"AssetTowerPrice\", \"AudioText\"])",
+            "      for (const o of get(name)) { const r = o.getRendererObject && o.getRendererObject(); if (r && r.resolution !== resolution) { r.resolution = resolution; r.dirty = true; } }",
+            "    g.tags.forEach(t => { t.placing.resolution = resolution; t.locked.resolution = resolution; });",
+            "  }",
+            "  const time = scene.getTimeManager(), dt = Math.min(.1, time.getElapsedTime() / 1000 / Math.max(.001, time.getTimeScale()));",
+            "  g.time += dt;",
+            "  const ease = (value, target, rate) => value + (target - value) * Math.min(1, dt * rate);",
+            "  const GOLD = 0xc9a45c, GOLD_LIGHT = 0xf1d896, GOLD_DARK = 0x6f5630, VIOLET = 0x8d5cf0, RED = 0xe0464f;",
+            "",
+            "  // ---------------------------------------------------------------- Resource HUD",
+            "  const money = sv.get(\"Money\").getAsNumber(), lives = sv.get(\"Lives\").getAsNumber(), wave = sv.get(\"Wave\").getAsNumber();",
+            "  if (g.last) {",
+            "    if (money > g.last.money) g.pulse.gold = 1;",
+            "    if (lives < g.last.lives) g.pulse.lives = 1;",
+            "    if (wave !== g.last.wave) g.pulse.wave = 1;",
+            "  }",
+            "  g.last = { money, lives, wave };",
+            "  for (const k in g.pulse) g.pulse[k] = Math.max(0, g.pulse[k] - dt / (k === \"lives\" ? .7 : .55));",
+            "  const hud = first(\"HUDPanel\"), h = g.hud;",
+            "  h.clear();",
+            "  const hx = hud.getX(), hy = hud.getY(), hw = hud.getWidth(), hh = hud.getHeight(), base = hx - 16;",
+            "  const cells = shop.hudColumns ? shop.hudColumns.map(([a, b]) => [base + a, hy, b - a, hh]) : [0, 1, 2].map(i => [hx, hy + 6 + i * 30, hw, 30]);",
+            "  const glow = (cell, color, strength) => {",
+            "    if (strength <= 0) return;",
+            "    const [x, y, w, ch] = cell;",
+            "    for (let k = 0; k < 4; k++) h.beginFill(color, .07 * strength).drawRoundedRect(x + 5 + k * 2, y + 5 + k * 2, w - 10 - k * 4, ch - 10 - k * 4, 4).endFill();",
+            "    h.lineStyle(1, color, .55 * strength).drawRoundedRect(x + 4, y + 4, w - 8, ch - 8, 4).lineStyle(0);",
+            "  };",
+            "  glow(cells[0], GOLD_LIGHT, g.pulse.gold);",
+            "  glow(cells[1], RED, g.pulse.lives);",
+            "  glow(cells[2], VIOLET, g.pulse.wave);",
+            "  if (shop.hudColumns) {",
+            "    for (const [a] of shop.hudColumns.slice(1)) {",
+            "      const x = base + a;",
+            "      h.lineStyle(1, GOLD_DARK, .9).moveTo(x, hy + 9).lineTo(x, hy + hh - 9);",
+            "      h.lineStyle(1, GOLD, .35).moveTo(x + 1, hy + 9).lineTo(x + 1, hy + hh - 9).lineStyle(0);",
+            "      h.beginFill(GOLD, .9).drawPolygon([x + .5, hy + hh / 2 - 3, x + 3.5, hy + hh / 2, x + .5, hy + hh / 2 + 3, x - 2.5, hy + hh / 2]).endFill();",
+            "    }",
+            "  }",
+            "  // Values: gold reads warm, lives parchment (red while hurt or critical), wave silver-violet.",
+            "  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(\";\");",
+            "  const critical = lives > 0 && lives <= 5;",
+            "  const moneyColor = mix([246, 220, 150], [255, 248, 214], g.pulse.gold);",
+            "  const moneyText = first(\"MoneyText\");",
+            "  const feedback = scene.__freePlacement?.feedback;",
+            "  if (feedback) feedback.moneyColor = moneyColor;               // the not-enough-gold flash restores to this colour",
+            "  if (!feedback || !feedback.remaining) moneyText.setColor(moneyColor);",
+            "  first(\"LivesText\").setColor(mix(critical ? [255, 140, 136] : [236, 226, 212], [255, 92, 92], g.pulse.lives));",
+            "  first(\"WaveText\").setColor(mix([214, 204, 236], [232, 214, 255], g.pulse.wave));",
+            "  get(\"HUDIcon\").forEach((icon, i) => {",
+            "    const p = [g.pulse.gold, g.pulse.lives, g.pulse.wave][i] || 0;",
+            "    const size = 26 + 4 * Math.sin(Math.min(1, p) * Math.PI);   // the shop runtime re-lays the 26 px icon every frame",
+            "    icon.setPosition(icon.getX() - (size - 26) / 2, icon.getY() - (size - 26) / 2); icon.setWidth(size); icon.setHeight(size);",
+            "  });",
+            "",
+            "  // ---------------------------------------------------------------- Shop header + primary button",
+            "  const fusion = sv.get(\"FusionActive\").getAsBoolean(), geo = shop.geometry;",
+            "  const ended = sv.get(\"GameOver\").getAsBoolean(), waiting = sv.get(\"WaveMode\").getAsString() === \"Waiting\";",
+            "  const play = first(\"ShopPlayButton\");",
+            "  if (!ended && waiting && shop.ready) {   // ready to launch: one soft breathing halo",
+            "    const k = .5 + .5 * Math.sin(g.time * 3.2);",
+            "    h.lineStyle(2, GOLD_LIGHT, .06 + .18 * k).drawRoundedRect(play.getX() - 2.5, play.getY() - 2.5, play.getWidth() + 5, play.getHeight() + 5, 10).lineStyle(0);",
+            "  }",
+            "  const archive = first(\"ShopIndexButton\");",
+            "  if (shop.overIndex && !fusion) h.lineStyle(1.5, GOLD_LIGHT, .3).drawRoundedRect(archive.getX() - 2, archive.getY() - 2, archive.getWidth() + 4, archive.getHeight() + 4, 9.5).lineStyle(0);",
+            "",
+            "  // ---------------------------------------------------------------- Tower cards",
+            "  const list = g.list; list.clear();",
+            "  const indicator = first(\"TilePlacement_Indicator\"), placing = indicator && !indicator.isHidden() ? indicator.getAnimationName() : \"\";",
+            "  const run = scene.__campaignRun, tutorialLock = sv.get(\"CampaignTutorialActive\").getAsBoolean() && run && run.stage <= 2;",
+            "  shop.cards.forEach((card, i) => {",
+            "    const s = g.cards[i] || (g.cards[i] = { hover: 0, select: 0 });",
+            "    const type = card.item.Type, selected = placing === type, locked = tutorialLock && type !== \"StarCannonTower\";",
+            "    const affordable = money >= card.item.Cost;",
+            "    s.hover = ease(s.hover, shop.hovered === i && !locked ? 1 : 0, 14);",
+            "    s.select = ease(s.select, selected ? 1 : 0, 12);",
+            "    const tags = g.tag(i);",
+            "    tags.placing.visible = false; tags.locked.visible = false;",
+            "    if (fusion) return;",
+            "    const x = card.background.getX(), y = card.background.getY(), w = card.background.getWidth(), ch = card.background.getHeight();",
+            "    if (!affordable || locked) list.beginFill(0x05040b, locked ? .62 : .5).drawRect(x + 2, y + 26, w - 4, 60).endFill();   // dims the artwork only; name and red price stay readable",
+            "    if (s.hover > .01) {",
+            "      for (let k = 0; k < 3; k++) list.lineStyle(1, GOLD_LIGHT, (.36 - k * .1) * s.hover).drawRoundedRect(x + 1.5 + k * 1.5, y + 1.5 + k * 1.5, w - 3 - k * 3, ch - 3 - k * 3, 6);",
+            "      list.lineStyle(0);",
+            "    }",
+            "    if (s.select > .01) {",
+            "      const k = .75 + .25 * Math.sin(g.time * 5);",
+            "      list.beginFill(VIOLET, .10 * s.select * k).drawRoundedRect(x + 4, y + 4, w - 8, ch - 8, 4).endFill();",
+            "      list.lineStyle(1.5, GOLD_LIGHT, .95 * s.select).drawRoundedRect(x + .75, y + .75, w - 1.5, ch - 1.5, 6);",
+            "      list.lineStyle(1, VIOLET, .7 * s.select * k).drawRoundedRect(x - 1.5, y - 1.5, w + 3, ch + 3, 7.5).lineStyle(0);",
+            "      list.beginFill(0x120c1c, .92 * s.select).lineStyle(1, GOLD, .9 * s.select).drawRoundedRect(x + w / 2 - 25, y + ch - 2, 50, 11, 3).endFill().lineStyle(0);",
+            "      tags.placing.position.set(x + w / 2, y + ch + 3.5); tags.placing.alpha = s.select; tags.placing.visible = true;",
+            "    }",
+            "    if (locked) {",
+            "      const cx = x + w / 2, cy = y + 52;",
+            "      list.lineStyle(2, 0xc9bfd6, .9).arc(cx, cy - 3, 6, Math.PI, 0).lineStyle(0);",
+            "      list.beginFill(GOLD, .95).drawRoundedRect(cx - 8, cy - 3, 16, 12, 2).endFill();",
+            "      list.beginFill(0x1a1222, 1).drawCircle(cx, cy + 2, 1.8).endFill();",
+            "      tags.locked.position.set(cx, y + 74); tags.locked.visible = true;",
+            "    }",
+            "  });",
+            "}"
+          ]
         }
       ],
       "parameters": []
@@ -240458,7 +241008,7 @@
                 "const shop=scene.__towerShopUI,ui=scene.getLayer(\"UI\"),selected=scene.__selectedPanel&&scene.__selectedPanel.screenRect;",
                 "const right=Math.min(shop.gameArea.right,selected?selected.x-10:shop.gameArea.right);",
                 "const width=Math.max(1,Math.min(360,right-32)),height=88;",
-                "const screenX=(right-width)/2,screenY=16+get(\"HUDPanel\")[0].getHeight()+8;",
+                "const screenX=(right-width)/2,screenY=16+get(\"HUDPanel\")[0].getHeight()*ui.getCameraZoom()+8;",
                 "const pos=ui.convertCoords(screenX,screenY,0,[0,0]);",
                 "const alpha=Math.max(0,Math.min(1,banner.elapsed/.18,(2.6-banner.elapsed)/.4))*255;",
                 "banner.panel.setPosition(pos[0],pos[1]);banner.panel.setWidth(width);banner.panel.setHeight(height);banner.panel.setOpacity(alpha);",
@@ -240656,7 +241206,10 @@
             "  a.hook(scene.__obstaclePanel,'clear',(fn,obj,args)=>{const result=fn.apply(obj,args);a.play(result?'UIClick':'InvalidAction');return result;});",
             " };",
             " a.ensure=(key,name,z)=>{if(!a.objects[key]){const o=scene.createObject(name);o.setLayer('AudioUI');o.setZOrder(z);a.objects[key]=o;}return a.objects[key];};",
-            " a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0];const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6,0,[0,0]):[8,16];const x=Math.max(8,Math.min(width-40,point[0]+8)),y=point[1];return{button:{x,y,w:32,h:32},panel:{x:Math.max(8,Math.min(width-316,x)),y:Math.max(8,Math.min(height-292,y+40)),w:308,h:276}};};",
+            " // Screen-space geometry. k follows the gameplay UI scale so the toggle and panel grow with the HUD; panel-local",
+            " // layout below is authored at k=1 (308x276) and multiplied by k for both drawing and hit tests.",
+            " a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0],k=game.__celestialViewport?.uiScale||1;const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6/k,0,[0,0]):[8,16];const bw=32*k,pw=308*k,ph=276*k,x=Math.max(8,Math.min(width-bw-8,point[0]+8*k)),y=point[1];return{scale:k,button:{x,y,w:bw,h:bw},panel:{x:Math.max(8,Math.min(width-pw-8,x)),y:Math.max(8,Math.min(height-ph-16,y+bw+8*k)),w:pw,h:ph}};};",
+            " a.local=(p,k,x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k,w:w*k,h:h*k});",
             " a.pre=()=>{",
             "  if(a.disposed||scene.__pauseUI?.frameBlocked)return;const dt=scene.getTimeManager().getElapsedTime()/Math.max(.001,scene.getTimeManager().getTimeScale())/1000;a.dt=Math.min(.2,Math.max(0,dt));a.now+=a.dt;",
             "  if(sv.get('DefeatActive').getAsBoolean()){",
@@ -240666,18 +241219,18 @@
             "  const input=game.getInputManager(),down=input.isMouseButtonPressed(0),released=!down&&a.ui.down,pressed=down&&!a.ui.down;",
             "  const geometry=a.geometry(),mx=gdjs.evtTools.input.getCursorX(scene,'AudioUI',0),my=gdjs.evtTools.input.getCursorY(scene,'AudioUI',0),inside=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;",
             "  if(sv.get('IndexBlocksInput').getAsBoolean()||sv.get('FusionActive').getAsBoolean()){a.ui.open=false;a.ui.drag='';}",
-            "  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='';const b=geometry.button,p=geometry.panel;",
+            "  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='';const b=geometry.button,p=geometry.panel,k=geometry.scale,at=(x,y,w,h)=>a.local(p,k,x,y,w,h);a.ui.mx=mx;a.ui.my=my;",
             "  if(!sv.get('IndexBlocksInput').getAsBoolean()&&!sv.get('FusionActive').getAsBoolean()){",
             "   if(inside(b))key='Speaker';",
-            "   if(a.ui.open){consume=true;if(inside({x:p.x+p.w-36,y:p.y+8,w:28,h:28}))key='Close';",
-            "    for(const [i,label]of ['Master','Music','SFX','UI'].entries())if(inside({x:p.x+114,y:p.y+51+i*37,w:136,h:26}))key=label;",
-            "    if(inside({x:p.x+18,y:p.y+211,w:132,h:28}))key='MuteMusic';if(inside({x:p.x+160,y:p.y+211,w:132,h:28}))key='MuteSFX';",
+            "   if(a.ui.open){consume=true;if(inside(at(308-36,8,28,28)))key='Close';",
+            "    for(const [i,label]of ['Master','Music','SFX','UI'].entries())if(inside(at(114,51+i*37,136,26)))key=label;",
+            "    if(inside(at(18,211,132,28)))key='MuteMusic';if(inside(at(160,211,132,28)))key='MuteSFX';",
             "    if(pressed&&!inside(p)&&key!=='Speaker'){a.ui.open=false;a.ui.pressed='';consume=true;}",
             "    if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='audio')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){a.ui.open=false;a.ui.pressed='';consume=true;}",
             "   }",
             "   if(inside(b))consume=true;",
             "   if(pressed&&key){a.ui.pressed=key;if(['Master','Music','SFX','UI'].includes(key))a.ui.drag=key;}",
-            "   if(a.ui.drag&&down){a.setSetting(a.ui.drag,(mx-p.x-114)/136*100);consume=true;}",
+            "   if(a.ui.drag&&down){a.setSetting(a.ui.drag,(mx-p.x-114*k)/(136*k)*100);consume=true;}",
             "   if(released&&a.ui.pressed){consume=true;const chosen=a.ui.pressed;",
             "    if(chosen===key){if(chosen==='Speaker')a.ui.open=!a.ui.open;else if(chosen==='Close')a.ui.open=false;else if(chosen==='MuteMusic'||chosen==='MuteSFX')a.setSetting(chosen,!a.settings[chosen]);a.play('UIClick');}",
             "    a.ui.pressed='';a.ui.drag='';if(a.dirty)a.persist();",
@@ -240699,14 +241252,40 @@
             " a.draw=()=>{",
             "  const layer=scene.getLayer('AudioUI');layer.setCameraZoom(1);layer.setCameraX(game.getGameResolutionWidth()/2);layer.setCameraY(game.getGameResolutionHeight()/2);",
             "  for(const o of Object.values(a.objects))o.hide();const visible=!sv.get('IndexBlocksInput').getAsBoolean();layer.show(visible);if(!visible)return;",
-            "  const {button:b,panel:p}=a.geometry();",
-            "  const rect=(key,x,y,w,h,color='255;255;255',name='AudioPanel',z=1)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.hide(false);return o;};",
-            "  const text=(key,value,x,y,w,size=12,bold=false,color='231;222;250')=>{const o=a.ensure(key,'AudioText',6);o.setPosition(x,y);o.setString(value);o.setCharacterSize(size);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);o.setBold(bold);o.hide(false);};",
-            "  rect('speakerPanel',b.x,b.y,b.w,b.h);const icon=a.ensure('speaker','AudioSpeaker',5);icon.setPosition(b.x+4,b.y+4);icon.setWidth(24);icon.setHeight(24);icon.setOpacity(a.settings.Master===0?110:255);icon.hide(false);",
-            "  if(!a.ui.open)return;rect('popup',p.x,p.y,p.w,p.h);text('title','AUDIO',p.x+18,p.y+15,220,14,true);text('close','X',p.x+p.w-27,p.y+15,20,12,true);",
-            "  ['Master','Music','SFX','UI'].forEach((key,i)=>{const y=p.y+51+i*37;const value=a.settings[key];text('label'+key,key.toUpperCase(),p.x+18,y+4,92,11,true);rect('track'+key,p.x+114,y+10,136,5,'86;65;116','AudioBlock',3);rect('fill'+key,p.x+114,y+10,Math.max(1,136*value/100),5,'150;115;210','AudioBlock',4);rect('knob'+key,p.x+111+136*value/100,y+5,7,15,'221;207;247','AudioBlock',5);text('number'+key,value+'%',p.x+258,y+3,42,11);});",
-            "  for(const [key,label,x]of [['MuteMusic','MUSIC',p.x+18],['MuteSFX','SFX',p.x+160]]){rect(key,x,p.y+211,132,28,a.settings[key]?'164;139;190':'255;255;255');text('mute'+key,(a.settings[key]?'UNMUTE ':'MUTE ')+label,x+12,p.y+219,112,10,true);}",
-            "  text('saved',a.storageOK===false?'Settings for this session':'Saved on this device',p.x+18,p.y+250,268,10,false,'166;150;193');",
+            "  const {button:b,panel:p,scale:k}=a.geometry(),S=a.settings,mx=a.ui.mx??-1,my=a.ui.my??-1,over=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;",
+            "  // Open/close easing (real time, unaffected by game speed).",
+            "  a.ui.anim=Math.max(0,Math.min(1,(a.ui.anim||0)+(a.ui.open?1:-1)*(a.dt||.016)/.16));const t=a.ui.anim,e=t*t*(3-2*t);",
+            "  const box=(key,name,x,y,w,h,z,color='255;255;255',opacity=255)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.setOpacity(opacity);o.hide(false);return o;};",
+            "  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);if(o.getCharacterSize()!==cs)o.setCharacterSize(cs);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};",
+            "  // Toggle: gold octagon with the speaker emblem; dimmed with a red bar while everything is silent.",
+            "  const silent=S.Master===0||S.MuteMusic&&S.MuteSFX,hot=over(b)||a.ui.open,press=a.ui.pressed==='Speaker'&&a.ui.down&&over(b);",
+            "  const bs=press?.92:hot?1.06:1,bx=b.x+b.w*(1-bs)/2,by=b.y+b.h*(1-bs)/2;",
+            "  box('speakerFrame','UIOctagon',bx,by,b.w*bs,b.h*bs,4,hot?'255;250;236':'226;220;212');",
+            "  box('speaker','AudioSpeaker',bx+b.w*bs*.22,by+b.h*bs*.22,b.w*bs*.56,b.h*bs*.56,5,silent?'150;140;150':'255;255;255',silent?150:255);",
+            "  if(silent)box('speakerMute','AudioBlock',b.x+b.w*.18,b.y+b.h*.5-k,b.w*.64,2*k,6,'224;70;79').setAngle(-35);",
+            "  if(e<=0)return;",
+            "  const o=Math.round(255*e),dy=(1-e)*-8*k,L=(x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k+dy,w:w*k,h:h*k});",
+            "  const r=L(0,0,308,276);box('popup','AudioPanel',r.x,r.y,r.w,r.h,1,'255;255;255',o);",
+            "  let q=L(18,14,200,20);text('title','AUDIO',q.x,q.y,q.w,15,'241;216;150',o);",
+            "  q=L(18,40,272,1);box('rule','AudioBlock',q.x,q.y,q.w,Math.max(1,k),2,'150;118;66',Math.round(o*.8));",
+            "  const close=L(308-36,8,28,28),closeHot=over(close);box('closeFrame','UIOctagon',close.x,close.y,close.w,close.h,4,closeHot?'255;250;236':'214;206;198',o);",
+            "  q=L(308-36+8,16,12,12);box('closeIcon','AudioIcon',q.x,q.y,q.w,q.h,5,'255;255;255',o).setAnimationName('Close');",
+            "  ['Master','Music','SFX','UI'].forEach((key,i)=>{",
+            "   const y=51+i*37,value=S[key],muted=S.Master===0&&key!=='Master'||key==='Music'&&S.MuteMusic||(key==='SFX'||key==='UI')&&S.MuteSFX,hot=over(L(114,y,136,26))||a.ui.drag===key;",
+            "   q=L(18,y+4,18,18);box('icon'+key,'AudioIcon',q.x,q.y,q.w,q.h,5,muted?'140;130;140':'255;255;255',muted?Math.round(o*.6):o).setAnimationName(key);",
+            "   q=L(42,y+6,70,16);text('label'+key,key==='UI'?'INTERFACE':key.toUpperCase(),q.x,q.y,q.w,10,muted?'140;130;150':'226;214;196',o);",
+            "   q=L(114,y+11,136,4);box('track'+key,'AudioBlock',q.x,q.y,q.w,q.h,3,'34;28;44',o);",
+            "   box('trackEdge'+key,'AudioBlock',q.x,q.y+q.h,q.w,Math.max(1,k*.6),3,'120;96;58',Math.round(o*.7));",
+            "   box('fill'+key,'AudioBlock',q.x,q.y,Math.max(1,q.w*value/100),q.h,4,muted?'96;90;104':key==='Master'?'226;188;112':'176;140;228',o);",
+            "   const hs=(hot?17:15)*k;q=L(114+136*value/100,y+13,0,0);box('knob'+key,'UISliderHandle',q.x-hs*.45,q.y-hs/2,hs*.9,hs,6,muted?'150;140;150':'255;255;255',o);",
+            "   q=L(256,y+6,44,16);text('number'+key,muted?'MUTED':value+'%',q.x,q.y,q.w,muted?8:11,muted?'232;120;120':'241;226;190',o,'right');",
+            "  });",
+            "  for(const [key,label,x]of [['MuteMusic','MUSIC',18],['MuteSFX','SFX',160]]){",
+            "   const on=S[key],r2=L(x,211,132,28),hot=over(r2),press=a.ui.pressed===key&&a.ui.down&&hot;",
+            "   box(key,'AudioButtonFrame',r2.x,r2.y,r2.w,r2.h,2,press?'190;180;172':on?(hot?'255;196;190':'236;170;164'):hot?'255;250;240':'228;222;216',o);",
+            "   q=L(x,219,132,14);text('mute'+key,(on?'UNMUTE ':'MUTE ')+label,q.x,q.y,q.w,9,on?'255;156;150':'232;214;176',o,'center');",
+            "  }",
+            "  q=L(18,250,272,14);text('saved',a.storageOK===false?'Settings for this session':'Saved on this device',q.x,q.y,q.w,8,'150;138;170',Math.round(o*.9));",
             " };",
             " a.after=()=>{",
             "  if(a.disposed)return;",

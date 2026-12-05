@@ -11,11 +11,12 @@
  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
  const inside=(r,b)=>r.x>=b.x-.1&&r.y>=b.y-.1&&r.x+r.w<=b.x+b.w+.1&&r.y+r.h<=b.y+b.h+.1;
  const W=G.getGameResolutionWidth(),H=G.getGameResolutionHeight(),bounds={x:0,y:0,w:W,h:H};
- ok(metrics.resolution.every(Number.isFinite),'finite resolution');ok(metrics.card.w>0&&metrics.card.w<=84.01,'small card never grows beyond design');
- ok(inside(metrics.shop,bounds)&&Math.abs(metrics.shop.x+metrics.shop.w-(W-8))<.1,'shop right anchor stays inside viewport');
- ok(metrics.hud.x===16&&metrics.hud.y===16&&inside(metrics.hud,bounds),'HUD anchor returns to reference position');
+ const k=G.__celestialViewport?.uiScale||1;metrics.uiScale=k;
+ ok(metrics.resolution.every(Number.isFinite),'finite resolution');ok(k>=1&&k<=1.35&&metrics.card.w>0&&Math.abs(metrics.card.w-84*k)<.05,'card follows the bounded UI scale (84 x 1..1.35)');
+ ok(inside(metrics.shop,bounds)&&Math.abs(metrics.shop.x+metrics.shop.w-(W-8*k))<.1,'shop right anchor stays inside viewport');
+ ok(Math.abs(metrics.hud.x-16*k)<.05&&Math.abs(metrics.hud.y-16*k)<.05&&inside(metrics.hud,bounds),'HUD anchor returns to reference position (scaled)');
  const canvas=G.getRenderer().getPIXIRenderer().view.getBoundingClientRect(),factor=canvas.width/W;
- ok(metrics.card.w*factor<=84.01&&metrics.card.h*factor<=112.01,'physical card shrinks proportionally in a small window');
+ ok(metrics.card.w*factor<=84*k+.01&&metrics.card.h*factor<=112*k+.01,'physical card shrinks proportionally in a small window');
  ok(Math.abs(canvas.width/canvas.height-W/H)<.005,'renderer preserves aspect ratio');
  const D=S.__monsterDiscovery,F=S.__fusion,P=S.__freePlacement,star=S.__starCannon;
  let fixture=S.__resizeFixture;

@@ -1,0 +1,41 @@
+{
+  "result": {
+    "checks": [
+      "DEV launcher clickable after physical viewport change",
+      "button / panel dimensions finite",
+      "launcher bounded outside Tower Shop",
+      "panel inside viewport and outside Tower Shop",
+      "developer button and text remain usable at small physical sizes",
+      "DEV launcher does not overlap Gold / Lives / Wave / Audio",
+      "preset click converts physical / logical coordinates once",
+      "real input follows scrolled UI and stays on canvas",
+      "idle / resize reuse one input and stable UI counts",
+      "zero / nonfinite minimize-like dimensions preserve last valid geometry",
+      "scroll reveals full native Fusion shortcut",
+      "scroll reveals full Fresh Start button without enlarging panel"
+    ],
+    "physical": [
+      1920,
+      1080
+    ],
+    "logical": [
+      1920,
+      1080
+    ],
+    "shape": [
+      3,
+      19,
+      1
+    ],
+    "panel": {
+      "x": 564.2,
+      "y": 71.60000000000002,
+      "w": 300,
+      "h": 470
+    },
+    "display": 1,
+    "invalidViewportSimulation": true
+  },
+  "progress": [],
+  "consoleErrors": []
+}

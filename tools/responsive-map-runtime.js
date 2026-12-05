@@ -72,23 +72,28 @@ if(viewport.logicalWidth && (game.getGameResolutionWidth()!==viewport.logicalWid
 }
 const width = game.getGameResolutionWidth();
 const height = game.getGameResolutionHeight();
+// UI scale: the HUD and shop are designed on a 1280x720 canvas and grow with larger windows (capped so the
+// battlefield keeps its space). UI layer units stay fixed, so every hit area keeps its logical geometry.
+const uiScale = viewport.uiScale = Math.max(1, Math.min(1.35, width / 1280, height / 720));
+const uiWidth = width / uiScale, uiHeight = height / uiScale;
 // UI uses a stable logical shop X outside the buildable world area. Its camera anchors it to screen right.
 const sidebarMargin = 8, mapSidebarGap = 10;
-const sidebarScreenX = width - 224 - sidebarMargin;
+const sidebarScreenX = width - (224 + sidebarMargin) * uiScale;
 const gameAreaRight = Math.max(1, sidebarScreenX - mapSidebarGap);
-const offsetX = 1376 + sidebarMargin - width;
+const offsetX = 1376 + sidebarMargin - uiWidth;   // UI-layer x shown at the left screen edge
 for (const layerName of ["UI", "TowerShopList"]) {
   const layer = scene.getLayer(layerName);
-  layer.setCameraZoom(1, 0);
-  layer.setCameraX(width / 2 + offsetX, 0);
-  layer.setCameraY(height / 2, 0);
+  layer.setCameraZoom(uiScale, 0);
+  layer.setCameraX(uiWidth / 2 + offsetX, 0);
+  layer.setCameraY(uiHeight / 2, 0);
 }
 // One reference world, independent of monitor resolution. Fullscreen changes the
 // world camera, not route density. World units, footprints and combat ranges stay intact.
 const map = scene.getLayer("");
-const compactHUD = gameAreaRight < 348;
-const hudHeight = compactHUD ? 104 : 44;
-const safeTop = 16 + hudHeight + 20;
+const hudFullWidth = 356;
+const compactHUD = gameAreaRight < (hudFullWidth + 32) * uiScale;
+const hudHeight = (compactHUD ? 104 : 44) * uiScale;
+const safeTop = 16 * uiScale + hudHeight + 20;
 // HUD overlays the empty upper cliff margin; its input guard remains authoritative.
 // On narrow portrait windows reserve the taller HUD band explicitly.
 const frameTop = compactHUD ? safeTop : 16;
@@ -160,36 +165,56 @@ const maskKey=[width,height,gameAreaRight,zoom,map.getCameraX(),map.getCameraY()
 if(ui.mapMaskKey!==maskKey){ui.mapMask.clear().beginFill(0xffffff).drawRect(min[0],min[1],max[0]-min[0],max[1]-min[1]).endFill();ui.mapMaskKey=maskKey;}
 ui.gameArea={left:0,top:0,right:gameAreaRight,bottom:height,sidebarX:sidebarScreenX,gap:mapSidebarGap,margin:sidebarMargin,frame:mapFrame};
 
-ui.geometry = { rootX: 1152, rootY: sidebarMargin, panelHeight: height - sidebarMargin * 2, listX: 1168, listY: 72 + sidebarMargin, listWidth: 176 };
+ui.geometry = { rootX: 1152, rootY: sidebarMargin, panelHeight: uiHeight - sidebarMargin * 2, listX: 1168, listY: 72 + sidebarMargin, listWidth: 176 };
 const geometry = ui.geometry;
 geometry.bottom = geometry.rootY + geometry.panelHeight;
 geometry.listHeight = Math.max(1, geometry.bottom - geometry.listY - 88);
 geometry.playY = geometry.bottom - 72;
 geometry.trackX = 1350;
 const rect = (name, x, y, w, h) => { const o = first(name); o.setPosition(x, y); if (w !== undefined) o.setWidth(w); if (h !== undefined) o.setHeight(h); };
+// Text setters below always re-rasterise in GDevelop, so they are only called on an actual change.
+const bold = (o, v) => { if (o && o.isBold() !== v) o.setBold(v); };
+// Measured single-line labels: font size steps down until the text fits, then it is placed by its real size.
+const label = (o, value, size, maxWidth, cx, cy, align = "center") => {
+  if (!o) return o;
+  // Fit only when the text or its limits change: restyling every frame would re-rasterise the text every frame.
+  const key = value + "|" + size + "|" + maxWidth + "|" + (o.__tracking || 0);
+  if (o.__labelKey !== key) {
+    o.setWrapping(false); if (o.getString() !== value) o.setString(value);
+    const pixi = o.getRendererObject && o.getRendererObject();
+    if (pixi && pixi.style && pixi.style.letterSpacing !== (o.__tracking || 0)) pixi.style.letterSpacing = o.__tracking || 0;
+    let s = size; if (o.getCharacterSize() !== s) o.setCharacterSize(s);
+    while (o.getWidth() > maxWidth && s > 7) o.setCharacterSize(--s);
+    o.__labelKey = key; o.__labelSize = [o.getWidth(), o.getHeight()];
+  }
+  const [w, h] = o.__labelSize;
+  o.setPosition(align === "left" ? cx : align === "right" ? cx - w : cx - w / 2, cy - h / 2);
+  return o;
+};
+ui.label = label;
 rect("TowerShopBox", 1152, geometry.rootY, 224, geometry.panelHeight);
-rect("ShopHeaderPlaque", 1166, geometry.rootY + 10, 196, 48);
+rect("ShopHeaderPlaque", 1184, geometry.rootY + 58, 160, 6);
 rect("ShopFooterFrame", 1160, geometry.playY - 4, 208, 72);
-rect("AssetPanelTitle", 1168, geometry.rootY + 16, 192, 24);
-rect("AssetPanelSubtitle", 1168, geometry.rootY + 37, 192, 16);
 rect("ShopIndexButton", 1168, geometry.playY, 92, 60);
+if (!first("ShopIndexLabel")) { const label = scene.createObject("ShopIndexLabel"); label.setLayer("UI"); label.setZOrder(7); }
 
 rect("ShopPlayButton", 1268, geometry.playY, 92, 60);
-rect("ShopPlayIcon", 1302, geometry.playY + 8, 24, 24);
-rect("ShopPlayLabel", 1268, geometry.playY + 36, 92, 20);
-rect("ShopSpeedBadge", 1332, geometry.playY + 8, 20, 14);
 rect("ShopScrollTrack", geometry.trackX, geometry.listY, 8, geometry.listHeight);
 
-// Keep the original HUD artwork. On narrow windows only its row arrangement changes.
-const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight - 32)) : 316;
-rect("HUDPanel", offsetX + 16, 16, hudWidth, hudHeight);
-get("HUDIcon").forEach((o, i) => { o.setPosition(offsetX + (compactHUD ? 28 : [28,148,230][i]), compactHUD ? 26 + i * 30 : 26); o.setWidth(24); o.setHeight(24); });
+// Resource HUD: three compartments (Gold / Lives / Wave) split by thin metal dividers (gameplay-ui-runtime.js).
+// On narrow windows the compartments stack. All values stay dynamic (native Money / Lives / Wave text).
+const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight / uiScale - 32)) : hudFullWidth;
+rect("HUDPanel", offsetX + 16, 16, hudWidth, hudHeight / uiScale);
+ui.hudColumns = compactHUD ? null : [[16, 152], [152, 244], [244, hudFullWidth]];
+const hudRowY = i => compactHUD ? 16 + 6 + 15 + i * 30 : 16 + 22;
+get("HUDIcon").forEach((o, i) => { o.setWidth(26); o.setHeight(26); o.setPosition(offsetX + 16 + (compactHUD ? 12 : [14,150,242][i]), hudRowY(i) - 13); });
 for (const [i,name] of ["MoneyText","LivesText","WaveText"].entries()) {
-  rect(name, offsetX + (compactHUD ? 60 : [60,180,262][i]), compactHUD ? 25 + i * 30 : 25, compactHUD ? Math.max(1,hudWidth-52) : [80,40,62][i], 28);
+  const text = first(name); bold(text, true);
+  label(text, text.getString(), compactHUD ? 16 : 18, compactHUD ? hudWidth - 56 : [90,56,76][i], offsetX + 16 + (compactHUD ? 46 : [48,184,276][i]), hudRowY(i), "left");
 }
 const message = first("MessageText");
-message.setWidth(Math.max(1, gameAreaRight - 32));
-message.setPosition(offsetX + 16, height / 2 - 20);
+message.setWidth(Math.max(1, gameAreaRight / uiScale - 32));
+message.setPosition(offsetX + 16, uiHeight / 2 - 20);
 // Prices have exactly one source: the existing costs migrated unchanged into TowerShopCatalog.
 const catalog = variables.get("TowerShopCatalog").toJSObject();
 for (const name of ["AssetCardPanel", "TileType_Button", "AssetTowerLabel", "AssetTowerPrice", "ShopCoin"]) {
@@ -214,10 +239,7 @@ for (let i = 0; i < catalog.length; i++) {
   card.item = item;
   card.icon.getVariables().get("TowerType").setString(item.Type);
   card.icon.getVariables().get("Cost").setNumber(item.Cost);
-  card.name.setString(item.Name);
-  card.name.setCharacterSize(11);card.name.setWrapping(true);card.name.setWrappingWidth(76);card.name.setTextAlignment("center");
-  card.price.setCharacterSize(13);card.price.setWrapping(true);card.price.setWrappingWidth(46);card.price.setTextAlignment("center");
-  card.price.setString(String(item.Cost));
+  bold(card.name, true); bold(card.price, true);
 }
 const contentHeight = Math.ceil(catalog.length / 2) * 120 - 8;
 const maxScroll = Math.max(0, contentHeight - geometry.listHeight);
@@ -235,7 +257,7 @@ variables.get("PlayWaveRequested").setBoolean(false);
 if (shopVisible && (inList || inTrack)) scroll = Math.max(0, Math.min(maxScroll, scroll - Math.sign(input.getMouseWheelDelta()) * 48));
 const hoveredIndex = () => {
   if (!shopVisible || !inList) return -1;
-  const x = mx - geometry.listX, y = my - geometry.listY + scroll;
+  const x = mx - geometry.listX, y = my - geometry.listY + (ui.view ?? scroll);
   const col = Math.floor(x / 92), row = Math.floor(y / 120), index = row * 2 + col;
   return col < 2 && x % 92 < 84 && y % 120 < 112 && index < catalog.length ? index : -1;
 };
@@ -268,60 +290,78 @@ if (!down && ui.wasDown) {
 }
 ui.wasDown = down;
 variables.get("TowerShopScroll").setNumber(scroll);
+// Smooth scrolling: the list eases toward the target; hit tests use the same displayed offset as the cards.
+const frameSeconds = Math.min(.1, scene.getElapsedTime() / 1000 / Math.max(.001, scene.getTimeManager().getTimeScale()));
+ui.view = ui.view === undefined || ui.dragging ? scroll : ui.view + (scroll - ui.view) * Math.min(1, frameSeconds * 16);
+if (Math.abs(ui.view - scroll) < .25) ui.view = scroll;
 hovered = hoveredIndex();
 const listMaskKey=[geometry.listX,geometry.listY,geometry.listWidth,geometry.listHeight].join(':');
 if(ui.listMaskKey!==listMaskKey){ui.mask.clear().beginFill(0xffffff).drawRect(geometry.listX,geometry.listY,geometry.listWidth,geometry.listHeight).endFill();ui.listMaskKey=listMaskKey;}
 ui.cards.forEach((card, i) => {
-  const x = geometry.listX + (i % 2) * 92, y = geometry.listY + Math.floor(i / 2) * 120 - scroll;
+  const x = geometry.listX + (i % 2) * 92, y = geometry.listY + Math.floor(i / 2) * 120 - ui.view;
   card.background.setPosition(x, y); card.background.setWidth(84); card.background.setHeight(112);
   const pressed = down && ui.pressedCard === i && hovered === i;
   const scale = pressed ? 0.94 : hovered === i ? 1.04 : 1;
   card.icon.setWidth(card.iconWidth * scale); card.icon.setHeight(card.iconHeight * scale);
-  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + (["StarCannonTower","NebulaBloomTower","SolarPrismTower"].includes(card.item.Type) ? 57 : 51) - card.icon.getHeight()/2);
-  card.name.setPosition(x + 4, y + 5); card.name.setWidth(76); card.name.setHeight(18);
-  card.coin.setPosition(x + 13, y + 91); card.coin.setWidth(15); card.coin.setHeight(15);
-  card.price.setPosition(x + 31, y + 91); card.price.setWidth(46); card.price.setHeight(20);
+  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + (["StarCannonTower","NebulaBloomTower","SolarPrismTower"].includes(card.item.Type) ? 55 : 51) - card.icon.getHeight()/2);
+  card.name.__tracking = .6; label(card.name, card.item.Name.toUpperCase(), 9, 76, x + 42, y + 15);
+  label(card.price, String(card.item.Cost), 12, 50, 0, y + 99, "left");
+  const priceRow = 15 + 4 + card.price.getWidth(), priceX = x + 42 - priceRow / 2;
+  card.coin.setWidth(15); card.coin.setHeight(15); card.coin.setPosition(priceX, y + 99 - 7.5);
+  card.price.setX(priceX + 19);
 });
-rect("ShopScrollThumb", geometry.trackX, geometry.listY + (maxScroll > 0 ? scroll / maxScroll * (geometry.listHeight - thumbHeight) : 0), 8, thumbHeight);
-ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay;
+rect("ShopScrollThumb", geometry.trackX, geometry.listY + (maxScroll > 0 ? ui.view / maxScroll * (geometry.listHeight - thumbHeight) : 0), 8, thumbHeight);
+ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay; ui.overIndex = overIndex; ui.uiScale = uiScale;
 ui.refresh = () => {
   const selectedTower = number("SelectedTower") > 0;
   const fusion = boolean('FusionActive');
   scene.getLayer("TowerShopList").show(!fusion);
-  first('AssetPanelTitle').setString(fusion ? 'FUSION' : 'TOWERS');
-  first('AssetPanelSubtitle').setString(fusion ? 'TACTICAL  /  '+scene.getTimeManager().getTimeScale()+'\u00d7' : 'BUILD DEFENSE');
+  const title = first('AssetPanelTitle'); bold(title, true); title.setColor("244;232;206");
+  title.__tracking = 2; label(title, fusion ? 'FUSION' : 'TOWERS', 17, 180, 1264, geometry.rootY + 25);
+  const subtitle = first('AssetPanelSubtitle'); bold(subtitle, false); subtitle.setColor("168;156;190");
+  subtitle.__tracking = 1.2; label(subtitle, fusion ? 'TACTICAL  /  '+scene.getTimeManager().getTimeScale()+'\u00d7' : 'BUILD YOUR DEFENSE', 9, 180, 1264, geometry.rootY + 45);
   first('ShopScrollTrack').hide(fusion);first('ShopScrollThumb').hide(fusion);
   const indicator = first("TilePlacement_Indicator");
   ui.cards.forEach((card, i) => {
     const affordable = number("Money") >= card.item.Cost;
     const selected = !indicator.isHidden() && indicator.getAnimationName() === card.item.Type;
     const pressed = ui.wasDown && ui.pressedCard === i && ui.hovered === i;
-    card.background.setColor(selected ? "188;237;255" : pressed ? "184;152;232" : ui.hovered === i ? "218;199;255" : "235;224;255");
-    if (card.background.hasBehavior("Effect")) card.background.getBehavior("Effect").enableEffect("Outline", selected);
-    card.background.setOpacity(affordable ? 255 : 220);
-    card.icon.setOpacity(affordable ? 255 : 190);
-    card.price.setColor(affordable ? "244;232;255" : "255;120;155");
-    card.name.setColor(affordable ? "245;233;255" : "173;150;203");
+    // Neutral metal tints; hover/selected/placement/insufficient/locked highlights are drawn by gameplay-ui-runtime.js.
+    card.background.setColor(pressed ? "214;206;196" : ui.hovered === i || selected ? "255;250;240" : "232;228;226");
+    if (card.background.hasBehavior("Effect")) card.background.getBehavior("Effect").enableEffect("Outline", false);
+    card.background.setOpacity(255);
+    card.icon.setOpacity(affordable ? 255 : 150);
+    card.price.setColor(affordable ? "246;226;170" : "255;118;124");
+    card.name.setColor(affordable ? "238;222;186" : "150;140;158");
     for (const part of [card.background,card.icon,card.name,card.price,card.coin]) part.hide(fusion);
   });
   syncWaveControl();
   const ended = boolean("GameOver"), current = mode();
   const isAuto = autoMode(), isFast = fastMode();
   const isManual = current === "Manual" || current === "ManualFast";
-  first("ShopPlayButton").setOpacity(ended ? 155 : 255);
-  first("ShopPlayButton").setColor(isFast ? "149;234;255" : ui.overPlay ? "207;194;255" : "240;228;255");
-  if (first("ShopPlayButton").hasBehavior("Effect")) first("ShopPlayButton").getBehavior("Effect").enableEffect("Outline", isFast && !ended);
-  first("ShopPlayIcon").hide(ended || isAuto);
-  first("ShopPlayIcon").setAnimationName(isManual ? "Manual" : "Play");
-  first("ShopPlayLabel").setCharacterSize(ended ? 12 : 14);
-  first("ShopPlayLabel").setString(ended ? (number("Lives") > 0 ? "COMPLETE" : "GAME OVER") : isAuto ? "AUTO" : isManual ? "MANUAL" : "PLAY");
-  first("ShopPlayLabel").setY(geometry.playY + (ended || isAuto ? 22 : 36));
-  first("ShopSpeedBadge").hide(!isFast || ended);
-  first("ShopIndexButton").setColor(overIndex ? "207;194;255" : "255;255;255");
+  // Play: gold primary button. Icon and label show the current wave control (Play / Manual / Auto, 2x badge).
+  const playPressed = ui.wasDown && ui.pressedControl === "Play" && ui.overPlay;
+  first("ShopPlayButton").setOpacity(ended ? 150 : 255);
+  first("ShopPlayButton").setColor(ended ? "170;160;150" : playPressed ? "214;196;160" : ui.overPlay ? "255;250;236" : "236;228;214");
+  if (first("ShopPlayButton").hasBehavior("Effect")) first("ShopPlayButton").getBehavior("Effect").enableEffect("Outline", false);
+  const playIcon = first("ShopPlayIcon"), playLabel = first("ShopPlayLabel"), playCY = geometry.playY + 30;
+  playIcon.hide(ended); playIcon.setColor(playPressed ? "36;22;6" : "52;34;10");
+  playIcon.setAnimationName(isAuto ? "Auto" : isFast ? "Fast" : "Play");
+  bold(playLabel, true); playLabel.setColor(ended ? "70;54;36" : playPressed ? "36;22;6" : "44;28;8");
+  playLabel.__tracking = 1; label(playLabel, ended ? (number("Lives") > 0 ? "COMPLETE" : "GAME OVER") : isAuto ? "AUTO" : isManual ? "MANUAL" : "PLAY", 13, ended ? 80 : 58, 0, playCY + (playPressed ? 1 : 0), "left");
+  const playIconSize = 16, playRow = ended ? playLabel.getWidth() : playIconSize + 6 + playLabel.getWidth(), playX = 1314 - playRow / 2;
+  playIcon.setWidth(playIconSize); playIcon.setHeight(playIconSize); playIcon.setPosition(playX, playCY - playIconSize / 2 + (playPressed ? 1 : 0));
+  playLabel.setX(ended ? playX : playX + playIconSize + 6);
+  const badge = first("ShopSpeedBadge"); badge.hide(!isFast || ended); badge.setColor("44;28;8"); bold(badge, true);
+  label(badge, "2\u00d7", 9, 20, 1348, geometry.playY + 11);
+  // Galactic Archives: dark secondary button, archive emblem above its label (both centred on the button).
+  const indexPressed = ui.wasDown && ui.pressedControl === "Index" && overIndex;
+  first("ShopIndexButton").setColor(indexPressed ? "200;196;210" : overIndex ? "255;255;255" : "236;234;244");
   const indexIcon = first("Index_logo"), indexButton = first("ShopIndexButton");
-  const iconScale = overIndex ? (ui.wasDown && ui.pressedControl === "Index" ? 0.95 : 1.05) : 1;
-  const iconSize = Math.min(indexButton.getWidth(), indexButton.getHeight()) * 0.90 * iconScale;
+  const iconSize = indexPressed ? 24 : overIndex ? 28 : 26;
   indexIcon.setWidth(iconSize); indexIcon.setHeight(iconSize);
-  indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + (indexButton.getHeight() - iconSize) / 2);
-  first("ShopScrollThumb").setOpacity(maxScroll > 0 ? 255 : 110);
+  indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + 23 - iconSize / 2);
+  const indexLabel = first("ShopIndexLabel");
+  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? "255;236;190" : "222;206;168"); indexLabel.__tracking = .8; label(indexLabel, "ARCHIVES", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(fusion); }
+  first("ShopScrollThumb").setOpacity(maxScroll > 0 ? 255 : 0);   // a list that fits shows only the slim track
 };

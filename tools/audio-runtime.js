@@ -112,7 +112,10 @@ if(!a){
   a.hook(scene.__obstaclePanel,'clear',(fn,obj,args)=>{const result=fn.apply(obj,args);a.play(result?'UIClick':'InvalidAction');return result;});
  };
  a.ensure=(key,name,z)=>{if(!a.objects[key]){const o=scene.createObject(name);o.setLayer('AudioUI');o.setZOrder(z);a.objects[key]=o;}return a.objects[key];};
- a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0];const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6,0,[0,0]):[8,16];const x=Math.max(8,Math.min(width-40,point[0]+8)),y=point[1];return{button:{x,y,w:32,h:32},panel:{x:Math.max(8,Math.min(width-316,x)),y:Math.max(8,Math.min(height-292,y+40)),w:308,h:276}};};
+ // Screen-space geometry. k follows the gameplay UI scale so the toggle and panel grow with the HUD; panel-local
+ // layout below is authored at k=1 (308x276) and multiplied by k for both drawing and hit tests.
+ a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0],k=game.__celestialViewport?.uiScale||1;const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6/k,0,[0,0]):[8,16];const bw=32*k,pw=308*k,ph=276*k,x=Math.max(8,Math.min(width-bw-8,point[0]+8*k)),y=point[1];return{scale:k,button:{x,y,w:bw,h:bw},panel:{x:Math.max(8,Math.min(width-pw-8,x)),y:Math.max(8,Math.min(height-ph-16,y+bw+8*k)),w:pw,h:ph}};};
+ a.local=(p,k,x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k,w:w*k,h:h*k});
  a.pre=()=>{
   if(a.disposed||scene.__pauseUI?.frameBlocked)return;const dt=scene.getTimeManager().getElapsedTime()/Math.max(.001,scene.getTimeManager().getTimeScale())/1000;a.dt=Math.min(.2,Math.max(0,dt));a.now+=a.dt;
   if(sv.get('DefeatActive').getAsBoolean()){
@@ -122,18 +125,18 @@ if(!a){
   const input=game.getInputManager(),down=input.isMouseButtonPressed(0),released=!down&&a.ui.down,pressed=down&&!a.ui.down;
   const geometry=a.geometry(),mx=gdjs.evtTools.input.getCursorX(scene,'AudioUI',0),my=gdjs.evtTools.input.getCursorY(scene,'AudioUI',0),inside=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
   if(sv.get('IndexBlocksInput').getAsBoolean()||sv.get('FusionActive').getAsBoolean()){a.ui.open=false;a.ui.drag='';}
-  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='';const b=geometry.button,p=geometry.panel;
+  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='';const b=geometry.button,p=geometry.panel,k=geometry.scale,at=(x,y,w,h)=>a.local(p,k,x,y,w,h);a.ui.mx=mx;a.ui.my=my;
   if(!sv.get('IndexBlocksInput').getAsBoolean()&&!sv.get('FusionActive').getAsBoolean()){
    if(inside(b))key='Speaker';
-   if(a.ui.open){consume=true;if(inside({x:p.x+p.w-36,y:p.y+8,w:28,h:28}))key='Close';
-    for(const [i,label]of ['Master','Music','SFX','UI'].entries())if(inside({x:p.x+114,y:p.y+51+i*37,w:136,h:26}))key=label;
-    if(inside({x:p.x+18,y:p.y+211,w:132,h:28}))key='MuteMusic';if(inside({x:p.x+160,y:p.y+211,w:132,h:28}))key='MuteSFX';
+   if(a.ui.open){consume=true;if(inside(at(308-36,8,28,28)))key='Close';
+    for(const [i,label]of ['Master','Music','SFX','UI'].entries())if(inside(at(114,51+i*37,136,26)))key=label;
+    if(inside(at(18,211,132,28)))key='MuteMusic';if(inside(at(160,211,132,28)))key='MuteSFX';
     if(pressed&&!inside(p)&&key!=='Speaker'){a.ui.open=false;a.ui.pressed='';consume=true;}
     if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='audio')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){a.ui.open=false;a.ui.pressed='';consume=true;}
    }
    if(inside(b))consume=true;
    if(pressed&&key){a.ui.pressed=key;if(['Master','Music','SFX','UI'].includes(key))a.ui.drag=key;}
-   if(a.ui.drag&&down){a.setSetting(a.ui.drag,(mx-p.x-114)/136*100);consume=true;}
+   if(a.ui.drag&&down){a.setSetting(a.ui.drag,(mx-p.x-114*k)/(136*k)*100);consume=true;}
    if(released&&a.ui.pressed){consume=true;const chosen=a.ui.pressed;
     if(chosen===key){if(chosen==='Speaker')a.ui.open=!a.ui.open;else if(chosen==='Close')a.ui.open=false;else if(chosen==='MuteMusic'||chosen==='MuteSFX')a.setSetting(chosen,!a.settings[chosen]);a.play('UIClick');}
     a.ui.pressed='';a.ui.drag='';if(a.dirty)a.persist();
@@ -155,14 +158,40 @@ if(!a){
  a.draw=()=>{
   const layer=scene.getLayer('AudioUI');layer.setCameraZoom(1);layer.setCameraX(game.getGameResolutionWidth()/2);layer.setCameraY(game.getGameResolutionHeight()/2);
   for(const o of Object.values(a.objects))o.hide();const visible=!sv.get('IndexBlocksInput').getAsBoolean();layer.show(visible);if(!visible)return;
-  const {button:b,panel:p}=a.geometry();
-  const rect=(key,x,y,w,h,color='255;255;255',name='AudioPanel',z=1)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.hide(false);return o;};
-  const text=(key,value,x,y,w,size=12,bold=false,color='231;222;250')=>{const o=a.ensure(key,'AudioText',6);o.setPosition(x,y);o.setString(value);o.setCharacterSize(size);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);o.setBold(bold);o.hide(false);};
-  rect('speakerPanel',b.x,b.y,b.w,b.h);const icon=a.ensure('speaker','AudioSpeaker',5);icon.setPosition(b.x+4,b.y+4);icon.setWidth(24);icon.setHeight(24);icon.setOpacity(a.settings.Master===0?110:255);icon.hide(false);
-  if(!a.ui.open)return;rect('popup',p.x,p.y,p.w,p.h);text('title','AUDIO',p.x+18,p.y+15,220,14,true);text('close','X',p.x+p.w-27,p.y+15,20,12,true);
-  ['Master','Music','SFX','UI'].forEach((key,i)=>{const y=p.y+51+i*37;const value=a.settings[key];text('label'+key,key.toUpperCase(),p.x+18,y+4,92,11,true);rect('track'+key,p.x+114,y+10,136,5,'86;65;116','AudioBlock',3);rect('fill'+key,p.x+114,y+10,Math.max(1,136*value/100),5,'150;115;210','AudioBlock',4);rect('knob'+key,p.x+111+136*value/100,y+5,7,15,'221;207;247','AudioBlock',5);text('number'+key,value+'%',p.x+258,y+3,42,11);});
-  for(const [key,label,x]of [['MuteMusic','MUSIC',p.x+18],['MuteSFX','SFX',p.x+160]]){rect(key,x,p.y+211,132,28,a.settings[key]?'164;139;190':'255;255;255');text('mute'+key,(a.settings[key]?'UNMUTE ':'MUTE ')+label,x+12,p.y+219,112,10,true);}
-  text('saved',a.storageOK===false?'Settings for this session':'Saved on this device',p.x+18,p.y+250,268,10,false,'166;150;193');
+  const {button:b,panel:p,scale:k}=a.geometry(),S=a.settings,mx=a.ui.mx??-1,my=a.ui.my??-1,over=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
+  // Open/close easing (real time, unaffected by game speed).
+  a.ui.anim=Math.max(0,Math.min(1,(a.ui.anim||0)+(a.ui.open?1:-1)*(a.dt||.016)/.16));const t=a.ui.anim,e=t*t*(3-2*t);
+  const box=(key,name,x,y,w,h,z,color='255;255;255',opacity=255)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.setOpacity(opacity);o.hide(false);return o;};
+  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);if(o.getCharacterSize()!==cs)o.setCharacterSize(cs);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};
+  // Toggle: gold octagon with the speaker emblem; dimmed with a red bar while everything is silent.
+  const silent=S.Master===0||S.MuteMusic&&S.MuteSFX,hot=over(b)||a.ui.open,press=a.ui.pressed==='Speaker'&&a.ui.down&&over(b);
+  const bs=press?.92:hot?1.06:1,bx=b.x+b.w*(1-bs)/2,by=b.y+b.h*(1-bs)/2;
+  box('speakerFrame','UIOctagon',bx,by,b.w*bs,b.h*bs,4,hot?'255;250;236':'226;220;212');
+  box('speaker','AudioSpeaker',bx+b.w*bs*.22,by+b.h*bs*.22,b.w*bs*.56,b.h*bs*.56,5,silent?'150;140;150':'255;255;255',silent?150:255);
+  if(silent)box('speakerMute','AudioBlock',b.x+b.w*.18,b.y+b.h*.5-k,b.w*.64,2*k,6,'224;70;79').setAngle(-35);
+  if(e<=0)return;
+  const o=Math.round(255*e),dy=(1-e)*-8*k,L=(x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k+dy,w:w*k,h:h*k});
+  const r=L(0,0,308,276);box('popup','AudioPanel',r.x,r.y,r.w,r.h,1,'255;255;255',o);
+  let q=L(18,14,200,20);text('title','AUDIO',q.x,q.y,q.w,15,'241;216;150',o);
+  q=L(18,40,272,1);box('rule','AudioBlock',q.x,q.y,q.w,Math.max(1,k),2,'150;118;66',Math.round(o*.8));
+  const close=L(308-36,8,28,28),closeHot=over(close);box('closeFrame','UIOctagon',close.x,close.y,close.w,close.h,4,closeHot?'255;250;236':'214;206;198',o);
+  q=L(308-36+8,16,12,12);box('closeIcon','AudioIcon',q.x,q.y,q.w,q.h,5,'255;255;255',o).setAnimationName('Close');
+  ['Master','Music','SFX','UI'].forEach((key,i)=>{
+   const y=51+i*37,value=S[key],muted=S.Master===0&&key!=='Master'||key==='Music'&&S.MuteMusic||(key==='SFX'||key==='UI')&&S.MuteSFX,hot=over(L(114,y,136,26))||a.ui.drag===key;
+   q=L(18,y+4,18,18);box('icon'+key,'AudioIcon',q.x,q.y,q.w,q.h,5,muted?'140;130;140':'255;255;255',muted?Math.round(o*.6):o).setAnimationName(key);
+   q=L(42,y+6,70,16);text('label'+key,key==='UI'?'INTERFACE':key.toUpperCase(),q.x,q.y,q.w,10,muted?'140;130;150':'226;214;196',o);
+   q=L(114,y+11,136,4);box('track'+key,'AudioBlock',q.x,q.y,q.w,q.h,3,'34;28;44',o);
+   box('trackEdge'+key,'AudioBlock',q.x,q.y+q.h,q.w,Math.max(1,k*.6),3,'120;96;58',Math.round(o*.7));
+   box('fill'+key,'AudioBlock',q.x,q.y,Math.max(1,q.w*value/100),q.h,4,muted?'96;90;104':key==='Master'?'226;188;112':'176;140;228',o);
+   const hs=(hot?17:15)*k;q=L(114+136*value/100,y+13,0,0);box('knob'+key,'UISliderHandle',q.x-hs*.45,q.y-hs/2,hs*.9,hs,6,muted?'150;140;150':'255;255;255',o);
+   q=L(256,y+6,44,16);text('number'+key,muted?'MUTED':value+'%',q.x,q.y,q.w,muted?8:11,muted?'232;120;120':'241;226;190',o,'right');
+  });
+  for(const [key,label,x]of [['MuteMusic','MUSIC',18],['MuteSFX','SFX',160]]){
+   const on=S[key],r2=L(x,211,132,28),hot=over(r2),press=a.ui.pressed===key&&a.ui.down&&hot;
+   box(key,'AudioButtonFrame',r2.x,r2.y,r2.w,r2.h,2,press?'190;180;172':on?(hot?'255;196;190':'236;170;164'):hot?'255;250;240':'228;222;216',o);
+   q=L(x,219,132,14);text('mute'+key,(on?'UNMUTE ':'MUTE ')+label,q.x,q.y,q.w,9,on?'255;156;150':'232;214;176',o,'center');
+  }
+  q=L(18,250,272,14);text('saved',a.storageOK===false?'Settings for this session':'Saved on this device',q.x,q.y,q.w,8,'150;138;170',Math.round(o*.9));
  };
  a.after=()=>{
   if(a.disposed)return;
