@@ -1,0 +1,31 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Launched 3-2",
+      "No rocks on 3-2 (only 2 refinery site(s))",
+      "Living layer built for verdant with 18 open spots",
+      "No life spot sits on the enemy route",
+      "Features come alive over 6 s (0 effects, at most 0 live)",
+      "Effect count stays bounded (0)",
+      "Creatures wander (4/4 moved)",
+      "Creatures stay over the island",
+      "No rock blockers remain (refinery footprints only)"
+    ],
+    "report": [
+      {
+        "id": "3-2",
+        "kit": "verdant",
+        "kind": "Open",
+        "spots": 0,
+        "open": 18,
+        "critters": 4,
+        "spawned": 0,
+        "maxLive": 0,
+        "msPerFrame": 0.83
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

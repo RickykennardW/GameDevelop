@@ -1,0 +1,32 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Launched 5-4",
+      "No rocks on 5-4 (only 3 refinery site(s))",
+      "Living layer built for nexus with 18 open spots",
+      "Hot spots found: 31",
+      "No life spot sits on the enemy route",
+      "Features come alive over 6 s (64 effects, at most 29 live)",
+      "Effect count stays bounded (29)",
+      "Creatures wander (3/3 moved)",
+      "Creatures stay over the island",
+      "No rock blockers remain (refinery footprints only)"
+    ],
+    "report": [
+      {
+        "id": "5-4",
+        "kit": "nexus",
+        "kind": "Hot",
+        "spots": 31,
+        "open": 18,
+        "critters": 3,
+        "spawned": 64,
+        "maxLive": 29,
+        "msPerFrame": 1.15
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

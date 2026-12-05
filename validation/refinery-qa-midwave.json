@@ -1,0 +1,45 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Chapter 1 map carries Emberfall refinery data",
+      "Exactly one refinery site on 1-4 (1)",
+      "Site starts as a restorable ruin (category C)",
+      "Refinery displayed at its gameplay scale (208 px)",
+      "Blocker circle sits on the plinth footprint (r 74.0)",
+      "Refinery is in the blocker list used by tower and Fusion placement",
+      "Tower placement on the refinery is rejected (centre obstacle, rim obstacle)",
+      "Refinery footprint does not touch the enemy route",
+      "Refineries are not sold in the Tower Shop",
+      "Clicking the ruin selects it and opens the panel",
+      "Ruin panel offers Restore and Clear",
+      "Panel shows no combat statistics",
+      "Native wave 1 started",
+      "button Restore present",
+      "Restored during wave 1: operational but not eligible for it",
+      "Native completion reward for wave 1",
+      "No income for the wave it was restored in",
+      "Native wave 2 started",
+      "Native completion reward for wave 2",
+      "Paid T1 income for the next full wave"
+    ],
+    "mode": "midwave",
+    "payouts": [
+      {
+        "action": "restore",
+        "id": 39,
+        "tier": 1,
+        "wave": 1,
+        "money": 1700
+      },
+      {
+        "action": "payout",
+        "wave": 2,
+        "total": 90,
+        "money": 1790
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,32 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Launched 1-3",
+      "No rocks on 1-3 (only 1 refinery site(s))",
+      "Living layer built for emberfall with 18 open spots",
+      "Hot spots found: 40",
+      "No life spot sits on the enemy route",
+      "Features come alive over 6 s (193 effects, at most 95 live)",
+      "Effect count stays bounded (95)",
+      "Creatures wander (3/3 moved)",
+      "Creatures stay over the island",
+      "No rock blockers remain (refinery footprints only)"
+    ],
+    "report": [
+      {
+        "id": "1-3",
+        "kit": "emberfall",
+        "kind": "Hot",
+        "spots": 40,
+        "open": 18,
+        "critters": 3,
+        "spawned": 193,
+        "maxLive": 95,
+        "msPerFrame": 1.32
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

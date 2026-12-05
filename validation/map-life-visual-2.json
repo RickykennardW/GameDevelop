@@ -1,0 +1,32 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Launched 2-3",
+      "No rocks on 2-3 (only 2 refinery site(s))",
+      "Living layer built for tidelands with 18 open spots",
+      "Pool spots found: 16",
+      "No life spot sits on the enemy route",
+      "Features come alive over 6 s (37 effects, at most 22 live)",
+      "Effect count stays bounded (22)",
+      "Creatures wander (2/2 moved)",
+      "Creatures stay over the island",
+      "No rock blockers remain (refinery footprints only)"
+    ],
+    "report": [
+      {
+        "id": "2-3",
+        "kit": "tidelands",
+        "kind": "Pool",
+        "spots": 16,
+        "open": 18,
+        "critters": 2,
+        "spawned": 37,
+        "maxLive": 22,
+        "msPerFrame": 1.22
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

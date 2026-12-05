@@ -1,0 +1,32 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Launched 4-1",
+      "No rocks on 4-1 (only 2 refinery site(s))",
+      "Living layer built for frostvoid with 18 open spots",
+      "Pool spots found: 16",
+      "No life spot sits on the enemy route",
+      "Features come alive over 6 s (55 effects, at most 17 live)",
+      "Effect count stays bounded (17)",
+      "Creatures wander (3/3 moved)",
+      "Creatures stay over the island",
+      "No rock blockers remain (refinery footprints only)"
+    ],
+    "report": [
+      {
+        "id": "4-1",
+        "kit": "frostvoid",
+        "kind": "Pool",
+        "spots": 16,
+        "open": 18,
+        "critters": 3,
+        "spawned": 55,
+        "maxLive": 17,
+        "msPerFrame": 0.91
+      }
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}
