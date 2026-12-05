@@ -216,6 +216,11 @@ def build():
     write(SOURCES, mapping)
     write(MANIFEST, manifest)
     print(f'Connected {len(families)} native Fusion towers and {len(registered)} art/audio resources.')
+    # Solar Prism + Solar Prism (Prismatic Sovereign) lives outside the five-family pack; re-merge it
+    # into the Fusion variables this build just rewrote.
+    prism = ROOT / 'tools/build-prism-fusion.py'
+    if prism.is_file():
+        runpy.run_path(str(prism))['register']()
 
 
 if __name__ == '__main__':

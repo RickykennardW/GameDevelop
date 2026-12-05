@@ -51,7 +51,7 @@ if(!down&&ui.wasDown&&selected&&!modal&&ui.pressed===hover&&ui.pressedTower===se
   } else if(hover==='Fusion'){scene.__fusion?.begin(selected);selected=null;}
   else if(hover==='Evolve')evolution.upgrade(selected);
   else if(hover==="Close") {sv.get("SelectedTower").setNumber(0);selected=null;}
-  else if((hover==="Path1"||hover==="Path2"))(selected.getName()==='NebulaBloomTower'?scene.__nebulaBloom:scene.__starCannon)?.upgrade(selected,hover==="Path1"?1:2);
+  else if((hover==="Path1"||hover==="Path2"))(selected.getName()==='NebulaBloomTower'?scene.__nebulaBloom:selected.getName()==='SolarPrismTower'?scene.__solarPrism:scene.__starCannon)?.upgrade(selected,hover==="Path1"?1:2);
 }
 if(!down)ui.pressed="";ui.wasDown=down;
 ui.render=()=>{
@@ -59,9 +59,9 @@ ui.render=()=>{
   const tower=towers.find(t=>t.getVariables().get("TowerId").getAsNumber()===sv.get("SelectedTower").getAsNumber()&&scene.getObjects(t.getName()).includes(t));
   positionPanel(tower);layer.show(!!tower);ui.tower=tower;ui.cards=[];ui.fusionButton=null;ui.evolutionCard=null;
   if(!tower){ui.screenRect=null;return;}
-  const v=tower.getVariables(),isStar=true,isNebula=tower.getName()==='NebulaBloomTower';
+  const v=tower.getVariables(),isStar=true,isNebula=tower.getName()==='NebulaBloomTower',isPrism=tower.getName()==='SolarPrismTower';
   const evolutionId=evolution?.type(tower),tier=evolutionId?evolution.tier(tower):0;
-  const hasUpgrades=!evolutionId,cfg=hasUpgrades?sv.get(isNebula?'NebulaBloomConfig':'StarCannonConfig').toJSObject():null;
+  const hasUpgrades=!evolutionId,cfg=hasUpgrades?sv.get(isNebula?'NebulaBloomConfig':isPrism?'SolarPrismConfig':'StarCannonConfig').toJSObject():null;
   const panel=(key,x,y,width,height,color="255;255;255",name="SelectedPanelBackground",z=1)=>{const o=ui.ensure(key,name,z);o.setPosition(x,y);o.setWidth(width);o.setHeight(height);o.setColor(color);o.setOpacity(255);o.hide(false);return o;};
   const text=(key,value,x,y,width,size=13,color="240;230;255",bold=false)=>{const o=ui.ensure(key,"SelectedPanelText",4);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(width);o.setTextAlignment("left");o.setString(String(value));o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.hide(false);return o;};
   panel("frame",0,0,w,h);
@@ -69,16 +69,19 @@ ui.render=()=>{
   text("title",v.get("TowerName").getAsString().toUpperCase(),22,22,w-66,17,"243;234;255",true);
   text("close","X",286,20,16,14,"194;171;233",true);
   const preview=ui.ensure("preview","SelectedTowerPreview",3);
-  const animation=evolutionId&&evolutionId!=='StarburstCannon'?evolutionId+'_E'+tier:(isNebula?'NB_':'SC_')+v.get("VisualKey").getAsString();
+  const animation=evolutionId&&evolutionId!=='StarburstCannon'?evolutionId+'_E'+tier:(isNebula?'NB_':isPrism?'SP_':'SC_')+v.get("VisualKey").getAsString();
   preview.setAnimationName(animation);preview.setScale(1);const ratio=preview.getWidth()/Math.max(1,preview.getHeight());preview.setWidth(ratio>=1?84:84*ratio);preview.setHeight(ratio>=1?84/ratio:84);preview.setPosition((w-preview.getWidth())/2,62+(84-preview.getHeight())/2);preview.hide(false);
   if(hasUpgrades)text("build",v.get("Path1Level").getAsNumber()+" - "+v.get("Path2Level").getAsNumber(),138,148,64,12,"163;224;251",true);
-  const stats=[["DAMAGE",Number(v.get("Damage").getAsNumber().toFixed(2))],["FIRE INTERVAL",Number(v.get("AttackInterval").getAsNumber()).toFixed(2)+" s"],["ATTACK RANGE",Number(v.get("AttackRange").getAsNumber().toFixed(2))+" px"],["DAMAGE DEALT",Math.round(v.get("DamageDealt").getAsNumber())]];
+  const stats=[isPrism?["BEAM DPS",Number(v.get("BeamDPS").getAsNumber().toFixed(1))]:["DAMAGE",Number(v.get("Damage").getAsNumber().toFixed(2))],isPrism?["DAMAGE TICK",Number(v.get("AttackInterval").getAsNumber()).toFixed(2)+" s"]:["FIRE INTERVAL",Number(v.get("AttackInterval").getAsNumber()).toFixed(2)+" s"],["ATTACK RANGE",Number(v.get("AttackRange").getAsNumber().toFixed(2))+" px"],["DAMAGE DEALT",Math.round(v.get("DamageDealt").getAsNumber())]];
   stats.forEach(([label,value],i)=>{
     const y=174+i*25;text("statLabel"+i,label,24,y,164,12,"171;159;199");const o=text("statValue"+i,value,194,y,100,13,"240;233;255",true);o.setTextAlignment("right");
     panel("rule"+i,24,y+20,272,1,"93;66;125","SelectedProgressBlock",2);
   });
   if(hasUpgrades) {
-    if(isNebula){
+    if(isPrism){
+      const s=scene.__solarPrism.stats(v.get('Path1Level').getAsNumber(),v.get('Path2Level').getAsNumber()),ramp=v.get('RampBonus').getAsNumber();
+      text('starMode','CONTINUOUS BEAM / FIRST'+(s.RampMax?' / RAMP +'+Math.round(ramp*100)+'% OF '+Math.round(s.RampMax*100)+'%':'')+(s.Secondaries?' / '+s.Secondaries+' SPLIT x'+Math.round(s.SecondaryRatio*100)+'%':'')+(s.ArmorSear?' / SEAR':''),24,276,272,10,'184;211;239');
+    }else if(isNebula){
       const s=scene.__nebulaBloom.stats(v.get('Path1Level').getAsNumber(),v.get('Path2Level').getAsNumber());text('starMode','AOE '+s.BlastRadius.toFixed(0)+'px'+(s.PoisonDamage?' / SPORES '+s.PoisonDamage+' PER '+cfg.PoisonTickSeconds+'s':' / LOCKED IMPACT POINT'),24,276,272,10,'184;211;239');
     }else if(isStar){
       const a=v.get('Path1Level').getAsNumber(),b=v.get('Path2Level').getAsNumber();

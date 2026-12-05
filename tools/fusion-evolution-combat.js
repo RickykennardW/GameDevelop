@@ -369,6 +369,7 @@ function poseAfterFire(state, aligned) {
 
 function tickTower(state, dt, enemies) {
  const {stats:s, tower, id} = state;
+ if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt,enemies);  // continuous beam kit (prism-fusion-runtime.js)
  const target = targetFor(state,enemies);
  state.cooldown = Math.max(0,state.cooldown-dt);
  let aligned = false;
@@ -466,10 +467,12 @@ ev.renderCombat = () => {
   sprite.alpha = .62;
   ev.paintFrame(sprite,clip,ev.frameAt(clip,ev.time-born),range(a.x,a.y,b.x,b.y)+12,28);
  }
+ scene.__prismFusion?.render();
 };
 ev.resetCombat = () => {
  for (const shot of ev.projectiles) ev.release(shot.sprite);
  ev.projectiles.length = 0;
  while (ev.zones.length) removeZone(ev.zones.at(-1));
  ev.scheduled.length = 0;
+ scene.__prismFusion?.reset();
 };

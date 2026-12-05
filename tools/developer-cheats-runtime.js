@@ -18,7 +18,7 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  };
  d.addGold=raw=>d.gold(raw,false);d.setGold=raw=>d.gold(raw,true);
  d.selected=()=>scene.__freePlacement?.towers().find(t=>t.getVariables().get('TowerId').getAsNumber()===sv.get('SelectedTower').getAsNumber());
- d.controller=t=>t?.getName()==='NebulaBloomTower'?scene.__nebulaBloom:t?.getName()==='StarCannonTower'?scene.__starCannon:null;
+ d.controller=t=>t?.getName()==='NebulaBloomTower'?scene.__nebulaBloom:t?.getName()==='SolarPrismTower'?scene.__solarPrism:t?.getName()==='StarCannonTower'?scene.__starCannon:null;
  d.target=()=>{const star=d.controller(d.selected()),max=star?.config.MaxLevel;if(!Number.isInteger(max))return null;let cross=-1;for(let n=0;n<=max;n++)if(star.valid(max,n)&&star.valid(n,max))cross=n;return cross<0?null:d.path===1?[max,cross]:[cross,max];};
  d.setPath=path=>{if(!d.guard()||![1,2].includes(path))return false;d.path=path;return true;};
  d.maxSelected=()=>{

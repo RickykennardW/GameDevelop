@@ -1,0 +1,59 @@
+{
+  "Id": "PrismaticSovereign",
+  "Name": "Prismatic Sovereign",
+  "Kind": "Pure",
+  "Hint": "Two prisms that learned opposite lessons agree on one sun.",
+  "Recipe": [
+    {"Type": "SolarPrismTower", "Path1": 5, "Path2": 2},
+    {"Type": "SolarPrismTower", "Path1": 2, "Path2": 5}
+  ],
+  "Balance": {
+    "Kit": "prism",
+    "FusionCost": 1800,
+    "Radius": 66,
+    "SafetyGap": 8,
+    "AimDegreesPerSecond": 420,
+    "ProjectileSpeed": 0,
+    "Windup": 0.32,
+    "HopChargeSeconds": 0.1,
+    "TickSeconds": 0.1,
+    "MaxTicksPerStep": 4,
+    "EndFadeSeconds": 0.2,
+    "ChainReach": 125,
+    "Tiers": [
+      {"Cost": 0, "Damage": 26, "AttackInterval": 0.1, "AttackRange": 262, "RampPerSecond": 0.12, "RampMax": 0.5,
+       "Chains": 2, "ChainRatio": 0.3, "ArmorSear": 0.12,
+       "Description": "A continuous beam locks on the enemy furthest along the path and ramps up while it holds. It refracts from the target into 2 nearby enemies at 30% damage."},
+      {"Cost": 5000, "Damage": 30, "AttackInterval": 0.1, "AttackRange": 275, "RampPerSecond": 0.15, "RampMax": 0.6,
+       "Chains": 3, "ChainRatio": 0.36, "ArmorSear": 0.25,
+       "Description": "Stronger, longer beam with a faster ramp. Refracts into 3 enemies, and armor is 25% less effective against every beam."},
+      {"Cost": 8800, "Damage": 34, "AttackInterval": 0.1, "AttackRange": 290, "RampPerSecond": 0.18, "RampMax": 0.7,
+       "Chains": 4, "ChainRatio": 0.42, "ArmorSear": 0.3,
+       "CoronationEvery": 7, "CoronationSeconds": 1.4, "CoronationMultiplier": 1.8, "CoronationChains": 2,
+       "Description": "Solar Coronation: every 7 s of firing the beam surges for 1.4 s, dealing 80% more damage and refracting into 2 extra enemies."}
+    ]
+  },
+  "TierNames": ["Prismatic Sovereign", "Refracted Dominion", "Solar Coronation"],
+  "Art": {
+    "Folder": "assets/towers/prism_fusion",
+    "Frame": 256,
+    "ScaleWorldPerPixel": 0.66,
+    "Pivot": [128, 128],
+    "Muzzle": [128, 6],
+    "Refractors": [[78, 60], [178, 60]]
+  },
+  "Beam": {
+    "CoreWidth": 18, "GlowWidth": 50, "ChainWidth": 10,
+    "CoreTint": "0xffffff", "ChainTint": "0xd2bcff", "CoronationTint": "0xfff1c8"
+  },
+  "Audio": {
+    "sovereign_materialization": {"Gain": 0.9, "Repeat": 1.0, "Purpose": "Fusion completes"},
+    "sovereign_ascension": {"Gain": 0.85, "Repeat": 0.8, "Purpose": "Evolution tier purchased"},
+    "sovereign_charge": {"Gain": 0.55, "Repeat": 0.3, "Purpose": "Beam charge"},
+    "sovereign_beam_start": {"Gain": 0.6, "Repeat": 0.25, "Purpose": "Beam ignition"},
+    "sovereign_beam_stop": {"Gain": 0.45, "Repeat": 0.2, "Purpose": "Beam ends"},
+    "sovereign_refract": {"Gain": 0.35, "Repeat": 0.18, "Purpose": "Refraction chain acquires a new enemy"},
+    "sovereign_coronation": {"Gain": 0.85, "Repeat": 2.0, "Purpose": "Solar Coronation surge"},
+    "sovereign_sear": {"Gain": 0.4, "Repeat": 0.6, "Purpose": "Armor sear engages"}
+  }
+}

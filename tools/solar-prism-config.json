@@ -1,0 +1,286 @@
+{
+  "Name": "Solar Prism",
+  "Cost": 450,
+  "MaxLevel": 5,
+  "BaseDPS": 60,
+  "TickSeconds": 0.1,
+  "MaxTicksPerFrame": 4,
+  "BaseRange": 230,
+  "ChargeSeconds": 0.35,
+  "HopChargeSeconds": 0.12,
+  "SecondaryReacquireSeconds": 0.25,
+  "AimDegreesPerSecond": 540,
+  "AimToleranceDegrees": 12,
+  "EndFadeSeconds": 0.18,
+  "ArmorPerSecond": 1.0,
+  "MinimumDPS": 2,
+  "RenderScale": 2.2,
+  "FootprintRadius": 54,
+  "FootprintSafetyGap": 6,
+  "TextureSize": 256,
+  "EmitterOffset": [
+    89,
+    100
+  ],
+  "PrismOffset": 6,
+  "BeamWidth": 15,
+  "GlowWidth": 40,
+  "RefractWidth": 9,
+  "BeamScrollSpeed": 260,
+  "MaxSecondaryBeams": 3,
+  "DamageMultiplier1": [
+    1,
+    1.12,
+    1.12,
+    1.35,
+    1.7,
+    3.4
+  ],
+  "RangeMultiplier1": [
+    1,
+    1,
+    1.1,
+    1.1,
+    1.1,
+    1.15
+  ],
+  "RampPerSecond": [
+    0,
+    0,
+    0,
+    0.08,
+    0.08,
+    0.15
+  ],
+  "RampMax": [
+    0,
+    0,
+    0,
+    0.4,
+    0.4,
+    0.6
+  ],
+  "ArmorSear": [
+    0,
+    0,
+    0,
+    0,
+    0.12,
+    0.12
+  ],
+  "DamageMultiplier2": [
+    1,
+    1,
+    1,
+    1.15,
+    1.35,
+    1.9
+  ],
+  "Responsiveness2": [
+    1,
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+  ],
+  "QuickHop2": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+  ],
+  "SecondaryBeams": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    3
+  ],
+  "SecondaryRatio": [
+    0,
+    0,
+    0,
+    0.35,
+    0.4,
+    0.45
+  ],
+  "Paths": [
+    {
+      "Name": "FOCUSED JUDGMENT",
+      "Icon": "SP_FocusPath",
+      "Upgrades": [
+        {
+          "Name": "Refined Lens",
+          "Cost": 200,
+          "Icon": "SP_Focus1",
+          "PanelDescription": "+12% beam damage.",
+          "Description": "A clearer focusing lens. The beam deals 12% more damage."
+        },
+        {
+          "Name": "Solar Convergence",
+          "Cost": 380,
+          "Icon": "SP_Focus2",
+          "PanelDescription": "+10% range.\nLonger emitter.",
+          "Description": "A longer emitter barrel converges sunlight further: 10% more range."
+        },
+        {
+          "Name": "Radiant Escalation",
+          "Cost": 1050,
+          "Icon": "SP_Focus3",
+          "PanelDescription": "Ramps +8%/s on one\ntarget, max +40%.\nResets on switch.",
+          "Description": "Stronger beam. Holding the same target ramps damage by 8% per second up to +40%. The ramp resets when the beam switches target."
+        },
+        {
+          "Name": "Armor Sear",
+          "Cost": 2500,
+          "Icon": "SP_Focus4",
+          "PanelDescription": "Armor 12% weaker\nagainst the beam.\nDoes not stack.",
+          "Description": "Searing contact: enemy armor is 12% less effective against this beam while it touches them. Never stacks."
+        },
+        {
+          "Name": "Helios Verdict",
+          "Cost": 6800,
+          "Icon": "SP_Focus5",
+          "PanelDescription": "Overcharged beam.\nRamps +15%/s,\nmax +60%.",
+          "Description": "Final solar judgment. A far stronger overcharged beam that ramps 15% per second up to +60% on a held target."
+        }
+      ]
+    },
+    {
+      "Name": "PRISMATIC SCATTER",
+      "Icon": "SP_ScatterPath",
+      "Upgrades": [
+        {
+          "Name": "Quickened Prism",
+          "Cost": 180,
+          "Icon": "SP_Scatter1",
+          "PanelDescription": "10% faster aim\nand charge.",
+          "Description": "A lighter prism mount: the head turns and charges 10% faster."
+        },
+        {
+          "Name": "Seeking Facets",
+          "Cost": 400,
+          "Icon": "SP_Scatter2",
+          "PanelDescription": "Hops to the next\ntarget in 0.12s.",
+          "Description": "When a target dies or escapes, the beam hops to the next enemy after a 0.12s refocus instead of a full charge. Split beams re-acquire instantly."
+        },
+        {
+          "Name": "Prism Split",
+          "Cost": 1000,
+          "Icon": "SP_Scatter3",
+          "PanelDescription": "1 split beam at\n35% damage.",
+          "Description": "The prism refracts one secondary beam onto another enemy for 35% damage. The main beam is never interrupted."
+        },
+        {
+          "Name": "Twin Refraction",
+          "Cost": 2300,
+          "Icon": "SP_Scatter4",
+          "PanelDescription": "2 split beams at\n40% damage.",
+          "Description": "Two secondary beams at 40% damage each, and a stronger main beam."
+        },
+        {
+          "Name": "Prismatic Cascade",
+          "Cost": 6000,
+          "Icon": "SP_Scatter5",
+          "PanelDescription": "3 split beams at\n45% damage.",
+          "Description": "Final prism. Three secondary beams at 45% damage each beside a much stronger main beam."
+        }
+      ]
+    }
+  ],
+  "Audio": {
+    "SolarPrismPlace": {
+      "File": "assets/towers/solar_prism/audio/sp_place.wav",
+      "Duration": 0.55,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    },
+    "SolarPrismCharge": {
+      "File": "assets/towers/solar_prism/audio/sp_charge.wav",
+      "Duration": 0.42,
+      "Gain": 0.3,
+      "Group": "low",
+      "Cooldown": 0.25,
+      "VaryPitch": true
+    },
+    "SolarPrismBeamStart": {
+      "File": "assets/towers/solar_prism/audio/sp_beam_start.wav",
+      "Duration": 0.3,
+      "Gain": 0.34,
+      "Group": "low",
+      "Cooldown": 0.12,
+      "VaryPitch": true
+    },
+    "SolarPrismBeamLoop": {
+      "File": "assets/towers/solar_prism/audio/sp_beam_loop.wav",
+      "Duration": 2.0,
+      "Gain": 0.16,
+      "Group": "low",
+      "Cooldown": 0,
+      "VaryPitch": false
+    },
+    "SolarPrismBeamStop": {
+      "File": "assets/towers/solar_prism/audio/sp_beam_stop.wav",
+      "Duration": 0.32,
+      "Gain": 0.26,
+      "Group": "low",
+      "Cooldown": 0.15,
+      "VaryPitch": true
+    },
+    "SolarPrismRetarget": {
+      "File": "assets/towers/solar_prism/audio/sp_retarget.wav",
+      "Duration": 0.12,
+      "Gain": 0.22,
+      "Group": "low",
+      "Cooldown": 0.15,
+      "VaryPitch": true
+    },
+    "SolarPrismSplit": {
+      "File": "assets/towers/solar_prism/audio/sp_split.wav",
+      "Duration": 0.38,
+      "Gain": 0.3,
+      "Group": "low",
+      "Cooldown": 0.3,
+      "VaryPitch": true
+    },
+    "SolarPrismOvercharge": {
+      "File": "assets/towers/solar_prism/audio/sp_overcharge.wav",
+      "Duration": 0.65,
+      "Gain": 0.42,
+      "Group": "medium",
+      "Cooldown": 1.0,
+      "VaryPitch": false
+    },
+    "SolarPrismSear": {
+      "File": "assets/towers/solar_prism/audio/sp_sear.wav",
+      "Duration": 0.42,
+      "Gain": 0.26,
+      "Group": "low",
+      "Cooldown": 0.6,
+      "VaryPitch": true
+    },
+    "SolarPrismUpgrade": {
+      "File": "assets/towers/solar_prism/audio/sp_upgrade.wav",
+      "Duration": 0.85,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    },
+    "SolarPrismDestroy": {
+      "File": "assets/towers/solar_prism/audio/sp_destroy.wav",
+      "Duration": 0.7,
+      "Gain": 0.6,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    }
+  },
+  "LoopChannel": 1030
+}

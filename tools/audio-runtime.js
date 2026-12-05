@@ -99,6 +99,7 @@ if(!a){
   for(const e of scene.getObjects('Enemy'))a.attachEnemy(e);
   a.hook(star,'upgrade',(fn,obj,args)=>{const result=fn.apply(obj,args);if(result){const level=args[0].getVariables().get(args[1]===1?'Path1Level':'Path2Level').getAsNumber();a.play(level>=3?'TowerMajorUpgrade':'TowerUpgrade');}else a.play('InvalidAction');return result;});
   a.hook(scene.__nebulaBloom,'upgrade',(fn,obj,args)=>{const result=fn.apply(obj,args);if(result){const level=args[0].getVariables().get(args[1]===1?'Path1Level':'Path2Level').getAsNumber();a.play(level>=3?'TowerMajorUpgrade':'TowerUpgrade');}else a.play('InvalidAction');return result;});
+  a.hook(scene.__solarPrism,'upgrade',(fn,obj,args)=>{const result=fn.apply(obj,args);if(result){const level=args[0].getVariables().get(args[1]===1?'Path1Level':'Path2Level').getAsNumber();if(level>=3)a.play('TowerMajorUpgrade');}else a.play('InvalidAction');return result;});
   a.hook(scene.__nebulaBloom,'impact',(fn,obj,args)=>{const result=fn.apply(obj,args);a.play('ProjectileImpact');return result;});
   a.hook(star,'fire',(fn,obj,args)=>{a.firing=(a.firing||0)+1;let result;try{result=fn.apply(obj,args);}finally{a.firing--;}if(result)a.play('StarCannonFire');return result;});
   a.hook(star,'effect',(fn,obj,args)=>{const result=fn.apply(obj,args);if(!a.firing)a.play('ProjectileImpact');return result;});
@@ -166,7 +167,7 @@ if(!a){
  a.after=()=>{
   if(a.disposed)return;
   a.install();const last=a.last,wave=sv.get('Wave').getAsNumber(),reward=sv.get('LastRewardedWave').getAsNumber(),lives=sv.get('Lives').getAsNumber(),flow=a.flowState();
-  if(sv.get('PlacementCommitted').getAsBoolean()){a.preparation=true;a.play('TowerPlace');}
+  if(sv.get('PlacementCommitted').getAsBoolean()){a.preparation=true;a.play('TowerPlace');if(scene.__freePlacement?.type==='SolarPrismTower')a.play('SolarPrismPlace');}
   if(a.pendingSell){if(!scene.getObjects('StarCannonTower').some(t=>t.getVariables().get('TowerId').getAsNumber()===a.pendingSell))a.play('TowerSell');a.pendingSell=0;}
   const composition=scene.__waveManager?.composition;
   if(wave>last.wave&&sv.get('WaveActive').getAsBoolean()&&composition?.wave===wave)a.play(sv.get('WaveIsMilestone').getAsBoolean()?'MilestoneWave':'WaveStart');
