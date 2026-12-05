@@ -893,7 +893,63 @@
         "edgeRMS": 0.10988891551222134
       },
       "method": "Original additive resonant pulses, shaped envelopes, diffuse echo; no samples or downloads"
+    },
+    {
+      "id": "RefineryRestore",
+      "file": "assets/audio/gameplay/refinery_restore.wav",
+      "resourceName": "assets/audio/gameplay/refinery_restore.wav",
+      "kind": "sfx",
+      "bytes": 120044,
+      "sha256": "31d5cb9347b63fceedf526b14d4dc347b359dd1c0b2fa63b4018eb1b10f27e8e",
+      "decoded": {
+        "rms": 0.0938,
+        "peak": 0.3248,
+        "duration": 1.25
+      },
+      "method": "Original synthesis: inharmonic bronze partials, filtered-noise furnace breath and stone grains; no samples or downloads"
+    },
+    {
+      "id": "RefineryUpgrade",
+      "file": "assets/audio/gameplay/refinery_upgrade.wav",
+      "resourceName": "assets/audio/gameplay/refinery_upgrade.wav",
+      "kind": "sfx",
+      "bytes": 96044,
+      "sha256": "3f4fc23e4ea5f9f4bfd01f3fed253cf9ea402ae1443f6081ae1826385d3dc800",
+      "decoded": {
+        "rms": 0.0946,
+        "peak": 0.3271,
+        "duration": 1.0
+      },
+      "method": "Original synthesis: inharmonic bronze partials, filtered-noise furnace breath and stone grains; no samples or downloads"
+    },
+    {
+      "id": "RefineryProduce",
+      "file": "assets/audio/gameplay/refinery_produce.wav",
+      "resourceName": "assets/audio/gameplay/refinery_produce.wav",
+      "kind": "sfx",
+      "bytes": 59564,
+      "sha256": "6b66b4f7bef8a6ba1abe5bc8f220ad3a1727e01aade6956ff0ce827d7f3b6fed",
+      "decoded": {
+        "rms": 0.0672,
+        "peak": 0.3163,
+        "duration": 0.62
+      },
+      "method": "Original synthesis: inharmonic bronze partials, filtered-noise furnace breath and stone grains; no samples or downloads"
+    },
+    {
+      "id": "RefineryClear",
+      "file": "assets/audio/gameplay/refinery_clear.wav",
+      "resourceName": "assets/audio/gameplay/refinery_clear.wav",
+      "kind": "sfx",
+      "bytes": 76844,
+      "sha256": "aa2bb7cc46562ad9265cf0e2e2229efc2eb163cb91ea0f837ab24c945734a8a6",
+      "decoded": {
+        "rms": 0.0862,
+        "peak": 0.4005,
+        "duration": 0.8
+      },
+      "method": "Original synthesis: inharmonic bronze partials, filtered-noise furnace breath and stone grains; no samples or downloads"
     }
   ],
-  "totalBytes": 7727772
+  "totalBytes": 8080268
 }

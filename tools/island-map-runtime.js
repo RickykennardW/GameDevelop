@@ -4,6 +4,7 @@ const environment=scene.__chapterMap?.config.Environment,baked=scene.__chapterMa
 const kinds=["Crystal","Rock","Ruin","Shrub"];
 get("Ground_Decoration").forEach((o,i)=>{
   const kind=o.getVariables().get("Kind").getAsString()||kinds[i%4];
+  if(kind==='Refinery'){o.setWidth(64);o.setHeight(64);o.getVariables().get('Blocking').setBoolean(true);return;} // state art owned by refinery-runtime.js
   const pool=!baked&&environment&&(kind==='Ruin'?environment.Structures:kind==='Shrub'?environment.Decorations:environment.Rocks),resource=pool?.[(i*5+(kind==='Crystal'?6:0))%pool.length];
   const asset=resource&&environment.Assets.find(a=>a.Resource===resource);
   const animation=asset?.Animation||scene.__chapterMap?.config.PropAnimations[kind]||kind;if(o.getAnimationName()!==animation)o.setAnimationName(animation);
@@ -45,7 +46,7 @@ shadows.clear();
 for(const o of get('Ground_Decoration')){
  const kind=o.getVariables().get('Kind').getAsString(),scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get('LocalScale').getAsNumber()||1),w=o.getWidth()*scale;
  const x=o.getCenterXInScene(),y=o.getCenterYInScene()+w*.30;
- if(kind==='Landmark')continue;
+ if(kind==='Landmark'||kind==='Refinery')continue; // refinery renders carry their own cast shadow
  shadows.beginFill(0x100c25,kind==='Shrub'?.16:.30).drawEllipse(x,y,w*.34,w*.08).endFill();
 }
 const regions=[];

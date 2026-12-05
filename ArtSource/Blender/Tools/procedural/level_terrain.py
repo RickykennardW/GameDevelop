@@ -412,6 +412,11 @@ def build_island(job, K, coll, mat, rng):
     seed = job['seed']
     t0 = time.time()
     d = route_distance(px, py, job['points'])
+    # Astral Refinery sites: a round paved foundation in the chapter's road stone, edged by the road curb, so the
+    # ruin (and every restored tier) stands on a plaza that was built into the island. rad = paved radius.
+    for kind, x, y, rad in job['pads']:
+        if kind == 'Refinery':
+            d = np.minimum(d, width / 2 + np.hypot(px - x, py - y) - rad)
     lo1 = fbm(px, py, 260, 5, seed); lo2 = fbm(px, py, 60, 4, seed + 3)
     # island outline: surface grown by 14 px, broken by noise
     edge_noise = fbm(px, py, 320, 3, seed + 9) * 30 + fbm(px, py, 90, 3, seed + 10) * 12 + fbm(px, py, 30, 2, seed + 11) * 4
@@ -562,17 +567,6 @@ def scatter(job, K, coll, field, rng):
     rmat = rock_material('SB_Rock_' + job['kit'], K, 'rock')
     rocks = [rock_mesh(f'rock{k}', rng) for k in range(6)]
     for me in rocks: me.materials.append(rmat)
-    shards = []
-    if S.get('shards'):
-        smat = shard_material('SB_Shard_' + job['kit'], K)
-        shards = [shard_mesh(f'shard{k}', rng, rng.randint(2, 5)) for k in range(4)]
-        for me in shards: me.materials.append(smat)
-    relics = []
-    if S.get('relics'):
-        rm = rock_material('SB_Relic_' + job['kit'], dict(scatter=dict(rock=((.02, .018, .03), (.07, .06, .09)))), 'relic')
-        gm = gold_material('SB_Gold_' + job['kit'])
-        relics = [relic_mesh(f'relic{k}', rng) for k in range(3)]
-        for me in relics: me.materials.append(rm); me.materials.append(gm)
     pads = job['pads']; ends = (job['points'][0], job['points'][-1])
     l, t, r, b = job['surface']
     placed = []
@@ -604,29 +598,8 @@ def scatter(job, K, coll, field, rng):
         size = rng.uniform(10, 26)
         if sample_field(field, x, y, 'sdf') > -2 or not free(x, y, size * .6, 10): continue
         placed.append((x, y, size * .6)); put(rng.choice(rocks), x, y, size, rng.uniform(.55, .9))
-    # scattered stones / pebbles in open ground
-    for _ in range(int(area * S['rocks'] * 1.6)):
-        x, y = rng.uniform(l, r), rng.uniform(t, b)
-        size = rng.choice([rng.uniform(4, 9)] * 3 + [rng.uniform(10, 22)])
-        if not free(x, y, size * .55, 6): continue
-        placed.append((x, y, size * .55)); put(rng.choice(rocks), x, y, size, rng.uniform(.45, .8))
-    # small clusters of stones hugging the curbs
-    pts = job['points']
-    for _ in range(int(area * .25)):
-        k = rng.randrange(len(pts) - 1); (x0, y0), (x1, y1) = pts[k], pts[k + 1]
-        L = math.hypot(x1 - x0, y1 - y0) or 1; nxv, nyv = -(y1 - y0) / L, (x1 - x0) / L
-        side = rng.choice((-1, 1)); off = width / 2 + rng.uniform(10, 16)
-        x, y = x0 + nxv * off * side, y0 + nyv * off * side; size = rng.uniform(4, 8)
-        if not free(x, y, size * .5, 4): continue
-        placed.append((x, y, size * .5)); put(rng.choice(rocks), x, y, size, .6)
-    for _ in range(int(area * S.get('shards', 0))):
-        x, y = rng.uniform(l, r), rng.uniform(t, b); size = rng.uniform(12, 24)
-        if not free(x, y, size * .45, 14): continue
-        placed.append((x, y, size * .45)); put(rng.choice(shards), x, y, size, 1.0, .05, .25)
-    for _ in range(int(area * S.get('relics', 0))):
-        x, y = rng.uniform(l, r), rng.uniform(t, b); size = rng.uniform(22, 34)
-        if not free(x, y, size * .7, 16): continue
-        placed.append((x, y, size * .7)); put(rng.choice(relics), x, y, size, 1.0, .1, .15)
+    # No stones, shards or relics on the playable ground (2026-12-06, user): baked stones read as obstacles that
+    # cannot be clicked or removed. Only the rim boulders above (on the unbuildable island edge) remain.
     return len(placed)
 
 

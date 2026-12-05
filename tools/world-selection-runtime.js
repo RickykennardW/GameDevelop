@@ -31,6 +31,6 @@ if(screen[0]>=a[0]&&screen[0]<=b[0]&&screen[1]>=a[1]&&screen[1]<=b[1])return;
 if(p.active||!scene.getObjects('TilePlacement_Indicator')[0].isHidden())return;
 const tower=p.towers().filter(o=>pick.towerHit(o,x,y)).sort((a,b)=>b.getZOrder()-a.getZOrder())[0];
 if(tower){scene.__obstaclePanel?.close();sv.get('SelectedTower').setNumber(tower.getVariables().get('TowerId').getAsNumber());return;}
-const obstacle=scene.getObjects('Ground_Decoration').filter(o=>o.getVariables().get('EnvironmentCategory').getAsString()==='RemovableObstacle'&&pick.obstacleHit(o,x,y)).sort((a,b)=>b.getZOrder()-a.getZOrder())[0];
+const obstacle=scene.getObjects('Ground_Decoration').filter(o=>['RemovableObstacle','RestorableRuin','RefineryStructure'].includes(o.getVariables().get('EnvironmentCategory').getAsString())&&pick.obstacleHit(o,x,y)).sort((a,b)=>b.getZOrder()-a.getZOrder())[0];
 sv.get('SelectedTower').setNumber(0);
 if(obstacle)scene.__obstaclePanel.select(obstacle);else scene.__obstaclePanel?.close();

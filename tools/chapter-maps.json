@@ -2023,5 +2023,135 @@
    "GoldSmall": "C01_ENV_DESTRUCTIBLE_ORE_001",
    "GoldLarge": "C01_ENV_DESTRUCTIBLE_ORE_001"
   }
+ },
+ "Refinery": {
+  "Note": "Astral Refineries: restorable non-combat ruins that pay Gold after each completed wave. Values per chapter; Income/Upgrade per tier (T1..T3).",
+  "Assets": {
+   "emberfall": "C01_ENV_ASTRAL_REFINERY_001",
+   "tidelands": "C02_ENV_ASTRAL_REFINERY_001",
+   "verdant": "C03_ENV_ASTRAL_REFINERY_001",
+   "frostvoid": "C04_ENV_ASTRAL_REFINERY_001",
+   "nexus": "C05_ENV_ASTRAL_REFINERY_001"
+  },
+  "Families": {
+   "emberfall": "Emberfall Thermal Astral Refinery",
+   "tidelands": "Abyssal Extraction Chamber",
+   "verdant": "Aether Harvesting Shrine",
+   "frostvoid": "Glacial Mineral Extractor",
+   "nexus": "Celestial Energy Collector"
+  },
+  "TierNames": [
+   "Astral Refinery",
+   "Stellar Extractor",
+   "Celestial Foundry"
+  ],
+  "Economy": {
+   "1": {
+    "Restore": 300,
+    "Upgrade": [
+     250,
+     400
+    ],
+    "Income": [
+     90,
+     150,
+     240
+    ],
+    "Clear": 120
+   },
+   "2": {
+    "Restore": 450,
+    "Upgrade": [
+     375,
+     600
+    ],
+    "Income": [
+     135,
+     225,
+     360
+    ],
+    "Clear": 180
+   },
+   "3": {
+    "Restore": 600,
+    "Upgrade": [
+     500,
+     800
+    ],
+    "Income": [
+     180,
+     300,
+     480
+    ],
+    "Clear": 240
+   },
+   "4": {
+    "Restore": 800,
+    "Upgrade": [
+     650,
+     1050
+    ],
+    "Income": [
+     240,
+     390,
+     630
+    ],
+    "Clear": 320
+   },
+   "5": {
+    "Restore": 1600,
+    "Upgrade": [
+     1300,
+     2100
+    ],
+    "Income": [
+     480,
+     780,
+     1260
+    ],
+    "Clear": 640
+   }
+  },
+  "Sites": {
+   "1": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "2": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "3": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "4": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "5": [
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  "Display": 208,
+  "Pivot": 0.64,
+  "PlazaRadius": 62,
+  "Clearance": 76
  }
 }

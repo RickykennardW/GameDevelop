@@ -1,6 +1,146 @@
 {
   "version": 1,
   "assets": {
+    "C01_ENV_ASTRAL_REFINERY_001": {
+      "assetId": "C01_ENV_ASTRAL_REFINERY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Emberfall Expanse Thermal Astral Refinery: ruin / T1 Astral Refinery / T2 Stellar Extractor / T3 Celestial Foundry / cleared",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_ASTRAL_REFINERY_001.blend",
+      "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "ruin": {
+          "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001_ruin",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_ASTRAL_REFINERY_001/C01_ENV_ASTRAL_REFINERY_001_ruin.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                73,
+                160,
+                505,
+                473
+              ],
+              "opaqueFraction": 0.1977,
+              "sha256": "ce025810d2273486c2f0126869969535ebe2e663d0a9b0633d081068b63000f1"
+            }
+          ]
+        },
+        "t1": {
+          "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001_t1",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_ASTRAL_REFINERY_001/C01_ENV_ASTRAL_REFINERY_001_t1.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                142,
+                465,
+                472
+              ],
+              "opaqueFraction": 0.2274,
+              "sha256": "9b6b68d6ab5f287e7f8a9af5f4950ebdbf14be56ac002b160cf087ec18e11e66"
+            }
+          ]
+        },
+        "t2": {
+          "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001_t2",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_ASTRAL_REFINERY_001/C01_ENV_ASTRAL_REFINERY_001_t2.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                142,
+                464,
+                472
+              ],
+              "opaqueFraction": 0.2656,
+              "sha256": "0d9a625f648283a4351912efdc6820db33f245e16b52ffeed0cf5d7d96597035"
+            }
+          ]
+        },
+        "t3": {
+          "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001_t3",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_ASTRAL_REFINERY_001/C01_ENV_ASTRAL_REFINERY_001_t3.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                142,
+                483,
+                472
+              ],
+              "opaqueFraction": 0.2907,
+              "sha256": "45075097bd06178700fcb9f8b0be7f2dd0d787d319c30a53d4fc43573325335f"
+            }
+          ]
+        },
+        "cleared": {
+          "sourceCollection": "C01_ENV_ASTRAL_REFINERY_001_cleared",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_ASTRAL_REFINERY_001/C01_ENV_ASTRAL_REFINERY_001_cleared.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                125,
+                236,
+                417,
+                449
+              ],
+              "opaqueFraction": 0.0075,
+              "sha256": "58451f28f77374697ec26b27617049260c21b81f889a0a8d078a4a4c5bed851c"
+            }
+          ]
+        }
+      },
+      "sourceHash": "68bc8ddf77554448948eaad533f80097578bab019b34164f479c012231e25836",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T17:26:27",
+      "staleFiles": []
+    },
     "C01_ENV_DESTRUCTIBLE_ORE_001": {
       "assetId": "C01_ENV_DESTRUCTIBLE_ORE_001",
       "chapterId": "C01",
@@ -98,7 +238,567 @@
       "blenderVersion": "5.3.0",
       "exportedAt": "2026-12-05T03:04:45",
       "staleFiles": []
+    },
+    "C02_ENV_ASTRAL_REFINERY_001": {
+      "assetId": "C02_ENV_ASTRAL_REFINERY_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Abyssal Tidelands Abyssal Extraction Chamber: ruin / T1 Astral Refinery / T2 Stellar Extractor / T3 Celestial Foundry / cleared",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_ASTRAL_REFINERY_001.blend",
+      "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "ruin": {
+          "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001_ruin",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_ASTRAL_REFINERY_001/C02_ENV_ASTRAL_REFINERY_001_ruin.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                178,
+                430,
+                469
+              ],
+              "opaqueFraction": 0.233,
+              "sha256": "ddda18fbad7c1ddef4dddeba3b7132705bbc371061954e0ae06bf9930873594e"
+            }
+          ]
+        },
+        "t1": {
+          "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001_t1",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_ASTRAL_REFINERY_001/C02_ENV_ASTRAL_REFINERY_001_t1.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                466,
+                472
+              ],
+              "opaqueFraction": 0.2588,
+              "sha256": "a267a6115de5bec19e1fa27b41dd1f7dbfaeb8598b85c2ff8d7d7a91b3be73bc"
+            }
+          ]
+        },
+        "t2": {
+          "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001_t2",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_ASTRAL_REFINERY_001/C02_ENV_ASTRAL_REFINERY_001_t2.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                466,
+                472
+              ],
+              "opaqueFraction": 0.2661,
+              "sha256": "4ab7e73f91d853e9f7fccffc0c44facf837bc5a0fcfdcb3bc4c05e365fb90caf"
+            }
+          ]
+        },
+        "t3": {
+          "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001_t3",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_ASTRAL_REFINERY_001/C02_ENV_ASTRAL_REFINERY_001_t3.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                150,
+                483,
+                472
+              ],
+              "opaqueFraction": 0.2858,
+              "sha256": "190115f29d3e4f4ec39e7df6d986c364dc5c31c2d2cce830aedaf48ca5a0227a"
+            }
+          ]
+        },
+        "cleared": {
+          "sourceCollection": "C02_ENV_ASTRAL_REFINERY_001_cleared",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_ASTRAL_REFINERY_001/C02_ENV_ASTRAL_REFINERY_001_cleared.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                128,
+                236,
+                417,
+                449
+              ],
+              "opaqueFraction": 0.0084,
+              "sha256": "07b4b282dd7ee80452efb563e7efea86b1cfe27bf1db6800bdff0a568058ccc9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ad4b839ad45aed5a7c199c9c1512b3188ecc38a67e74e8944650528043ce3f72",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T17:47:33",
+      "staleFiles": []
+    },
+    "C03_ENV_ASTRAL_REFINERY_001": {
+      "assetId": "C03_ENV_ASTRAL_REFINERY_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant Aethergrove Aether Harvesting Shrine: ruin / T1 Astral Refinery / T2 Stellar Extractor / T3 Celestial Foundry / cleared",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_ASTRAL_REFINERY_001.blend",
+      "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "ruin": {
+          "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001_ruin",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_ASTRAL_REFINERY_001/C03_ENV_ASTRAL_REFINERY_001_ruin.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                78,
+                178,
+                424,
+                469
+              ],
+              "opaqueFraction": 0.224,
+              "sha256": "f25758e453a901069ea07ea84dcc05e9cdc93478a34118b18934d78e9b7ba982"
+            }
+          ]
+        },
+        "t1": {
+          "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001_t1",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_ASTRAL_REFINERY_001/C03_ENV_ASTRAL_REFINERY_001_t1.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                175,
+                465,
+                472
+              ],
+              "opaqueFraction": 0.2226,
+              "sha256": "33a5c4fb61314d6375b2a7bbeb7c4a6fcd2530e82242209cb2be3060af75bad4"
+            }
+          ]
+        },
+        "t2": {
+          "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001_t2",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_ASTRAL_REFINERY_001/C03_ENV_ASTRAL_REFINERY_001_t2.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                175,
+                465,
+                472
+              ],
+              "opaqueFraction": 0.2321,
+              "sha256": "a59c79757b4e2d038c0b3cdfb65c0194809ea59ad81c9f14d6dc90969a19c955"
+            }
+          ]
+        },
+        "t3": {
+          "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001_t3",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_ASTRAL_REFINERY_001/C03_ENV_ASTRAL_REFINERY_001_t3.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                94,
+                139,
+                484,
+                472
+              ],
+              "opaqueFraction": 0.267,
+              "sha256": "9f19c76727403e6aad5fe0d1968346112f2a3bcbf8f214f54a5bf2cb8d7614f7"
+            }
+          ]
+        },
+        "cleared": {
+          "sourceCollection": "C03_ENV_ASTRAL_REFINERY_001_cleared",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_ASTRAL_REFINERY_001/C03_ENV_ASTRAL_REFINERY_001_cleared.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                128,
+                215,
+                417,
+                449
+              ],
+              "opaqueFraction": 0.0183,
+              "sha256": "6a757e70337df102a87e1b87dc81e5960621fc7b1128277dc9fe35b627b3a7af"
+            }
+          ]
+        }
+      },
+      "sourceHash": "fa002d107da148db8e8884aeff6635e15a387cac7ef10090e6943ab8a3e49b38",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T17:54:14",
+      "staleFiles": []
+    },
+    "C04_ENV_ASTRAL_REFINERY_001": {
+      "assetId": "C04_ENV_ASTRAL_REFINERY_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid Wastes Glacial Mineral Extractor: ruin / T1 Astral Refinery / T2 Stellar Extractor / T3 Celestial Foundry / cleared",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_ASTRAL_REFINERY_001.blend",
+      "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "ruin": {
+          "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001_ruin",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_ASTRAL_REFINERY_001/C04_ENV_ASTRAL_REFINERY_001_ruin.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                78,
+                182,
+                423,
+                472
+              ],
+              "opaqueFraction": 0.1565,
+              "sha256": "8ceadcdc93a6e629367ba03d475c57140a3a7d3f23a57ecd4cb5d69c7774b4ec"
+            }
+          ]
+        },
+        "t1": {
+          "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001_t1",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_ASTRAL_REFINERY_001/C04_ENV_ASTRAL_REFINERY_001_t1.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                455,
+                472
+              ],
+              "opaqueFraction": 0.1847,
+              "sha256": "5c7ef7980ce8bc389c0e1dbdad1d0fa331db82456e98c310789e54c3a034daaf"
+            }
+          ]
+        },
+        "t2": {
+          "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001_t2",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_ASTRAL_REFINERY_001/C04_ENV_ASTRAL_REFINERY_001_t2.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                455,
+                472
+              ],
+              "opaqueFraction": 0.2044,
+              "sha256": "443aa566087f8502dbac2ce15b6f8c6a42b196a477d7860ea3b3d26d49c44bfd"
+            }
+          ]
+        },
+        "t3": {
+          "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001_t3",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_ASTRAL_REFINERY_001/C04_ENV_ASTRAL_REFINERY_001_t3.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                481,
+                472
+              ],
+              "opaqueFraction": 0.2317,
+              "sha256": "332e6bb5b29078280254d9d8ff2ffe77806c63f311282b31ed7f15902471ce72"
+            }
+          ]
+        },
+        "cleared": {
+          "sourceCollection": "C04_ENV_ASTRAL_REFINERY_001_cleared",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_ASTRAL_REFINERY_001/C04_ENV_ASTRAL_REFINERY_001_cleared.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                128,
+                236,
+                417,
+                449
+              ],
+              "opaqueFraction": 0.0061,
+              "sha256": "0c21feb37bab51d017062e0bd13c4a50034788ceb4750280ce5218408043ac19"
+            }
+          ]
+        }
+      },
+      "sourceHash": "efa2b67af1ffcfd1d35dcc6f4ec56e92645920fb18f4420ebe80b3dfbb2639e3",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T17:50:02",
+      "staleFiles": []
+    },
+    "C05_ENV_ASTRAL_REFINERY_001": {
+      "assetId": "C05_ENV_ASTRAL_REFINERY_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse Dominion Celestial Energy Collector: ruin / T1 Astral Refinery / T2 Stellar Extractor / T3 Celestial Foundry / cleared",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_ASTRAL_REFINERY_001.blend",
+      "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "ruin": {
+          "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001_ruin",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_ASTRAL_REFINERY_001/C05_ENV_ASTRAL_REFINERY_001_ruin.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                178,
+                429,
+                489
+              ],
+              "opaqueFraction": 0.1662,
+              "sha256": "739ba90bb1949245e49a9aacd906e7e0c6a76c2d202276751edab8822a8935cf"
+            }
+          ]
+        },
+        "t1": {
+          "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001_t1",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_ASTRAL_REFINERY_001/C05_ENV_ASTRAL_REFINERY_001_t1.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                423,
+                483
+              ],
+              "opaqueFraction": 0.249,
+              "sha256": "9e5e1ca7a54ff713339a74fcbd602a8160d169355bc2f55c88454ef0293090e9"
+            }
+          ]
+        },
+        "t2": {
+          "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001_t2",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_ASTRAL_REFINERY_001/C05_ENV_ASTRAL_REFINERY_001_t2.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                182,
+                423,
+                483
+              ],
+              "opaqueFraction": 0.259,
+              "sha256": "77e8dc48bac541f94a4aefa623f7c5fad63d886503e4f82c9a1b662627e3c175"
+            }
+          ]
+        },
+        "t3": {
+          "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001_t3",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_ASTRAL_REFINERY_001/C05_ENV_ASTRAL_REFINERY_001_t3.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                94,
+                182,
+                483,
+                483
+              ],
+              "opaqueFraction": 0.2724,
+              "sha256": "1b9a84a4c907621a9d60947456b51e0f61b581d1e47cf8f0edc6285836223e97"
+            }
+          ]
+        },
+        "cleared": {
+          "sourceCollection": "C05_ENV_ASTRAL_REFINERY_001_cleared",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_ASTRAL_REFINERY_001/C05_ENV_ASTRAL_REFINERY_001_cleared.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                128,
+                236,
+                417,
+                449
+              ],
+              "opaqueFraction": 0.0068,
+              "sha256": "31ebfd69956955efeb4383152f711a585de8f93ce8b139735bdf74d255a96aa1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b6da5dedb3d64f5fc5a70ad812b6d06047d6c1234f26a1ed6ea025d6a8e181ec",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-05T17:51:31",
+      "staleFiles": []
     }
   },
-  "updated": "2026-12-05T03:04:46"
+  "updated": "2026-12-05T17:54:14"
 }

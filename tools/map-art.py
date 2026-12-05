@@ -723,6 +723,54 @@ def badge_svg(kind):
             f'<path d="{pathd(inner[3:]+inner[:1])}" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/></svg>')
 
 
+def _badge_star(cx, cy, ro, ri, n=4, rot=-90):
+    pts = []
+    for k in range(n * 2):
+        a = math.radians(rot + k * 180 / n); r = ro if k % 2 == 0 else ri
+        pts.append(f'{cx + math.cos(a) * r:.2f},{cy + math.sin(a) * r:.2f}')
+    return 'M' + ' L'.join(pts) + 'Z'
+
+
+def refinery_badge_svg(state):
+    """Astral Refinery map marker: gold-rimmed enamel medallion on a pin, crucible + rising star emblem.
+    state 'ruin' = restorable (violet enamel, dim emblem), 'active' = producing (warm enamel, bright emblem)."""
+    enamel = ('#2b1a4a', '#0d0818') if state == 'ruin' else ('#4a2410', '#140a06')
+    emb_hi, emb_lo = ('#f3e2b4', '#9c7a44') if state == 'ruin' else ('#fff1c2', '#d99a3a')
+    glow = '#9a6cff' if state == 'ruin' else '#ffb347'
+    cx, cy, R = 64, 54, 38
+    # pin silhouette: circle with a tapered point (tip at y=114, the badge anchor)
+    pin = (f'M{cx - R},{cy} A{R},{R} 0 0 1 {cx + R},{cy} '
+           f'C{cx + R},{cy + 20} {cx + 13},{cy + 33} {cx},{114} C{cx - 13},{cy + 33} {cx - R},{cy + 20} {cx - R},{cy}Z')
+    crucible = (f'M{cx - 17},{cy + 2} L{cx + 17},{cy + 2} L{cx + 15},{cy + 5} '
+                f'C{cx + 14},{cy + 15} {cx + 8},{cy + 20} {cx},{cy + 20} C{cx - 8},{cy + 20} {cx - 14},{cy + 15} {cx - 15},{cy + 5}Z')
+    foot = f'M{cx - 8},{cy + 21} L{cx + 8},{cy + 21} L{cx + 10},{cy + 26} L{cx - 10},{cy + 26}Z'
+    melt = f'M{cx - 13.5},{cy + 5.5} L{cx + 13.5},{cy + 5.5} C{cx + 12},{cy + 9} {cx - 12},{cy + 9} {cx - 13.5},{cy + 5.5}Z'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="drop" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+ <linearGradient id="rim" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".3" stop-color="#e2b860"/><stop offset=".62" stop-color="#9a6a26"/><stop offset=".8" stop-color="#d7a752"/><stop offset="1" stop-color="#5a3a12"/></linearGradient>
+ <radialGradient id="en" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="{enamel[0]}"/><stop offset="1" stop-color="{enamel[1]}"/></radialGradient>
+ <linearGradient id="emb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{emb_hi}"/><stop offset="1" stop-color="{emb_lo}"/></linearGradient>
+ <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{glow}" stop-opacity=".55"/><stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="{pin}" transform="translate(0 3)" fill="#000" opacity=".55" filter="url(#drop)"/>
+<path d="{pin}" fill="#1a0f06"/>
+<path d="{pin}" fill="url(#rim)" transform="translate({cx} {cy}) scale(.955) translate({-cx} {-cy})"/>
+<circle cx="{cx}" cy="{cy}" r="{R - 6.5}" fill="#1a0f06"/>
+<circle cx="{cx}" cy="{cy}" r="{R - 7.5}" fill="url(#en)"/>
+<circle cx="{cx}" cy="{cy - 2}" r="{R - 12}" fill="url(#halo)"/>
+<circle cx="{cx}" cy="{cy}" r="{R - 10.5}" fill="none" stroke="#e2b860" stroke-opacity=".45" stroke-width=".9"/>
+<path d="{_badge_star(cx, cy - 13, 13, 3.4, 4)}" fill="url(#emb)" stroke="#3a2208" stroke-width=".8"/>
+<path d="{_badge_star(cx, cy - 13, 6.5, 1.6, 4, -45)}" fill="url(#emb)" opacity=".75"/>
+<path d="{crucible}" fill="url(#emb)" stroke="#3a2208" stroke-width=".9"/>
+<path d="{melt}" fill="{'#ff9a3c' if state != 'ruin' else '#7d5ac8'}"/>
+<path d="{foot}" fill="url(#emb)" stroke="#3a2208" stroke-width=".8"/>
+<path d="M{cx - R + 7.5},{cy} A{R - 7.5},{R - 7.5} 0 0 1 {cx + R - 7.5},{cy}Z" fill="url(#gloss)"/>
+</svg>'''
+
+
 def ground_tile_svg(kit, seed=3):
     """Seamless 256 tile for the area under the surface fringe (matches the painted map)."""
     K = KITS[kit]; g0, g1, g2 = K['ground']

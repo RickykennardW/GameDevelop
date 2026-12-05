@@ -241,6 +241,145 @@
   "instances": [],
   "variables": [
     {
+      "folded": true,
+      "name": "CampaignUIArt",
+      "type": "structure",
+      "children": [
+        {
+          "name": "banner",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner.png"
+        },
+        {
+          "name": "emblem_c1",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_emblem_c1.png"
+        },
+        {
+          "name": "emblem_c2",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_emblem_c2.png"
+        },
+        {
+          "name": "emblem_c3",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_emblem_c3.png"
+        },
+        {
+          "name": "emblem_c4",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_emblem_c4.png"
+        },
+        {
+          "name": "emblem_c5",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_emblem_c5.png"
+        },
+        {
+          "name": "frame_card",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_frame_card.png"
+        },
+        {
+          "name": "frame_panel",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_frame_panel.png"
+        },
+        {
+          "name": "icon_gold",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_icon_gold.png"
+        },
+        {
+          "name": "icon_lives",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_icon_lives.png"
+        },
+        {
+          "name": "icon_waves",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_icon_waves.png"
+        },
+        {
+          "name": "lock",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_lock.png"
+        },
+        {
+          "name": "medal_available",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_medal_available.png"
+        },
+        {
+          "name": "medal_boss",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_medal_boss.png"
+        },
+        {
+          "name": "medal_locked",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_medal_locked.png"
+        },
+        {
+          "name": "plate_back",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_plate_back.png"
+        },
+        {
+          "name": "plate_launch",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_plate_launch.png"
+        },
+        {
+          "name": "banner_c1",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner_c1.png"
+        },
+        {
+          "name": "banner_c2",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner_c2.png"
+        },
+        {
+          "name": "banner_c3",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner_c3.png"
+        },
+        {
+          "name": "banner_c4",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner_c4.png"
+        },
+        {
+          "name": "banner_c5",
+          "type": "string",
+          "value": "assets/ui/campaign/blender/ui_banner_c5.png"
+        }
+      ]
+    },
+    {
+      "folded": true,
+      "name": "UIFonts",
+      "type": "structure",
+      "children": [
+        {
+          "name": "Title",
+          "type": "string",
+          "value": "assets/fonts/Cinzel.ttf"
+        },
+        {
+          "name": "Body",
+          "type": "string",
+          "value": "assets/fonts/CormorantGaramond.ttf"
+        },
+        {
+          "name": "Italic",
+          "type": "string",
+          "value": "assets/fonts/CormorantGaramond-Italic.ttf"
+        }
+      ]
+    },
+    {
       "name": "CampaignConfig",
       "type": "structure",
       "children": [
@@ -17399,145 +17538,6 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "folded": true,
-      "name": "CampaignUIArt",
-      "type": "structure",
-      "children": [
-        {
-          "name": "banner",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner.png"
-        },
-        {
-          "name": "emblem_c1",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_emblem_c1.png"
-        },
-        {
-          "name": "emblem_c2",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_emblem_c2.png"
-        },
-        {
-          "name": "emblem_c3",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_emblem_c3.png"
-        },
-        {
-          "name": "emblem_c4",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_emblem_c4.png"
-        },
-        {
-          "name": "emblem_c5",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_emblem_c5.png"
-        },
-        {
-          "name": "frame_card",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_frame_card.png"
-        },
-        {
-          "name": "frame_panel",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_frame_panel.png"
-        },
-        {
-          "name": "icon_gold",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_icon_gold.png"
-        },
-        {
-          "name": "icon_lives",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_icon_lives.png"
-        },
-        {
-          "name": "icon_waves",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_icon_waves.png"
-        },
-        {
-          "name": "lock",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_lock.png"
-        },
-        {
-          "name": "medal_available",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_medal_available.png"
-        },
-        {
-          "name": "medal_boss",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_medal_boss.png"
-        },
-        {
-          "name": "medal_locked",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_medal_locked.png"
-        },
-        {
-          "name": "plate_back",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_plate_back.png"
-        },
-        {
-          "name": "plate_launch",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_plate_launch.png"
-        },
-        {
-          "name": "banner_c1",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner_c1.png"
-        },
-        {
-          "name": "banner_c2",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner_c2.png"
-        },
-        {
-          "name": "banner_c3",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner_c3.png"
-        },
-        {
-          "name": "banner_c4",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner_c4.png"
-        },
-        {
-          "name": "banner_c5",
-          "type": "string",
-          "value": "assets/ui/campaign/blender/ui_banner_c5.png"
-        }
-      ]
-    },
-    {
-      "folded": true,
-      "name": "UIFonts",
-      "type": "structure",
-      "children": [
-        {
-          "name": "Title",
-          "type": "string",
-          "value": "assets/fonts/Cinzel.ttf"
-        },
-        {
-          "name": "Body",
-          "type": "string",
-          "value": "assets/fonts/CormorantGaramond.ttf"
-        },
-        {
-          "name": "Italic",
-          "type": "string",
-          "value": "assets/fonts/CormorantGaramond-Italic.ttf"
         }
       ]
     }

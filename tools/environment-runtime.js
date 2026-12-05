@@ -18,8 +18,19 @@ if(meta&&meta.Baked){
   fx.badgeTex={};for(const [k,path]of Object.entries(meta.Badges||{}))images.loadResource(path).then(()=>{if(!fx.disposed)fx.badgeTex[k]=images.getPIXITexture(path);});
   // Deterministic ambient particles across the playable surface.
   let seed=meta.Chapter*977+meta.Level*131;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  fx.particles=[];const n={embers:70,bubbles:46,fireflies:44,snow:110,stars:80}[meta.Ambient]||50;
+  fx.particles=[];const n={embers:44,bubbles:40,fireflies:44,snow:110,stars:64}[meta.Ambient]||50;
   for(let i=0;i<n;i++)fx.particles.push({x:sf.left+rnd()*(sf.right-sf.left),y:sf.top+rnd()*(sf.bottom-sf.top),p:rnd()*6.283,s:.5+rnd(),v:rnd()});
+  // Living layer: this level's baked features (lava cracks, eclipse veins, tide/ice pools) breathe, and a few
+  // chapter creatures wander between open meadow spots with ground shadows. Spots come from ChapterMaps Life,
+  // read from the rendered picture at build time. Visual only: no input, blockers or gameplay values.
+  const life=meta.Life||{};
+  fx.shade=new PIXI.Graphics();fx.baseRoot.addChildAt(fx.shade,0);
+  fx.beings=new PIXI.Graphics();fx.topRoot.addChildAt(fx.beings,0);
+  fx.life={kit:life.Kit,kind:life.Kind,rnd,open:life.Open||[],motes:[],rings:[],arcs:[],critters:[],
+   spots:(life.Spots||[]).map(q=>({x:q[0],y:q[1],w:q[2],ph:rnd()*6.283,next:.4+rnd()*4}))};
+  const crowd={emberfall:3,tidelands:2,verdant:4,frostvoid:3,nexus:3}[life.Kit]||0;
+  if(fx.life.open.length>1)for(let i=0;i<crowd;i++){const o=fx.life.open[Math.floor(rnd()*fx.life.open.length)];
+   fx.life.critters.push({x:o[0],y:o[1],tx:o[0],ty:o[1],ph:rnd()*6.283,v:.7+rnd()*.6,h:life.Kit==='tidelands'?46+rnd()*18:20+rnd()*20,rest:rnd()*2,c:i,trail:[]});}
   fx.burst=(x,y,reward,color)=>{
    for(let i=0;i<26;i++){const a=rnd()*6.283,sp=60+rnd()*170;fx.bursts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,life:0,max:.7+rnd()*.5,c:color||fx.gold,r:2+rnd()*3});}
    if(reward){const t=new PIXI.Text('+'+reward,{fontFamily:'Arial',fontWeight:'bold',fontSize:30,fill:color||fx.gold,stroke:0x2a1600,strokeThickness:5});
@@ -64,6 +75,70 @@ if(meta&&meta.Baked){
    case 'fireflies':q.x+=Math.cos(t*.7*q.s+q.p)*dt*22;q.y+=Math.sin(t*.9*q.s+q.p*1.3)*dt*16;wrap(q);{const f=Math.max(0,Math.sin(t*1.6*q.s+q.p));if(f>.02){a.beginFill(0xd8ff7a,.18*f).drawCircle(q.x,q.y,7*f).endFill();a.beginFill(0xf4ffb0,.9*f).drawCircle(q.x,q.y,1.8).endFill();}}break;
    case 'snow':q.y+=dt*(30+45*q.v);q.x+=(Math.sin(t*.8+q.p)*14+18)*dt;wrap(q);a.beginFill(0xffffff,.45+.4*q.v).drawCircle(q.x,q.y,.9+1.6*q.s).endFill();break;
    default:q.y+=dt*4*q.s;wrap(q);{const f=Math.max(0,Math.sin(t*1.1*q.s+q.p));if(f>.05){const r=1+2.2*f*q.s,c=q.v>.7?0xe7c8ff:q.v>.4?0xfff0c0:0xffffff;a.beginFill(c,.85*f).drawCircle(q.x,q.y,r*.5).endFill();a.lineStyle(1,c,.5*f).moveTo(q.x-r*2.4,q.y).lineTo(q.x+r*2.4,q.y).moveTo(q.x,q.y-r*2.4).lineTo(q.x,q.y+r*2.4).lineStyle(0);}}
+  }
+ }
+ // Living layer.
+ const Lf=fx.life,sh=fx.shade,cr=fx.beings;sh.clear();cr.clear();
+ if(Lf){const R=Lf.rnd,kit=Lf.kit;
+  for(const q of Lf.spots){
+   q.next-=dt;
+   if(Lf.kind==='Hot'){
+    const lava=kit==='emberfall',col=lava?0xff5a14:0xa25cff,k=.5+.5*Math.sin(t*(lava?1.3:2.1)+q.ph)*Math.sin(t*.37+q.ph*2),w=Math.min(1,.35+q.w*3);
+    for(let i=3;i>0;i--){const r=(6+i*7)*(1+.18*k);b.beginFill(col,(.016+.034*Math.max(0,k))*w).drawEllipse(q.x,q.y,r,r*.58).endFill();}
+    if(q.next<=0){q.next=(lava?.7:1.6)+R()*(lava?2.4:3.6);
+     const m=1+Math.floor(R()*(lava?3:2));
+     for(let i=0;i<m;i++)Lf.motes.push({x:q.x+(R()-.5)*14,y:q.y+(R()-.5)*8,vx:(R()-.5)*10,vy:-(lava?26:12)-R()*(lava?42:22),life:0,max:1.1+R()*1.6,
+      c:lava?(R()<.35?0xffd27a:0xff7a2a):(R()<.5?0xd7b4ff:0xffe7b0),r:lava?1.1+R()*1.4:.9+R()});
+     if(!lava&&R()<.5){const o=Lf.spots[Math.floor(R()*Lf.spots.length)];if(o!==q&&Math.hypot(o.x-q.x,o.y-q.y)<170)Lf.arcs.push({a:q,b:o,life:0,seed:R()*1000});}
+    }
+   }else if(Lf.kind==='Pool'){
+    const ice=kit==='frostvoid';
+    if(q.next<=0){q.next=(ice?.5:1.0)+R()*(ice?1.4:2.4);
+     if(ice)Lf.motes.push({glint:true,x:q.x+(R()-.5)*46,y:q.y+(R()-.5)*26,life:0,max:.8+R()*.7,c:0xffffff,r:1.5+R()*1.8});
+     else Lf.rings.push({x:q.x+(R()-.5)*30,y:q.y+(R()-.5)*16,life:0,max:2.2+R()*1.4});}
+    if(!ice)b.beginFill(0x3fd8ff,.025+.02*Math.sin(t*1.1+q.ph)).drawEllipse(q.x,q.y,30,17).endFill();
+   }
+  }
+  Lf.rings=Lf.rings.filter(q=>{q.life+=dt;if(q.life>q.max)return false;const k=q.life/q.max,r=4+k*30;
+   b.lineStyle(1.4,0x8ff2ff,.42*(1-k)).drawEllipse(q.x,q.y,r,r*.55).lineStyle(1,0x8ff2ff,.22*(1-k)).drawEllipse(q.x,q.y,r*.6,r*.33).lineStyle(0);return true;});
+  Lf.motes=Lf.motes.filter(q=>{q.life+=dt;if(q.life>q.max)return false;const k=q.life/q.max;
+   if(q.glint){const f=Math.sin(k*Math.PI),r=q.r*f;a.beginFill(q.c,.9*f).drawCircle(q.x,q.y,r*.45).endFill();
+    a.lineStyle(1,0xcfefff,.7*f).moveTo(q.x-r*2.6,q.y).lineTo(q.x+r*2.6,q.y).moveTo(q.x,q.y-r*2.6).lineTo(q.x,q.y+r*2.6).lineStyle(0);return true;}
+   q.x+=(q.vx+Math.sin(t*3+q.max*7)*8)*dt;q.y+=q.vy*dt;a.beginFill(q.c,.85*(1-k)*Math.min(1,q.life*6)).drawCircle(q.x,q.y,q.r*(1-k*.5)).endFill();return true;});
+  Lf.arcs=Lf.arcs.filter(q=>{q.life+=dt;if(q.life>.24)return false;const f=1-q.life/.24;
+   a.lineStyle(2,0xc58bff,.75*f).moveTo(q.a.x,q.a.y);
+   for(let i=1;i<=7;i++){const u=i/7,j=i<7?Math.sin(q.seed+i*12.9+t*40)*9:0;a.lineTo(q.a.x+(q.b.x-q.a.x)*u+j*.7,q.a.y+(q.b.y-q.a.y)*u+j*.45);}
+   a.lineStyle(0);b.beginFill(0x9a5cff,.12*f).drawEllipse(q.a.x,q.a.y,26,15).drawEllipse(q.b.x,q.b.y,26,15).endFill();return true;});
+  // Creatures: ember moths, sky jellies, aether butterflies, frost wisps, astral wisps.
+  const speed={tidelands:14,verdant:34,emberfall:40,frostvoid:46,nexus:38}[kit]||30;
+  for(const c of Lf.critters){
+   const dx=c.tx-c.x,dy=c.ty-c.y,dist=Math.hypot(dx,dy);
+   if(dist<6){c.rest-=dt;if(c.rest<=0){const o=Lf.open[Math.floor(R()*Lf.open.length)];c.tx=o[0]+(R()-.5)*60;c.ty=o[1]+(R()-.5)*40;c.rest=kit==='verdant'?1+R()*3:R()*1.5;}}
+   else{const st=Math.min(dist,speed*c.v*dt);c.x+=dx/dist*st+Math.sin(t*2.3+c.ph)*dt*12;c.y+=dy/dist*st+Math.cos(t*1.9+c.ph)*dt*8;}
+   const jelly=kit==='tidelands',bob=Math.sin(t*1.6+c.c*1.7)*(jelly?6:4),hx=c.x,hy=c.y-c.h-bob,flap=Math.abs(Math.sin(t*(kit==='verdant'?9:15)+c.ph));
+   sh.beginFill(0x0b0816,jelly?.16:.22).drawEllipse(c.x,c.y,jelly?20:10+3*flap,jelly?7:4).endFill();
+   const z={emberfall:1.8,verdant:1.9,tidelands:1.4,frostvoid:1.5,nexus:1.5}[kit]||1.5,E=(g,dx,dy,rx,ry)=>g.drawEllipse(hx+dx*z,hy+dy*z,rx*z,ry*z);
+   if(kit==='emberfall'){
+    a.beginFill(0xff6a1a,.10);E(a,0,0,11,11);a.endFill();
+    cr.beginFill(0x3a1a10,.95);E(cr,-4.5*flap-1,0,4.5*flap+1.2,3.2);E(cr,4.5*flap+1,0,4.5*flap+1.2,3.2);cr.endFill();
+    a.beginFill(0xff8a3a,.6);E(a,-4.5*flap-1,0,3*flap+.6,1.8);E(a,4.5*flap+1,0,3*flap+.6,1.8);a.endFill();
+    cr.beginFill(0x1a0c08);E(cr,0,0,1.4,3.4);cr.endFill();
+   }else if(kit==='verdant'){
+    const col=[0x8f6bff,0x3fd1c4,0xffc85a,0xe86fb4][c.c%4];
+    cr.beginFill(col,.92);E(cr,-5*flap-1,-1.5,5*flap+1,4);E(cr,5*flap+1,-1.5,5*flap+1,4);cr.endFill();
+    cr.beginFill(col,.78);E(cr,-3.4*flap-.8,2.6,3.4*flap+.8,2.6);E(cr,3.4*flap+.8,2.6,3.4*flap+.8,2.6);cr.endFill();
+    cr.beginFill(0x1c1410);E(cr,0,.5,1.1,4);cr.endFill();a.beginFill(col,.10);E(a,0,0,9,9);a.endFill();
+   }else if(jelly){
+    const p=1+.12*Math.sin(t*3+c.ph),w=12*p;
+    cr.lineStyle(1.2,0x9ff6ff,.5);for(let i=0;i<4;i++){const x0=hx+(-6+i*4)*z;cr.moveTo(x0,hy+2*z);for(let j=1;j<=4;j++)cr.lineTo(x0+Math.sin(t*3+i+j)*2.2*z,hy+(2+j*4.5)*z);}
+    cr.lineStyle(0).beginFill(0x7fe9ff,.30);E(cr,0,0,w,8/p);cr.endFill().beginFill(0x0b2630,.35).drawRect(hx-w*z,hy+.5*z,w*2*z,8*z).endFill();
+    a.beginFill(0x8ff2ff,.28);E(a,0,-1,4.5,4.5);a.endFill().beginFill(0x8ff2ff,.07);E(a,0,0,16,16);a.endFill();
+   }else{
+    const col=kit==='frostvoid'?0xdff4ff:0xc8a2ff,tip=kit==='frostvoid'?0xffffff:0xffe0a0;
+    c.trail.push([hx,hy]);if(c.trail.length>18)c.trail.shift();
+    c.trail.forEach(([x,y],i)=>{const k=i/c.trail.length;a.beginFill(col,.32*k).drawCircle(x,y,(.8+2.2*k)*z).endFill();});
+    a.beginFill(col,.16).drawCircle(hx,hy,10*z).endFill().beginFill(tip,.95).drawCircle(hx,hy,2.4*z).endFill();
+   }
   }
  }
  fx.shards=fx.shards.filter(q=>{q.life+=dt;

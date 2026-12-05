@@ -5,14 +5,16 @@ let p=scene.__freePlacement;
 if(!p){
  p=scene.__freePlacement={wasDown:false,active:false,type:'',rightWasDown:false};
  const feedback=p.feedback={config:sv.get('PlacementFeedbackConfig').toJSObject(),now:0,next:0,remaining:0,cost:0,shown:0,sounds:0};
- p.rejectGold=cost=>{
-  feedback.cost=cost;if(feedback.now<feedback.next)return false;
+ // external: the notice is shown outside tower placement (Astral Refinery restore/upgrade/clear).
+ p.rejectGold=(cost,external=false)=>{
+  feedback.cost=cost;if(feedback.now<feedback.next)return false;feedback.external=external;
   feedback.next=feedback.now+feedback.config.Cooldown;feedback.remaining=feedback.config.Duration;feedback.shown++;
   if(scene.__audio?.play(feedback.config.Sound))feedback.sounds++;return true;
  };
  p.paintGold=()=>{
   const scale=scene.getTimeManager().getTimeScale(),dt=scale>0?Math.max(0,scene.getTimeManager().getElapsedTime()/scale/1000):0;feedback.now+=dt;feedback.remaining=Math.max(0,feedback.remaining-dt);
-  if(!p.active||sv.get('Money').getAsNumber()>=feedback.cost||sv.get('FusionActive').getAsBoolean())feedback.remaining=0;
+  if((!p.active&&!feedback.external)||sv.get('Money').getAsNumber()>=feedback.cost||sv.get('FusionActive').getAsBoolean())feedback.remaining=0;
+  if(!feedback.remaining)feedback.external=false;
   const money=get('MoneyText')[0],hud=get('HUDPanel')[0];
   if(feedback.root)feedback.root.visible=false;
   if(money&&feedback.moneyColor!==undefined)money.setColor(feedback.moneyColor);
@@ -81,6 +83,8 @@ if(!p){
   GoldLarge:[[0.840,0.640],[0.794,0.770],[0.670,0.865],[0.500,0.900],[0.330,0.865],[0.206,0.770],[0.160,0.640],[0.206,0.510],[0.330,0.415],[0.500,0.380],[0.670,0.415],[0.794,0.510]],
   Aether:[[0.840,0.640],[0.794,0.770],[0.670,0.865],[0.500,0.900],[0.330,0.865],[0.206,0.770],[0.160,0.640],[0.206,0.510],[0.330,0.415],[0.500,0.380],[0.670,0.415],[0.794,0.510]],
   Debris:[[0.840,0.640],[0.794,0.770],[0.670,0.865],[0.500,0.900],[0.330,0.865],[0.206,0.770],[0.160,0.640],[0.206,0.510],[0.330,0.415],[0.500,0.380],[0.670,0.415],[0.794,0.510]],
+  // Astral Refinery: the round plinth (R 2.0 m in a 6.4 m frame) seen 60 degrees from above.
+  Refinery:Array.from({length:16},(_,i)=>[.5+.3125*Math.cos(i*Math.PI/8),.64+.2706*Math.sin(i*Math.PI/8)]),
   Boulder:[[0.840,0.640],[0.794,0.770],[0.670,0.865],[0.500,0.900],[0.330,0.865],[0.206,0.770],[0.160,0.640],[0.206,0.510],[0.330,0.415],[0.500,0.380],[0.670,0.415],[0.794,0.510]],
   Landmark:[[0.840,0.600],[0.794,0.730],[0.670,0.825],[0.500,0.860],[0.330,0.825],[0.206,0.730],[0.160,0.600],[0.206,0.470],[0.330,0.375],[0.500,0.340],[0.670,0.375],[0.794,0.470]],
   Crystal:[[.55,.065],[.71,.26],[.72,.51],[.81,.49],[.90,.65],[.94,.77],[.85,.86],[.63,.94],[.40,.91],[.21,.83],[.09,.73],[.12,.63],[.16,.34],[.25,.29],[.40,.48],[.42,.21]],

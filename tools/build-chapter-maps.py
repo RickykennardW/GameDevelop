@@ -55,44 +55,55 @@ def check_route(m, points, surface, width):
 # ----------------------------------------------------------------------------- props
 
 def place_props(m, points, surface, width, econ, crossings):
-    rng = random.Random(m['Props']['Seed'])
-    l, t, r, b = (surface[k] for k in ('left', 'top', 'right', 'bottom'))
-    c, lv = m['Chapter'], m['Level']
-    seg = list(zip(points, points[1:]))
-    def dist(p):
-        return min(G['point_segment'](p, a, q) for a, q in seg)
-    cands = []
-    for y in range(t + 60, b - 59, 20):
-        for x in range(l + 60, r - 59, 20):
-            if math.dist((x, y), points[0]) < 200 or math.dist((x, y), points[-1]) < 200: continue
-            d = dist((x, y))
-            if d < width / 2 + 30: continue
-            cov = sum(1 for p in points[::2] if math.dist(p, (x, y)) < 210)
-            cands.append((x, y, d, cov))
     placed = []
-    def room(x, y, rad, spacing):
-        if min(x - l, r - x, y - t, b - y) < rad + 8: return False
-        return all(math.dist((x, y), (px, py)) >= rad + pr + spacing for _, px, py, _, pr in placed)
-    def add(kind, x, y, size, rad):
-        placed.append((kind, x, y, size, rad))
     # 1. No landmark centrepieces: the Blender island render carries the chapter identity.
-    # 2. Removable resource rocks on prime tower spots near the road.
-    want = ['GoldLarge'] * (1 + (c >= 3)) + ['GoldSmall'] * 2 + ['Aether'] * (1 if (c >= 2 and lv >= 3) or c >= 4 else 0) + ['Debris'] * (1 + (c >= 3))
-    prime = sorted(cands, key=lambda cd: -cd[3] + rng.uniform(0, 3))
-    for kind in want:
-        size = econ[kind]['Size']; rad = size * .50 + 9  # runtime ellipse (.34 wide) sits .14 below centre
-        for x, y, d, cov in prime:
-            if width / 2 + rad + 6 <= d <= width / 2 + rad + 60 and room(x, y, rad, 150 if kind != 'Debris' else 110):
-                add(kind, x, y, size, rad); break
-    # 3. Permanent boulders that shape lanes without filling pockets.
-    for _ in range(2 + (lv % 2)):
-        size = econ['Boulder']['Size'] * rng.uniform(.85, 1.1); rad = size * .50 + 9
-        opts = [cd for cd in cands if width / 2 + rad + 14 <= cd[2] <= width / 2 + rad + 120 and room(cd[0], cd[1], rad, 120)]
-        if not opts: break
-        x, y, d, cov = rng.choice(opts[: max(1, len(opts))])
-        add('Boulder', x, y, size, rad)
+    # 2-3. No rocks (2026-12-05, user): mineable veins, debris and permanent boulders are no longer placed on campaign
+    #      maps. The ground is kept open and brought to life by the baked terrain plus the living layer (see life_meta).
+    # 4. Astral Refinery sites (restorable ruins), from the widest open ground. x, y is the centre of the paved foundation baked into the level.
+    for x, y in refinery_sites(m, points, surface, width, placed):
+        placed.append(('Refinery', x, y, REF['Display'], REF['PlazaRadius']))
     assert len(placed) <= MAX_PROPS
-    return [[k, round(x, 1), round(y, 1), round(size / 64, 4)] for k, x, y, size, _ in placed], placed
+    def deco(k, x, y, size):
+        if k == 'Refinery':   # the sprite centre sits above the foundation centre (Blender pivot 0.64)
+            return [k, round(x, 1), round(y - (REF['Pivot'] - .5) * size, 1), round(size / 64, 4)]
+        return [k, round(x, 1), round(y, 1), round(size / 64, 4)]
+    return [deco(k, x, y, size) for k, x, y, size, _ in placed], placed
+
+
+REF = read('tools/chapter-maps.json')['Refinery']
+
+
+def refinery_asset(kit):
+    asset = REF['Assets'].get(kit)
+    return asset if asset and {'ruin', 't1', 't2', 't3', 'cleared'} <= set(blender_states().get(asset, {})) else None
+
+
+def refinery_sites(m, points, surface, width, placed):
+    """Deterministic: the open spots farthest from the road, the island edge, other props and each other."""
+    import numpy as np
+    if not refinery_asset(m['Kit']): return []
+    want = REF['Sites'][str(m['Chapter'])][m['Level'] - 1]
+    l, t, r, b = (surface[k] for k in ('left', 'top', 'right', 'bottom'))
+    gx, gy = np.meshgrid(np.arange(l + 70, r - 69, 10.0), np.arange(t + 70, b - 69, 10.0))
+    px, py = gx.ravel(), gy.ravel()
+    pts = np.array(points, float); a, q = pts[:-1], pts[1:]; d = np.full(px.shape, 1e9)
+    for (ax, ay), (bx, by) in zip(a, q):
+        dx, dy = bx - ax, by - ay; L = dx * dx + dy * dy or 1
+        u = np.clip(((px - ax) * dx + (py - ay) * dy) / L, 0, 1)
+        d = np.minimum(d, np.hypot(px - ax - u * dx, py - ay - u * dy))
+    clear = np.minimum(d - width / 2, np.minimum.reduce([px - l, r - px, py - t, b - py]))
+    for x, y in (points[0], points[-1]):
+        clear = np.minimum(clear, np.hypot(px - x, py - y) - 110)
+    for _, x, y, _, rad in placed:
+        clear = np.minimum(clear, np.hypot(px - x, py - y) - rad)
+    sites = []
+    for _ in range(want):
+        k = int(np.argmax(clear))
+        if clear[k] < REF['Clearance']: break
+        x, y = float(px[k]), float(py[k]); sites.append((x, y))
+        clear = np.minimum(clear, np.hypot(px - x, py - y) - REF['PlazaRadius'] - 160)
+    if not sites: raise SystemExit(f'{m["Id"]}: no room for an Astral Refinery site')
+    return sites
 
 
 
@@ -196,7 +207,8 @@ def compile_maps():
             Length=round(G['length'](points), 4), Turns=G['turns'](points), Crossings=len(crossings),
             Decorations=decorations, Animation='Map_baked', Image=f'{base}/level_{m["Id"]}.png', ImageRect=image_rect(surface),
             Ground=f'{base}/ground.png', Glow=f'{base}/glow_{m["Id"]}.png', Ambient=kit['Ambient'],
-            Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris')},
+            Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active')},
+            Refinery=refinery_meta(m),
             PropAnimations={k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
             PropStates={k: blender_states()[cfg['BlenderProps'][m['Kit']][k]] for k in KINDS if blender_prop(m['Kit'], k, 'intact')},
             BackdropAnimation='Backdrop_' + m['Kit'],
@@ -212,6 +224,7 @@ def compile_maps():
         art += [(A['prop_svg'](kid, k), 256, 256, f'{base}/{k}.png') for k in KINDS]
         art += [(A['ground_tile_svg'](kid), 256, 256, f'{base}/ground.png'), (A['backdrop_svg'](kid), 1280, 720, f'{base}/backdrop.png')]
     art += [(A['badge_svg'](b), 128, 128, f'{OUT}/badges/badge_{b}.png') for b in ('gold', 'aether', 'debris')]
+    art += [(A['refinery_badge_svg'](b), 128, 128, f'{OUT}/badges/badge_refinery_{b}.png') for b in ('ruin', 'active')]
     (ROOT / LEVEL_JOBS).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / LEVEL_JOBS).write_text(json.dumps(jobs, indent=1) + '\n', encoding='utf-8')
     return cfg, maps, art, jobs
@@ -226,12 +239,99 @@ def animation_from(template, name, image):
     return a
 
 
+def refinery_meta(m):
+    asset = refinery_asset(m['Kit'])
+    if not asset: return {}
+    eco = REF['Economy'][str(m['Chapter'])]
+    return dict(Asset=asset, Family=REF['Families'][m['Kit']], TierNames=REF['TierNames'], Restore=eco['Restore'], Upgrade=eco['Upgrade'],
+                Income=eco['Income'], Clear=eco['Clear'], States={st: f'{asset}_{st}' for st in ('ruin', 't1', 't2', 't3', 'cleared')},
+                Files={st: blender_states()[asset][st] for st in ('ruin', 't1', 't2', 't3')}, Cleared=blender_states()[asset]['cleared'],
+                Display=REF['Display'], Pivot=REF['Pivot'])
+
+
+# ----------------------------------------------------------------------------- living layer
+
+# Per kit: which baked features come alive. Masks are tested on the rendered level picture (RGB, 0-255).
+LIFE_MASKS = {
+    'emberfall': ('Hot', lambda r, g, b: (r > 170) & (g > 50) & (b < 100) & (r - b > 110)),      # lava cracks
+    'tidelands': ('Pool', lambda r, g, b: (b - r > 22) & (g - r > 12) & (r + g + b < 200)),       # tide pools
+    'verdant': ('Open', None),                                                                     # meadow: open ground only
+    'frostvoid': ('Pool', lambda r, g, b: (b > 120) & (b - r > 55)),                               # ice pools
+    'nexus': ('Hot', lambda r, g, b: (b > 140) & (r > 100) & (b - g > 60)),                        # eclipse veins
+}
+
+
+def life_meta(m, job):
+    """Spots the runtime animates: Hot (glowing cracks/veins), Pool (water/ice), Open (meadow ground for creatures).
+    Deterministic, read from the baked level picture; never on the road, plazas, spawn or base. Visual only."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(ROOT / job['out']).convert('RGB')).astype(np.int16)
+    rx, ry, rw, rh = job['rect']; l, t, r, b = job['surface']; ih, iw = im.shape[:2]
+    cell = 16
+    xs = np.arange(l + 12, r - 12, cell) + cell / 2; ys = np.arange(t + 12, b - 12, cell) + cell / 2
+    gx, gy = np.meshgrid(xs, ys)
+    pts = np.array(job['points'], float); d = np.full(gx.shape, 1e9)
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        vx, vy = bx - ax, by - ay; L = vx * vx + vy * vy or 1
+        u = np.clip(((gx - ax) * vx + (gy - ay) * vy) / L, 0, 1)
+        d = np.minimum(d, np.hypot(gx - ax - u * vx, gy - ay - u * vy))
+    ok = d > job['width'] / 2 + 14
+    for _, px, py, prad in job['pads']: ok &= np.hypot(gx - px, gy - py) > prad + 18
+    for ex, ey in (pts[0], pts[-1]): ok &= np.hypot(gx - ex, gy - ey) > 120
+    kind, mask = LIFE_MASKS.get(job['kit'], ('Open', None))
+    def pick(score, n, spacing, minimum):
+        order = np.argsort(-score.ravel()); out = []
+        for k in order:
+            if score.ravel()[k] < minimum or len(out) >= n: break
+            x, y = gx.ravel()[k], gy.ravel()[k]
+            if all((x - a) ** 2 + (y - c) ** 2 >= spacing ** 2 for a, c, _ in out): out.append((x, y, float(score.ravel()[k])))
+        return out
+    spots = []
+    if mask is not None:
+        m_ = mask(im[..., 0], im[..., 1], im[..., 2])
+        frac = np.zeros(gx.shape)
+        for j, y in enumerate(ys):
+            for i, x in enumerate(xs):
+                x0 = int((x - cell / 2 - rx) * iw / rw); y0 = int((y - cell / 2 - ry) * ih / rh)
+                frac[j, i] = m_[max(0, y0):y0 + int(cell * ih / rh), max(0, x0):x0 + int(cell * iw / rw)].mean() if x0 < iw and y0 < ih else 0
+        frac = np.where(ok, frac, 0)
+        spots = pick(frac, 40, 46, .06) if kind == 'Hot' else pick(frac, 16, 80, .55)
+    rng = np.random.default_rng(job['seed'])
+    open_score = np.where(ok, np.minimum(d, 260) + rng.uniform(0, 60, d.shape), 0)
+    opens = pick(open_score, 18, 120, job['width'] / 2 + 40)
+    r1 = lambda v: round(float(v), 1)
+    return dict(Kind=kind, Kit=job['kit'], Spots=[[r1(x), r1(y), round(w, 3)] for x, y, w in spots], Open=[[r1(x), r1(y)] for x, y, _ in opens])
+
+
+def refinery_hull():
+    from PIL import Image
+    pts = []
+    for kit, asset in REF['Assets'].items():
+        if not refinery_asset(kit): continue
+        for st in ('ruin', 't1', 't2', 't3'):
+            im = Image.open(ROOT / blender_states()[asset][st]).convert('RGBA').getchannel('A').resize((128, 128))
+            w, h = im.size; px = im.load()
+            pts += [(x / w, y / h) for y in range(h) for x in range(w) if px[x, y] > 200]   # solid structure only, not the soft cast shadow
+    pts = sorted(set(pts))
+    def cross(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0: lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0: upper.pop()
+        upper.append(p)
+    return [[round(x, 4), round(y, 4)] for x, y in lower[:-1] + upper[:-1]]
+
+
 def build():
     cfg, maps, art, jobs = compile_maps()
     print('rendering art (cached by hash)...', flush=True)
     rendered = manifest_render(art)
     print('rendering level islands in Blender (cached by hash)...', flush=True)
     rendered += render_levels(jobs)
+    for m, job in zip(maps, jobs): m['Life'] = life_meta(m, job)
     scene = read('layouts/game-scene.json'); project = read('Tower Defense.json'); campaign = read('tools/campaign-config.json'); levels = read('layouts/levels.json')
     kits = {k['Id']: k for k in cfg['Kits']}
     resources = project['resources']['resources']
@@ -261,7 +361,11 @@ def build():
             path = f'{OUT}/{kid}/{k}.png'; register(path); decor['animations'].append(animation_from(template, f'Prop_{kid}_{k}', path))
         register(f'{OUT}/{kid}/ground.png'); register(f'{OUT}/{kid}/backdrop.png')
         back['animations'].append(animation_from(template, 'Backdrop_' + kid, f'{OUT}/{kid}/backdrop.png'))
-    for b in ('gold', 'aether', 'debris'): register(f'{OUT}/badges/badge_{b}.png')
+    for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active'): register(f'{OUT}/badges/badge_{b}.png')
+    # Astral Refinery hit area: convex hull of the largest tier's opaque pixels (normalised sprite coordinates).
+    sel = next(v for v in scene['variables'] if v['name'] == 'SelectionGeometry')
+    deco_geo = next(c for c in sel['children'] if c['name'] == 'Ground_Decoration')
+    deco_geo['children'] = [c for c in deco_geo['children'] if c['name'] != 'Refinery'] + [var('Refinery', {'Hull': refinery_hull()})]
     # Level-select backdrops keep their resource names; content becomes the chapter painting.
     for kid, kit in kits.items():
         blender = ROOT / f'ArtSource/Blender/Renders/Campaign/C0{kit["Chapter"]}_campaign.png'
