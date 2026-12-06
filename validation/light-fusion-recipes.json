@@ -1,0 +1,172 @@
+{
+  "result": {
+    "checks": [
+      "FusionCatalog holds 9 Fusions",
+      "StarCannonTower 5-2 + StarCannonTower 5-2 -> no Fusion in both orders",
+      "StarCannonTower 5-2 + StarCannonTower 2-5 -> StarburstCannon in both orders",
+      "StarCannonTower 2-5 + StarCannonTower 5-2 -> StarburstCannon in both orders",
+      "StarCannonTower 2-5 + StarCannonTower 2-5 -> no Fusion in both orders",
+      "StarCannonTower 5-2 + NebulaBloomTower 5-2 -> PlaguebreakerCannon in both orders",
+      "StarCannonTower 5-2 + NebulaBloomTower 2-5 -> SupernovaObliterator in both orders",
+      "StarCannonTower 2-5 + NebulaBloomTower 5-2 -> ToxicConstellation in both orders",
+      "StarCannonTower 2-5 + NebulaBloomTower 2-5 -> MeteorStormArray in both orders",
+      "StarCannonTower 5-2 + SolarPrismTower 5-2 -> HeliosLance in both orders",
+      "StarCannonTower 5-2 + SolarPrismTower 2-5 -> HeliosLance in both orders",
+      "StarCannonTower 2-5 + SolarPrismTower 5-2 -> HeliosLance in both orders",
+      "StarCannonTower 2-5 + SolarPrismTower 2-5 -> HeliosLance in both orders",
+      "NebulaBloomTower 5-2 + NebulaBloomTower 5-2 -> no Fusion in both orders",
+      "NebulaBloomTower 5-2 + NebulaBloomTower 2-5 -> VenomCataclysm in both orders",
+      "NebulaBloomTower 2-5 + NebulaBloomTower 5-2 -> VenomCataclysm in both orders",
+      "NebulaBloomTower 2-5 + NebulaBloomTower 2-5 -> no Fusion in both orders",
+      "NebulaBloomTower 5-2 + SolarPrismTower 5-2 -> AuroraBloom in both orders",
+      "NebulaBloomTower 5-2 + SolarPrismTower 2-5 -> AuroraBloom in both orders",
+      "NebulaBloomTower 2-5 + SolarPrismTower 5-2 -> AuroraBloom in both orders",
+      "NebulaBloomTower 2-5 + SolarPrismTower 2-5 -> AuroraBloom in both orders",
+      "SolarPrismTower 5-2 + SolarPrismTower 5-2 -> no Fusion in both orders",
+      "SolarPrismTower 5-2 + SolarPrismTower 2-5 -> PrismaticSovereign in both orders",
+      "SolarPrismTower 2-5 + SolarPrismTower 5-2 -> PrismaticSovereign in both orders",
+      "SolarPrismTower 2-5 + SolarPrismTower 2-5 -> no Fusion in both orders",
+      "all 9 Fusions are reachable (StarburstCannon, PlaguebreakerCannon, SupernovaObliterator, ToxicConstellation, MeteorStormArray, HeliosLance, VenomCataclysm, AuroraBloom, PrismaticSovereign)",
+      "HeliosLance: one tower, 4 maxed recipes, no adaptive variants",
+      "HeliosLance: 3 evolution tiers with art",
+      "AuroraBloom: one tower, 4 maxed recipes, no adaptive variants",
+      "AuroraBloom: 3 evolution tiers with art"
+    ],
+    "resolved": 18,
+    "reached": [
+      "StarburstCannon",
+      "PlaguebreakerCannon",
+      "SupernovaObliterator",
+      "ToxicConstellation",
+      "MeteorStormArray",
+      "HeliosLance",
+      "VenomCataclysm",
+      "AuroraBloom",
+      "PrismaticSovereign"
+    ],
+    "table": [
+      [
+        "StarCannonTower 5-2",
+        "StarCannonTower 5-2",
+        null
+      ],
+      [
+        "StarCannonTower 5-2",
+        "StarCannonTower 2-5",
+        "StarburstCannon"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "StarCannonTower 5-2",
+        "StarburstCannon"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "StarCannonTower 2-5",
+        null
+      ],
+      [
+        "StarCannonTower 5-2",
+        "NebulaBloomTower 5-2",
+        "PlaguebreakerCannon"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "NebulaBloomTower 2-5",
+        "SupernovaObliterator"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "NebulaBloomTower 5-2",
+        "ToxicConstellation"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "NebulaBloomTower 2-5",
+        "MeteorStormArray"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "SolarPrismTower 5-2",
+        "HeliosLance"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "SolarPrismTower 2-5",
+        "HeliosLance"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "SolarPrismTower 5-2",
+        "HeliosLance"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "SolarPrismTower 2-5",
+        "HeliosLance"
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "NebulaBloomTower 5-2",
+        null
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "NebulaBloomTower 2-5",
+        "VenomCataclysm"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "NebulaBloomTower 5-2",
+        "VenomCataclysm"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "NebulaBloomTower 2-5",
+        null
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "SolarPrismTower 5-2",
+        "AuroraBloom"
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "SolarPrismTower 2-5",
+        "AuroraBloom"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "SolarPrismTower 5-2",
+        "AuroraBloom"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "SolarPrismTower 2-5",
+        "AuroraBloom"
+      ],
+      [
+        "SolarPrismTower 5-2",
+        "SolarPrismTower 5-2",
+        null
+      ],
+      [
+        "SolarPrismTower 5-2",
+        "SolarPrismTower 2-5",
+        "PrismaticSovereign"
+      ],
+      [
+        "SolarPrismTower 2-5",
+        "SolarPrismTower 5-2",
+        "PrismaticSovereign"
+      ],
+      [
+        "SolarPrismTower 2-5",
+        "SolarPrismTower 2-5",
+        null
+      ]
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

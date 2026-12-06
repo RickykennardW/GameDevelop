@@ -1,0 +1,150 @@
+{
+  "Name": "Star Cannon",
+  "Cost": 300,
+  "BaseDamage": 50,
+  "BaseInterval": 0.9,
+  "BaseRange": 210,
+  "ProjectileSpeed": 520,
+  "MinimumDamage": 1,
+  "ExplosionRadius": 64,
+  "MaxLevel": 5,
+  "DamageBonuses": [
+    0,
+    0.15,
+    0.3,
+    0.4,
+    0.55,
+    0.75
+  ],
+  "SpeedBonuses": [
+    0,
+    0.1,
+    0.2,
+    0.45,
+    0.6,
+    0.8
+  ],
+  "Path1RangeMultipliers": [
+    1,
+    1,
+    1.04,
+    1.04,
+    1.04,
+    1.04
+  ],
+  "Path2RangeMultipliers": [
+    1,
+    1,
+    1.04,
+    1.04,
+    1.04,
+    1.04
+  ],
+  "Nova": {
+    "EveryShots": 4,
+    "DamageMultiplier": 1.75,
+    "SplashRadius": 76,
+    "SplashRatio": 0.25
+  },
+  "Fracture": {
+    "BaseArmorReduction": 0.2,
+    "Duration": 3
+  },
+  "Rhythm": {
+    "PerStackSpeedBonus": 0.03,
+    "MaxStacks": 5,
+    "ResetAfter": 3
+  },
+  "Overdrive": {
+    "Duration": 2,
+    "CooldownAfterEnd": 18
+  },
+  "Lance": {
+    "MaxTargets": 3,
+    "Lifetime": 6,
+    "HitRadius": 4
+  },
+  "ProjectileLifetime": 6,
+  "ProjectileContactRadius": 4,
+  "Paths": [
+    {
+      "Name": "STELLAR DESTRUCTION",
+      "Upgrades": [
+        {
+          "Name": "Star Compression",
+          "Cost": 150,
+          "Description": "+15% base damage.",
+          "Icon": "SC_Nova_P1_1"
+        },
+        {
+          "Name": "Dense Stellar Core",
+          "Cost": 300,
+          "Description": "+30% total base damage.",
+          "Icon": "SC_Nova_P1_2"
+        },
+        {
+          "Name": "Nova Impact",
+          "Cost": 700,
+          "Description": "Every 4th shot: 175% damage + nova splash. +40% total damage.",
+          "Icon": "SC_Nova_P1_3"
+        },
+        {
+          "Name": "Starbreaker",
+          "Cost": 1500,
+          "Description": "Nova fractures 20% base armor for 3s. +55% total damage.",
+          "Icon": "SC_Nova_P1_4"
+        },
+        {
+          "Name": "Supernova Cannon",
+          "Cost": 3000,
+          "Description": "Every 4th shot: lance pierces 3; each hit explodes. +75% total damage.",
+          "Icon": "SC_Nova_P1_5"
+        }
+      ]
+    },
+    {
+      "Name": "CELESTIAL BARRAGE",
+      "Upgrades": [
+        {
+          "Name": "Astral Accelerator",
+          "Cost": 130,
+          "Description": "+10% base attack speed.",
+          "Icon": "SC_Nova_P2_1"
+        },
+        {
+          "Name": "Rapid Starflow",
+          "Cost": 270,
+          "Description": "+20% total base attack speed.",
+          "Icon": "SC_Nova_P2_2"
+        },
+        {
+          "Name": "Twin Star Muzzle",
+          "Cost": 650,
+          "Description": "Two alternating muzzles; +45% total speed.",
+          "Icon": "SC_Nova_P2_3"
+        },
+        {
+          "Name": "Cosmic Rhythm",
+          "Cost": 1400,
+          "Description": "+60% total speed. +3% speed/shot, max 5. Reset after 3s idle.",
+          "Icon": "SC_Nova_P2_4"
+        },
+        {
+          "Name": "Celestial Overdrive",
+          "Cost": 2800,
+          "Description": "+80% total speed. Dual fire 2s; 18s cooldown after ending.",
+          "Icon": "SC_Nova_P2_5"
+        }
+      ]
+    }
+  ],
+  "Starburst": {
+    "Note": "Starburst Cannon E1 gameplay (Star 5-2 + Star 2-5). E2/E3 live in fusion-evolution-config.json StarburstTiers.",
+    "FusionCost": 0,
+    "Damage": 130,
+    "AttackInterval": 0.4,
+    "AttackRange": 227,
+    "SplashRadius": 64,
+    "SplashRatio": 0.2
+  }
+}

@@ -1,0 +1,82 @@
+BALANCE PROGRESS {"build":"star 0-0","invest":300,"single":55,"armored":55,"pack":55}
+BALANCE PROGRESS {"build":"star 2-2","invest":1150,"single":91,"armored":84.5,"pack":84.5}
+BALANCE PROGRESS {"build":"star 3-2","invest":1850,"single":113.8,"armored":106.8,"pack":210}
+BALANCE PROGRESS {"build":"star 5-2","invest":6350,"single":142.2,"armored":133.4,"pack":385}
+BALANCE PROGRESS {"build":"star 2-5","invest":6000,"single":143,"armored":169,"pack":156}
+BALANCE PROGRESS {"build":"bloom 0-0","invest":450,"single":24,"armored":24,"pack":216}
+BALANCE PROGRESS {"build":"bloom 2-2","invest":1670,"single":50,"armored":50,"pack":450}
+BALANCE PROGRESS {"build":"bloom 3-2","invest":2470,"single":64,"armored":64,"pack":576}
+BALANCE PROGRESS {"build":"bloom 5-2","invest":7570,"single":121,"armored":121,"pack":1089}
+BALANCE PROGRESS {"build":"bloom 2-5","invest":7920,"single":242.3,"armored":194,"pack":1746}
+BALANCE PROGRESS {"build":"prism 0-0","invest":450,"single":72,"armored":72,"pack":72}
+BALANCE PROGRESS {"build":"prism 2-2","invest":1590,"single":80.6,"armored":80.6,"pack":80.6}
+BALANCE PROGRESS {"build":"prism 3-2","invest":2390,"single":134.1,"armored":134,"pack":133.9}
+BALANCE PROGRESS {"build":"prism 5-2","invest":7590,"single":388.7,"armored":388.6,"pack":388.4}
+BALANCE PROGRESS {"build":"prism 2-5","invest":7270,"single":153.2,"armored":153.2,"pack":475}
+BALANCE PROGRESS {"build":"StarburstCannon E1","invest":12350,"single":325,"armored":325,"pack":845,"parents":{"single":285.2,"armored":302.4,"pack":541}}
+BALANCE PROGRESS {"build":"StarburstCannon E2","invest":15350,"single":392.6,"armored":392.6,"pack":1020.8}
+BALANCE PROGRESS {"build":"StarburstCannon E3","invest":20450,"single":490,"armored":490,"pack":1319.5}
+BALANCE PROGRESS {"build":"VenomCataclysm E1","invest":16490,"single":420,"armored":420,"pack":3780,"parents":{"single":363.3,"armored":315,"pack":2835}}
+BALANCE PROGRESS {"build":"VenomCataclysm E2","invest":19490,"single":485,"armored":485,"pack":4365}
+BALANCE PROGRESS {"build":"VenomCataclysm E3","invest":24690,"single":599.7,"armored":611.5,"pack":5609.7}
+BALANCE PROGRESS {"build":"PlaguebreakerCannon E1","invest":15120,"single":751.5,"armored":750.8,"pack":691,"parents":{"single":263.2,"armored":254.4,"pack":1474}}
+BALANCE PROGRESS {"build":"PlaguebreakerCannon E2","invest":18220,"single":980,"armored":980,"pack":1059.1}
+BALANCE PROGRESS {"build":"PlaguebreakerCannon E3","invest":23620,"single":1172.8,"armored":1106,"pack":2280.1}
+BALANCE PROGRESS {"build":"SupernovaObliterator E1","invest":15670,"single":350,"armored":437.5,"pack":3150,"parents":{"single":384.5,"armored":327.4,"pack":2131}}
+BALANCE PROGRESS {"build":"SupernovaObliterator E2","invest":18970,"single":395.6,"armored":494.5,"pack":4450.5}
+BALANCE PROGRESS {"build":"SupernovaObliterator E3","invest":24770,"single":442.8,"armored":442.8,"pack":3985.2}
+BALANCE PROGRESS {"build":"ToxicConstellation E1","invest":14670,"single":551.5,"armored":551.5,"pack":1008,"parents":{"single":264,"armored":290,"pack":1245}}
+BALANCE PROGRESS {"build":"ToxicConstellation E2","invest":17570,"single":698.2,"armored":698.2,"pack":1376.2}
+BALANCE PROGRESS {"build":"ToxicConstellation E3","invest":22570,"single":875,"armored":875,"pack":1705.8}
+BALANCE PROGRESS {"build":"MeteorStormArray E1","invest":15220,"single":445.9,"armored":415.2,"pack":2595,"parents":{"single":385.3,"armored":363,"pack":1902}}
+BALANCE PROGRESS {"build":"MeteorStormArray E2","invest":18420,"single":470.4,"armored":470.4,"pack":3304.8}
+BALANCE PROGRESS {"build":"MeteorStormArray E3","invest":24020,"single":616.8,"armored":616.8,"pack":4538}
+BALANCE PROGRESS {"build":"PrismaticSovereign E1","invest":16060,"single":728.2,"armored":728.2,"pack":1022.2,"parents":{"single":541.9,"armored":541.8,"pack":863.4}}
+BALANCE PROGRESS {"build":"PrismaticSovereign E2","invest":19160,"single":904.2,"armored":904.2,"pack":1519.8}
+BALANCE PROGRESS {"build":"PrismaticSovereign E3","invest":24660,"single":1219.8,"armored":1219.8,"pack":2571.7}
+BALANCE PROGRESS {"build":"HeliosLance E1","invest":15190,"single":341.6,"armored":292.8,"pack":2049.6,"parents":{"single":530.9,"armored":522,"pack":773.4}}
+BALANCE PROGRESS {"build":"HeliosLance E2","invest":18340,"single":394.1,"armored":394.1,"pack":2758.7}
+Traceback (most recent call last):
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 463, in finish_socket_func
+    return ov.getresult()
+           ~~~~~~~~~~~~^^
+OSError: [WinError 64] The specified network name is no longer available
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 286, in _loop_reading
+    length = fut.result()
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 804, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\windows_events.py", line 467, in finish_socket_func
+    raise ConnectionResetError(*exc.args)
+ConnectionResetError: [WinError 64] The specified network name is no longer available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 239, in <module>
+    report,screenshot,screenshot_data=asyncio.run(main())
+                                      ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 75, in main
+    else: result = await js(Path(sys.argv[1]).read_text(encoding='utf-8'))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 47, in js
+    r = await call('Runtime.evaluate', dict(expression=code, returnByValue=True, awaitPromise=True))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 36, in call
+    r = json.loads(await ws.recv())
+                   ^^^^^^^^^^^^^^^
+  File "C:\Users\Microsoft\AppData\Roaming\Python\Python313\site-packages\websockets\asyncio\connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent

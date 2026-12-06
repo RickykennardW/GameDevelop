@@ -221,6 +221,10 @@ def build():
     prism = ROOT / 'tools/build-prism-fusion.py'
     if prism.is_file():
         runpy.run_path(str(prism))['register']()
+    # Same for the Solar Prism hybrids (Helios Lance, Aurora Bloom and the six build-specific hybrids).
+    light = ROOT / 'tools/build-light-fusions.py'
+    if light.is_file():
+        runpy.run_path(str(light))['register']()
 
 
 if __name__ == '__main__':

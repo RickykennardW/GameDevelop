@@ -1,0 +1,5118 @@
+{
+  "result": {
+    "strategy": "mixedref",
+    "stepMs": 50,
+    "results": [
+      {
+        "id": "1-1",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 10,
+        "survived": 10,
+        "lives": 20,
+        "startLives": 20,
+        "active": 400,
+        "gold": {
+          "start": 420,
+          "kill": 1364,
+          "clear": 635,
+          "refinery": 0,
+          "sold": 0,
+          "final": 469
+        },
+        "spend": {
+          "tower": 1950,
+          "upgrade": 0,
+          "refinery": 0,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 0-0",
+          "StarCannon 0-0",
+          "StarCannon 0-0",
+          "StarCannon 0-0",
+          "StarCannon 0-0",
+          "NebulaBloom 0-0"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 9900,
+        "bestCover": {
+          "StarCannonTower": 0.139,
+          "NebulaBloomTower": 0.249,
+          "SolarPrismTower": 0.145
+        },
+        "observed": 107,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 7533
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 2156
+          },
+          {
+            "t": "StarCannon",
+            "d": 949
+          },
+          {
+            "t": "StarCannon",
+            "d": 785
+          },
+          {
+            "t": "StarCannon",
+            "d": 118
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 6,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            26.9,
+            20,
+            227,
+            1
+          ],
+          [
+            2,
+            24.3,
+            20,
+            315,
+            1
+          ],
+          [
+            3,
+            24.6,
+            20,
+            101,
+            2
+          ],
+          [
+            4,
+            32.7,
+            20,
+            228,
+            2
+          ],
+          [
+            5,
+            68.4,
+            20,
+            408,
+            2
+          ],
+          [
+            6,
+            45.9,
+            20,
+            303,
+            3
+          ],
+          [
+            7,
+            35.7,
+            20,
+            184,
+            4
+          ],
+          [
+            8,
+            54.4,
+            20,
+            483,
+            4
+          ],
+          [
+            9,
+            49.8,
+            20,
+            378,
+            5
+          ],
+          [
+            10,
+            37,
+            20,
+            469,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "1-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 12,
+        "survived": 12,
+        "lives": 20,
+        "startLives": 20,
+        "active": 577,
+        "gold": {
+          "start": 560,
+          "kill": 1953,
+          "clear": 750,
+          "refinery": 0,
+          "sold": 0,
+          "final": 453
+        },
+        "spend": {
+          "tower": 1950,
+          "upgrade": 860,
+          "refinery": 0,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-0",
+          "StarCannon 1-0",
+          "StarCannon 0-0",
+          "SolarPrism 0-0"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 10140,
+        "bestCover": {
+          "StarCannonTower": 0.123,
+          "NebulaBloomTower": 0.244,
+          "SolarPrismTower": 0.136
+        },
+        "observed": 210,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 10371
+          },
+          {
+            "t": "StarCannon",
+            "d": 4365
+          },
+          {
+            "t": "StarCannon",
+            "d": 4216
+          },
+          {
+            "t": "StarCannon",
+            "d": 882
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          },
+          {
+            "t": "SolarPrism",
+            "d": 0
+          }
+        ],
+        "actions": 12,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            25.7,
+            20,
+            341,
+            1
+          ],
+          [
+            2,
+            27.1,
+            20,
+            135,
+            2
+          ],
+          [
+            3,
+            54.2,
+            20,
+            284,
+            2
+          ],
+          [
+            4,
+            30.8,
+            20,
+            388,
+            2
+          ],
+          [
+            5,
+            37.8,
+            20,
+            243,
+            3
+          ],
+          [
+            6,
+            80.3,
+            20,
+            457,
+            3
+          ],
+          [
+            7,
+            45.8,
+            20,
+            433,
+            4
+          ],
+          [
+            8,
+            30.8,
+            20,
+            181,
+            5
+          ],
+          [
+            9,
+            38.9,
+            20,
+            298,
+            5
+          ],
+          [
+            10,
+            64,
+            20,
+            651,
+            5
+          ],
+          [
+            11,
+            67.9,
+            20,
+            447,
+            6
+          ],
+          [
+            12,
+            73.8,
+            20,
+            453,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "1-3",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 13,
+        "survived": 13,
+        "lives": 20,
+        "startLives": 20,
+        "active": 487,
+        "gold": {
+          "start": 600,
+          "kill": 2422,
+          "clear": 975,
+          "refinery": 630,
+          "sold": 0,
+          "final": 777
+        },
+        "spend": {
+          "tower": 1950,
+          "upgrade": 1600,
+          "refinery": 300,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "SolarPrism 1-0"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7320,
+        "bestCover": {
+          "StarCannonTower": 0.175,
+          "NebulaBloomTower": 0.302,
+          "SolarPrismTower": 0.194
+        },
+        "observed": 249,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 12738
+          },
+          {
+            "t": "StarCannon",
+            "d": 7772
+          },
+          {
+            "t": "SolarPrism",
+            "d": 4092
+          },
+          {
+            "t": "StarCannon",
+            "d": 3944
+          },
+          {
+            "t": "StarCannon",
+            "d": 438
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 18,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            17.4,
+            20,
+            93,
+            2
+          ],
+          [
+            2,
+            20.1,
+            20,
+            209,
+            2
+          ],
+          [
+            3,
+            27.4,
+            20,
+            381,
+            2
+          ],
+          [
+            4,
+            22.7,
+            20,
+            200,
+            3
+          ],
+          [
+            5,
+            32.8,
+            20,
+            371,
+            3
+          ],
+          [
+            6,
+            40.8,
+            20,
+            306,
+            4
+          ],
+          [
+            7,
+            40.4,
+            20,
+            237,
+            4
+          ],
+          [
+            8,
+            33.2,
+            20,
+            223,
+            5
+          ],
+          [
+            9,
+            41.2,
+            20,
+            454,
+            5
+          ],
+          [
+            10,
+            49.2,
+            20,
+            418,
+            5
+          ],
+          [
+            11,
+            48,
+            20,
+            493,
+            6
+          ],
+          [
+            12,
+            56.5,
+            20,
+            584,
+            6
+          ],
+          [
+            13,
+            57.4,
+            20,
+            687,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "1-4",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 14,
+        "survived": 14,
+        "lives": 20,
+        "startLives": 20,
+        "active": 582,
+        "gold": {
+          "start": 650,
+          "kill": 2925,
+          "clear": 1180,
+          "refinery": 450,
+          "sold": 0,
+          "final": 925
+        },
+        "spend": {
+          "tower": 2100,
+          "upgrade": 1880,
+          "refinery": 300,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "NebulaBloom 1-1",
+          "SolarPrism 1-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 9000,
+        "bestCover": {
+          "StarCannonTower": 0.148,
+          "NebulaBloomTower": 0.25,
+          "SolarPrismTower": 0.162
+        },
+        "observed": 299,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 14316
+          },
+          {
+            "t": "StarCannon",
+            "d": 10532
+          },
+          {
+            "t": "StarCannon",
+            "d": 6583
+          },
+          {
+            "t": "SolarPrism",
+            "d": 4148
+          },
+          {
+            "t": "StarCannon",
+            "d": 1021
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 100
+          }
+        ],
+        "actions": 19,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            18.4,
+            20,
+            155,
+            2
+          ],
+          [
+            2,
+            20.8,
+            20,
+            274,
+            2
+          ],
+          [
+            3,
+            26.8,
+            20,
+            425,
+            2
+          ],
+          [
+            4,
+            23.9,
+            20,
+            246,
+            3
+          ],
+          [
+            5,
+            30.6,
+            20,
+            431,
+            3
+          ],
+          [
+            6,
+            39,
+            20,
+            248,
+            4
+          ],
+          [
+            7,
+            33.3,
+            20,
+            463,
+            4
+          ],
+          [
+            8,
+            30.7,
+            20,
+            222,
+            5
+          ],
+          [
+            9,
+            39.9,
+            20,
+            373,
+            5
+          ],
+          [
+            10,
+            49.9,
+            20,
+            421,
+            5
+          ],
+          [
+            11,
+            62.5,
+            20,
+            406,
+            6
+          ],
+          [
+            12,
+            67,
+            20,
+            698,
+            6
+          ],
+          [
+            13,
+            66.9,
+            20,
+            675,
+            6
+          ],
+          [
+            14,
+            72.6,
+            20,
+            835,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "1-5",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 16,
+        "survived": 16,
+        "lives": 20,
+        "startLives": 20,
+        "active": 932,
+        "gold": {
+          "start": 700,
+          "kill": 3639,
+          "clear": 1560,
+          "refinery": 990,
+          "sold": 0,
+          "final": 1139
+        },
+        "spend": {
+          "tower": 1950,
+          "upgrade": 3250,
+          "refinery": 550,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 1-1",
+          "SolarPrism 1-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": {
+          "spawnedAt": 848,
+          "killSeconds": 84.7,
+          "hpLeft": 0,
+          "maxHP": 2600
+        },
+        "routeLength": 9300,
+        "bestCover": {
+          "StarCannonTower": 0.142,
+          "NebulaBloomTower": 0.35,
+          "SolarPrismTower": 0.156
+        },
+        "observed": 380,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 23171
+          },
+          {
+            "t": "StarCannon",
+            "d": 12535
+          },
+          {
+            "t": "SolarPrism",
+            "d": 7902
+          },
+          {
+            "t": "StarCannon",
+            "d": 4778
+          },
+          {
+            "t": "StarCannon",
+            "d": 1533
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 25,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            42.8,
+            20,
+            199,
+            2
+          ],
+          [
+            2,
+            43.4,
+            20,
+            320,
+            2
+          ],
+          [
+            3,
+            35.2,
+            20,
+            219,
+            3
+          ],
+          [
+            4,
+            41.7,
+            20,
+            200,
+            3
+          ],
+          [
+            5,
+            47.2,
+            20,
+            244,
+            3
+          ],
+          [
+            6,
+            54.2,
+            20,
+            498,
+            3
+          ],
+          [
+            7,
+            63.3,
+            20,
+            270,
+            4
+          ],
+          [
+            8,
+            51.6,
+            20,
+            329,
+            4
+          ],
+          [
+            9,
+            61.3,
+            20,
+            342,
+            5
+          ],
+          [
+            10,
+            59.1,
+            20,
+            453,
+            5
+          ],
+          [
+            11,
+            71.6,
+            20,
+            578,
+            5
+          ],
+          [
+            12,
+            68.9,
+            20,
+            624,
+            5
+          ],
+          [
+            13,
+            61.9,
+            20,
+            583,
+            6
+          ],
+          [
+            14,
+            71.3,
+            20,
+            672,
+            6
+          ],
+          [
+            15,
+            73.4,
+            20,
+            753,
+            6
+          ],
+          [
+            16,
+            85.3,
+            20,
+            989,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "2-1",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 14,
+        "survived": 14,
+        "lives": 18,
+        "startLives": 18,
+        "active": 557,
+        "gold": {
+          "start": 800,
+          "kill": 3661,
+          "clear": 1540,
+          "refinery": 0,
+          "sold": 0,
+          "final": 861
+        },
+        "spend": {
+          "tower": 2700,
+          "upgrade": 2440,
+          "refinery": 0,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "NebulaBloom 1-1",
+          "NebulaBloom 1-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7920,
+        "bestCover": {
+          "StarCannonTower": 0.18,
+          "NebulaBloomTower": 0.313,
+          "SolarPrismTower": 0.188
+        },
+        "observed": 332,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 11673
+          },
+          {
+            "t": "StarCannon",
+            "d": 11552
+          },
+          {
+            "t": "StarCannon",
+            "d": 10155
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 6236
+          },
+          {
+            "t": "StarCannon",
+            "d": 3924
+          },
+          {
+            "t": "StarCannon",
+            "d": 887
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 104
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 24,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            32.1,
+            18,
+            181,
+            2
+          ],
+          [
+            2,
+            46.5,
+            18,
+            327,
+            2
+          ],
+          [
+            3,
+            26.1,
+            18,
+            274,
+            3
+          ],
+          [
+            4,
+            28.6,
+            18,
+            435,
+            3
+          ],
+          [
+            5,
+            31.2,
+            18,
+            367,
+            4
+          ],
+          [
+            6,
+            39.4,
+            18,
+            310,
+            5
+          ],
+          [
+            7,
+            35.7,
+            18,
+            320,
+            5
+          ],
+          [
+            8,
+            34.5,
+            18,
+            287,
+            6
+          ],
+          [
+            9,
+            44.6,
+            18,
+            398,
+            6
+          ],
+          [
+            10,
+            45.8,
+            18,
+            530,
+            7
+          ],
+          [
+            11,
+            36.1,
+            18,
+            727,
+            7
+          ],
+          [
+            12,
+            53.1,
+            18,
+            701,
+            8
+          ],
+          [
+            13,
+            49.6,
+            18,
+            781,
+            8
+          ],
+          [
+            14,
+            53.3,
+            18,
+            861,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "2-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 15,
+        "survived": 15,
+        "lives": 18,
+        "startLives": 18,
+        "active": 985,
+        "gold": {
+          "start": 850,
+          "kill": 4334,
+          "clear": 1860,
+          "refinery": 810,
+          "sold": 0,
+          "final": 1164
+        },
+        "spend": {
+          "tower": 3000,
+          "upgrade": 3240,
+          "refinery": 450,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 1-1",
+          "StarCannon 1-1",
+          "NebulaBloom 1-1",
+          "NebulaBloom 1-1",
+          "SolarPrism 1-1",
+          "SolarPrism 1-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 9660,
+        "bestCover": {
+          "StarCannonTower": 0.129,
+          "NebulaBloomTower": 0.259,
+          "SolarPrismTower": 0.142
+        },
+        "observed": 417,
+        "damage": [
+          {
+            "t": "SolarPrism",
+            "d": 12176
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 11725
+          },
+          {
+            "t": "StarCannon",
+            "d": 9183
+          },
+          {
+            "t": "StarCannon",
+            "d": 7312
+          },
+          {
+            "t": "SolarPrism",
+            "d": 7264
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 6976
+          },
+          {
+            "t": "StarCannon",
+            "d": 6079
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 27,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            62.5,
+            18,
+            245,
+            2
+          ],
+          [
+            2,
+            62.5,
+            18,
+            463,
+            2
+          ],
+          [
+            3,
+            61.7,
+            18,
+            214,
+            3
+          ],
+          [
+            4,
+            50.3,
+            18,
+            405,
+            3
+          ],
+          [
+            5,
+            61.9,
+            18,
+            376,
+            4
+          ],
+          [
+            6,
+            71.5,
+            18,
+            438,
+            5
+          ],
+          [
+            7,
+            63.8,
+            18,
+            477,
+            5
+          ],
+          [
+            8,
+            61.4,
+            18,
+            329,
+            6
+          ],
+          [
+            9,
+            69.4,
+            18,
+            495,
+            6
+          ],
+          [
+            10,
+            74.6,
+            18,
+            608,
+            6
+          ],
+          [
+            11,
+            68.5,
+            18,
+            641,
+            7
+          ],
+          [
+            12,
+            64.3,
+            18,
+            688,
+            7
+          ],
+          [
+            13,
+            70.1,
+            18,
+            699,
+            8
+          ],
+          [
+            14,
+            68.4,
+            18,
+            969,
+            8
+          ],
+          [
+            15,
+            73.2,
+            18,
+            1029,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "2-3",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 16,
+        "survived": 16,
+        "lives": 18,
+        "startLives": 18,
+        "active": 461,
+        "gold": {
+          "start": 900,
+          "kill": 5120,
+          "clear": 2080,
+          "refinery": 2160,
+          "sold": 0,
+          "final": 1605
+        },
+        "spend": {
+          "tower": 2700,
+          "upgrade": 4680,
+          "refinery": 1275,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7830,
+        "bestCover": {
+          "StarCannonTower": 0.162,
+          "NebulaBloomTower": 0.309,
+          "SolarPrismTower": 0.175
+        },
+        "observed": 363,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 19317
+          },
+          {
+            "t": "StarCannon",
+            "d": 15736
+          },
+          {
+            "t": "StarCannon",
+            "d": 11241
+          },
+          {
+            "t": "StarCannon",
+            "d": 9314
+          },
+          {
+            "t": "StarCannon",
+            "d": 7407
+          },
+          {
+            "t": "StarCannon",
+            "d": 3508
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 3237
+          },
+          {
+            "t": "StarCannon",
+            "d": 1323
+          }
+        ],
+        "actions": 34,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            15.9,
+            18,
+            315,
+            2
+          ],
+          [
+            2,
+            16.1,
+            18,
+            205,
+            3
+          ],
+          [
+            3,
+            18.2,
+            18,
+            423,
+            3
+          ],
+          [
+            4,
+            16.2,
+            18,
+            328,
+            4
+          ],
+          [
+            5,
+            20.4,
+            18,
+            311,
+            4
+          ],
+          [
+            6,
+            26.9,
+            18,
+            313,
+            5
+          ],
+          [
+            7,
+            32,
+            18,
+            383,
+            5
+          ],
+          [
+            8,
+            21,
+            18,
+            386,
+            6
+          ],
+          [
+            9,
+            35.6,
+            18,
+            489,
+            6
+          ],
+          [
+            10,
+            35.3,
+            18,
+            553,
+            6
+          ],
+          [
+            11,
+            37.3,
+            18,
+            515,
+            7
+          ],
+          [
+            12,
+            25.5,
+            18,
+            747,
+            7
+          ],
+          [
+            13,
+            38.6,
+            18,
+            1116,
+            7
+          ],
+          [
+            14,
+            39.7,
+            18,
+            1030,
+            8
+          ],
+          [
+            15,
+            42.3,
+            18,
+            1340,
+            8
+          ],
+          [
+            16,
+            40.3,
+            18,
+            1245,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "2-4",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 17,
+        "survived": 17,
+        "lives": 18,
+        "startLives": 18,
+        "active": 927,
+        "gold": {
+          "start": 950,
+          "kill": 5707,
+          "clear": 2490,
+          "refinery": 3465,
+          "sold": 0,
+          "final": 1927
+        },
+        "spend": {
+          "tower": 3000,
+          "upgrade": 5810,
+          "refinery": 1875,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "SolarPrism 2-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7710,
+        "bestCover": {
+          "StarCannonTower": 0.168,
+          "NebulaBloomTower": 0.298,
+          "SolarPrismTower": 0.177
+        },
+        "observed": 490,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 28013
+          },
+          {
+            "t": "StarCannon",
+            "d": 26564
+          },
+          {
+            "t": "StarCannon",
+            "d": 12125
+          },
+          {
+            "t": "SolarPrism",
+            "d": 7174
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 6477
+          },
+          {
+            "t": "StarCannon",
+            "d": 5477
+          },
+          {
+            "t": "StarCannon",
+            "d": 5019
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 1608
+          }
+        ],
+        "actions": 37,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            35.9,
+            18,
+            368,
+            2
+          ],
+          [
+            2,
+            51.5,
+            18,
+            283,
+            3
+          ],
+          [
+            3,
+            50.8,
+            18,
+            544,
+            3
+          ],
+          [
+            4,
+            46.7,
+            18,
+            306,
+            4
+          ],
+          [
+            5,
+            43.5,
+            18,
+            237,
+            4
+          ],
+          [
+            6,
+            56.6,
+            18,
+            585,
+            4
+          ],
+          [
+            7,
+            55.6,
+            18,
+            460,
+            5
+          ],
+          [
+            8,
+            53.4,
+            18,
+            519,
+            5
+          ],
+          [
+            9,
+            44.1,
+            18,
+            372,
+            6
+          ],
+          [
+            10,
+            64.4,
+            18,
+            786,
+            6
+          ],
+          [
+            11,
+            57.5,
+            18,
+            807,
+            6
+          ],
+          [
+            12,
+            59.6,
+            18,
+            681,
+            7
+          ],
+          [
+            13,
+            61.3,
+            18,
+            1139,
+            7
+          ],
+          [
+            14,
+            51.6,
+            18,
+            638,
+            8
+          ],
+          [
+            15,
+            66.5,
+            18,
+            1495,
+            8
+          ],
+          [
+            16,
+            65.9,
+            18,
+            1467,
+            8
+          ],
+          [
+            17,
+            61.6,
+            18,
+            1432,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "2-5",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 19,
+        "survived": 19,
+        "lives": 18,
+        "startLives": 18,
+        "active": 1012,
+        "gold": {
+          "start": 1000,
+          "kill": 6695,
+          "clear": 2900,
+          "refinery": 4995,
+          "sold": 0,
+          "final": 2660
+        },
+        "spend": {
+          "tower": 2850,
+          "upgrade": 7830,
+          "refinery": 2250,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": {
+          "spawnedAt": 882,
+          "killSeconds": 129.3,
+          "hpLeft": 0,
+          "maxHP": 7000
+        },
+        "routeLength": 8580,
+        "bestCover": {
+          "StarCannonTower": 0.144,
+          "NebulaBloomTower": 0.283,
+          "SolarPrismTower": 0.16
+        },
+        "observed": 539,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 32644
+          },
+          {
+            "t": "StarCannon",
+            "d": 26501
+          },
+          {
+            "t": "StarCannon",
+            "d": 15769
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 13945
+          },
+          {
+            "t": "StarCannon",
+            "d": 11386
+          },
+          {
+            "t": "SolarPrism",
+            "d": 4030
+          },
+          {
+            "t": "StarCannon",
+            "d": 3327
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 45,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            32,
+            18,
+            403,
+            2
+          ],
+          [
+            2,
+            29.6,
+            18,
+            288,
+            3
+          ],
+          [
+            3,
+            41.8,
+            18,
+            628,
+            3
+          ],
+          [
+            4,
+            35.9,
+            18,
+            228,
+            4
+          ],
+          [
+            5,
+            39.9,
+            18,
+            364,
+            4
+          ],
+          [
+            6,
+            71,
+            18,
+            348,
+            4
+          ],
+          [
+            7,
+            56,
+            18,
+            467,
+            5
+          ],
+          [
+            8,
+            33.6,
+            18,
+            328,
+            5
+          ],
+          [
+            9,
+            51.1,
+            18,
+            644,
+            5
+          ],
+          [
+            10,
+            43.3,
+            18,
+            648,
+            6
+          ],
+          [
+            11,
+            60.8,
+            18,
+            785,
+            6
+          ],
+          [
+            12,
+            71,
+            18,
+            839,
+            6
+          ],
+          [
+            13,
+            66.4,
+            18,
+            831,
+            7
+          ],
+          [
+            14,
+            37.7,
+            18,
+            731,
+            8
+          ],
+          [
+            15,
+            43.9,
+            18,
+            1210,
+            8
+          ],
+          [
+            16,
+            53.6,
+            18,
+            1322,
+            8
+          ],
+          [
+            17,
+            55.7,
+            18,
+            1394,
+            8
+          ],
+          [
+            18,
+            58.1,
+            18,
+            1664,
+            8
+          ],
+          [
+            19,
+            130,
+            18,
+            2075,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "3-1",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 15,
+        "survived": 15,
+        "lives": 16,
+        "startLives": 16,
+        "active": 682,
+        "gold": {
+          "start": 1100,
+          "kill": 6625,
+          "clear": 2875,
+          "refinery": 4440,
+          "sold": 0,
+          "final": 2470
+        },
+        "spend": {
+          "tower": 3600,
+          "upgrade": 6470,
+          "refinery": 2500,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "StarCannon 2-1",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-1",
+          "SolarPrism 2-1",
+          "SolarPrism 2-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 8340,
+        "bestCover": {
+          "StarCannonTower": 0.156,
+          "NebulaBloomTower": 0.275,
+          "SolarPrismTower": 0.176
+        },
+        "observed": 377,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 20668
+          },
+          {
+            "t": "StarCannon",
+            "d": 17682
+          },
+          {
+            "t": "StarCannon",
+            "d": 15764
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 13122
+          },
+          {
+            "t": "SolarPrism",
+            "d": 9560
+          },
+          {
+            "t": "StarCannon",
+            "d": 7173
+          },
+          {
+            "t": "StarCannon",
+            "d": 2711
+          },
+          {
+            "t": "SolarPrism",
+            "d": 87
+          }
+        ],
+        "actions": 44,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            28.7,
+            16,
+            261,
+            3
+          ],
+          [
+            2,
+            41.5,
+            16,
+            522,
+            3
+          ],
+          [
+            3,
+            59.3,
+            16,
+            382,
+            4
+          ],
+          [
+            4,
+            31,
+            16,
+            381,
+            5
+          ],
+          [
+            5,
+            36.8,
+            16,
+            506,
+            5
+          ],
+          [
+            6,
+            47.9,
+            16,
+            639,
+            6
+          ],
+          [
+            7,
+            41.9,
+            16,
+            612,
+            6
+          ],
+          [
+            8,
+            35.7,
+            16,
+            542,
+            7
+          ],
+          [
+            9,
+            48.7,
+            16,
+            959,
+            7
+          ],
+          [
+            10,
+            45.7,
+            16,
+            826,
+            8
+          ],
+          [
+            11,
+            56.2,
+            16,
+            876,
+            9
+          ],
+          [
+            12,
+            42.8,
+            16,
+            815,
+            10
+          ],
+          [
+            13,
+            52.2,
+            16,
+            1729,
+            10
+          ],
+          [
+            14,
+            57.5,
+            16,
+            1788,
+            10
+          ],
+          [
+            15,
+            56.3,
+            16,
+            1810,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "3-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 16,
+        "survived": 16,
+        "lives": 16,
+        "startLives": 16,
+        "active": 703,
+        "gold": {
+          "start": 1150,
+          "kill": 7505,
+          "clear": 3295,
+          "refinery": 6300,
+          "sold": 0,
+          "final": 2890
+        },
+        "spend": {
+          "tower": 3750,
+          "upgrade": 8610,
+          "refinery": 3000,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7470,
+        "bestCover": {
+          "StarCannonTower": 0.169,
+          "NebulaBloomTower": 0.286,
+          "SolarPrismTower": 0.187
+        },
+        "observed": 532,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 20009
+          },
+          {
+            "t": "StarCannon",
+            "d": 17086
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 16819
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 14028
+          },
+          {
+            "t": "SolarPrism",
+            "d": 11610
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 8965
+          },
+          {
+            "t": "StarCannon",
+            "d": 6252
+          },
+          {
+            "t": "StarCannon",
+            "d": 6105
+          }
+        ],
+        "actions": 51,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            19.4,
+            16,
+            340,
+            3
+          ],
+          [
+            2,
+            32.4,
+            16,
+            428,
+            4
+          ],
+          [
+            3,
+            36.5,
+            16,
+            571,
+            4
+          ],
+          [
+            4,
+            21.7,
+            16,
+            435,
+            5
+          ],
+          [
+            5,
+            41.1,
+            16,
+            553,
+            5
+          ],
+          [
+            6,
+            33.4,
+            16,
+            809,
+            6
+          ],
+          [
+            7,
+            51.9,
+            16,
+            730,
+            6
+          ],
+          [
+            8,
+            37.2,
+            16,
+            628,
+            7
+          ],
+          [
+            9,
+            54.6,
+            16,
+            1120,
+            7
+          ],
+          [
+            10,
+            39.5,
+            16,
+            827,
+            8
+          ],
+          [
+            11,
+            54.7,
+            16,
+            763,
+            9
+          ],
+          [
+            12,
+            41,
+            16,
+            809,
+            10
+          ],
+          [
+            13,
+            57,
+            16,
+            1851,
+            10
+          ],
+          [
+            14,
+            65.8,
+            16,
+            1726,
+            10
+          ],
+          [
+            15,
+            62.3,
+            16,
+            1776,
+            10
+          ],
+          [
+            16,
+            54.6,
+            16,
+            2110,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "3-3",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 17,
+        "survived": 17,
+        "lives": 16,
+        "startLives": 16,
+        "active": 1291,
+        "gold": {
+          "start": 1200,
+          "kill": 8492,
+          "clear": 3510,
+          "refinery": 4260,
+          "sold": 0,
+          "final": 2662
+        },
+        "spend": {
+          "tower": 3750,
+          "upgrade": 8550,
+          "refinery": 2500,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-1",
+          "SolarPrism 2-1"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 8310,
+        "bestCover": {
+          "StarCannonTower": 0.147,
+          "NebulaBloomTower": 0.255,
+          "SolarPrismTower": 0.167
+        },
+        "observed": 456,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 19745
+          },
+          {
+            "t": "StarCannon",
+            "d": 17755
+          },
+          {
+            "t": "SolarPrism",
+            "d": 17126
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 15423
+          },
+          {
+            "t": "StarCannon",
+            "d": 14231
+          },
+          {
+            "t": "SolarPrism",
+            "d": 11925
+          },
+          {
+            "t": "StarCannon",
+            "d": 11795
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 9183
+          }
+        ],
+        "actions": 50,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            40.3,
+            16,
+            232,
+            3
+          ],
+          [
+            2,
+            37,
+            16,
+            502,
+            3
+          ],
+          [
+            3,
+            62.8,
+            16,
+            364,
+            4
+          ],
+          [
+            4,
+            33.2,
+            16,
+            368,
+            5
+          ],
+          [
+            5,
+            58.1,
+            16,
+            510,
+            5
+          ],
+          [
+            6,
+            79.4,
+            16,
+            569,
+            6
+          ],
+          [
+            7,
+            84.1,
+            16,
+            708,
+            6
+          ],
+          [
+            8,
+            49.3,
+            16,
+            562,
+            7
+          ],
+          [
+            9,
+            81.8,
+            16,
+            911,
+            7
+          ],
+          [
+            10,
+            90.2,
+            16,
+            956,
+            7
+          ],
+          [
+            11,
+            108.9,
+            16,
+            828,
+            8
+          ],
+          [
+            12,
+            76.8,
+            16,
+            1047,
+            8
+          ],
+          [
+            13,
+            83.4,
+            16,
+            1134,
+            9
+          ],
+          [
+            14,
+            94,
+            16,
+            1247,
+            10
+          ],
+          [
+            15,
+            102.7,
+            16,
+            1825,
+            10
+          ],
+          [
+            16,
+            103.5,
+            16,
+            2047,
+            10
+          ],
+          [
+            17,
+            105,
+            16,
+            2002,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "3-4",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 18,
+        "survived": 18,
+        "lives": 16,
+        "startLives": 16,
+        "active": 958,
+        "gold": {
+          "start": 1250,
+          "kill": 9398,
+          "clear": 3905,
+          "refinery": 8160,
+          "sold": 0,
+          "final": 3653
+        },
+        "spend": {
+          "tower": 3750,
+          "upgrade": 11510,
+          "refinery": 3800,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7680,
+        "bestCover": {
+          "StarCannonTower": 0.215,
+          "NebulaBloomTower": 0.371,
+          "SolarPrismTower": 0.237
+        },
+        "observed": 550,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 47330
+          },
+          {
+            "t": "StarCannon",
+            "d": 26989
+          },
+          {
+            "t": "StarCannon",
+            "d": 22234
+          },
+          {
+            "t": "StarCannon",
+            "d": 14781
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 13246
+          },
+          {
+            "t": "StarCannon",
+            "d": 13220
+          },
+          {
+            "t": "SolarPrism",
+            "d": 11443
+          },
+          {
+            "t": "SolarPrism",
+            "d": 4632
+          }
+        ],
+        "actions": 58,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            22.9,
+            16,
+            286,
+            3
+          ],
+          [
+            2,
+            32.3,
+            16,
+            587,
+            3
+          ],
+          [
+            3,
+            34.7,
+            16,
+            381,
+            4
+          ],
+          [
+            4,
+            21.8,
+            16,
+            402,
+            5
+          ],
+          [
+            5,
+            32.4,
+            16,
+            563,
+            5
+          ],
+          [
+            6,
+            54.9,
+            16,
+            596,
+            6
+          ],
+          [
+            7,
+            59.8,
+            16,
+            758,
+            6
+          ],
+          [
+            8,
+            66.5,
+            16,
+            814,
+            6
+          ],
+          [
+            9,
+            47.9,
+            16,
+            615,
+            7
+          ],
+          [
+            10,
+            64,
+            16,
+            1158,
+            7
+          ],
+          [
+            11,
+            62.8,
+            16,
+            986,
+            8
+          ],
+          [
+            12,
+            75.8,
+            16,
+            1113,
+            9
+          ],
+          [
+            13,
+            46.7,
+            16,
+            972,
+            10
+          ],
+          [
+            14,
+            55.3,
+            16,
+            1985,
+            10
+          ],
+          [
+            15,
+            74,
+            16,
+            2199,
+            10
+          ],
+          [
+            16,
+            74,
+            16,
+            2154,
+            10
+          ],
+          [
+            17,
+            68.7,
+            16,
+            2393,
+            10
+          ],
+          [
+            18,
+            63.8,
+            16,
+            2693,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "3-5",
+        "strategy": "mixedref",
+        "won": false,
+        "waves": 20,
+        "survived": 20,
+        "lives": 0,
+        "startLives": 16,
+        "active": 1285,
+        "gold": {
+          "start": 1300,
+          "kill": 9692,
+          "clear": 4180,
+          "refinery": 8160,
+          "sold": 0,
+          "final": 2352
+        },
+        "spend": {
+          "tower": 3900,
+          "upgrade": 13280,
+          "refinery": 3800,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 16,
+        "boss": {
+          "spawnedAt": 1093,
+          "killSeconds": null,
+          "hpLeft": 0.02,
+          "maxHP": 13000
+        },
+        "routeLength": 7920,
+        "bestCover": {
+          "StarCannonTower": 0.159,
+          "NebulaBloomTower": 0.293,
+          "SolarPrismTower": 0.172
+        },
+        "observed": 672,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 36651
+          },
+          {
+            "t": "StarCannon",
+            "d": 31299
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 22927
+          },
+          {
+            "t": "StarCannon",
+            "d": 21689
+          },
+          {
+            "t": "StarCannon",
+            "d": 18559
+          },
+          {
+            "t": "SolarPrism",
+            "d": 17201
+          },
+          {
+            "t": "SolarPrism",
+            "d": 11986
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 8754
+          }
+        ],
+        "actions": 60,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            25.3,
+            16,
+            342,
+            3
+          ],
+          [
+            2,
+            30,
+            16,
+            326,
+            4
+          ],
+          [
+            3,
+            38.3,
+            16,
+            548,
+            4
+          ],
+          [
+            4,
+            30.3,
+            16,
+            418,
+            5
+          ],
+          [
+            5,
+            48.3,
+            16,
+            472,
+            5
+          ],
+          [
+            6,
+            69.4,
+            16,
+            492,
+            5
+          ],
+          [
+            7,
+            70.7,
+            16,
+            552,
+            6
+          ],
+          [
+            8,
+            80.2,
+            16,
+            908,
+            6
+          ],
+          [
+            9,
+            47.6,
+            16,
+            674,
+            6
+          ],
+          [
+            10,
+            64.8,
+            16,
+            852,
+            7
+          ],
+          [
+            11,
+            67.1,
+            16,
+            1040,
+            7
+          ],
+          [
+            12,
+            78.8,
+            16,
+            1004,
+            8
+          ],
+          [
+            13,
+            67.6,
+            16,
+            898,
+            9
+          ],
+          [
+            14,
+            67.4,
+            16,
+            1018,
+            10
+          ],
+          [
+            15,
+            40.5,
+            16,
+            2070,
+            10
+          ],
+          [
+            16,
+            59,
+            16,
+            1966,
+            10
+          ],
+          [
+            17,
+            69.1,
+            16,
+            2036,
+            10
+          ],
+          [
+            18,
+            69.2,
+            16,
+            2178,
+            10
+          ],
+          [
+            19,
+            68.9,
+            16,
+            2660,
+            10
+          ],
+          [
+            20,
+            192,
+            0,
+            2352,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "4-1",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 16,
+        "survived": 16,
+        "lives": 14,
+        "startLives": 14,
+        "active": 643,
+        "gold": {
+          "start": 1400,
+          "kill": 10235,
+          "clear": 4275,
+          "refinery": 6870,
+          "sold": 0,
+          "final": 3040
+        },
+        "spend": {
+          "tower": 4800,
+          "upgrade": 11640,
+          "refinery": 3300,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 8370,
+        "bestCover": {
+          "StarCannonTower": 0.158,
+          "NebulaBloomTower": 0.313,
+          "SolarPrismTower": 0.174
+        },
+        "observed": 533,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 21522
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 17996
+          },
+          {
+            "t": "SolarPrism",
+            "d": 17823
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 14586
+          },
+          {
+            "t": "SolarPrism",
+            "d": 14055
+          },
+          {
+            "t": "StarCannon",
+            "d": 13885
+          },
+          {
+            "t": "SolarPrism",
+            "d": 6192
+          },
+          {
+            "t": "SolarPrism",
+            "d": 3825
+          }
+        ],
+        "actions": 61,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            31.1,
+            14,
+            529,
+            3
+          ],
+          [
+            2,
+            33.1,
+            14,
+            815,
+            4
+          ],
+          [
+            3,
+            37,
+            14,
+            780,
+            5
+          ],
+          [
+            4,
+            35.4,
+            14,
+            447,
+            6
+          ],
+          [
+            5,
+            39.8,
+            14,
+            722,
+            6
+          ],
+          [
+            6,
+            43.4,
+            14,
+            998,
+            7
+          ],
+          [
+            7,
+            40.3,
+            14,
+            1017,
+            7
+          ],
+          [
+            8,
+            32.8,
+            14,
+            770,
+            8
+          ],
+          [
+            9,
+            38.7,
+            14,
+            1152,
+            9
+          ],
+          [
+            10,
+            35.2,
+            14,
+            1090,
+            10
+          ],
+          [
+            11,
+            37.6,
+            14,
+            1223,
+            11
+          ],
+          [
+            12,
+            39.3,
+            14,
+            1298,
+            12
+          ],
+          [
+            13,
+            48.4,
+            14,
+            2135,
+            12
+          ],
+          [
+            14,
+            53.1,
+            14,
+            2247,
+            12
+          ],
+          [
+            15,
+            50.8,
+            14,
+            2224,
+            12
+          ],
+          [
+            16,
+            46.7,
+            14,
+            2170,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "4-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 17,
+        "survived": 17,
+        "lives": 14,
+        "startLives": 14,
+        "active": 1190,
+        "gold": {
+          "start": 1450,
+          "kill": 11331,
+          "clear": 4670,
+          "refinery": 3780,
+          "sold": 0,
+          "final": 2941
+        },
+        "spend": {
+          "tower": 4800,
+          "upgrade": 11240,
+          "refinery": 2250,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "NebulaBloom 1-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 8220,
+        "bestCover": {
+          "StarCannonTower": 0.166,
+          "NebulaBloomTower": 0.224,
+          "SolarPrismTower": 0.131
+        },
+        "observed": 472,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 31932
+          },
+          {
+            "t": "StarCannon",
+            "d": 26058
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 24122
+          },
+          {
+            "t": "SolarPrism",
+            "d": 19503
+          },
+          {
+            "t": "SolarPrism",
+            "d": 12380
+          },
+          {
+            "t": "StarCannon",
+            "d": 10697
+          },
+          {
+            "t": "StarCannon",
+            "d": 10047
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 10001
+          }
+        ],
+        "actions": 59,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            33,
+            14,
+            567,
+            3
+          ],
+          [
+            2,
+            40.8,
+            14,
+            647,
+            4
+          ],
+          [
+            3,
+            46.3,
+            14,
+            511,
+            5
+          ],
+          [
+            4,
+            37.1,
+            14,
+            492,
+            6
+          ],
+          [
+            5,
+            52.4,
+            14,
+            668,
+            6
+          ],
+          [
+            6,
+            63.6,
+            14,
+            752,
+            7
+          ],
+          [
+            7,
+            79.8,
+            14,
+            865,
+            7
+          ],
+          [
+            8,
+            59.6,
+            14,
+            736,
+            8
+          ],
+          [
+            9,
+            77,
+            14,
+            1080,
+            8
+          ],
+          [
+            10,
+            94,
+            14,
+            1386,
+            9
+          ],
+          [
+            11,
+            89.7,
+            14,
+            1272,
+            9
+          ],
+          [
+            12,
+            64.2,
+            14,
+            1043,
+            10
+          ],
+          [
+            13,
+            80.6,
+            14,
+            1304,
+            11
+          ],
+          [
+            14,
+            90.6,
+            14,
+            1488,
+            12
+          ],
+          [
+            15,
+            95.9,
+            14,
+            2093,
+            12
+          ],
+          [
+            16,
+            92.6,
+            14,
+            2177,
+            12
+          ],
+          [
+            17,
+            92.1,
+            14,
+            2311,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "4-3",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 18,
+        "survived": 18,
+        "lives": 14,
+        "startLives": 14,
+        "active": 728,
+        "gold": {
+          "start": 1500,
+          "kill": 12282,
+          "clear": 5220,
+          "refinery": 11970,
+          "sold": 0,
+          "final": 4552
+        },
+        "spend": {
+          "tower": 4650,
+          "upgrade": 16770,
+          "refinery": 5000,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 3-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 6540,
+        "bestCover": {
+          "StarCannonTower": 0.198,
+          "NebulaBloomTower": 0.404,
+          "SolarPrismTower": 0.223
+        },
+        "observed": 633,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 24662
+          },
+          {
+            "t": "StarCannon",
+            "d": 23953
+          },
+          {
+            "t": "StarCannon",
+            "d": 22670
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 22456
+          },
+          {
+            "t": "SolarPrism",
+            "d": 17722
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 17298
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 15248
+          },
+          {
+            "t": "SolarPrism",
+            "d": 3445
+          }
+        ],
+        "actions": 72,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            26.1,
+            14,
+            374,
+            4
+          ],
+          [
+            2,
+            24.9,
+            14,
+            696,
+            5
+          ],
+          [
+            3,
+            33.9,
+            14,
+            823,
+            5
+          ],
+          [
+            4,
+            24.7,
+            14,
+            554,
+            6
+          ],
+          [
+            5,
+            36.2,
+            14,
+            880,
+            6
+          ],
+          [
+            6,
+            50.7,
+            14,
+            1076,
+            7
+          ],
+          [
+            7,
+            48.1,
+            14,
+            987,
+            7
+          ],
+          [
+            8,
+            34.9,
+            14,
+            958,
+            8
+          ],
+          [
+            9,
+            51.5,
+            14,
+            1153,
+            9
+          ],
+          [
+            10,
+            50.2,
+            14,
+            1068,
+            10
+          ],
+          [
+            11,
+            46.1,
+            14,
+            1144,
+            11
+          ],
+          [
+            12,
+            38.1,
+            14,
+            1259,
+            12
+          ],
+          [
+            13,
+            53.7,
+            14,
+            2475,
+            12
+          ],
+          [
+            14,
+            51.7,
+            14,
+            2541,
+            12
+          ],
+          [
+            15,
+            35.1,
+            14,
+            2553,
+            12
+          ],
+          [
+            16,
+            43.8,
+            14,
+            2797,
+            12
+          ],
+          [
+            17,
+            39.5,
+            14,
+            2876,
+            12
+          ],
+          [
+            18,
+            39.3,
+            14,
+            3292,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "4-4",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 19,
+        "survived": 19,
+        "lives": 14,
+        "startLives": 14,
+        "active": 1313,
+        "gold": {
+          "start": 1550,
+          "kill": 13378,
+          "clear": 5625,
+          "refinery": 11970,
+          "sold": 0,
+          "final": 4503
+        },
+        "spend": {
+          "tower": 4650,
+          "upgrade": 18370,
+          "refinery": 5000,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 9840,
+        "bestCover": {
+          "StarCannonTower": 0.133,
+          "NebulaBloomTower": 0.181,
+          "SolarPrismTower": 0.148
+        },
+        "observed": 608,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 37029
+          },
+          {
+            "t": "StarCannon",
+            "d": 35050
+          },
+          {
+            "t": "StarCannon",
+            "d": 32122
+          },
+          {
+            "t": "StarCannon",
+            "d": 26525
+          },
+          {
+            "t": "StarCannon",
+            "d": 25140
+          },
+          {
+            "t": "StarCannon",
+            "d": 16677
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 12868
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 8825
+          }
+        ],
+        "actions": 74,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            32.2,
+            14,
+            387,
+            4
+          ],
+          [
+            2,
+            34.8,
+            14,
+            499,
+            5
+          ],
+          [
+            3,
+            50.9,
+            14,
+            583,
+            5
+          ],
+          [
+            4,
+            40,
+            14,
+            468,
+            6
+          ],
+          [
+            5,
+            51.1,
+            14,
+            752,
+            6
+          ],
+          [
+            6,
+            99.6,
+            14,
+            820,
+            6
+          ],
+          [
+            7,
+            86.2,
+            14,
+            1062,
+            7
+          ],
+          [
+            8,
+            92.5,
+            14,
+            1140,
+            7
+          ],
+          [
+            9,
+            59,
+            14,
+            921,
+            8
+          ],
+          [
+            10,
+            77.2,
+            14,
+            1186,
+            9
+          ],
+          [
+            11,
+            69.1,
+            14,
+            1256,
+            10
+          ],
+          [
+            12,
+            104.9,
+            14,
+            1443,
+            11
+          ],
+          [
+            13,
+            59.9,
+            14,
+            1203,
+            12
+          ],
+          [
+            14,
+            80.4,
+            14,
+            2503,
+            12
+          ],
+          [
+            15,
+            94.9,
+            14,
+            2799,
+            12
+          ],
+          [
+            16,
+            81,
+            14,
+            2823,
+            12
+          ],
+          [
+            17,
+            68.3,
+            14,
+            3150,
+            12
+          ],
+          [
+            18,
+            65.1,
+            14,
+            2989,
+            12
+          ],
+          [
+            19,
+            65.3,
+            14,
+            3243,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "4-5",
+        "strategy": "mixedref",
+        "won": false,
+        "waves": 21,
+        "survived": 21,
+        "lives": 0,
+        "startLives": 14,
+        "active": 1481,
+        "gold": {
+          "start": 1600,
+          "kill": 13574,
+          "clear": 5805,
+          "refinery": 12990,
+          "sold": 0,
+          "final": 2779
+        },
+        "spend": {
+          "tower": 4800,
+          "upgrade": 21390,
+          "refinery": 5000,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2"
+        ],
+        "fusions": [],
+        "leaks": 14,
+        "boss": {
+          "spawnedAt": 1309,
+          "killSeconds": null,
+          "hpLeft": 0.198,
+          "maxHP": 20000
+        },
+        "routeLength": 8280,
+        "bestCover": {
+          "StarCannonTower": 0.128,
+          "NebulaBloomTower": 0.29,
+          "SolarPrismTower": 0.152
+        },
+        "observed": 720,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 45481
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 34782
+          },
+          {
+            "t": "StarCannon",
+            "d": 32437
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 24536
+          },
+          {
+            "t": "StarCannon",
+            "d": 21216
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 19867
+          },
+          {
+            "t": "SolarPrism",
+            "d": 15129
+          },
+          {
+            "t": "SolarPrism",
+            "d": 10176
+          }
+        ],
+        "actions": 77,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            61.6,
+            14,
+            458,
+            4
+          ],
+          [
+            2,
+            59.1,
+            14,
+            433,
+            5
+          ],
+          [
+            3,
+            42.1,
+            14,
+            749,
+            5
+          ],
+          [
+            4,
+            56.3,
+            14,
+            474,
+            5
+          ],
+          [
+            5,
+            59,
+            14,
+            716,
+            6
+          ],
+          [
+            6,
+            76.4,
+            14,
+            872,
+            6
+          ],
+          [
+            7,
+            81.3,
+            14,
+            864,
+            7
+          ],
+          [
+            8,
+            88.1,
+            14,
+            1109,
+            7
+          ],
+          [
+            9,
+            62.9,
+            14,
+            841,
+            8
+          ],
+          [
+            10,
+            70.2,
+            14,
+            1436,
+            8
+          ],
+          [
+            11,
+            43.7,
+            14,
+            973,
+            9
+          ],
+          [
+            12,
+            62.9,
+            14,
+            1005,
+            10
+          ],
+          [
+            13,
+            95.5,
+            14,
+            1198,
+            11
+          ],
+          [
+            14,
+            76,
+            14,
+            1178,
+            12
+          ],
+          [
+            15,
+            77.9,
+            14,
+            2436,
+            12
+          ],
+          [
+            16,
+            37.5,
+            14,
+            2367,
+            12
+          ],
+          [
+            17,
+            62.1,
+            14,
+            2626,
+            12
+          ],
+          [
+            18,
+            65.7,
+            14,
+            2498,
+            12
+          ],
+          [
+            19,
+            67.1,
+            14,
+            2801,
+            12
+          ],
+          [
+            20,
+            62.6,
+            14,
+            2940,
+            12
+          ],
+          [
+            21,
+            172.9,
+            0,
+            2779,
+            12
+          ]
+        ]
+      },
+      {
+        "id": "5-1",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 17,
+        "survived": 17,
+        "lives": 12,
+        "startLives": 12,
+        "active": 866,
+        "gold": {
+          "start": 1700,
+          "kill": 14745,
+          "clear": 6255,
+          "refinery": 5280,
+          "sold": 0,
+          "final": 4320
+        },
+        "spend": {
+          "tower": 5550,
+          "upgrade": 14910,
+          "refinery": 3200,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "StarCannon 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 8190,
+        "bestCover": {
+          "StarCannonTower": 0.151,
+          "NebulaBloomTower": 0.249,
+          "SolarPrismTower": 0.171
+        },
+        "observed": 536,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 35252
+          },
+          {
+            "t": "StarCannon",
+            "d": 26522
+          },
+          {
+            "t": "StarCannon",
+            "d": 23987
+          },
+          {
+            "t": "SolarPrism",
+            "d": 19434
+          },
+          {
+            "t": "StarCannon",
+            "d": 15445
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 12609
+          },
+          {
+            "t": "SolarPrism",
+            "d": 10055
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 8116
+          }
+        ],
+        "actions": 72,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            36.4,
+            12,
+            648,
+            4
+          ],
+          [
+            2,
+            42.3,
+            12,
+            600,
+            5
+          ],
+          [
+            3,
+            38.1,
+            12,
+            802,
+            6
+          ],
+          [
+            4,
+            33.9,
+            12,
+            637,
+            7
+          ],
+          [
+            5,
+            45.1,
+            12,
+            1017,
+            7
+          ],
+          [
+            6,
+            54.6,
+            12,
+            1162,
+            8
+          ],
+          [
+            7,
+            59.3,
+            12,
+            1558,
+            8
+          ],
+          [
+            8,
+            44.4,
+            12,
+            1187,
+            9
+          ],
+          [
+            9,
+            34.2,
+            12,
+            1382,
+            10
+          ],
+          [
+            10,
+            48.4,
+            12,
+            1529,
+            10
+          ],
+          [
+            11,
+            63,
+            12,
+            1787,
+            11
+          ],
+          [
+            12,
+            70.4,
+            12,
+            1735,
+            11
+          ],
+          [
+            13,
+            67.5,
+            12,
+            1760,
+            12
+          ],
+          [
+            14,
+            58.3,
+            12,
+            1838,
+            13
+          ],
+          [
+            15,
+            56.3,
+            12,
+            1867,
+            14
+          ],
+          [
+            16,
+            57,
+            12,
+            2994,
+            14
+          ],
+          [
+            17,
+            56.5,
+            12,
+            3360,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "5-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 18,
+        "survived": 18,
+        "lives": 12,
+        "startLives": 12,
+        "active": 829,
+        "gold": {
+          "start": 1800,
+          "kill": 16373,
+          "clear": 7110,
+          "refinery": 7560,
+          "sold": 0,
+          "final": 4903
+        },
+        "spend": {
+          "tower": 5400,
+          "upgrade": 18040,
+          "refinery": 4500,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7710,
+        "bestCover": {
+          "StarCannonTower": 0.142,
+          "NebulaBloomTower": 0.29,
+          "SolarPrismTower": 0.166
+        },
+        "observed": 647,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 44689
+          },
+          {
+            "t": "StarCannon",
+            "d": 38151
+          },
+          {
+            "t": "SolarPrism",
+            "d": 21256
+          },
+          {
+            "t": "StarCannon",
+            "d": 20797
+          },
+          {
+            "t": "StarCannon",
+            "d": 14210
+          },
+          {
+            "t": "SolarPrism",
+            "d": 7991
+          },
+          {
+            "t": "SolarPrism",
+            "d": 5186
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 4098
+          }
+        ],
+        "actions": 78,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            34.5,
+            12,
+            537,
+            5
+          ],
+          [
+            2,
+            31.7,
+            12,
+            1075,
+            5
+          ],
+          [
+            3,
+            39.4,
+            12,
+            983,
+            6
+          ],
+          [
+            4,
+            37.6,
+            12,
+            796,
+            6
+          ],
+          [
+            5,
+            46,
+            12,
+            1380,
+            7
+          ],
+          [
+            6,
+            36.7,
+            12,
+            1472,
+            8
+          ],
+          [
+            7,
+            50.5,
+            12,
+            1301,
+            8
+          ],
+          [
+            8,
+            44.6,
+            12,
+            1346,
+            9
+          ],
+          [
+            9,
+            59.3,
+            12,
+            1453,
+            9
+          ],
+          [
+            10,
+            36,
+            12,
+            1443,
+            10
+          ],
+          [
+            11,
+            56,
+            12,
+            1634,
+            11
+          ],
+          [
+            12,
+            52.1,
+            12,
+            1542,
+            11
+          ],
+          [
+            13,
+            58.9,
+            12,
+            1619,
+            12
+          ],
+          [
+            14,
+            38.9,
+            12,
+            1629,
+            13
+          ],
+          [
+            15,
+            45.6,
+            12,
+            1574,
+            14
+          ],
+          [
+            16,
+            57.9,
+            12,
+            3120,
+            14
+          ],
+          [
+            17,
+            52.4,
+            12,
+            3416,
+            14
+          ],
+          [
+            18,
+            50.8,
+            12,
+            3643,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "5-3",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 19,
+        "survived": 19,
+        "lives": 12,
+        "startLives": 12,
+        "active": 1050,
+        "gold": {
+          "start": 1900,
+          "kill": 18356,
+          "clear": 7640,
+          "refinery": 5280,
+          "sold": 0,
+          "final": 4236
+        },
+        "spend": {
+          "tower": 5400,
+          "upgrade": 20340,
+          "refinery": 3200,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "NebulaBloom 2-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 2-2",
+          "SolarPrism 2-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7170,
+        "bestCover": {
+          "StarCannonTower": 0.179,
+          "NebulaBloomTower": 0.328,
+          "SolarPrismTower": 0.164
+        },
+        "observed": 661,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 33009
+          },
+          {
+            "t": "StarCannon",
+            "d": 28428
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 24899
+          },
+          {
+            "t": "SolarPrism",
+            "d": 24077
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 23207
+          },
+          {
+            "t": "SolarPrism",
+            "d": 17597
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 13645
+          },
+          {
+            "t": "SolarPrism",
+            "d": 13467
+          }
+        ],
+        "actions": 80,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            38,
+            12,
+            638,
+            5
+          ],
+          [
+            2,
+            43.8,
+            12,
+            1020,
+            5
+          ],
+          [
+            3,
+            62.2,
+            12,
+            806,
+            6
+          ],
+          [
+            4,
+            35,
+            12,
+            837,
+            6
+          ],
+          [
+            5,
+            62.5,
+            12,
+            1234,
+            7
+          ],
+          [
+            6,
+            63.4,
+            12,
+            1139,
+            7
+          ],
+          [
+            7,
+            77.5,
+            12,
+            1336,
+            8
+          ],
+          [
+            8,
+            48.9,
+            12,
+            1371,
+            9
+          ],
+          [
+            9,
+            78.2,
+            12,
+            1892,
+            9
+          ],
+          [
+            10,
+            55.7,
+            12,
+            1500,
+            10
+          ],
+          [
+            11,
+            70,
+            12,
+            1688,
+            10
+          ],
+          [
+            12,
+            43.1,
+            12,
+            1366,
+            11
+          ],
+          [
+            13,
+            78.6,
+            12,
+            2066,
+            11
+          ],
+          [
+            14,
+            63.9,
+            12,
+            1656,
+            12
+          ],
+          [
+            15,
+            58.3,
+            12,
+            1770,
+            13
+          ],
+          [
+            16,
+            34,
+            12,
+            1499,
+            14
+          ],
+          [
+            17,
+            44.4,
+            12,
+            2758,
+            14
+          ],
+          [
+            18,
+            47,
+            12,
+            3457,
+            14
+          ],
+          [
+            19,
+            44.8,
+            12,
+            3276,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "5-4",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 20,
+        "survived": 20,
+        "lives": 12,
+        "startLives": 12,
+        "active": 1210,
+        "gold": {
+          "start": 2000,
+          "kill": 19959,
+          "clear": 8540,
+          "refinery": 14280,
+          "sold": 0,
+          "final": 5969
+        },
+        "spend": {
+          "tower": 5550,
+          "upgrade": 25860,
+          "refinery": 7400,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "StarCannon 3-2",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 7950,
+        "bestCover": {
+          "StarCannonTower": 0.199,
+          "NebulaBloomTower": 0.348,
+          "SolarPrismTower": 0.223
+        },
+        "observed": 690,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 32586
+          },
+          {
+            "t": "StarCannon",
+            "d": 31230
+          },
+          {
+            "t": "StarCannon",
+            "d": 29726
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 26537
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 24832
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 21705
+          },
+          {
+            "t": "SolarPrism",
+            "d": 20068
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 17764
+          }
+        ],
+        "actions": 89,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            29.3,
+            12,
+            593,
+            5
+          ],
+          [
+            2,
+            66.5,
+            12,
+            721,
+            5
+          ],
+          [
+            3,
+            51.5,
+            12,
+            892,
+            6
+          ],
+          [
+            4,
+            46,
+            12,
+            799,
+            6
+          ],
+          [
+            5,
+            75.5,
+            12,
+            1311,
+            7
+          ],
+          [
+            6,
+            61.9,
+            12,
+            1359,
+            7
+          ],
+          [
+            7,
+            79.1,
+            12,
+            1450,
+            8
+          ],
+          [
+            8,
+            69.8,
+            12,
+            1605,
+            8
+          ],
+          [
+            9,
+            57.1,
+            12,
+            1463,
+            9
+          ],
+          [
+            10,
+            74.2,
+            12,
+            1590,
+            9
+          ],
+          [
+            11,
+            82.4,
+            12,
+            1762,
+            10
+          ],
+          [
+            12,
+            66,
+            12,
+            1734,
+            10
+          ],
+          [
+            13,
+            56,
+            12,
+            1698,
+            11
+          ],
+          [
+            14,
+            77.9,
+            12,
+            1830,
+            12
+          ],
+          [
+            15,
+            61.1,
+            12,
+            1774,
+            13
+          ],
+          [
+            16,
+            67.8,
+            12,
+            2137,
+            14
+          ],
+          [
+            17,
+            54.7,
+            12,
+            3992,
+            14
+          ],
+          [
+            18,
+            51.7,
+            12,
+            4253,
+            14
+          ],
+          [
+            19,
+            45.7,
+            12,
+            4256,
+            14
+          ],
+          [
+            20,
+            35.7,
+            12,
+            3929,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "5-5",
+        "strategy": "mixedref",
+        "won": false,
+        "waves": 24,
+        "survived": 24,
+        "lives": 0,
+        "startLives": 12,
+        "active": 1703,
+        "gold": {
+          "start": 2200,
+          "kill": 22256,
+          "clear": 9180,
+          "refinery": 17820,
+          "sold": 0,
+          "final": 3846
+        },
+        "spend": {
+          "tower": 5550,
+          "upgrade": 33360,
+          "refinery": 8700,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 4-2",
+          "StarCannon 4-2",
+          "StarCannon 4-2",
+          "StarCannon 4-2",
+          "StarCannon 4-2",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "NebulaBloom 2-3",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2",
+          "SolarPrism 3-2"
+        ],
+        "fusions": [],
+        "leaks": 12,
+        "boss": {
+          "spawnedAt": 1512,
+          "killSeconds": null,
+          "hpLeft": 0.395,
+          "maxHP": 32000
+        },
+        "routeLength": 9240,
+        "bestCover": {
+          "StarCannonTower": 0.131,
+          "NebulaBloomTower": 0.251,
+          "SolarPrismTower": 0.149
+        },
+        "observed": 878,
+        "damage": [
+          {
+            "t": "NebulaBloom",
+            "d": 61322
+          },
+          {
+            "t": "StarCannon",
+            "d": 37633
+          },
+          {
+            "t": "StarCannon",
+            "d": 37050
+          },
+          {
+            "t": "StarCannon",
+            "d": 28356
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 25993
+          },
+          {
+            "t": "SolarPrism",
+            "d": 23678
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 20839
+          },
+          {
+            "t": "NebulaBloom",
+            "d": 17851
+          }
+        ],
+        "actions": 95,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            36.4,
+            12,
+            625,
+            5
+          ],
+          [
+            2,
+            63.2,
+            12,
+            751,
+            5
+          ],
+          [
+            3,
+            41.4,
+            12,
+            1094,
+            6
+          ],
+          [
+            4,
+            59.1,
+            12,
+            800,
+            6
+          ],
+          [
+            5,
+            70.4,
+            12,
+            1095,
+            6
+          ],
+          [
+            6,
+            93.8,
+            12,
+            1331,
+            7
+          ],
+          [
+            7,
+            104.2,
+            12,
+            1316,
+            7
+          ],
+          [
+            8,
+            94.9,
+            12,
+            1422,
+            8
+          ],
+          [
+            9,
+            65.1,
+            12,
+            1409,
+            8
+          ],
+          [
+            10,
+            82.1,
+            12,
+            1495,
+            9
+          ],
+          [
+            11,
+            51.2,
+            12,
+            1163,
+            10
+          ],
+          [
+            12,
+            38.1,
+            12,
+            1583,
+            10
+          ],
+          [
+            13,
+            77.1,
+            12,
+            1785,
+            10
+          ],
+          [
+            14,
+            75.6,
+            12,
+            1626,
+            10
+          ],
+          [
+            15,
+            81.8,
+            12,
+            1746,
+            11
+          ],
+          [
+            16,
+            76.5,
+            12,
+            1594,
+            12
+          ],
+          [
+            17,
+            75.9,
+            12,
+            1661,
+            13
+          ],
+          [
+            18,
+            29.9,
+            12,
+            1530,
+            14
+          ],
+          [
+            19,
+            65.7,
+            12,
+            3864,
+            14
+          ],
+          [
+            20,
+            60.8,
+            12,
+            4113,
+            14
+          ],
+          [
+            21,
+            68.5,
+            12,
+            4502,
+            14
+          ],
+          [
+            22,
+            53.1,
+            12,
+            4325,
+            14
+          ],
+          [
+            23,
+            46.2,
+            12,
+            4540,
+            14
+          ],
+          [
+            24,
+            191.4,
+            0,
+            3846,
+            14
+          ]
+        ]
+      }
+    ]
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"id\":\"1-1\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":10,\"survived\":10,\"lives\":20,\"startLives\":20,\"active\":400,\"gold\":{\"start\":420,\"kill\":1364,\"clear\":635,\"refinery\":0,\"sold\":0,\"final\":469},\"spend\":{\"tower\":1950,\"upgrade\":0,\"refinery\":0,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 0-0\",\"StarCannon 0-0\",\"StarCannon 0-0\",\"StarCannon 0-0\",\"StarCannon 0-0\",\"NebulaBloom 0-0\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":9900,\"bestCover\":{\"StarCannonTower\":0.139,\"NebulaBloomTower\":0.249,\"SolarPrismTower\":0.145},\"observed\":107,\"actions\":6,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"1-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":12,\"survived\":12,\"lives\":20,\"startLives\":20,\"active\":577,\"gold\":{\"start\":560,\"kill\":1953,\"clear\":750,\"refinery\":0,\"sold\":0,\"final\":453},\"spend\":{\"tower\":1950,\"upgrade\":860,\"refinery\":0,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-0\",\"StarCannon 1-0\",\"StarCannon 0-0\",\"SolarPrism 0-0\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":10140,\"bestCover\":{\"StarCannonTower\":0.123,\"NebulaBloomTower\":0.244,\"SolarPrismTower\":0.136},\"observed\":210,\"actions\":12,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"1-3\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":13,\"survived\":13,\"lives\":20,\"startLives\":20,\"active\":487,\"gold\":{\"start\":600,\"kill\":2422,\"clear\":975,\"refinery\":630,\"sold\":0,\"final\":777},\"spend\":{\"tower\":1950,\"upgrade\":1600,\"refinery\":300,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"SolarPrism 1-0\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7320,\"bestCover\":{\"StarCannonTower\":0.175,\"NebulaBloomTower\":0.302,\"SolarPrismTower\":0.194},\"observed\":249,\"actions\":18,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"1-4\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":14,\"survived\":14,\"lives\":20,\"startLives\":20,\"active\":582,\"gold\":{\"start\":650,\"kill\":2925,\"clear\":1180,\"refinery\":450,\"sold\":0,\"final\":925},\"spend\":{\"tower\":2100,\"upgrade\":1880,\"refinery\":300,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"NebulaBloom 1-1\",\"SolarPrism 1-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":9000,\"bestCover\":{\"StarCannonTower\":0.148,\"NebulaBloomTower\":0.25,\"SolarPrismTower\":0.162},\"observed\":299,\"actions\":19,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"1-5\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":16,\"survived\":16,\"lives\":20,\"startLives\":20,\"active\":932,\"gold\":{\"start\":700,\"kill\":3639,\"clear\":1560,\"refinery\":990,\"sold\":0,\"final\":1139},\"spend\":{\"tower\":1950,\"upgrade\":3250,\"refinery\":550,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 1-1\",\"SolarPrism 1-1\"],\"fusions\":[],\"leaks\":0,\"boss\":{\"spawnedAt\":848,\"killSeconds\":84.7,\"hpLeft\":0,\"maxHP\":2600},\"routeLength\":9300,\"bestCover\":{\"StarCannonTower\":0.142,\"NebulaBloomTower\":0.35,\"SolarPrismTower\":0.156},\"observed\":380,\"actions\":25,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"2-1\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":14,\"survived\":14,\"lives\":18,\"startLives\":18,\"active\":557,\"gold\":{\"start\":800,\"kill\":3661,\"clear\":1540,\"refinery\":0,\"sold\":0,\"final\":861},\"spend\":{\"tower\":2700,\"upgrade\":2440,\"refinery\":0,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"NebulaBloom 1-1\",\"NebulaBloom 1-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7920,\"bestCover\":{\"StarCannonTower\":0.18,\"NebulaBloomTower\":0.313,\"SolarPrismTower\":0.188},\"observed\":332,\"actions\":24,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"2-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":15,\"survived\":15,\"lives\":18,\"startLives\":18,\"active\":985,\"gold\":{\"start\":850,\"kill\":4334,\"clear\":1860,\"refinery\":810,\"sold\":0,\"final\":1164},\"spend\":{\"tower\":3000,\"upgrade\":3240,\"refinery\":450,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 1-1\",\"StarCannon 1-1\",\"NebulaBloom 1-1\",\"NebulaBloom 1-1\",\"SolarPrism 1-1\",\"SolarPrism 1-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":9660,\"bestCover\":{\"StarCannonTower\":0.129,\"NebulaBloomTower\":0.259,\"SolarPrismTower\":0.142},\"observed\":417,\"actions\":27,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"2-3\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":16,\"survived\":16,\"lives\":18,\"startLives\":18,\"active\":461,\"gold\":{\"start\":900,\"kill\":5120,\"clear\":2080,\"refinery\":2160,\"sold\":0,\"final\":1605},\"spend\":{\"tower\":2700,\"upgrade\":4680,\"refinery\":1275,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"NebulaBloom 1-2\",\"NebulaBloom 1-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7830,\"bestCover\":{\"StarCannonTower\":0.162,\"NebulaBloomTower\":0.309,\"SolarPrismTower\":0.175},\"observed\":363,\"actions\":34,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"2-4\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":17,\"survived\":17,\"lives\":18,\"startLives\":18,\"active\":927,\"gold\":{\"start\":950,\"kill\":5707,\"clear\":2490,\"refinery\":3465,\"sold\":0,\"final\":1927},\"spend\":{\"tower\":3000,\"upgrade\":5810,\"refinery\":1875,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"SolarPrism 2-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7710,\"bestCover\":{\"StarCannonTower\":0.168,\"NebulaBloomTower\":0.298,\"SolarPrismTower\":0.177},\"observed\":490,\"actions\":37,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"2-5\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":19,\"survived\":19,\"lives\":18,\"startLives\":18,\"active\":1012,\"gold\":{\"start\":1000,\"kill\":6695,\"clear\":2900,\"refinery\":4995,\"sold\":0,\"final\":2660},\"spend\":{\"tower\":2850,\"upgrade\":7830,\"refinery\":2250,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":{\"spawnedAt\":882,\"killSeconds\":129.3,\"hpLeft\":0,\"maxHP\":7000},\"routeLength\":8580,\"bestCover\":{\"StarCannonTower\":0.144,\"NebulaBloomTower\":0.283,\"SolarPrismTower\":0.16},\"observed\":539,\"actions\":45,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"3-1\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":15,\"survived\":15,\"lives\":16,\"startLives\":16,\"active\":682,\"gold\":{\"start\":1100,\"kill\":6625,\"clear\":2875,\"refinery\":4440,\"sold\":0,\"final\":2470},\"spend\":{\"tower\":3600,\"upgrade\":6470,\"refinery\":2500,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"StarCannon 2-1\",\"NebulaBloom 1-2\",\"NebulaBloom 1-1\",\"SolarPrism 2-1\",\"SolarPrism 2-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":8340,\"bestCover\":{\"StarCannonTower\":0.156,\"NebulaBloomTower\":0.275,\"SolarPrismTower\":0.176},\"observed\":377,\"actions\":44,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"3-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":16,\"survived\":16,\"lives\":16,\"startLives\":16,\"active\":703,\"gold\":{\"start\":1150,\"kill\":7505,\"clear\":3295,\"refinery\":6300,\"sold\":0,\"final\":2890},\"spend\":{\"tower\":3750,\"upgrade\":8610,\"refinery\":3000,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"SolarPrism 2-2\",\"SolarPrism 2-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7470,\"bestCover\":{\"StarCannonTower\":0.169,\"NebulaBloomTower\":0.286,\"SolarPrismTower\":0.187},\"observed\":532,\"actions\":51,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"3-3\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":17,\"survived\":17,\"lives\":16,\"startLives\":16,\"active\":1291,\"gold\":{\"start\":1200,\"kill\":8492,\"clear\":3510,\"refinery\":4260,\"sold\":0,\"final\":2662},\"spend\":{\"tower\":3750,\"upgrade\":8550,\"refinery\":2500,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"SolarPrism 2-2\",\"SolarPrism 2-1\",\"SolarPrism 2-1\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":8310,\"bestCover\":{\"StarCannonTower\":0.147,\"NebulaBloomTower\":0.255,\"SolarPrismTower\":0.167},\"observed\":456,\"actions\":50,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"3-4\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":18,\"survived\":18,\"lives\":16,\"startLives\":16,\"active\":958,\"gold\":{\"start\":1250,\"kill\":9398,\"clear\":3905,\"refinery\":8160,\"sold\":0,\"final\":3653},\"spend\":{\"tower\":3750,\"upgrade\":11510,\"refinery\":3800,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7680,\"bestCover\":{\"StarCannonTower\":0.215,\"NebulaBloomTower\":0.371,\"SolarPrismTower\":0.237},\"observed\":550,\"actions\":58,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"3-5\",\"strategy\":\"mixedref\",\"won\":false,\"waves\":20,\"survived\":20,\"lives\":0,\"startLives\":16,\"active\":1285,\"gold\":{\"start\":1300,\"kill\":9692,\"clear\":4180,\"refinery\":8160,\"sold\":0,\"final\":2352},\"spend\":{\"tower\":3900,\"upgrade\":13280,\"refinery\":3800,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":16,\"boss\":{\"spawnedAt\":1093,\"killSeconds\":null,\"hpLeft\":0.02,\"maxHP\":13000},\"routeLength\":7920,\"bestCover\":{\"StarCannonTower\":0.159,\"NebulaBloomTower\":0.293,\"SolarPrismTower\":0.172},\"observed\":672,\"actions\":60,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"4-1\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":16,\"survived\":16,\"lives\":14,\"startLives\":14,\"active\":643,\"gold\":{\"start\":1400,\"kill\":10235,\"clear\":4275,\"refinery\":6870,\"sold\":0,\"final\":3040},\"spend\":{\"tower\":4800,\"upgrade\":11640,\"refinery\":3300,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":8370,\"bestCover\":{\"StarCannonTower\":0.158,\"NebulaBloomTower\":0.313,\"SolarPrismTower\":0.174},\"observed\":533,\"actions\":61,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"4-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":17,\"survived\":17,\"lives\":14,\"startLives\":14,\"active\":1190,\"gold\":{\"start\":1450,\"kill\":11331,\"clear\":4670,\"refinery\":3780,\"sold\":0,\"final\":2941},\"spend\":{\"tower\":4800,\"upgrade\":11240,\"refinery\":2250,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"NebulaBloom 1-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":8220,\"bestCover\":{\"StarCannonTower\":0.166,\"NebulaBloomTower\":0.224,\"SolarPrismTower\":0.131},\"observed\":472,\"actions\":59,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"4-3\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":18,\"survived\":18,\"lives\":14,\"startLives\":14,\"active\":728,\"gold\":{\"start\":1500,\"kill\":12282,\"clear\":5220,\"refinery\":11970,\"sold\":0,\"final\":4552},\"spend\":{\"tower\":4650,\"upgrade\":16770,\"refinery\":5000,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 3-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":6540,\"bestCover\":{\"StarCannonTower\":0.198,\"NebulaBloomTower\":0.404,\"SolarPrismTower\":0.223},\"observed\":633,\"actions\":72,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"4-4\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":19,\"survived\":19,\"lives\":14,\"startLives\":14,\"active\":1313,\"gold\":{\"start\":1550,\"kill\":13378,\"clear\":5625,\"refinery\":11970,\"sold\":0,\"final\":4503},\"spend\":{\"tower\":4650,\"upgrade\":18370,\"refinery\":5000,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":9840,\"bestCover\":{\"StarCannonTower\":0.133,\"NebulaBloomTower\":0.181,\"SolarPrismTower\":0.148},\"observed\":608,\"actions\":74,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"4-5\",\"strategy\":\"mixedref\",\"won\":false,\"waves\":21,\"survived\":21,\"lives\":0,\"startLives\":14,\"active\":1481,\"gold\":{\"start\":1600,\"kill\":13574,\"clear\":5805,\"refinery\":12990,\"sold\":0,\"final\":2779},\"spend\":{\"tower\":4800,\"upgrade\":21390,\"refinery\":5000,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\"],\"fusions\":[],\"leaks\":14,\"boss\":{\"spawnedAt\":1309,\"killSeconds\":null,\"hpLeft\":0.198,\"maxHP\":20000},\"routeLength\":8280,\"bestCover\":{\"StarCannonTower\":0.128,\"NebulaBloomTower\":0.29,\"SolarPrismTower\":0.152},\"observed\":720,\"actions\":77,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"5-1\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":17,\"survived\":17,\"lives\":12,\"startLives\":12,\"active\":866,\"gold\":{\"start\":1700,\"kill\":14745,\"clear\":6255,\"refinery\":5280,\"sold\":0,\"final\":4320},\"spend\":{\"tower\":5550,\"upgrade\":14910,\"refinery\":3200,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"StarCannon 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":8190,\"bestCover\":{\"StarCannonTower\":0.151,\"NebulaBloomTower\":0.249,\"SolarPrismTower\":0.171},\"observed\":536,\"actions\":72,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"5-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":18,\"survived\":18,\"lives\":12,\"startLives\":12,\"active\":829,\"gold\":{\"start\":1800,\"kill\":16373,\"clear\":7110,\"refinery\":7560,\"sold\":0,\"final\":4903},\"spend\":{\"tower\":5400,\"upgrade\":18040,\"refinery\":4500,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7710,\"bestCover\":{\"StarCannonTower\":0.142,\"NebulaBloomTower\":0.29,\"SolarPrismTower\":0.166},\"observed\":647,\"actions\":78,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"5-3\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":19,\"survived\":19,\"lives\":12,\"startLives\":12,\"active\":1050,\"gold\":{\"start\":1900,\"kill\":18356,\"clear\":7640,\"refinery\":5280,\"sold\":0,\"final\":4236},\"spend\":{\"tower\":5400,\"upgrade\":20340,\"refinery\":3200,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"NebulaBloom 2-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 2-2\",\"SolarPrism 2-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7170,\"bestCover\":{\"StarCannonTower\":0.179,\"NebulaBloomTower\":0.328,\"SolarPrismTower\":0.164},\"observed\":661,\"actions\":80,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"5-4\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":20,\"survived\":20,\"lives\":12,\"startLives\":12,\"active\":1210,\"gold\":{\"start\":2000,\"kill\":19959,\"clear\":8540,\"refinery\":14280,\"sold\":0,\"final\":5969},\"spend\":{\"tower\":5550,\"upgrade\":25860,\"refinery\":7400,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"StarCannon 3-2\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":7950,\"bestCover\":{\"StarCannonTower\":0.199,\"NebulaBloomTower\":0.348,\"SolarPrismTower\":0.223},\"observed\":690,\"actions\":89,\"firstFusionWave\":null,\"evolutions\":[]}",
+    "BALANCE PROGRESS {\"id\":\"5-5\",\"strategy\":\"mixedref\",\"won\":false,\"waves\":24,\"survived\":24,\"lives\":0,\"startLives\":12,\"active\":1703,\"gold\":{\"start\":2200,\"kill\":22256,\"clear\":9180,\"refinery\":17820,\"sold\":0,\"final\":3846},\"spend\":{\"tower\":5550,\"upgrade\":33360,\"refinery\":8700,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 4-2\",\"StarCannon 4-2\",\"StarCannon 4-2\",\"StarCannon 4-2\",\"StarCannon 4-2\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"NebulaBloom 2-3\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\",\"SolarPrism 3-2\"],\"fusions\":[],\"leaks\":12,\"boss\":{\"spawnedAt\":1512,\"killSeconds\":null,\"hpLeft\":0.395,\"maxHP\":32000},\"routeLength\":9240,\"bestCover\":{\"StarCannonTower\":0.131,\"NebulaBloomTower\":0.251,\"SolarPrismTower\":0.149},\"observed\":878,\"actions\":95,\"firstFusionWave\":null,\"evolutions\":[]}"
+  ],
+  "consoleErrors": []
+}

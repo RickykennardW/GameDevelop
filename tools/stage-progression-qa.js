@@ -20,20 +20,22 @@
  scene=stack.getCurrentScene();step(5);
  const run=scene.__campaignRun,v=scene.getVariables(),level=run?.level;
  const get=name=>scene.getObjects(name),num=name=>v.get(name).getAsNumber(),flag=name=>v.get(name).getAsBoolean();
- ok(level?.Id==='1-1'&&num('Money')===level.StartingGold&&num('MaximumWave')===15,'Levels launches the 15-wave stage with the configured Gold');
+ ok(level?.Id==='1-1'&&num('Money')===level.StartingGold&&num('MaximumWave')===level.Waves.length&&level.Waves.length===10,'Levels launches the 10-wave stage with the configured Gold');
  button(run.skip);ok(run.stage===-1,'Native tutorial skip releases controls for the strategy test');
  const shop=scene.__towerShopUI,p=scene.__freePlacement;
  const types={star:'StarCannonTower',bloom:'NebulaBloomTower'};
  const select=type=>object(shop.cards.find(c=>c.item.Type===type).background);
  const close=()=>{v.get('SelectedTower').setNumber(0);p.stop();step(2);};
  const clearSite=(type,x,y)=>p.validate(type,x,y,{cost:0}).valid;
- const candidates=shop.level.rows.slice(0,-1).flatMap((y,i)=>{
-  const midpoint=(y+shop.level.rows[i+1])/2;
-  return Array.from({length:76},(_,j)=>[280+16*j,midpoint]);
- });
+ // Sites come from the real baked route (MonsterPathPoints): valid free-placement spots beside the road, nearest to the
+ // road first. The old fixed coordinates belonged to the pre-2026-12-05 lane layout and now sit on the road.
+ const route=v.get('MonsterPathPoints').toJSObject();
+ const roadDistance=(px,py)=>{let m=1e9;for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],dx=b.X-a.X,dy=b.Y-a.Y,l=dx*dx+dy*dy||1,s=Math.max(0,Math.min(1,((px-a.X)*dx+(py-a.Y)*dy)/l));m=Math.min(m,Math.hypot(a.X+dx*s-px,a.Y+dy*s-py));}return m;};
+ const candidates=[];for(let y=150;y<1000;y+=16)for(let x=260;x<1680;x+=16){const d=roadDistance(x,y);if(d>=80&&d<=150)candidates.push([x,y,d]);}
+ candidates.sort((a,b)=>a[2]-b[2]);
  const site=(type,preferred)=>{
   for(const [x,y] of preferred)if(clearSite(type,x,y))return[x,y];
-  return candidates.find(([x,y])=>clearSite(type,x,y));
+  const hit=candidates.find(([x,y])=>clearSite(type,x,y));return hit&&[hit[0],hit[1]];
  };
  let spent=0,purchases=[];
  const buy=(type,xy)=>{
@@ -77,7 +79,7 @@
   enemy.registerDestroyCallback(release);
  };
  const verifyIndex=()=>{
-  ok(scene.__monsterDiscovery.found.size===6,'Real wave spawns discover all six entries');
+  ok(rewardTypes.size>=2&&[...rewardTypes.keys()].every(id=>scene.__monsterDiscovery.found.has(id)),'Real wave spawns discover every type the mission introduced ('+[...rewardTypes.keys()].join(', ')+')');
   v.get('IndexOpen').setBoolean(true);const index=scene.__unitIndex;index.category='Monsters';step(3);
   for(const [id,reward] of rewardTypes){
    index.select(id);step(3);
@@ -85,20 +87,29 @@
   }
   v.get('IndexOpen').setBoolean(false);step(3);
  };
- let bloom,extraStar,extraBloom;
+ let bloom,extraStar,extraBloom,indexChecked=false;
+ // Balance V2: 1-1 is a 10-wave tutorial. The bot spends only earned Gold, in a fixed priority order, buying every
+ // step it can afford before each wave (each purchase still goes through the native shop / upgrade panel and is asserted).
+ const plan=[
+  ()=>[150,()=>upgrade(star,1)],
+  ()=>prioritizeArea?[450,()=>{bloom=buy(types.bloom,site(types.bloom,[[900,355],[780,540]]));}]:[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}],
+  ()=>[130,()=>upgrade(star,2)],
+  ()=>prioritizeArea?[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}]:[450,()=>{bloom=buy(types.bloom,site(types.bloom,[[900,355],[780,540]]));}],
+  ()=>[180,()=>upgrade(bloom,1)],
+  ()=>[130,()=>upgrade(extraStar,2)],
+  ()=>[400,()=>upgrade(bloom,1)],
+  ()=>[300,()=>upgrade(star,1)],
+  ()=>[270,()=>upgrade(star,2)],
+  ()=>[270,()=>upgrade(extraStar,2)],
+  ()=>[450,()=>{extraBloom=buy(types.bloom,site(types.bloom,[[1260,540],[1360,912]]));}],
+  ()=>[200,()=>upgrade(extraBloom,2)],
+  ()=>[440,()=>upgrade(extraBloom,2)],
+  ()=>[700,()=>upgrade(star,1)]
+ ];
+ let next=0;
  const spend=wave=>{
-  if(wave===2)upgrade(star,1);
-  if(wave===4)extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));
-  if(wave===6)bloom=buy(types.bloom,site(types.bloom,[[900,355],[780,540]]));
-  if(wave===7){upgrade(bloom,1);upgrade(bloom,1);}
-  if(wave===8){upgrade(star,1);upgrade(star,2);if(!prioritizeArea)upgrade(extraStar,2);}
-  if(wave===9&&num('Money')>=900)upgrade(bloom,1);
-  if(wave===10){if(bloom.getVariables().get('Path1Level').getAsNumber()===2)upgrade(bloom,1);upgrade(star,2);if(prioritizeArea)upgrade(extraStar,2);}
-  if(wave===11)upgrade(star,1);
-  if(wave===12){extraBloom=buy(types.bloom,site(types.bloom,[[1260,540],[1360,912]]));upgrade(extraBloom,2);upgrade(extraBloom,2);}
-  if(wave===13){upgrade(extraBloom,2);upgrade(extraStar,2);verifyIndex();}
-  if(wave>=14&&num('Money')>=2800&&star.getVariables().get('Path1Level').getAsNumber()===3)upgrade(star,1);
-  if(wave===15&&num('Money')>=2300)upgrade(bloom,1);
+  while(next<plan.length){const [cost,act]=plan[next]();if(num('Money')<cost)break;act();next++;}
+  if(wave===level.Waves.length&&!indexChecked){indexChecked=true;verifyIndex();}
  };
  for(const spec of level.Waves){
   const wave=spec.Number;
@@ -133,8 +144,8 @@
  if(control){
   ok(num('Lives')<=0&&!run.finished&&rows.at(-1).wave>=3,'One unupgraded Star Cannon reaches the introduction then fails the pressure curve');
  }else{
-  ok(run.finished&&num('Lives')>0&&num('LastRewardedWave')===15&&game.__campaign.save.Completed['1-1']&&game.__campaign.available('1-2'),'Earned-income defense wins all 15 waves and unlocks the next mission');
-  ok(scene.__nebulaBloom.metrics.zonesCreated>0&&scene.__nebulaBloom.metrics.directHits>0,'Native Nebula splash and Poison Zones contribute during the strategy');
+  ok(run.finished&&num('Lives')>0&&num('LastRewardedWave')===level.Waves.length&&game.__campaign.save.Completed['1-1']&&game.__campaign.available('1-2'),'Earned-income defense wins all '+level.Waves.length+' waves and unlocks the next mission');
+  {const m=scene.__nebulaBloom.metrics;ok(m.directHits>0&&m.poisonsApplied>0&&m.poisonTicks>0,'Native Nebula splash and spore poison contribute during the strategy (Poison Zones start at Path 1 tier 3, beyond the 10-wave tutorial budget; covered by the Nebula suites)');}
  }
- return{checks,control,prioritizeArea,startingGold:level.StartingGold,initialStar:purchases[0].site,purchases,rows,finalGold:num('Money'),lives:num('Lives'),nativeCombatOnly:true};
+ return{checks,control,planStepsBought:next,nebulaMetrics:scene.__nebulaBloom.metrics,prioritizeArea,startingGold:level.StartingGold,initialStar:purchases[0].site,purchases,rows,finalGold:num('Money'),lives:num('Lives'),nativeCombatOnly:true};
 })()

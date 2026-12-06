@@ -2025,7 +2025,7 @@
   }
  },
  "Refinery": {
-  "Note": "Astral Refineries: restorable non-combat ruins that pay Gold after each completed wave. Values per chapter; Income/Upgrade per tier (T1..T3).",
+  "Note": "Astral Refineries: restorable non-combat ruins that pay Gold after each completed wave. Values per chapter; Income/Upgrade per tier (T1..T3). Balance V2 payback: T1 Restore/Income = 5 waves, T2 Upgrade/(Income2-Income1) = 6.5, T3 = 8.",
   "Assets": {
    "emberfall": "C01_ENV_ASTRAL_REFINERY_001",
    "tidelands": "C02_ENV_ASTRAL_REFINERY_001",
@@ -2049,65 +2049,65 @@
    "1": {
     "Restore": 300,
     "Upgrade": [
-     250,
+     260,
      400
     ],
     "Income": [
-     90,
-     150,
-     240
+     60,
+     100,
+     150
     ],
     "Clear": 120
    },
    "2": {
     "Restore": 450,
     "Upgrade": [
-     375,
+     390,
      600
     ],
     "Income": [
-     135,
-     225,
-     360
+     90,
+     150,
+     225
     ],
     "Clear": 180
    },
    "3": {
-    "Restore": 600,
+    "Restore": 650,
     "Upgrade": [
-     500,
-     800
+     550,
+     840
     ],
     "Income": [
-     180,
-     300,
-     480
+     130,
+     215,
+     320
     ],
     "Clear": 240
    },
    "4": {
-    "Restore": 800,
+    "Restore": 850,
     "Upgrade": [
-     650,
-     1050
+     715,
+     1120
     ],
     "Income": [
-     240,
-     390,
-     630
+     170,
+     280,
+     420
     ],
     "Clear": 320
    },
    "5": {
-    "Restore": 1600,
+    "Restore": 1100,
     "Upgrade": [
-     1300,
-     2100
+     940,
+     1440
     ],
     "Income": [
-     480,
-     780,
-     1260
+     220,
+     365,
+     545
     ],
     "Clear": 640
    }

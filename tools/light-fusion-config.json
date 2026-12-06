@@ -1,0 +1,1095 @@
+{
+  "Note": "Solar Prism hybrid Fusions. Every recipe is one build of each parent (Builds: [first parent 5-2|2-5, Solar Prism 5-2|2-5]); approved 2026-12-06 as 4 distinct towers per pair (15-Fusion catalog). Balance is provisional until the V2 bench. Built and registered by tools/build-light-fusions.py; combat in tools/light-fusion-runtime.js.",
+  "Towers": [
+    {
+      "Id": "HeliosLance",
+      "Prefix": "HL",
+      "BlenderTower": "helios",
+      "Name": "Helios Lance",
+      "Kind": "Hybrid",
+      "Hint": "A falling star is caught in glass and thrown back as a spear of noon.",
+      "Pair": [
+        "StarCannonTower",
+        "SolarPrismTower"
+      ],
+      "Balance": {
+        "Kit": "lance",
+        "FusionCost": 1250,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 300,
+        "ProjectileSpeed": 0,
+        "Windup": 0.45,
+        "LanceReach": 1.3,
+        "HitPadding": 12,
+        "LanceSeconds": 0.3,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 488,
+            "AttackInterval": 1.55,
+            "AttackRange": 300,
+            "LanceWidth": 26,
+            "ArmorPierce": 0.2,
+            "Description": "Charges, then fires a piercing lance of light that hits every enemy in a line for full damage. It aims where the lance crosses the most enemies, and 20% of armor is ignored."
+          },
+          {
+            "Cost": 3150,
+            "Damage": 563,
+            "AttackInterval": 1.48,
+            "AttackRange": 315,
+            "LanceWidth": 30,
+            "ArmorPierce": 0.35,
+            "Description": "A heavier, wider lance with longer reach. 35% of armor is ignored."
+          },
+          {
+            "Cost": 5550,
+            "Damage": 637,
+            "AttackInterval": 1.4,
+            "AttackRange": 330,
+            "LanceWidth": 32,
+            "ArmorPierce": 0.5,
+            "ZenithEvery": 4,
+            "ZenithMultiplier": 2.0,
+            "ZenithWidth": 58,
+            "Description": "Zenith Lance: every 4th lance is almost twice as wide and deals double damage. 50% of armor is ignored."
+          }
+        ]
+      },
+      "TierNames": [
+        "Helios Lance",
+        "Meridian Lance",
+        "Zenith Lance"
+      ],
+      "Art": {
+        "Folder": "assets/towers/helios_lance",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          130,
+          85,
+          20
+        ],
+        "GlowHue": "warm"
+      },
+      "Beam": {
+        "CoreWidth": 16,
+        "GlowWidth": 46,
+        "CoreTint": "0xfff6dc",
+        "GlowTint": "0xffb648",
+        "ZenithTint": "0xffe7a8"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0xffd27a"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xffe8b0"
+        ],
+        "Zenith": [
+          150,
+          22,
+          "0xfff0c0"
+        ]
+      },
+      "Audio": {
+        "helios_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "helios_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "helios_charge": {
+          "Gain": 0.55,
+          "Repeat": 0.3,
+          "Purpose": "Lance charge"
+        },
+        "helios_lance_fire": {
+          "Gain": 0.7,
+          "Repeat": 0.2,
+          "Purpose": "Lance fires"
+        },
+        "helios_pierce": {
+          "Gain": 0.45,
+          "Repeat": 0.25,
+          "Purpose": "The lance passes through 3 or more enemies"
+        },
+        "helios_zenith": {
+          "Gain": 0.85,
+          "Repeat": 1.0,
+          "Purpose": "E3 Zenith Lance fires"
+        }
+      },
+      "Builds": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "Id": "AuroraBloom",
+      "Prefix": "AB",
+      "BlenderTower": "aurora",
+      "Name": "Aurora Bloom",
+      "Kind": "Hybrid",
+      "Hint": "A flower learns to bend sunlight, and everything the light touches wilts.",
+      "Pair": [
+        "NebulaBloomTower",
+        "SolarPrismTower"
+      ],
+      "Balance": {
+        "Kit": "aurora",
+        "FusionCost": 1200,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 360,
+        "ProjectileSpeed": 0,
+        "Windup": 0.3,
+        "HopChargeSeconds": 0.1,
+        "TickSeconds": 0.1,
+        "MaxTicksPerStep": 4,
+        "EndFadeSeconds": 0.2,
+        "SweepHz": 0.8,
+        "TrailEvery": 0.25,
+        "MaxTrailsPerTower": 16,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 60.7,
+            "AttackInterval": 0.1,
+            "AttackRange": 270,
+            "SweepWidth": 46,
+            "PoisonDamage": 91.1,
+            "PoisonDuration": 2.2,
+            "TrailRadius": 34,
+            "TrailDuration": 2.4,
+            "Description": "A refracted beam locks on the enemy furthest along the path and sweeps from side to side across it. Where it sweeps it leaves glowing pools that poison enemies inside."
+          },
+          {
+            "Cost": 3050,
+            "Damage": 70.8,
+            "AttackInterval": 0.1,
+            "AttackRange": 282,
+            "SweepWidth": 54,
+            "PoisonDamage": 116,
+            "PoisonDuration": 2.5,
+            "TrailRadius": 38,
+            "TrailDuration": 2.8,
+            "Description": "Stronger beam, wider sweep, larger and longer lasting poison pools."
+          },
+          {
+            "Cost": 5400,
+            "Damage": 80.9,
+            "AttackInterval": 0.1,
+            "AttackRange": 295,
+            "SweepWidth": 58,
+            "PoisonDamage": 141,
+            "PoisonDuration": 2.8,
+            "TrailRadius": 42,
+            "TrailDuration": 3.2,
+            "VeilEvery": 6,
+            "VeilSeconds": 2.0,
+            "VeilRays": 2,
+            "VeilSpread": 24,
+            "VeilRatio": 0.6,
+            "Description": "Aurora Veil: every 6 s of firing the beam splits into 3 rays for 2 s. The two side rays deal 60% damage and leave poison pools too."
+          }
+        ]
+      },
+      "TierNames": [
+        "Aurora Bloom",
+        "Borealis Bloom",
+        "Aurora Veil"
+      ],
+      "Art": {
+        "Folder": "assets/towers/aurora_bloom",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          40,
+          130,
+          80
+        ],
+        "GlowHue": "toxin"
+      },
+      "Beam": {
+        "CoreWidth": 14,
+        "GlowWidth": 44,
+        "RayWidth": 10,
+        "CoreTint": "0xeafff4",
+        "GlowTint": "0x63f0b0",
+        "RayTint": "0xc89cff"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0x8ff0c0"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xd0a8ff"
+        ],
+        "Veil": [
+          160,
+          20,
+          "0xb8ffd8"
+        ]
+      },
+      "Pool": {
+        "Frames": 8,
+        "Fps": 10,
+        "Size": 128
+      },
+      "Audio": {
+        "aurora_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "aurora_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "aurora_charge": {
+          "Gain": 0.55,
+          "Repeat": 0.3,
+          "Purpose": "Beam charge"
+        },
+        "aurora_beam_start": {
+          "Gain": 0.6,
+          "Repeat": 0.25,
+          "Purpose": "Beam ignition"
+        },
+        "aurora_beam_stop": {
+          "Gain": 0.45,
+          "Repeat": 0.2,
+          "Purpose": "Beam ends"
+        },
+        "aurora_pool": {
+          "Gain": 0.3,
+          "Repeat": 0.5,
+          "Purpose": "Poison pool forms under the sweep"
+        },
+        "aurora_veil": {
+          "Gain": 0.85,
+          "Repeat": 2.0,
+          "Purpose": "E3 Aurora Veil splits the beam"
+        }
+      },
+      "Builds": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "Id": "SunshardCannon",
+      "Prefix": "SS",
+      "BlenderTower": "sunshard",
+      "Name": "Sunshard Cannon",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "Hint": "A shell of captured sunlight that breaks like glass on impact.",
+      "Pair": [
+        "StarCannonTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Sunshard Cannon",
+        "Shardstorm Cannon",
+        "Sunbreaker Cannon"
+      ],
+      "Art": {
+        "Folder": "assets/towers/sunshard_cannon",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          140,
+          90,
+          25
+        ],
+        "GlowHue": "warm"
+      },
+      "Beam": {
+        "CoreWidth": 10,
+        "GlowWidth": 30,
+        "CoreTint": "0xfff2d0",
+        "GlowTint": "0xffc25a",
+        "ZenithTint": "0xffe6a0"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0xffd27a"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xffe8b0"
+        ],
+        "Shatter": [
+          96,
+          24,
+          "0xffd890"
+        ]
+      },
+      "Audio": {
+        "sunshard_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "sunshard_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "sunshard_fire": {
+          "Gain": 0.65,
+          "Repeat": 0.15,
+          "Purpose": "Shell fires"
+        },
+        "sunshard_shatter": {
+          "Gain": 0.45,
+          "Repeat": 0.12,
+          "Purpose": "Shell shatters into shards"
+        }
+      },
+      "Balance": {
+        "Kit": "shard",
+        "FusionCost": 1300,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 320,
+        "ProjectileSpeed": 0,
+        "ShellSpeed": 760,
+        "ShardSpeed": 900,
+        "ShardJump": 130,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 380,
+            "AttackInterval": 1.0,
+            "AttackRange": 290,
+            "Shards": 4,
+            "ShardRatio": 0.45,
+            "Description": "Fires a heavy shell of sunlight at the enemy furthest along the path. On impact it shatters into 4 shards that strike the nearest other enemies for 45% damage."
+          },
+          {
+            "Cost": 3200,
+            "Damage": 440,
+            "AttackInterval": 0.95,
+            "AttackRange": 300,
+            "Shards": 4,
+            "ShardRatio": 0.5,
+            "Description": "Heavier shells; shards deal 50% damage."
+          },
+          {
+            "Cost": 5600,
+            "Damage": 480,
+            "AttackInterval": 0.9,
+            "AttackRange": 310,
+            "Shards": 5,
+            "ShardRatio": 0.45,
+            "Resplit": 1,
+            "ResplitRatio": 0.15,
+            "Description": "Sunbreaker: 5 shards, and every shard splits again into 2 smaller shards (15% damage)."
+          }
+        ]
+      }
+    },
+    {
+      "Id": "CoronaRepeater",
+      "Prefix": "CR",
+      "BlenderTower": "corona",
+      "Name": "Corona Repeater",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "Hint": "Twin barrels pour light into one target until it burns like a small sun.",
+      "Pair": [
+        "StarCannonTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Corona Repeater",
+        "Corona Gatling",
+        "Coronal Storm"
+      ],
+      "Art": {
+        "Folder": "assets/towers/corona_repeater",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          150,
+          70,
+          20
+        ],
+        "GlowHue": "warm"
+      },
+      "Beam": {
+        "CoreWidth": 8,
+        "GlowWidth": 24,
+        "CoreTint": "0xfff0d8",
+        "GlowTint": "0xff9a3c",
+        "ZenithTint": "0xffe2a0"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0xffb86a"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xffe0a0"
+        ],
+        "CoronaFlare": [
+          130,
+          24,
+          "0xffc070"
+        ]
+      },
+      "Audio": {
+        "corona_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "corona_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "corona_fire": {
+          "Gain": 0.4,
+          "Repeat": 0.06,
+          "Purpose": "Twin bolt fires"
+        },
+        "corona_flare": {
+          "Gain": 0.75,
+          "Repeat": 0.5,
+          "Purpose": "E3 heat flare bolt"
+        }
+      },
+      "Balance": {
+        "Kit": "corona",
+        "FusionCost": 1250,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 420,
+        "ProjectileSpeed": 0,
+        "BoltSpeed": 1100,
+        "TwinOffset": 9,
+        "HeatDecaySeconds": 0.8,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 80,
+            "AttackInterval": 0.18,
+            "AttackRange": 280,
+            "HeatPerHit": 0.06,
+            "MaxHeat": 10,
+            "Description": "Rapid twin bolts at the enemy furthest along the path. Each hit on the same target adds heat: +6% damage per stack, up to 10 stacks. Heat resets on a new target."
+          },
+          {
+            "Cost": 3100,
+            "Damage": 92,
+            "AttackInterval": 0.17,
+            "AttackRange": 292,
+            "HeatPerHit": 0.06,
+            "MaxHeat": 10,
+            "Description": "Faster, harder bolts with longer range."
+          },
+          {
+            "Cost": 5500,
+            "Damage": 97,
+            "AttackInterval": 0.16,
+            "AttackRange": 305,
+            "HeatPerHit": 0.06,
+            "MaxHeat": 12,
+            "FlareEvery": 8,
+            "FlareRatio": 1.5,
+            "FlareRadius": 45,
+            "Description": "Coronal Storm: heat stacks to 12. At full heat every 8th bolt erupts in a flare that hits all nearby enemies for 150% damage."
+          }
+        ]
+      }
+    },
+    {
+      "Id": "SpectrumBarrage",
+      "Prefix": "SB",
+      "BlenderTower": "spectrum",
+      "Name": "Spectrum Barrage",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "Hint": "Every shot passes through the prism and comes out as a rainbow.",
+      "Pair": [
+        "StarCannonTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Spectrum Barrage",
+        "Rainbow Barrage",
+        "Full Spectrum"
+      ],
+      "Art": {
+        "Folder": "assets/towers/spectrum_barrage",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          60,
+          110,
+          150
+        ],
+        "GlowHue": "cool"
+      },
+      "Beam": {
+        "CoreWidth": 8,
+        "GlowWidth": 24,
+        "CoreTint": "0xf4fbff",
+        "GlowTint": "0x8fd8ff",
+        "ZenithTint": "0xffffff"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0x9ad8ff"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xe0c0ff"
+        ]
+      },
+      "Audio": {
+        "spectrum_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "spectrum_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "spectrum_fire": {
+          "Gain": 0.45,
+          "Repeat": 0.08,
+          "Purpose": "A fan of prism bolts fires"
+        }
+      },
+      "Balance": {
+        "Kit": "spectrum",
+        "FusionCost": 1200,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 420,
+        "ProjectileSpeed": 0,
+        "BoltSpeed": 980,
+        "HitRadius": 18,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 26,
+            "AttackInterval": 0.2,
+            "AttackRange": 285,
+            "Bolts": 3,
+            "Spread": 14,
+            "SplashRadius": 34,
+            "SplashRatio": 0.3,
+            "Description": "Each shot splits into a fan of 3 coloured bolts that fly straight on. Every bolt hits the first enemy it touches and splashes 30% damage around it."
+          },
+          {
+            "Cost": 3000,
+            "Damage": 29.5,
+            "AttackInterval": 0.19,
+            "AttackRange": 295,
+            "Bolts": 3,
+            "Spread": 14,
+            "SplashRadius": 34,
+            "SplashRatio": 0.3,
+            "Description": "Stronger, faster bolts with longer range."
+          },
+          {
+            "Cost": 5300,
+            "Damage": 32,
+            "AttackInterval": 0.18,
+            "AttackRange": 305,
+            "Bolts": 5,
+            "Spread": 12,
+            "SplashRadius": 38,
+            "SplashRatio": 0.3,
+            "Description": "Full Spectrum: every shot splits into 5 bolts."
+          }
+        ]
+      }
+    },
+    {
+      "Id": "PrismBlight",
+      "Prefix": "PB",
+      "BlenderTower": "blight",
+      "Name": "Prism Blight",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "Hint": "Light through a poisoned lens: every ray it casts carries the rot.",
+      "Pair": [
+        "NebulaBloomTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Prism Blight",
+        "Prism Plague",
+        "Prism Pandemic"
+      ],
+      "Art": {
+        "Folder": "assets/towers/prism_blight",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          60,
+          140,
+          60
+        ],
+        "GlowHue": "toxin"
+      },
+      "Beam": {
+        "CoreWidth": 10,
+        "GlowWidth": 30,
+        "CoreTint": "0xeaffe0",
+        "GlowTint": "0x8cf060",
+        "ZenithTint": "0xd8ffb0"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0x9cf080"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xc8ffa0"
+        ]
+      },
+      "StatusIcon": true,
+      "Audio": {
+        "blight_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "blight_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "blight_charge": {
+          "Gain": 0.5,
+          "Repeat": 0.3,
+          "Purpose": "Beams charge"
+        },
+        "blight_beam_start": {
+          "Gain": 0.55,
+          "Repeat": 0.25,
+          "Purpose": "Split beams ignite"
+        },
+        "blight_beam_stop": {
+          "Gain": 0.4,
+          "Repeat": 0.2,
+          "Purpose": "Beams end"
+        }
+      },
+      "Balance": {
+        "Kit": "blight",
+        "FusionCost": 1250,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 360,
+        "ProjectileSpeed": 0,
+        "Windup": 0.3,
+        "TickSeconds": 0.1,
+        "MaxTicksPerStep": 4,
+        "TouchWidth": 40,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 14,
+            "AttackInterval": 0.1,
+            "AttackRange": 270,
+            "Beams": 5,
+            "PoisonDamage": 165,
+            "PoisonDuration": 2.5,
+            "Description": "The beam splits onto the 5 enemies furthest along the path. Every enemy any split beam touches, on the way or at the end, is poisoned."
+          },
+          {
+            "Cost": 3100,
+            "Damage": 16,
+            "AttackInterval": 0.1,
+            "AttackRange": 282,
+            "Beams": 6,
+            "PoisonDamage": 200,
+            "PoisonDuration": 2.5,
+            "Description": "6 split beams and stronger poison."
+          },
+          {
+            "Cost": 5500,
+            "Damage": 18,
+            "AttackInterval": 0.1,
+            "AttackRange": 295,
+            "Beams": 7,
+            "PoisonDamage": 235,
+            "PoisonDuration": 2.8,
+            "Description": "Prism Pandemic: 7 split beams, strongest poison."
+          }
+        ]
+      }
+    },
+    {
+      "Id": "SolarflareBloom",
+      "Prefix": "SF",
+      "BlenderTower": "solarflare",
+      "Name": "Solarflare Bloom",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "Hint": "The flower marks its prey with light, then drops a seed of the sun on it.",
+      "Pair": [
+        "NebulaBloomTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Solarflare Bloom",
+        "Sunflare Bloom",
+        "Supernal Bloom"
+      ],
+      "Art": {
+        "Folder": "assets/towers/solarflare_bloom",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          150,
+          90,
+          30
+        ],
+        "GlowHue": "warm"
+      },
+      "Beam": {
+        "CoreWidth": 10,
+        "GlowWidth": 32,
+        "CoreTint": "0xfff4d8",
+        "GlowTint": "0xffa848",
+        "ZenithTint": "0xffe8a8"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0xffc070"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xffe8b0"
+        ],
+        "Solarflare": [
+          200,
+          22,
+          "0xffb050"
+        ]
+      },
+      "Audio": {
+        "flare_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "flare_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "flare_charge": {
+          "Gain": 0.5,
+          "Repeat": 0.3,
+          "Purpose": "Marking beam charges"
+        },
+        "flare_beam_start": {
+          "Gain": 0.55,
+          "Repeat": 0.25,
+          "Purpose": "Marking beam ignites"
+        },
+        "flare_beam_stop": {
+          "Gain": 0.4,
+          "Repeat": 0.2,
+          "Purpose": "Beam ends"
+        },
+        "flare_pod": {
+          "Gain": 0.5,
+          "Repeat": 0.3,
+          "Purpose": "Seed pod launched"
+        },
+        "flare_burst": {
+          "Gain": 0.75,
+          "Repeat": 0.25,
+          "Purpose": "Pod bursts into a solar flare"
+        }
+      },
+      "Balance": {
+        "Kit": "flare",
+        "FusionCost": 1350,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 360,
+        "ProjectileSpeed": 0,
+        "Windup": 0.3,
+        "TickSeconds": 0.1,
+        "MaxTicksPerStep": 4,
+        "PodFlight": 0.55,
+        "FlareFalloff": 0.6,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 39,
+            "AttackInterval": 0.1,
+            "AttackRange": 280,
+            "PodEvery": 1.6,
+            "Pods": 1,
+            "FlareDamage": 470,
+            "MarkMultiplier": 1.5,
+            "FlareRadius": 90,
+            "Description": "A beam marks the toughest enemy in range. Seed pods lobbed at it burst into a solar flare: 150% damage to the marked enemy, 60% to everything around it."
+          },
+          {
+            "Cost": 3250,
+            "Damage": 45,
+            "AttackInterval": 0.1,
+            "AttackRange": 292,
+            "PodEvery": 1.5,
+            "Pods": 1,
+            "FlareDamage": 545,
+            "MarkMultiplier": 1.5,
+            "FlareRadius": 90,
+            "Description": "Stronger beam, faster and bigger flares."
+          },
+          {
+            "Cost": 5700,
+            "Damage": 52,
+            "AttackInterval": 0.1,
+            "AttackRange": 305,
+            "PodEvery": 1.5,
+            "Pods": 2,
+            "FlareDamage": 365,
+            "MarkMultiplier": 1.6,
+            "FlareRadius": 100,
+            "Description": "Supernal Bloom: 2 pods per volley and wider flares, 160% on the marked enemy."
+          }
+        ]
+      }
+    },
+    {
+      "Id": "HaloCataclysm",
+      "Prefix": "HC",
+      "BlenderTower": "halo",
+      "Name": "Halo Cataclysm",
+      "Kind": "Hybrid",
+      "Builds": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "Hint": "A seed of light falls, bursts, and throws a crown of rays across the road.",
+      "Pair": [
+        "NebulaBloomTower",
+        "SolarPrismTower"
+      ],
+      "TierNames": [
+        "Halo Cataclysm",
+        "Corona Cataclysm",
+        "Eclipse Cataclysm"
+      ],
+      "Art": {
+        "Folder": "assets/towers/halo_cataclysm",
+        "Frame": 256,
+        "ScaleWorldPerPixel": 0.64,
+        "Glow": [
+          110,
+          80,
+          150
+        ],
+        "GlowHue": "violet"
+      },
+      "Beam": {
+        "CoreWidth": 12,
+        "GlowWidth": 32,
+        "CoreTint": "0xfbf4ff",
+        "GlowTint": "0xc8a0ff",
+        "ZenithTint": "0xffe8ff"
+      },
+      "Effects": {
+        "AscendToE2": [
+          200,
+          22,
+          "0xc8a8ff"
+        ],
+        "AscendToE3": [
+          230,
+          22,
+          "0xe8d0ff"
+        ],
+        "Halo": [
+          200,
+          22,
+          "0xd8b8ff"
+        ]
+      },
+      "Audio": {
+        "halo_materialization": {
+          "Gain": 0.9,
+          "Repeat": 1.0,
+          "Purpose": "Fusion completes"
+        },
+        "halo_ascension": {
+          "Gain": 0.85,
+          "Repeat": 0.8,
+          "Purpose": "Evolution tier purchased"
+        },
+        "halo_fire": {
+          "Gain": 0.6,
+          "Repeat": 0.3,
+          "Purpose": "Seed launched"
+        },
+        "halo_burst": {
+          "Gain": 0.75,
+          "Repeat": 0.3,
+          "Purpose": "Seed bursts, rays fan out"
+        },
+        "halo_echo": {
+          "Gain": 0.55,
+          "Repeat": 0.3,
+          "Purpose": "E3 echo blast"
+        }
+      },
+      "Balance": {
+        "Kit": "halo",
+        "FusionCost": 1300,
+        "Radius": 60,
+        "SafetyGap": 8,
+        "AimDegreesPerSecond": 300,
+        "ProjectileSpeed": 0,
+        "SeedFlight": 0.6,
+        "BlastFalloff": 0.7,
+        "RayWidth": 22,
+        "Tiers": [
+          {
+            "Cost": 0,
+            "Damage": 520,
+            "AttackInterval": 1.3,
+            "AttackRange": 300,
+            "BlastRadius": 80,
+            "Rays": 8,
+            "RayLength": 130,
+            "RayRatio": 0.35,
+            "Description": "Lobs a seed of light at the densest group. It bursts for heavy area damage, then 8 rays of light race outward and hit every enemy in their path for 35% damage."
+          },
+          {
+            "Cost": 3200,
+            "Damage": 600,
+            "AttackInterval": 1.25,
+            "AttackRange": 310,
+            "BlastRadius": 80,
+            "Rays": 8,
+            "RayLength": 130,
+            "RayRatio": 0.35,
+            "Description": "Bigger blasts with longer range."
+          },
+          {
+            "Cost": 5600,
+            "Damage": 620,
+            "AttackInterval": 1.2,
+            "AttackRange": 320,
+            "BlastRadius": 84,
+            "Rays": 10,
+            "RayLength": 140,
+            "RayRatio": 0.35,
+            "EchoDelay": 0.4,
+            "EchoRatio": 0.35,
+            "Description": "Eclipse Cataclysm: 10 rays, and 0.4 s later the blast echoes for 35% damage."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "Note": "Campaign balance V2 design parameters. Source of truth for wave counts, rhythm, composition, mission Gold, kill/clear rewards and boss stats. python tools/build-campaign-balance.py writes the generated wave tables into tools/campaign-config.json; then run python tools/build-campaign.py and python tools/embed-free-placement.py. Tower, Fusion and refinery numbers stay in their own configs (see BALANCE_WORKFLOW.md).",
+  "Version": 2,
+  "Difficulty": {
+    "Note": "Data-driven difficulty hooks. Only Normal is exposed. A future mode would multiply these without touching the campaign tables.",
+    "Active": "Normal",
+    "Profiles": {
+      "Normal": {"Threat": 1.0, "Income": 1.0, "StartGold": 1.0, "Lives": 1.0, "BossHP": 1.0}
+    }
+  },
+  "Archetypes": {
+    "Note": "Threat weights the budget: threat = HP x HealthScale x (Speed/80)^SpeedExponent x (1 + Armor/ArmorDivisor). Base stats come from EnemyTypes in layouts/game-scene.json.",
+    "SpeedExponent": 0.5,
+    "ArmorDivisor": 40,
+    "Roles": {
+      "Basic": "Swarmer: the baseline body. Fodder that rewards any damage.",
+      "VoidHound": "Runner: fast and fragile. Tests coverage near the Finish.",
+      "VoidSentinel": "Floater: steady mid-HP stream. Tests sustained DPS.",
+      "VoidGuard": "Shielded: light armor. Rewards big hits, beams and armor tools.",
+      "VoidBrute": "Heavy: slow, armored. Rewards focus fire and armor shred.",
+      "VoidGolem": "Elite: fortifies allies. Milestone waves only."
+    }
+  },
+  "Rhythm": {
+    "Note": "One letter per wave, cycled through each mission's Pattern. Threat multiplies the budget; Count and HP trade quantity for durability at equal threat; Mix overrides the level roster for that wave.",
+    "b": {"Name": "Build", "Threat": 1.0, "Count": 1.0},
+    "p": {"Name": "Pressure", "Threat": 1.25, "Count": 1.0},
+    "r": {"Name": "Recovery", "Threat": 0.7, "Count": 0.85},
+    "s": {"Name": "Swarm", "Threat": 1.1, "Count": 1.6, "Mix": {"Basic": 5, "VoidHound": 2}},
+    "f": {"Name": "Rush", "Threat": 1.05, "Count": 1.2, "Mix": {"VoidHound": 5, "Basic": 1}},
+    "a": {"Name": "Armor", "Threat": 1.15, "Count": 0.8, "Mix": {"VoidGuard": 3, "VoidBrute": 2}},
+    "h": {"Name": "Heavy", "Threat": 1.2, "Count": 0.65, "Mix": {"VoidBrute": 3, "VoidGuard": 1, "VoidSentinel": 1}},
+    "e": {"Name": "Elite", "Threat": 1.3, "Count": 0.9, "Elites": 1}
+  },
+  "Chapters": {
+    "1": {
+      "Waves": [10, 12, 14, 15, 14], "StartGold": [420, 560, 600, 650, 700], "Income": [2000, 2700, 3400, 4100, 5200],
+      "Lives": 20, "HealthScale": [0.9, 1.25], "SpeedScale": 0.92, "Spawn": [9, 15], "Threat": [0.07, 0.08, 0.094, 0.099, 0.099],
+      "KillShare": 0.7, "Elites": 1,
+      "Boss": {"HP": 2800, "Armor": 5, "Speed": 34, "Reward": 300, "CastCooldown": 14, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
+    },
+    "2": {
+      "Waves": [15, 14, 24, 17, 19], "StartGold": [800, 850, 900, 950, 1000], "Income": [5200, 6200, 7200, 8200, 9600],
+      "Lives": 18, "HealthScale": [1.0, 1.45], "SpeedScale": 0.96, "Spawn": [10, 16], "Threat": [0.098, 0.101, 0.104, 0.107, 0.107],
+      "KillShare": 0.7, "Elites": 1,
+      "Boss": {"HP": 7000, "Armor": 10, "Speed": 36, "Reward": 500, "CastCooldown": 12, "ShieldPercent": 18, "ShieldSeconds": 4, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
+    },
+    "3": {
+      "Waves": [16, 18, 14, 19, 19], "StartGold": [1100, 1150, 1200, 1250, 1300], "Income": [9500, 10800, 12000, 13300, 15000],
+      "Lives": 16, "HealthScale": [1.1, 1.65], "SpeedScale": 1.0, "Spawn": [10, 16], "Threat": [0.104, 0.107, 0.11, 0.114, 0.114],
+      "KillShare": 0.7, "Elites": 1,
+      "Boss": {"HP": 9500, "Armor": 15, "Speed": 35, "Reward": 800, "CastCooldown": 11, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard"], "ReserveThreshold": 0.5}
+    },
+    "4": {
+      "Waves": [22, 16, 26, 18, 19], "StartGold": [1400, 1450, 1500, 1550, 1600], "Income": [14500, 16000, 17500, 19000, 21000],
+      "Lives": 14, "HealthScale": [1.2, 1.85], "SpeedScale": 1.03, "Spawn": [10, 15], "Threat": [0.11, 0.114, 0.115, 0.12, 0.12],
+      "KillShare": 0.7, "Elites": 2,
+      "Boss": {"HP": 11000, "Armor": 18, "Speed": 37, "Reward": 1200, "CastCooldown": 10, "ShieldPercent": 10, "ShieldSeconds": 3, "SurgeMultiplier": 1.25, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidHound", "VoidHound", "VoidHound", "VoidHound"], "ReserveThreshold": 0.5}
+    },
+    "5": {
+      "Waves": [21, 26, 23, 24, 24], "StartGold": [1700, 1800, 1900, 2000, 2200], "Income": [21000, 23500, 26000, 28500, 34000],
+      "Lives": 12, "HealthScale": [1.3, 2.1], "SpeedScale": 1.06, "Spawn": [10, 15], "Threat": [0.115, 0.12, 0.123, 0.127, 0.127],
+      "KillShare": 0.7, "Elites": 2,
+      "Boss": {"HP": 16000, "Armor": 20, "Speed": 38, "Reward": 2000, "CastCooldown": 9, "ShieldPercent": 15, "ShieldSeconds": 4, "SurgeMultiplier": 1.2, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidHound", "VoidHound", "VoidHound", "VoidHound", "VoidHound", "VoidHound"], "ReserveThreshold": 0.5}
+    }
+  },
+  "Levels": {
+    "Note": "Identity: Roster weights per archetype, the rhythm Pattern (cycled; the last waves are always a crescendo then the boss) and an optional unlock wave per type (Unlock). Wave counts are per map (Chapters.Waves): waves are sequential and a wave lasts about as long as its road takes to clear, so short roads get more, quicker waves to reach the chapter duration target.",
+    "1-1": {"Identity": "Tutorial: lone wisps, then the first runners.", "Roster": {"Basic": 8, "VoidHound": 2}, "Unlock": {"VoidHound": 6}, "Pattern": "bbrbpbrbpbbp", "Tutorial": true},
+    "1-2": {"Identity": "Magma Bend: runner packs around a long bend.", "Roster": {"Basic": 5, "VoidHound": 3}, "Pattern": "bbfrbpfr"},
+    "1-3": {"Identity": "Lava Crossing: steady sentinel streams on a short road.", "Roster": {"Basic": 4, "VoidHound": 1, "VoidSentinel": 3}, "Unlock": {"VoidSentinel": 3}, "Pattern": "bbsrbpbr"},
+    "1-4": {"Identity": "Furnace Trail: the first armor. Guards punish bare cannons.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGuard": 4}, "Pattern": "bbarbpfr"},
+    "1-5": {"Identity": "The Rift Devourer: everything Chapter 1 taught, a first elite, then the boss.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGolem": 10}, "Pattern": "bbfrbparbse"},
+    "2-1": {"Identity": "Reef Outpost: fast and shielded formations.", "Roster": {"Basic": 3, "VoidHound": 3, "VoidSentinel": 1, "VoidGuard": 3}, "Pattern": "bbfrbabr"},
+    "2-2": {"Identity": "Coral Loop: dense swarms on a long loop.", "Roster": {"Basic": 5, "VoidHound": 2, "VoidSentinel": 3, "VoidGuard": 1}, "Pattern": "bsbrbpsr"},
+    "2-3": {"Identity": "Deep Trench: brutes arrive on a short trench.", "Roster": {"Basic": 3, "VoidHound": 1, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "Unlock": {"VoidBrute": 5}, "Pattern": "bbhrbabr"},
+    "2-4": {"Identity": "Tide Terrace: hard tides then calm ebbs.", "Roster": {"Basic": 3, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 1}, "Pattern": "bpprrbppre"},
+    "2-5": {"Identity": "The Nebula Warden: shields and elites before the Warden.", "Roster": {"Basic": 3, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "Pattern": "bbfrbaerbse"},
+    "3-1": {"Identity": "Grove Entrance: sentinels and guards in long processions.", "Roster": {"Basic": 2, "VoidHound": 1, "VoidSentinel": 4, "VoidGuard": 3, "VoidBrute": 1}, "Pattern": "bbarbpbr"},
+    "3-2": {"Identity": "Blooming Pass: runner swarms through a narrow pass.", "Roster": {"Basic": 3, "VoidHound": 4, "VoidSentinel": 2, "VoidGuard": 1, "VoidBrute": 1}, "Pattern": "bfsrbfpr"},
+    "3-3": {"Identity": "Rooted Bend: heavy constructs.", "Roster": {"Basic": 2, "VoidHound": 1, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 3}, "Pattern": "bbhrbaer"},
+    "3-4": {"Identity": "Ancient Gardens: golem processions with armored escorts.", "Roster": {"Basic": 2, "VoidHound": 1, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 2}, "Pattern": "bberbheer"},
+    "3-5": {"Identity": "The Astral Colossus: a siege, then the Colossus and its guard.", "Roster": {"Basic": 2, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 2}, "Pattern": "bbfrbaherbse"},
+    "4-1": {"Identity": "Frostgate Descent: hound packs out of the storm.", "Roster": {"Basic": 3, "VoidHound": 4, "VoidSentinel": 1, "VoidGuard": 2, "VoidBrute": 1}, "Pattern": "bffrbpfr"},
+    "4-2": {"Identity": "Glacier Rim: armored lines.", "Roster": {"Basic": 2, "VoidHound": 1, "VoidSentinel": 1, "VoidGuard": 4, "VoidBrute": 3}, "Pattern": "babrbahr"},
+    "4-3": {"Identity": "Shattered Floe: split swarms on the shortest road.", "Roster": {"Basic": 4, "VoidHound": 3, "VoidSentinel": 3, "VoidGuard": 1, "VoidBrute": 1}, "Pattern": "bssrbpsr"},
+    "4-4": {"Identity": "Frozen Reliquary: elites guard the relics.", "Roster": {"Basic": 2, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 3}, "Pattern": "bberbhepr"},
+    "4-5": {"Identity": "The Void Sovereign: surges and a twin escort.", "Roster": {"Basic": 2, "VoidHound": 3, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 2}, "Pattern": "bbfrbaherbfse"},
+    "5-1": {"Identity": "Nexus Approach: every archetype, measured.", "Roster": {"Basic": 2, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "Pattern": "bbprbabrfr"},
+    "5-2": {"Identity": "Rift Bend: fast mixed assaults.", "Roster": {"Basic": 3, "VoidHound": 4, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 1}, "Pattern": "bfprbfsr"},
+    "5-3": {"Identity": "Convergence Path: all lanes converge, swarms and armor alternate.", "Roster": {"Basic": 3, "VoidHound": 2, "VoidSentinel": 3, "VoidGuard": 2, "VoidBrute": 2}, "Pattern": "bsarbshrar"},
+    "5-4": {"Identity": "Orbital Crossing: heavy orbit with elite milestones.", "Roster": {"Basic": 2, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 3}, "Pattern": "bhbrebhpr"},
+    "5-5": {"Identity": "The Entropy Architect: the full campaign in one siege.", "Roster": {"Basic": 2, "VoidHound": 3, "VoidSentinel": 2, "VoidGuard": 3, "VoidBrute": 3}, "Pattern": "bbfrbaherbsfpre"}
+  }
+}

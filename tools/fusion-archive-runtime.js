@@ -42,7 +42,9 @@ if(!archive?.persistent){
    const r=a.record(id);r.discovered=true;r.variants[variant]=true;a.found.add(id);a.save();
   }
   a.revision++;a.stats.unlockedVariants++;
-  const event={id,variant,first};a.queue.push(event);a.scene?.__discoveryToast?.enqueue('fusion',event);return true;
+  const event={id,variant,first};
+  // A fixed (non-adaptive) tower reached through another recipe is recorded quietly: it is not a new variant.
+  if(first||d.AdaptiveVariants){a.queue.push(event);a.scene?.__discoveryToast?.enqueue('fusion',event);}return true;
  };
  a.discoverRecipe=parts=>{const r=a.resolve(parts);return r?{...r,unlocked:a.discover(r.id,r.variant)}:null;};
  if(saveNeeded)a.save();

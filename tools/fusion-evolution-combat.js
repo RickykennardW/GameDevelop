@@ -370,6 +370,7 @@ function poseAfterFire(state, aligned) {
 function tickTower(state, dt, enemies) {
  const {stats:s, tower, id} = state;
  if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt,enemies);  // continuous beam kit (prism-fusion-runtime.js)
+ if (scene.__lightFusion?.owns(state)) return scene.__lightFusion?.tick(state,dt,enemies);  // Solar Prism hybrids (light-fusion-runtime.js)
  const target = targetFor(state,enemies);
  state.cooldown = Math.max(0,state.cooldown-dt);
  let aligned = false;
@@ -420,6 +421,7 @@ ev.tick = (dt, enemies) => {
  if (ev.disposed || dt<=0) return;
  ev.time += dt;
  for (const state of ev.rigs.values()) tickTower(state,dt,enemies);
+ scene.__lightFusion?.step(dt,enemies);
  for (let i=0;i<ev.scheduled.length;) {
   const task = ev.scheduled[i];
   if (ev.time+1e-8<task.at) { i++; continue; }
@@ -468,6 +470,7 @@ ev.renderCombat = () => {
   ev.paintFrame(sprite,clip,ev.frameAt(clip,ev.time-born),range(a.x,a.y,b.x,b.y)+12,28);
  }
  scene.__prismFusion?.render();
+ scene.__lightFusion?.render();
 };
 ev.resetCombat = () => {
  for (const shot of ev.projectiles) ev.release(shot.sprite);
@@ -475,4 +478,5 @@ ev.resetCombat = () => {
  while (ev.zones.length) removeZone(ev.zones.at(-1));
  ev.scheduled.length = 0;
  scene.__prismFusion?.reset();
+ scene.__lightFusion?.reset();
 };

@@ -1,0 +1,106 @@
+{
+  "result": {
+    "strategy": "mixedref",
+    "stepMs": 50,
+    "results": [
+      {
+        "id": "1-2",
+        "strategy": "mixedref",
+        "won": true,
+        "waves": 5,
+        "survived": 5,
+        "lives": 20,
+        "startLives": 20,
+        "active": 272,
+        "gold": {
+          "start": 675,
+          "kill": 378,
+          "clear": 0,
+          "refinery": 0,
+          "sold": 0,
+          "final": 153
+        },
+        "spend": {
+          "tower": 900,
+          "upgrade": 0,
+          "refinery": 0,
+          "fusion": 0,
+          "evolution": 0
+        },
+        "towers": [
+          "StarCannon 0-0",
+          "StarCannon 0-0",
+          "StarCannon 0-0"
+        ],
+        "fusions": [],
+        "leaks": 0,
+        "boss": null,
+        "routeLength": 10140,
+        "bestCover": {
+          "StarCannonTower": 0.123,
+          "NebulaBloomTower": 0.244,
+          "SolarPrismTower": 0.136
+        },
+        "observed": 70,
+        "damage": [
+          {
+            "t": "StarCannon",
+            "d": 5904
+          },
+          {
+            "t": "StarCannon",
+            "d": 58
+          },
+          {
+            "t": "StarCannon",
+            "d": 0
+          }
+        ],
+        "actions": 3,
+        "firstFusionWave": null,
+        "evolutions": [],
+        "rows": [
+          [
+            1,
+            35.1,
+            20,
+            127,
+            2
+          ],
+          [
+            2,
+            62.9,
+            20,
+            193,
+            2
+          ],
+          [
+            3,
+            41.5,
+            20,
+            269,
+            2
+          ],
+          [
+            4,
+            85.2,
+            20,
+            353,
+            2
+          ],
+          [
+            5,
+            46.8,
+            20,
+            153,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"id\":\"1-2\",\"strategy\":\"mixedref\",\"won\":true,\"waves\":5,\"survived\":5,\"lives\":20,\"startLives\":20,\"active\":272,\"gold\":{\"start\":675,\"kill\":378,\"clear\":0,\"refinery\":0,\"sold\":0,\"final\":153},\"spend\":{\"tower\":900,\"upgrade\":0,\"refinery\":0,\"fusion\":0,\"evolution\":0},\"towers\":[\"StarCannon 0-0\",\"StarCannon 0-0\",\"StarCannon 0-0\"],\"fusions\":[],\"leaks\":0,\"boss\":null,\"routeLength\":10140,\"bestCover\":{\"StarCannonTower\":0.123,\"NebulaBloomTower\":0.244,\"SolarPrismTower\":0.136},\"observed\":70,\"actions\":3,\"firstFusionWave\":null,\"evolutions\":[]}"
+  ],
+  "consoleErrors": []
+}

@@ -54,7 +54,8 @@ async def main():
             await asyncio.sleep(.1)
         viewport=next((a.split('=',1)[1] for a in sys.argv[3:] if a.startswith('--viewport=')),'1920x1080')
         vw,vh=map(int,viewport.split('x'))
-        await call('Emulation.setDeviceMetricsOverride', dict(width=vw,height=vh,deviceScaleFactor=1,mobile=False))
+        dpr=float(next((a.split('=',1)[1] for a in sys.argv[3:] if a.startswith('--dpr=')),'1'))   # --dpr=2: emulate a Retina/HiDPI screen
+        await call('Emulation.setDeviceMetricsOverride', dict(width=vw,height=vh,deviceScaleFactor=dpr,mobile=False))
         mode=next((a.split('=',1)[1] for a in sys.argv[3:] if a.startswith('--mode=')),None)
         if mode: await js('globalThis.BALANCE_MODE='+json.dumps(mode))
         if '--workspace-fixture' in sys.argv:

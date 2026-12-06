@@ -838,6 +838,7 @@
         " menu.viewport={w:vw,h:vh};",
         " const factor=Math.max(1,960/vw,540/vh),w=Math.round(vw*factor),h=Math.round(vh*factor);",
         " if(game.getGameResolutionWidth()!==w||game.getGameResolutionHeight()!==h){game.setGameResolutionSize(w,h);scene.onGameResolutionResized();}",
+        "{const R=game.getRenderer(),pr=R.getPIXIRenderer(),tr=R.getThreeRenderer?.(),dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));if(pr&&pr.resolution!==dpr){pr.resolution=dpr;const w=game.getGameResolutionWidth(),h=game.getGameResolutionHeight();if(tr){tr.setPixelRatio(dpr);tr.setSize(w,h,false);}pr.resize(w,h);}const root=scene.getRenderer().getRendererObject();if(root.scale.x!==1||root.scale.y!==1)root.scale.set(1);} // HiDPI: draw at the screen's pixel density (max 2x) so art stays sharp; input stays in CSS pixels. GDevelop scales the scene root by canvas pixels / game width, so it is reset to 1 (PIXI already applies the resolution).",
         "}",
         "const W=game.getGameResolutionWidth(),H=game.getGameResolutionHeight(),scale=Math.min(W/1280,H/720,1.5),key=[W,H,menu.viewport?.w,menu.viewport?.h].join(':');",
         "const layer=scene.getLayer('MenuUI');layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);",

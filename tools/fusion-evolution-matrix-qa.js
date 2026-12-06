@@ -43,7 +43,10 @@
  const closeIndex=()=>{vars.get('IndexOpen').setBoolean(false);step(3);};
  const starburst='StarburstCannon';
  const expected=[starburst,'VenomCataclysm','PlaguebreakerCannon','SupernovaObliterator','ToxicConstellation','MeteorStormArray'];
- ok(archive.catalog.map(r=>r.Id).join()===expected.join()&&expected.every(id=>!archive.has(id)),'Six canonical Index entries start undiscovered');
+ // The catalog holds 15 Fusions; this matrix exercises the original six (Prismatic Sovereign and the eight Solar Prism
+ // hybrids have their own suites: prism-fusion-qa.js, light-fusion-qa.js).
+ const catalog=[...expected,'PrismaticSovereign','HeliosLance','AuroraBloom','SunshardCannon','CoronaRepeater','SpectrumBarrage','PrismBlight','SolarflareBloom','HaloCataclysm'];
+ ok(archive.catalog.map(r=>r.Id).join()===catalog.join()&&catalog.every(id=>!archive.has(id)),'Fifteen canonical Index entries start undiscovered');
  const locked=showIndex(expected[1]);
  ok(locked.detail.locked&&locked.detail.name.getString()==='???'&&locked.detail.sprite.getColor()==='0;0;0'&&
     locked.detail.description.getString().includes('CRYPTIC HINT')&&locked.statValues.length===0,'Locked Index uses real silhouette and hides skills/stats');

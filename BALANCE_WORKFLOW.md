@@ -7,7 +7,11 @@ duplicate source projects. Read the Git baseline in memory and edit directly.
 ## Sources and scale contract
 
 - `tools/chapter-maps.json`: five routes, palettes, props and the shared scale.
-- `tools/campaign-config.json`: existing 25 missions, income, enemies and bosses.
+- `tools/balance-config.json` (Balance V2): the one place for campaign numbers (difficulty profile, chapter
+  Gold, lives, HP and speed scaling, threat per mission, wave counts, rhythm patterns, rosters, unlocks, bosses).
+  `python tools/build-campaign-balance.py` writes it into `tools/campaign-config.json`
+  (`--report` prints the plan without writing). Do not hand-edit generated waves.
+- `tools/campaign-config.json`: the 25 missions as the runtime reads them (generated waves, rewards, bosses).
 - Tower/enemy combat configuration remains in native scene variables. Visual
   multipliers must not alter Health, speed, projectile hitboxes or attack range.
 - Maintain one route for road art, native waypoints, placement and ETA. Do not
@@ -124,3 +128,19 @@ Historical validators normalize only approved additions, and the current chapter
 scope validator separately checks them against Git `e59ded3`. Do not broadly
 disable assertions to make a changed map pass. A future authorized stat change
 needs its own explicit baseline and tests rather than weakening this audit.
+
+## Balance V2 tuning loop
+
+| Change | Edit | Apply |
+| --- | --- | --- |
+| Mission difficulty, length, Gold, rosters, bosses | `tools/balance-config.json` | `build-campaign-balance.py`, `build-campaign.py` |
+| Base tower costs and stats | `tools/star-cannon-config.json`, `nebula-bloom-config.json`, `solar-prism-config.json` | `build-tower-balance.py` |
+| Fusion fees, Evolution costs, damage | `tools/fusion-evolution-config.json`, `prism-fusion-config.json`, `light-fusion-config.json` | `build-fusion-evolution.py` |
+| Refinery costs and income | `tools/chapter-maps.json` → `Refinery.Economy` | `build-chapter-maps.py` (renders are hash-cached) |
+
+After applying, run `embed-free-placement.py`, then compile `Game Scene` and then `Levels` (Levels last), then
+`run-clean-validation.py --prepare`. Measure with these:
+- `bash tools/run-balance-sweep.sh OUTDIR` runs all ten strategies on all 25 missions, in batches of 5 Edge sessions.
+- `python tools/balance-report.py OUTDIR --baseline validation/balance-v2/baseline --out OUTDIR/report.md`
+- `python -B tools/balance-browser.py tools/tower-dps-bench.js OUT.json --levels --mode=base|fusionA|fusionB`
+- `python -B tools/balance-browser.py tools/balance-exploit-qa.js OUT.json --levels`

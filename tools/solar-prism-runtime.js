@@ -176,12 +176,12 @@ if(!scene.__solarPrism){
   for(const g of [...sp.ghosts]){g.age+=Math.max(dt,1/120);const p=Math.min(1,g.age/.45);g.r.root.alpha=1-p;g.r.root.scale.set(sp.scaleOf()*(1-.35*p));g.r.head.rotation+=dt*6*p;if(p>=1){g.r.root.destroy({children:true,texture:false,baseTexture:false});g.r.fx.destroy({children:true,texture:false,baseTexture:false});sp.ghosts.splice(sp.ghosts.indexOf(g),1);}}
   sp.updateLoop();
  };
- // One looping hum channel for all Solar Prisms and Prismatic Sovereign fusions: started when the first beam fires, stopped when the last
+ // One looping hum channel for all Solar Prisms, Prismatic Sovereign and Aurora Bloom fusions: started when the first beam fires, stopped when the last
  // ends, the game pauses (scene time stops advancing) or the scene unloads. Never retriggered per tick.
  sp.updateLoop=()=>{
   const a=scene.__audio,def=config.Audio?.SolarPrismBeamLoop,manager=scene.getSoundManager();if(!def)return;
-  const want=!sp.disposed&&a&&a.unlocked&&!a.disposed&&sp.firing+(scene.__prismFusion?.firing||0)>0&&performance.now()-sp.lastAdvance<250&&!sv.get('GameOver').getAsBoolean();
-  if(want){const volume=a.mixVolume('low',def.Gain*Math.min(1.6,.8+.2*(sp.firing+(scene.__prismFusion?.firing||0))));
+  const want=!sp.disposed&&a&&a.unlocked&&!a.disposed&&sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0)>0&&performance.now()-sp.lastAdvance<250&&!sv.get('GameOver').getAsBoolean();
+  if(want){const volume=a.mixVolume('low',def.Gain*Math.min(1.6,.8+.2*(sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0))));
    if(!sp.loop||sp.loop.stopped()){manager.playSoundOnChannel(def.File,config.LoopChannel,true,volume*100,1);sp.loop=manager.getSoundOnChannel(config.LoopChannel);sp.metrics.loopStarts++;}else sp.loop.setVolume(volume);}
   else if(sp.loop){sp.loop.stop();sp.loop=null;sp.metrics.loopStops++;}
  };

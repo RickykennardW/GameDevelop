@@ -44,7 +44,10 @@ def frames(image):
 def main():
     project=load('Tower Defense.json');scene=load('layouts/game-scene.json')
     variables={v['name']:unpack(v) for v in scene['variables']}
-    old=variables['StarCannonConfig'];resources=project['resources']['resources']
+    # Gameplay balance lives in tools/star-cannon-config.json (Balance V2); the scene copy is derived from it.
+    source=ROOT/'tools/star-cannon-config.json'
+    old={k:v for k,v in json.loads(source.read_text(encoding='utf-8')).items() if k not in ('Name','Cost')} if source.is_file() else variables['StarCannonConfig']
+    resources=project['resources']['resources']
     images={};kits={}
     for path in sorted((ASSET/'atlases').glob('*.png')):
         im=Image.open(path).convert('RGBA');assert im.getchannel('A').getextrema()==(0,255)

@@ -44,7 +44,7 @@ config_file=ROOT/'tools/campaign-config.json'
 if not config_file.exists():save('tools/campaign-config.json',defaults())
 cfg=load('tools/campaign-config.json')
 art=ROOT/'assets/ui/campaign';art.mkdir(parents=True,exist_ok=True)
-# Original vector backgrounds: five distinct compositions, no bitmap placeholders.
+# Fallback vector backgrounds, written only when a chapter has no backdrop yet (the real art comes from build-chapter-maps.py).
 for c in range(1,6):
     colors=[('#030c20','#12385e','#77c6eb'),('#110820','#52235e','#d999f7'),('#100f25','#2e2451','#e5c47e'),('#040610','#211c39','#bca8eb'),('#0b112b','#3a306d','#bce9ff')][c-1]
     rng=random.Random(600+c);stars=''.join(f'<circle cx="{rng.randrange(1280)}" cy="{rng.randrange(720)}" r="{rng.choice([.6,.8,1,1.4])}" fill="{colors[2]}" opacity="{rng.uniform(.15,.6):.2f}"/>' for _ in range(170))
@@ -60,7 +60,8 @@ for c in range(1,6):
     else:
         feature='<ellipse cx="1020" cy="220" rx="220" ry="180" fill="url(#haze)"/><path d="M1100 -20L980 150l48 80-145 164 87-30-80 200 200-235-76-35 110-160-62 10z" fill="#b7bbfa" opacity=".12" stroke="#e0ebff" stroke-width="2"/><path d="M1100 -20L980 150l48 80-145 164M1028 230l170 80 80-30M970 364l-95 85-90-15" fill="none" stroke="#bedcff" stroke-width="3" opacity=".4"/>'
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><defs><linearGradient id="space" x2="1" y2="1"><stop stop-color="{colors[0]}"/><stop offset="1" stop-color="{colors[1]}"/></linearGradient><radialGradient id="haze"><stop stop-color="{colors[2]}" stop-opacity=".16"/><stop offset="1" stop-color="{colors[1]}" stop-opacity="0"/></radialGradient><radialGradient id="planet" cx=".3" cy=".2"><stop stop-color="#6594b7"/><stop offset=".7" stop-color="#1b3555"/><stop offset="1" stop-color="#071225"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="18"/></filter></defs>{base}{feature}<rect width="1280" height="720" fill="#070719" opacity=".23"/></svg>'
-    (art/f'chapter_{c}.svg').write_text(svg,encoding='utf-8')
+    out=art/f'chapter_{c}.svg'
+    if not out.exists(): out.write_text(svg,encoding='utf-8')   # fallback only: build-chapter-maps.py writes the real chapter art here; never overwrite it
 p=load('Tower Defense.json');g=load('layouts/game-scene.json');m=load('layouts/main-menu.json')
 for c in cfg['Chapters']:
     f=c['Background']

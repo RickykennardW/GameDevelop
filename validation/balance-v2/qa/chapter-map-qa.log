@@ -1,0 +1,22 @@
+BALANCE PROGRESS {"chapter":1,"sites":{"StarCannonTower":610,"NebulaBloomTower":151,"SolarPrismTower":484,"AuroraBloom":268,"HeliosLance":268,"MeteorStormArray":268,"PlaguebreakerCannon":380,"PrismaticSovereign":154,"SupernovaObliterator":256,"ToxicConstellation":484,"VenomCataclysm":256}}
+BALANCE PROGRESS {"chapter":1,"records":[{"type":"Basic","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":163.0400000000031},{"type":"VoidBrute","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":217.36000000001158},{"type":"VoidGolem","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":269.040000000015},{"type":"VoidGuard","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":186.32000000000673},{"type":"VoidHound","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":96.5599999999983},{"type":"VoidSentinel","finished":true,"directions":["Right","Down","Left"],"frames":[0,1,2,3],"age":153.4400000000016}],"live":0}
+Traceback (most recent call last):
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 239, in <module>
+    report,screenshot,screenshot_data=asyncio.run(main())
+                                      ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Microsoft\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 75, in main
+    else: result = await js(Path(sys.argv[1]).read_text(encoding='utf-8'))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GameDev\GameDevelop-main\GameDevelop-main\tools\balance-browser.py", line 48, in js
+    if 'exceptionDetails' in r: raise RuntimeError(r['exceptionDetails'])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {'exceptionId': 1, 'text': 'Uncaught (in promise) Error: Six archetypes animate and traverse every heading to Finish 1', 'lineNumber': 5, 'columnNumber': 45, 'scriptId': '129', 'stackTrace': {'callFrames': [{'functionName': 'ok', 'scriptId': '129', 'url': '', 'lineNumber': 4, 'columnNumber': 44}, {'functionName': '', 'scriptId': '129', 'url': '', 'lineNumber': 70, 'columnNumber': 2}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: Six archetypes animate and traverse every heading to Finish 1\n    at ok (<anonymous>:5:45)\n    at <anonymous>:71:3', 'objectId': '-2317194363443821444.2.1'}}

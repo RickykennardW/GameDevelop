@@ -2,7 +2,7 @@
   "Name": "Solar Prism",
   "Cost": 450,
   "MaxLevel": 5,
-  "BaseDPS": 60,
+  "BaseDPS": 72,
   "TickSeconds": 0.1,
   "MaxTicksPerFrame": 4,
   "BaseRange": 230,
@@ -104,9 +104,9 @@
     0,
     0,
     0,
-    0.35,
-    0.4,
-    0.45
+    0.45,
+    0.55,
+    0.7
   ],
   "Paths": [
     {
@@ -129,21 +129,21 @@
         },
         {
           "Name": "Radiant Escalation",
-          "Cost": 1050,
+          "Cost": 800,
           "Icon": "SP_Focus3",
           "PanelDescription": "Ramps +8%/s on one\ntarget, max +40%.\nResets on switch.",
           "Description": "Stronger beam. Holding the same target ramps damage by 8% per second up to +40%. The ramp resets when the beam switches target."
         },
         {
           "Name": "Armor Sear",
-          "Cost": 2500,
+          "Cost": 1700,
           "Icon": "SP_Focus4",
           "PanelDescription": "Armor 12% weaker\nagainst the beam.\nDoes not stack.",
           "Description": "Searing contact: enemy armor is 12% less effective against this beam while it touches them. Never stacks."
         },
         {
           "Name": "Helios Verdict",
-          "Cost": 6800,
+          "Cost": 3500,
           "Icon": "SP_Focus5",
           "PanelDescription": "Overcharged beam.\nRamps +15%/s,\nmax +60%.",
           "Description": "Final solar judgment. A far stronger overcharged beam that ramps 15% per second up to +60% on a held target."
@@ -163,31 +163,31 @@
         },
         {
           "Name": "Seeking Facets",
-          "Cost": 400,
+          "Cost": 380,
           "Icon": "SP_Scatter2",
           "PanelDescription": "Hops to the next\ntarget in 0.12s.",
           "Description": "When a target dies or escapes, the beam hops to the next enemy after a 0.12s refocus instead of a full charge. Split beams re-acquire instantly."
         },
         {
           "Name": "Prism Split",
-          "Cost": 1000,
+          "Cost": 780,
           "Icon": "SP_Scatter3",
-          "PanelDescription": "1 split beam at\n35% damage.",
-          "Description": "The prism refracts one secondary beam onto another enemy for 35% damage. The main beam is never interrupted."
+          "PanelDescription": "1 split beam at\n45% damage.",
+          "Description": "The prism refracts one secondary beam onto another enemy for 45% damage. The main beam is never interrupted."
         },
         {
           "Name": "Twin Refraction",
-          "Cost": 2300,
+          "Cost": 1600,
           "Icon": "SP_Scatter4",
-          "PanelDescription": "2 split beams at\n40% damage.",
-          "Description": "Two secondary beams at 40% damage each, and a stronger main beam."
+          "PanelDescription": "2 split beams at\n55% damage.",
+          "Description": "Two secondary beams at 55% damage each, and a stronger main beam."
         },
         {
           "Name": "Prismatic Cascade",
-          "Cost": 6000,
+          "Cost": 3300,
           "Icon": "SP_Scatter5",
-          "PanelDescription": "3 split beams at\n45% damage.",
-          "Description": "Final prism. Three secondary beams at 45% damage each beside a much stronger main beam."
+          "PanelDescription": "3 split beams at\n70% damage.",
+          "Description": "Final prism. Three secondary beams at 70% damage each beside a much stronger main beam."
         }
       ]
     }
