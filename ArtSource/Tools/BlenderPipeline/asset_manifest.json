@@ -141,6 +141,62 @@
       "exportedAt": "2026-12-05T17:26:27",
       "staleFiles": []
     },
+    "C01_ENV_BASE_001": {
+      "assetId": "C01_ENV_BASE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign base (Emberfall Bastion): walled keep at the route end",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_ROUTE_001.blend",
+      "sourceCollection": "C01_ENV_BASE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_BASE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_BASE_001/C01_ENV_BASE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                292,
+                419,
+                732,
+                846
+              ],
+              "opaqueFraction": 0.1322,
+              "sha256": "dc0131d1f143cdd034965b1e5d7de1bc00ddf6c89a634f094fe8042d577cb193"
+            }
+          ]
+        }
+      },
+      "sourceHash": "a3b6bdb9bd074ec6a9251fdadd047506b5d769b56e54eab7d40fe3e7ae009fe5",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:46:54",
+      "staleFiles": []
+    },
     "C01_ENV_DESTRUCTIBLE_ORE_001": {
       "assetId": "C01_ENV_DESTRUCTIBLE_ORE_001",
       "chapterId": "C01",
@@ -239,6 +295,678 @@
       "exportedAt": "2026-12-05T03:04:45",
       "staleFiles": []
     },
+    "C01_ENV_PROLOGUE_ARCH_001": {
+      "assetId": "C01_ENV_PROLOGUE_ARCH_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: ruined ancient stone arch",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_ARCH_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_ARCH_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_ARCH_001/C01_ENV_PROLOGUE_ARCH_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                105,
+                176,
+                455,
+                453
+              ],
+              "opaqueFraction": 0.153,
+              "sha256": "662a8fa2c6827ce08e08402c3d730e67e656338fc6da2379192f79a52f48aae6"
+            }
+          ]
+        }
+      },
+      "sourceHash": "dd95aea26bda7b477c6fd709b823ee6411f93fc6a9bdb60604410c392a4a1169",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:44:50",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_BASALT_001": {
+      "assetId": "C01_ENV_PROLOGUE_BASALT_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: jagged basalt column outcrop",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_BASALT_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_BASALT_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_BASALT_001/C01_ENV_PROLOGUE_BASALT_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                124,
+                129,
+                443,
+                476
+              ],
+              "opaqueFraction": 0.253,
+              "sha256": "080e58ccf7e5e6551d5b2f759fe43e7dd43415dcb374196e7a885a73d7d2a39a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6827c23dc932ffce389fb821a316b5b2afe714665084603be2e7967645b4a2fd",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:45:31",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_BASALT_002": {
+      "assetId": "C01_ENV_PROLOGUE_BASALT_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: long stepped basalt ridge",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_BASALT_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_BASALT_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_BASALT_002/C01_ENV_PROLOGUE_BASALT_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                89,
+                216,
+                447,
+                496
+              ],
+              "opaqueFraction": 0.2256,
+              "sha256": "674b929226f61d7e0a69e768918deeaa3fae680b9bbb7aa0d2304aef2e7118b1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b8d911a73e0461a072d23eff19ed5ac40038893182fd4f867f2f1e7a307426aa",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:46:09",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_BOULDER_001": {
+      "assetId": "C01_ENV_PROLOGUE_BOULDER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: massive lava-cracked volcanic boulder",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_BOULDER_001/C01_ENV_PROLOGUE_BOULDER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                81,
+                204,
+                422,
+                457
+              ],
+              "opaqueFraction": 0.2038,
+              "sha256": "a913e97aaf39168094cc4c41add6e53173841f0a9202c064fc4d26582c6dfb9a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "05dda6662e0a16765992c51a2a864a699b9a502b3c539bfc00105a98884e572b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:46:29",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_BOULDER_002": {
+      "assetId": "C01_ENV_PROLOGUE_BOULDER_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: group of medium volcanic rocks",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_BOULDER_002/C01_ENV_PROLOGUE_BOULDER_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                118,
+                223,
+                374,
+                411
+              ],
+              "opaqueFraction": 0.0821,
+              "sha256": "0028444dd33830aa8e0834f47d927ae1f275eee0088db2f70d962c27b7dad7b4"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9bf1d8922434ff3de6d09ce576cdf0d84e9269420b9bc33f8d2586bf44717219",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:46:46",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_BOULDER_003": {
+      "assetId": "C01_ENV_PROLOGUE_BOULDER_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: split volcanic boulder with a lava seam",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_BOULDER_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_BOULDER_003/C01_ENV_PROLOGUE_BOULDER_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                89,
+                206,
+                413,
+                429
+              ],
+              "opaqueFraction": 0.1808,
+              "sha256": "599d1d14b2c7dc6a6223086f570311906ac34fd6866e4e03abd211db0ce0b2cf"
+            }
+          ]
+        }
+      },
+      "sourceHash": "f84dd13d1cade23d131284a0718032869a4ee0eda5e86df102ff1bf18699c3fe",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:47:05",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_CAVE_001": {
+      "assetId": "C01_ENV_PROLOGUE_CAVE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: volcanic cave mouth (Training Spawn)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_CAVE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_CAVE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_CAVE_001/C01_ENV_PROLOGUE_CAVE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                121,
+                371,
+                752,
+                931
+              ],
+              "opaqueFraction": 0.1784,
+              "sha256": "93b55bbf860b1db247790ad2919278f32765e5015b75416194c5a495c5b08717"
+            }
+          ]
+        }
+      },
+      "sourceHash": "836227bd00f4813c1567921423d615ac4df83ea0340a7e27c2a9d70e9d514ad3",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:47:16",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_DEADTREE_001": {
+      "assetId": "C01_ENV_PROLOGUE_DEADTREE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: giant charred dead tree with ember-lit cracks",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_DEADTREE_001/C01_ENV_PROLOGUE_DEADTREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                112,
+                17,
+                512,
+                488
+              ],
+              "opaqueFraction": 0.1441,
+              "sha256": "8ca36add0b9d13b3bb3774c588ee86cfc5a4beced3fa3324e4df84b6ececb5c4"
+            }
+          ]
+        }
+      },
+      "sourceHash": "cae57bd319f9f2e8e2eb7ad2b2eb90402c206ef327e2edc54b399c2a243754c0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:47:45",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_DEADTREE_002": {
+      "assetId": "C01_ENV_PROLOGUE_DEADTREE_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: medium charred dead tree",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_DEADTREE_002/C01_ENV_PROLOGUE_DEADTREE_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                142,
+                202,
+                453,
+                512
+              ],
+              "opaqueFraction": 0.0721,
+              "sha256": "4db4ca093fec860cac4b8077fe941165e5d97d9672a7f4848dcb37be8c151f9e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "607f24fd136590b0e8ad577f92d6c2b3bfa994cd108596cdcf716adb4b13d599",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:48:17",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_DEADTREE_003": {
+      "assetId": "C01_ENV_PROLOGUE_DEADTREE_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: giant charred dead tree, variant B",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_DEADTREE_003/C01_ENV_PROLOGUE_DEADTREE_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                142,
+                135,
+                512,
+                512
+              ],
+              "opaqueFraction": 0.1578,
+              "sha256": "86af56491a7a9f48a969a07721fd7e440a1e109276c01806e9f24a728561243e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b584585d5a384da193a8bfde560002402e00012d467d689b4585aafaa47acf42",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:48:52",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_DEADTREE_004": {
+      "assetId": "C01_ENV_PROLOGUE_DEADTREE_004",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: medium charred dead tree, variant B",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_004",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_DEADTREE_004",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_DEADTREE_004/C01_ENV_PROLOGUE_DEADTREE_004_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                145,
+                199,
+                417,
+                505
+              ],
+              "opaqueFraction": 0.0759,
+              "sha256": "e54697fb746e20bdeb450d80bd01abe49cd1468d955854e8bde0d0cb15a7b5ea"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d5e666782d5fa1d71bf05c81c43d76334f59ffd232d35de770b705876f02400b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:49:27",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_FLAG_001": {
+      "assetId": "C01_ENV_PROLOGUE_FLAG_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: Training Finish flag on a basalt foundation",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_FLAG_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_FLAG_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_FLAG_001/C01_ENV_PROLOGUE_FLAG_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                180,
+                184,
+                489,
+                442
+              ],
+              "opaqueFraction": 0.1026,
+              "sha256": "ebf1cb82e38778b83f27a4f3fb95978745981ef5209c1c7e07049450e7bdebfd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ad0f0b05c0df21a3be91d80eeca65acb64c8bf416becc771f26750c51fb814c7",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:49:39",
+      "staleFiles": []
+    },
     "C01_ENV_PROLOGUE_GREENHOUSE_001": {
       "assetId": "C01_ENV_PROLOGUE_GREENHOUSE_001",
       "chapterId": "C01",
@@ -284,15 +1012,15 @@
                 512
               ],
               "opaqueFraction": 0.2564,
-              "sha256": "c9a4574c0f65e3a2e58b519a1fe26010b363a20f0461e18dc64f502083b3d927"
+              "sha256": "2591c9741e65977d7c33fb420220b2ac3feb1f28ae5e67f9ad51a47fc6bf51ae"
             }
           ]
         }
       },
-      "sourceHash": "16cd75ba8ec468ceba3e997ea3c4a06535b16437975e8144c862521900edb78f",
+      "sourceHash": "027bd87aab0d09200d877a4a7c92e3e5ac7119be96cd6162cc7636c15315523e",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-06T19:04:26",
+      "exportedAt": "2026-12-07T00:50:19",
       "staleFiles": []
     },
     "C01_ENV_PROLOGUE_HOUSE_001": {
@@ -340,15 +1068,15 @@
                 847
               ],
               "opaqueFraction": 0.2474,
-              "sha256": "6358cd772bab9b0c70deb4673b8f069fc58abf4034c479a88a22c0948ae692c9"
+              "sha256": "6a63686393fb68373e2e8bccf744cf228980f59239110a4494d230e0e8f6ec7d"
             }
           ]
         }
       },
-      "sourceHash": "9cabadbe3a9dc704480bb8f593e8cd1caca147e796806501fe4c177a299fcc21",
+      "sourceHash": "717af373982473f8dcf5683b5c25032ba3de9cee33c48c491bd1a709c8232800",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-06T19:07:44",
+      "exportedAt": "2026-12-07T00:50:40",
       "staleFiles": []
     },
     "C01_ENV_PROLOGUE_MAGMA_001": {
@@ -396,15 +1124,687 @@
                 428
               ],
               "opaqueFraction": 0.11,
-              "sha256": "beba871b6cd9d16aceb7dad3ed671effe67d43aa7b3dca208085d06a98b9a7bb"
+              "sha256": "d25faf7d0e5266018d02c61b14e437f42d3dc5248a797f088885afbb5958a659"
             }
           ]
         }
       },
-      "sourceHash": "582545cc98db5cddf8f1827dd79d96c2d46ffe0b306d828c12995b0053245f52",
+      "sourceHash": "27d94aaa7493aa475b1c8f5daa3ab09c4b93974907671ea15b4d9cd786963e02",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-06T19:05:23",
+      "exportedAt": "2026-12-07T00:50:56",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_MAGMA_002": {
+      "assetId": "C01_ENV_PROLOGUE_MAGMA_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: long magma channel in an obsidian rim",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_MAGMA_002/C01_ENV_PROLOGUE_MAGMA_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                109,
+                228,
+                400,
+                408
+              ],
+              "opaqueFraction": 0.1128,
+              "sha256": "958667463a939c064a02bea76954ddb9cfa72220a9dcb25a8aa1c1b3e84c3c90"
+            }
+          ]
+        }
+      },
+      "sourceHash": "1f6db20b1821982b5e7724ebaee93c2d814f3da8d06bd26a2f2dead74c66616c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:51:13",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_MAGMA_003": {
+      "assetId": "C01_ENV_PROLOGUE_MAGMA_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: twin magma pools in an obsidian rim",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_MAGMA_003/C01_ENV_PROLOGUE_MAGMA_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                129,
+                236,
+                417,
+                437
+              ],
+              "opaqueFraction": 0.1201,
+              "sha256": "37dacbbeebb057e7c65d3b867e8d7e57325b65e1dfdafecbac249a9bbedb2971"
+            }
+          ]
+        }
+      },
+      "sourceHash": "1eec87e49b7b2f34ca064d8321c0cdee28c350f636b28a140149b3534b217df1",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:51:44",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_MONUMENT_001": {
+      "assetId": "C01_ENV_PROLOGUE_MONUMENT_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: broken ancient obelisk monument",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_MONUMENT_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_MONUMENT_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_MONUMENT_001/C01_ENV_PROLOGUE_MONUMENT_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                140,
+                184,
+                427,
+                459
+              ],
+              "opaqueFraction": 0.1581,
+              "sha256": "7fffed8f06bb25cc2b22e481ac9e5240076654ae574eda6684086e0995f76d94"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5299ef812cb28c8226a67a4d2804eecd94dbbd2684cd49edfd511c6f842ebb54",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:52:21",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_OBSIDIAN_001": {
+      "assetId": "C01_ENV_PROLOGUE_OBSIDIAN_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: obsidian crystal formation with amber cores",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_OBSIDIAN_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_OBSIDIAN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_OBSIDIAN_001/C01_ENV_PROLOGUE_OBSIDIAN_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                150,
+                200,
+                380,
+                425
+              ],
+              "opaqueFraction": 0.1201,
+              "sha256": "d8ee0c6d332088f75b5a9eab5be41c9f18fc63bde91186a203588dddd755efb9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "61625fb045daee55c07397ecf0f5c59fb03e30958ae989ee1077b8203af5cfba",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:52:52",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_PILLARS_001": {
+      "assetId": "C01_ENV_PROLOGUE_PILLARS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: collapsed volcanic pillars",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_PILLARS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_PILLARS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_PILLARS_001/C01_ENV_PROLOGUE_PILLARS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                113,
+                198,
+                441,
+                455
+              ],
+              "opaqueFraction": 0.1558,
+              "sha256": "b873c216cb60b3129a7e915172e701f370a6356e8045ff2a25c5450f66fd5759"
+            }
+          ]
+        }
+      },
+      "sourceHash": "380c244fa4798ff782bcc5fa0b976c35ffe2036d3cc3b19f6bb0db2ac632f2c7",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:53:27",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_SPIKES_001": {
+      "assetId": "C01_ENV_PROLOGUE_SPIKES_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: jagged basalt rock spikes",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_SPIKES_001/C01_ENV_PROLOGUE_SPIKES_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                143,
+                213,
+                393,
+                425
+              ],
+              "opaqueFraction": 0.0992,
+              "sha256": "79561f8937a9349cef6dd14db10ba9a3a745f76f0b9b5ccdd19922f9a0d79154"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5f172395b96ea02c81aacdaa0f838c6bbbeef478ef843b5add15516d8bff8280",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:54:02",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_SPIKES_002": {
+      "assetId": "C01_ENV_PROLOGUE_SPIKES_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: leaning basalt fangs",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_SPIKES_002/C01_ENV_PROLOGUE_SPIKES_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                136,
+                214,
+                479,
+                423
+              ],
+              "opaqueFraction": 0.1293,
+              "sha256": "9ffa07fd528bf0c7c8797b5b224c239fe31931cf10c84f5977d3733b7c3b0dd9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5402e20e293a58c6f3e697eaa5def3bb60922a2740a74e6bab70dfab0e2227b6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:54:36",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_SPIKES_003": {
+      "assetId": "C01_ENV_PROLOGUE_SPIKES_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: basalt crag with one great fang",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_SPIKES_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_SPIKES_003/C01_ENV_PROLOGUE_SPIKES_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                125,
+                193,
+                395,
+                420
+              ],
+              "opaqueFraction": 0.0945,
+              "sha256": "8779a9ac48da163a89ea6a6ffa2bc27e5001b03ae02b0e882eb6935dac30d115"
+            }
+          ]
+        }
+      },
+      "sourceHash": "bbf8759e6e873940f2da3bdcbdc626e40e29d9b064c6b6f1c4d39fa63baaf0de",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:55:09",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_STUMP_001": {
+      "assetId": "C01_ENV_PROLOGUE_STUMP_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: charred tree stump with dead roots",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_STUMP_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_STUMP_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_STUMP_001/C01_ENV_PROLOGUE_STUMP_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                145,
+                263,
+                344,
+                392
+              ],
+              "opaqueFraction": 0.0514,
+              "sha256": "74fe1c954979e7b3b1b6622c2f54d82f5d1eaaba5235aff36911f1aeaf693b8a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "faf2c450f6c9ef9fc5ff5a054fcde02597604c6c6c503520bafbf926df317f8d",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:55:40",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_STUMP_002": {
+      "assetId": "C01_ENV_PROLOGUE_STUMP_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: charred stump beside its fallen trunk",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_STUMP_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_STUMP_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_STUMP_002/C01_ENV_PROLOGUE_STUMP_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                164,
+                248,
+                483,
+                415
+              ],
+              "opaqueFraction": 0.0847,
+              "sha256": "7307744df48a8b5732ea6208954cfe73e57cc8adbb155cadd54170816b6c9926"
+            }
+          ]
+        }
+      },
+      "sourceHash": "836b6f4707cb41dd56ac0aad68eb3e179e5edf96ab9de2abb8fe3cf021f9337e",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:56:14",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_WALL_001": {
+      "assetId": "C01_ENV_PROLOGUE_WALL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: small ruined wall with fallen blocks",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_WALL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_WALL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_WALL_001/C01_ENV_PROLOGUE_WALL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                99,
+                251,
+                422,
+                431
+              ],
+              "opaqueFraction": 0.1205,
+              "sha256": "fdec94910824783d25f07b2e0b944de61e1774525e84b29ad71ba9130c78ad68"
+            }
+          ]
+        }
+      },
+      "sourceHash": "a9c66694e7cd0b86535996b993633cfe5923d9ee08d56cd14e55b84466bf8e5c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T00:56:49",
+      "staleFiles": []
+    },
+    "C01_ENV_SPAWN_001": {
+      "assetId": "C01_ENV_SPAWN_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Ember Maw): the road runs out of its mouth (faces +X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_ROUTE_001.blend",
+      "sourceCollection": "C01_ENV_SPAWN_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_SPAWN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_SPAWN_001/C01_ENV_SPAWN_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                181,
+                423,
+                648,
+                862
+              ],
+              "opaqueFraction": 0.1392,
+              "sha256": "0c9418b56bc12e58773c77ee387a405e591c74a1e0064c25676be15dfe9dd49c"
+            }
+          ]
+        }
+      },
+      "sourceHash": "e593564e0b3abd517f8cccf1a14199a52a423e79acccb437124e13f2f0a55079",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:47:15",
       "staleFiles": []
     },
     "C02_ENV_ASTRAL_REFINERY_001": {
@@ -547,6 +1947,454 @@
       "exportedAt": "2026-12-05T17:47:33",
       "staleFiles": []
     },
+    "C02_ENV_BASE_001": {
+      "assetId": "C02_ENV_BASE_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign base (Tidelands Bastion): walled keep at the route end",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_ROUTE_001.blend",
+      "sourceCollection": "C02_ENV_BASE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_BASE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_BASE_001/C02_ENV_BASE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                292,
+                419,
+                732,
+                846
+              ],
+              "opaqueFraction": 0.1324,
+              "sha256": "7e18ace6bc88b5b66a21b49bbece44d221ba58e35b0ce9dc783d92a19a8b4153"
+            }
+          ]
+        }
+      },
+      "sourceHash": "624e9bfa99291e91840cb11f70d3fff59c3e8be8d1db72d29f1a89c13768391c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:47:39",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_CORAL_001": {
+      "assetId": "C02_ENV_PROP_CORAL_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: mineral coral reef on tide stone with glowing polyps",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_CORAL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_CORAL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_CORAL_001/C02_ENV_PROP_CORAL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                114,
+                180,
+                435,
+                465
+              ],
+              "opaqueFraction": 0.1957,
+              "sha256": "945bd9e24a59e3ab5b416de265ee054f96163736d9f0840f3d5685bc18b8fa3d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9c86825df3b196b99d4dbe3d35d2e68053e2ddcbf94433fc10f928f403e9377f",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:31:00",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_CRYSTAL_001": {
+      "assetId": "C02_ENV_PROP_CRYSTAL_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: cyan crystal outcrop on barnacled tide stone",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_CRYSTAL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_CRYSTAL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_CRYSTAL_001/C02_ENV_PROP_CRYSTAL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                126,
+                228,
+                373,
+                413
+              ],
+              "opaqueFraction": 0.1224,
+              "sha256": "c3b785cc42c6b536fef8dac5c48fd46671e183cff151a203d884ca1088cc9c34"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0e9401eeddf25550a08dc67a7d23eea67eaa2f7783b9b2bafc4ea9d22ce0554a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:31:32",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_RIBS_001": {
+      "assetId": "C02_ENV_PROP_RIBS_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: sunken verdigris rib arches crusted with coral",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_RIBS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_RIBS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_RIBS_001/C02_ENV_PROP_RIBS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                104,
+                193,
+                408,
+                457
+              ],
+              "opaqueFraction": 0.187,
+              "sha256": "a6801620ceda6016793b1b0b98ad1803a108ec25d6d1d1828869988fd071a186"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d72c449500e6f68cbef52ee5284d3ccade2a9398a17694d98d3e2f29aba51428",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:31:57",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_SHELL_001": {
+      "assetId": "C02_ENV_PROP_SHELL_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: giant fossil nautilus shell half buried in silt",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_SHELL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_SHELL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_SHELL_001/C02_ENV_PROP_SHELL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                116,
+                247,
+                393,
+                412
+              ],
+              "opaqueFraction": 0.1365,
+              "sha256": "4d361511d68db82aca820bafb3668cbdd0ab6e4aaa9f0aab3a634c5fdc274ff9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "68dc85dabc1d1167150220e238e7f7e80fc3b726887f9df07ae4e8ac9b290af9",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:32:23",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_STACK_001": {
+      "assetId": "C02_ENV_PROP_STACK_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: tide-worn sea stack with barnacles",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_STACK_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_STACK_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_STACK_001/C02_ENV_PROP_STACK_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                116,
+                200,
+                412,
+                437
+              ],
+              "opaqueFraction": 0.1509,
+              "sha256": "0f5bc3d604196c9dfcd0af5a8d747e4273cfaef2ca4c661a15be4ac70b320040"
+            }
+          ]
+        }
+      },
+      "sourceHash": "1a4261fee2de3d35b968ff9eeb463149ae041c9243da7de0d4334b7de1ed761d",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:32:52",
+      "staleFiles": []
+    },
+    "C02_ENV_PROP_TIDEPOOL_001": {
+      "assetId": "C02_ENV_PROP_TIDEPOOL_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Tidelands: tide pool ringed by worn stones, cyan crystals on the rim",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_PROPS_001.blend",
+      "sourceCollection": "C02_ENV_PROP_TIDEPOOL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_PROP_TIDEPOOL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_PROP_TIDEPOOL_001/C02_ENV_PROP_TIDEPOOL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                88,
+                215,
+                414,
+                449
+              ],
+              "opaqueFraction": 0.2002,
+              "sha256": "0e2e97ad13d5a87c0d356fdb12ee3f59b0d8c463c61a78350bf2c75240f1820d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c2911746b50f047323b2ce66fecf7a1f6029a8fa4826daddd7442689e47c9b6a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:33:19",
+      "staleFiles": []
+    },
+    "C02_ENV_SPAWN_001": {
+      "assetId": "C02_ENV_SPAWN_001",
+      "chapterId": "C02",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Tide Grotto): the road runs out of its mouth (faces +X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_ROUTE_001.blend",
+      "sourceCollection": "C02_ENV_SPAWN_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C02_ENV_SPAWN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter02/C02_ENV_SPAWN_001/C02_ENV_SPAWN_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                176,
+                425,
+                655,
+                870
+              ],
+              "opaqueFraction": 0.1372,
+              "sha256": "de94274b05795124c55ff6e3ef86f7dc8faffe911518d309eec88ad8cbcd445e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "1862fa0f658937e6181d278db0458a2ba58a90b63198bf71962b438be603eb85",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:47:57",
+      "staleFiles": []
+    },
     "C03_ENV_ASTRAL_REFINERY_001": {
       "assetId": "C03_ENV_ASTRAL_REFINERY_001",
       "chapterId": "C03",
@@ -685,6 +2533,454 @@
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
       "exportedAt": "2026-12-05T17:54:14",
+      "staleFiles": []
+    },
+    "C03_ENV_BASE_001": {
+      "assetId": "C03_ENV_BASE_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign base (Grove Bastion): walled keep at the route end",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_ROUTE_001.blend",
+      "sourceCollection": "C03_ENV_BASE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_BASE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_BASE_001/C03_ENV_BASE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                292,
+                419,
+                732,
+                846
+              ],
+              "opaqueFraction": 0.1321,
+              "sha256": "16c1c5881e68d04331b94408ee3a569c5bf7c46a95be225ceb0a438e3887d74d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4351dc6900b067e176043a75410dd5a318fb250fdff8e49f0bd9516e3fbc50d6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:48:10",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_BOULDER_001": {
+      "assetId": "C03_ENV_PROP_BOULDER_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: moss boulder gripped by roots",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_BOULDER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_BOULDER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_BOULDER_001/C03_ENV_PROP_BOULDER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                115,
+                222,
+                409,
+                427
+              ],
+              "opaqueFraction": 0.1565,
+              "sha256": "332954cd766a1481ddba1eeeba0ce2485f970cc4a5c4a9a239f98b207c510991"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4cdb138e5037d3376f6f91a6d037edb3d85b7bb3f644f32c577954320f98b4f9",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:22:50",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_FLORA_001": {
+      "assetId": "C03_ENV_PROP_FLORA_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: giant luminous mushrooms and lilies",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_FLORA_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_FLORA_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_FLORA_001/C03_ENV_PROP_FLORA_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                124,
+                183,
+                409,
+                419
+              ],
+              "opaqueFraction": 0.1753,
+              "sha256": "73268a9ed7dc931ea549d55c6a1ec67554bab0923cfe4eedd3bb2a6c49e25f07"
+            }
+          ]
+        }
+      },
+      "sourceHash": "91c3957fc5a0a1ea2ac0aa9452560016305f9da59f1bf2c7087bee885b575ef8",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:23:13",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_MENHIR_001": {
+      "assetId": "C03_ENV_PROP_MENHIR_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: root-bound standing stones with gold runes",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_MENHIR_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_MENHIR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_MENHIR_001/C03_ENV_PROP_MENHIR_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                129,
+                184,
+                424,
+                457
+              ],
+              "opaqueFraction": 0.1148,
+              "sha256": "a3811ddb77270b5d6128b30d9fe6e823b20e295403fbd1163828ffabe97688c3"
+            }
+          ]
+        }
+      },
+      "sourceHash": "90cfe62e6e29d9f103b2dcd5a0bfcf81fd3eb5210d95974bdb4c870489e85e02",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:23:40",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_RUIN_001": {
+      "assetId": "C03_ENV_PROP_RUIN_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: overgrown ruined wall and broken column",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_RUIN_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_RUIN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_RUIN_001/C03_ENV_PROP_RUIN_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                107,
+                222,
+                477,
+                446
+              ],
+              "opaqueFraction": 0.1957,
+              "sha256": "43aa605f60d60cfc7d9f461c02545cd326a0b282d8845724c78b1ce9793c639b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "e3de55ff806d1c13a2ab11b2542cf63f8239bc6ba3a504778c9e23757b853a44",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:24:10",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_STUMP_001": {
+      "assetId": "C03_ENV_PROP_STUMP_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: giant hollow stump with moss and glowing fungi",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_STUMP_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_STUMP_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_STUMP_001/C03_ENV_PROP_STUMP_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                127,
+                222,
+                378,
+                431
+              ],
+              "opaqueFraction": 0.1412,
+              "sha256": "10b37ad0e678165d1f6e0b7d822eed85aa87ec7c612e330988748e01ee0effbd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d36d4c2f01a31ea5146b228a34172419e9ebdc7f4d3d56fff83f1f678aa359d0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:24:41",
+      "staleFiles": []
+    },
+    "C03_ENV_PROP_TREE_001": {
+      "assetId": "C03_ENV_PROP_TREE_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Verdant: luminous grove tree with mossy canopy and glowing seed pods",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_PROPS_001.blend",
+      "sourceCollection": "C03_ENV_PROP_TREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_PROP_TREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_PROP_TREE_001/C03_ENV_PROP_TREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                131,
+                186,
+                474,
+                473
+              ],
+              "opaqueFraction": 0.2025,
+              "sha256": "eab854e3997b5226cfe00d2665ee0c4c860cb943a7b59011e8e05bf3b972f853"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b4c6d8cef015b13f1595a3ef965a3e2bc680cf90a5d3e8d4313eebc5c2ec646c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:25:12",
+      "staleFiles": []
+    },
+    "C03_ENV_SPAWN_001": {
+      "assetId": "C03_ENV_SPAWN_001",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Root Hollow): the road runs out of its mouth (faces +X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_ROUTE_001.blend",
+      "sourceCollection": "C03_ENV_SPAWN_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_SPAWN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_SPAWN_001/C03_ENV_SPAWN_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                154,
+                420,
+                656,
+                871
+              ],
+              "opaqueFraction": 0.1394,
+              "sha256": "71b51f894855f9418929f5d323e0644ff09f086df16a40b92f307b44d13345a5"
+            }
+          ]
+        }
+      },
+      "sourceHash": "3060d5da5a0e4840401a12c1cd72b61861ca2107e12cb7e16d605921daa733b3",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:48:19",
       "staleFiles": []
     },
     "C04_ENV_ASTRAL_REFINERY_001": {
@@ -827,6 +3123,454 @@
       "exportedAt": "2026-12-05T17:50:02",
       "staleFiles": []
     },
+    "C04_ENV_BASE_001": {
+      "assetId": "C04_ENV_BASE_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign base (Frostvoid Bastion): walled keep at the route end",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_ROUTE_001.blend",
+      "sourceCollection": "C04_ENV_BASE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_BASE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_BASE_001/C04_ENV_BASE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                292,
+                404,
+                732,
+                846
+              ],
+              "opaqueFraction": 0.1354,
+              "sha256": "0d28ad305bf34845414b4e02ca68679a61c2e7ddbc211bae3897773da39ee012"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0b1bfdd610bce4c24d2152b73dbb294bf751f1c438025f4c41e5ffb6f939d06c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:48:32",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_CRYSTAL_001": {
+      "assetId": "C04_ENV_PROP_CRYSTAL_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: blue crystal cluster on glacial rock",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_CRYSTAL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_CRYSTAL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_CRYSTAL_001/C04_ENV_PROP_CRYSTAL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                139,
+                207,
+                399,
+                436
+              ],
+              "opaqueFraction": 0.1421,
+              "sha256": "75df6bbeb08c8703f2de133435d103b1caa78f46fc229cdad14bdb080cceb0fd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "2ed4f7f51f7bf5b3c9c3654c43a3b9c7827e7b60779550d467d66869ee96592c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:33:49",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_GLACIER_001": {
+      "assetId": "C04_ENV_PROP_GLACIER_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: snow-capped glacial boulder pile",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_GLACIER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_GLACIER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_GLACIER_001/C04_ENV_PROP_GLACIER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                102,
+                201,
+                420,
+                444
+              ],
+              "opaqueFraction": 0.1814,
+              "sha256": "c14eed15116d59cb775e509c87970860e458985a6c1b3d4f47a5181a6ddc13df"
+            }
+          ]
+        }
+      },
+      "sourceHash": "70a38464c2e602f4ae19f0e45f5383023d3adb28475ce9b40d3d72cebb1742e0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:34:00",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_ICE_001": {
+      "assetId": "C04_ENV_PROP_ICE_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: fractured ice spires",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_ICE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_ICE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_ICE_001/C04_ENV_PROP_ICE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                115,
+                201,
+                421,
+                443
+              ],
+              "opaqueFraction": 0.1321,
+              "sha256": "91c8b6c118e90f849dafe572cf2d8e326b42e318226979010e7a93b69faaf70a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "727825e15abac5a62f33b9fdbbd3260dd6ff0c8997adb595620e2321d57c3cd9",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:34:14",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_RUIN_001": {
+      "assetId": "C04_ENV_PROP_RUIN_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: frosted ruined pillars with an icicled lintel",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_RUIN_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_RUIN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_RUIN_001/C04_ENV_PROP_RUIN_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                150,
+                207,
+                428,
+                430
+              ],
+              "opaqueFraction": 0.1365,
+              "sha256": "93a389506ae310a086ea67d1181b5fdcc6e0cba9b9e25721d3bc71fb2cc72308"
+            }
+          ]
+        }
+      },
+      "sourceHash": "475a7007bc991be697cc6989572c05e0741071c2b563be3b2600713a80d742fc",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:34:34",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_SLAB_001": {
+      "assetId": "C04_ENV_PROP_SLAB_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: tilted fractured ice slabs",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_SLAB_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_SLAB_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_SLAB_001/C04_ENV_PROP_SLAB_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                131,
+                215,
+                400,
+                425
+              ],
+              "opaqueFraction": 0.1304,
+              "sha256": "17ac703c52a4f4999178a0ffa595e8bf7f7d119768c7ab231f5a7319cd4c3b61"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5795aa0b6e8384e47ff702e8541f737c2ea30009e5057c312df0073440559446",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:34:50",
+      "staleFiles": []
+    },
+    "C04_ENV_PROP_TREE_001": {
+      "assetId": "C04_ENV_PROP_TREE_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Frostvoid: frozen dead tree sheathed in ice",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_PROPS_001.blend",
+      "sourceCollection": "C04_ENV_PROP_TREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_PROP_TREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_PROP_TREE_001/C04_ENV_PROP_TREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                112,
+                95,
+                460,
+                427
+              ],
+              "opaqueFraction": 0.1447,
+              "sha256": "12242ccbfc7afd9eef0048ec4e7955e8719e7a9a3a4564b07c77e021589a0e88"
+            }
+          ]
+        }
+      },
+      "sourceHash": "a1c8fd45b70a13a5b2ff13e4d253273cbb1528fcb084c80cf4d711cc7a3e01f1",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:34:56",
+      "staleFiles": []
+    },
+    "C04_ENV_SPAWN_001": {
+      "assetId": "C04_ENV_SPAWN_001",
+      "chapterId": "C04",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Rime Cave): the road runs out of its mouth (faces +X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_ROUTE_001.blend",
+      "sourceCollection": "C04_ENV_SPAWN_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C04_ENV_SPAWN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter04/C04_ENV_SPAWN_001/C04_ENV_SPAWN_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                157,
+                425,
+                682,
+                869
+              ],
+              "opaqueFraction": 0.1372,
+              "sha256": "b05e757f59f21e2d814785df5043a16edc4206e62efa2ed6b2bf1d81c7ef7edd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9407acef317a887b6166847d950bd24d8117952b242a9dcdcd4977e93cb7a237",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:48:41",
+      "staleFiles": []
+    },
     "C05_ENV_ASTRAL_REFINERY_001": {
       "assetId": "C05_ENV_ASTRAL_REFINERY_001",
       "chapterId": "C05",
@@ -966,7 +3710,455 @@
       "blenderVersion": "5.3.0",
       "exportedAt": "2026-12-05T17:51:31",
       "staleFiles": []
+    },
+    "C05_ENV_BASE_001": {
+      "assetId": "C05_ENV_BASE_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign base (Eclipse Bastion): walled keep at the route end",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_ROUTE_001.blend",
+      "sourceCollection": "C05_ENV_BASE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_BASE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_BASE_001/C05_ENV_BASE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                292,
+                420,
+                732,
+                846
+              ],
+              "opaqueFraction": 0.1329,
+              "sha256": "bd9b84d50d752c10f3f81613123ee0b8579a766c96edfbbcc8dee1d45d522e6e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "3819f7776096c94b1c862e2343b22e84d2b023f729ea58415589cf46e7939ceb",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:48:55",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_GEAR_001": {
+      "assetId": "C05_ENV_PROP_GEAR_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: fallen celestial gear half sunk in astral stone",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_GEAR_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_GEAR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_GEAR_001/C05_ENV_PROP_GEAR_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                103,
+                194,
+                416,
+                439
+              ],
+              "opaqueFraction": 0.1599,
+              "sha256": "eb5de1376f13c3c2812ab8a61ac5c180b22b594de3bbd6f39d1e039b96e51330"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0da6eed985181436e8426e48bd413688963286ef1a0fe0b2423db9c84cd2f9a1",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:27:34",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_OBELISK_001": {
+      "assetId": "C05_ENV_PROP_OBELISK_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: dark astral obelisk with gold bands and violet glyph",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_OBELISK_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_OBELISK_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_OBELISK_001/C05_ENV_PROP_OBELISK_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                112,
+                190,
+                406,
+                438
+              ],
+              "opaqueFraction": 0.1055,
+              "sha256": "c07c67d9772d01eb2232bbee27e71ff13c91f3a18fcbe8002e5df76d6ce6c765"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b08799a1d0374d924218f654cd3649e45f293e8be58f6098490e123b1a741bd6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:27:56",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_ORB_001": {
+      "assetId": "C05_ENV_PROP_ORB_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: eclipse orb held in a gold cradle",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_ORB_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_ORB_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_ORB_001/C05_ENV_PROP_ORB_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                164,
+                213,
+                414,
+                443
+              ],
+              "opaqueFraction": 0.1243,
+              "sha256": "83d64bc5eaf56078e61881e4e9f9e140dd02ea9d02104a1852b1f0e47d335a03"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ee9b501080c6057bfca21d78ecaddcaefa15c9ec021062bee7aebda519c8199b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:28:20",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_ORRERY_001": {
+      "assetId": "C05_ENV_PROP_ORRERY_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: toppled orrery with tilted gold rings and spheres",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_ORRERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_ORRERY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_ORRERY_001/C05_ENV_PROP_ORRERY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                106,
+                175,
+                399,
+                451
+              ],
+              "opaqueFraction": 0.1031,
+              "sha256": "391a28cc88caada4b804d627c4a36d16ba4c1c43b48015eb739ed26d9110b0ee"
+            }
+          ]
+        }
+      },
+      "sourceHash": "98dc7de833e7dd0e44c58eb51878b04b532b926fe47e024994bbfc8f612f37b6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:28:55",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_RUIN_001": {
+      "assetId": "C05_ENV_PROP_RUIN_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: broken astral stone wall with a gold frieze",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_RUIN_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_RUIN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_RUIN_001/C05_ENV_PROP_RUIN_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                116,
+                220,
+                409,
+                443
+              ],
+              "opaqueFraction": 0.1598,
+              "sha256": "5d34c01f413640ec025e4f21252d29e2911369af9533d93c08784f937b7e18b5"
+            }
+          ]
+        }
+      },
+      "sourceHash": "e01ab94377ef8ec6e9c8cc427aa00278beacd949f0570befeaf8fa4511cfd13e",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:29:40",
+      "staleFiles": []
+    },
+    "C05_ENV_PROP_SPIRE_001": {
+      "assetId": "C05_ENV_PROP_SPIRE_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Eclipse: violet crystal spires breaking astral stone",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_PROPS_001.blend",
+      "sourceCollection": "C05_ENV_PROP_SPIRE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_PROP_SPIRE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_PROP_SPIRE_001/C05_ENV_PROP_SPIRE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                93,
+                206,
+                383,
+                424
+              ],
+              "opaqueFraction": 0.1135,
+              "sha256": "d3611b556c49b3937ac35e1f6ac83171c7c0c66b6ff3fb132348244a0685eb12"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c0831a0ab11246bb7342d1b9f2fd15c020f7f3d9ffd6b999c06bc8d6e2ed1d20",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:30:23",
+      "staleFiles": []
+    },
+    "C05_ENV_SPAWN_001": {
+      "assetId": "C05_ENV_SPAWN_001",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Eclipse Rift): the road runs out of its mouth (faces +X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_ROUTE_001.blend",
+      "sourceCollection": "C05_ENV_SPAWN_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_SPAWN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_SPAWN_001/C05_ENV_SPAWN_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                179,
+                431,
+                765,
+                870
+              ],
+              "opaqueFraction": 0.1381,
+              "sha256": "d568ad7fdfb950fd152243dba0eadacefc79504a92a7a2b9358f93d9f862ef03"
+            }
+          ]
+        }
+      },
+      "sourceHash": "03a96dcbbef299d958650eb65e1c6b80680e353803b5d5d68e1652363f357709",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T01:49:06",
+      "staleFiles": []
     }
   },
-  "updated": "2026-12-06T19:07:44"
+  "updated": "2026-12-07T01:49:06"
 }

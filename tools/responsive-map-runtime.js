@@ -133,6 +133,8 @@ if (!ui.level) {
     if(!gdjs.__chapterTerrainCleanup){gdjs.__chapterTerrainCleanup=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>{if(s.__chapterMap){s.__chapterMap.disposed=true;s.__chapterMap.mapSprite?.destroy({texture:false,baseTexture:false});}});}
     for(const [name,point]of [['SpawnMarker',layout.Points[0]],['BaseMarker',layout.Points.at(-1)]]){
       const object=first(name);object.setPosition(point.X-object.getWidth()/2,point.Y-object.getHeight()/2);
+      // A chapter spawn/bastion structure stands at this route end: the portal marker stays as the (invisible) blocker.
+      if(layout.RouteEnds?.[name==='SpawnMarker'?'Spawn':'Base']&&!object.isHidden())object.hide();
     }
     const props=get('Ground_Decoration').slice();
     props.forEach((object,i)=>{const spec=layout.Decorations[i];if(!spec){object.deleteFromScene();return;}

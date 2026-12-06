@@ -95,10 +95,13 @@ if(!p){
  p.blockedCircle=o=>{
   let x=o.getCenterXInScene(),y=o.getCenterYInScene(),r;
   if(o.getName()==='Ground_Decoration'){
-   const kind=o.getVariables().get('Kind').getAsString(),shape=p.obstacleShapes[kind]||scene.__chapterMap?.config.Shapes?.[kind]||[[0,0],[1,0],[1,1],[0,1]],scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get("LocalScale").getAsNumber()||1);
+   const kind=o.getVariables().get('Kind').getAsString(),own=p.obstacleShapes[kind],mapShape=scene.__chapterMap?.config.Shapes?.[kind],shape=own||mapShape||[[0,0],[1,0],[1,1],[0,1]],scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get("LocalScale").getAsNumber()||1);
    const points=shape.map(([a,b])=>[x+(a-.5)*o.getWidth()*scale,y+(b-.5)*o.getHeight()*scale]);
    const minX=Math.min(...points.map(v=>v[0])),maxX=Math.max(...points.map(v=>v[0])),minY=Math.min(...points.map(v=>v[1])),maxY=Math.max(...points.map(v=>v[1]));
    x=(minX+maxX)/2;y=(minY+maxY)/2;r=Math.max(...points.map(v=>Math.hypot(v[0]-x,v[1]-y)))+9;
+   // Authored map structures (Prologue) collide on their real outline: the convex hull of the rendered sprite,
+   // tested against the tower radius plus a safety margin (no bounding circle that reaches into open ground).
+   if(!own&&mapShape)return {owner:o,x,y,r,poly:points,margin:p.footprintMargin};
   }else r=o.getWidth()*(o.getName()==='SpawnMarker'?scene.__worldStyle.spawn:scene.__worldStyle.base)/2+11;
   return {owner:o,x,y,r};
  };
@@ -106,7 +109,17 @@ if(!p){
   p.blockers=[...get('Ground_Decoration').filter(o=>o.getVariables().get('Blocking').getAsBoolean()),...get('SpawnMarker'),...get('BaseMarker')].map(p.blockedCircle);
 
  };
+ p.footprintMargin=6;
+ // Optional whitelist (the Prologue): p.pads=[{type,x,y,snap}]. A build of that type is only possible on its pad;
+ // the cursor snaps to the pad centre, everywhere else is invalid (reason 'pad'). Every other check still applies.
+ p.pads=null;
+ p.padFor=(type,x,y)=>p.pads?.find(q=>q.type===type&&Math.hypot(x-q.x,y-q.y)<=q.snap)||null;
  p.validate=(type,x,y,options={})=>{
+  let pad=null;
+  if(p.pads){pad=p.padFor(type,x,y);if(!pad)return {valid:false,reason:'pad',x,y};x=pad.x;y=pad.y;}
+  return {...p.validateAt(type,x,y,options),x,y,pad};
+ };
+ p.validateAt=(type,x,y,options={})=>{
   const conf=p.config(type);if(!conf||!conf.Radius)return {valid:false,reason:'type'};
   const r=conf.Radius,ground=get('Ground_Map')[0],map=scene.getLayer(''),ui=scene.__towerShopUI.gameArea;
   if(x-r<ground.getX()||x+r>ground.getX()+ground.getWidth()||y-r<ground.getY()||y+r>ground.getY()+ground.getHeight())return {valid:false,reason:'bounds'};
@@ -120,7 +133,7 @@ if(!p){
   if(screen[0]-sr<ui.left||screen[0]+sr>ui.right||screen[1]-sr<ui.top||screen[1]+sr>ui.bottom)return {valid:false,reason:'bounds'};
   if(p.pathOverlaps(x,y,r))return {valid:false,reason:'path'};
   if(p.towers().some(o=>{if(options.ignoreTowers?.has(o))return false;const c=p.center(o);return Math.hypot(x-c[0],y-c[1])<p.minimumDistance(type,o)-1e-6;}))return {valid:false,reason:'tower'};
-  if(p.blockers.some(o=>Math.hypot(x-o.x,y-o.y)<=r+o.r+1e-6))return {valid:false,reason:'obstacle'};
+  if(p.blockers.some(o=>o.poly?p.polygon(x,y,r+o.margin,o.poly):Math.hypot(x-o.x,y-o.y)<=r+o.r+1e-6))return {valid:false,reason:'obstacle'};
   const cost=options.cost??sv.get('TowerShopCatalog').toJSObject().find(i=>i.Type===type)?.Cost;
   if(!Number.isFinite(cost)||cost<0)return {valid:false,reason:'type'};
   const obstaclePanel=scene.__obstaclePanel?.screenRect,panel=scene.__selectedPanel&&scene.__selectedPanel.screenRect,hud=get('HUDPanel')[0],layer=scene.getLayer('UI');
@@ -147,5 +160,6 @@ if(conf&&conf.Radius)p.positionSprite(indicator,type,x,y);
 if(indicator.isHidden()){if(p.active)p.stop();p.preview={x,y,type:'',valid:false};sv.get('PlacementValid').setBoolean(false);sv.get('MapPlacementFits').setBoolean(false);return;}
 p.active=true;p.type=type;
 const result=p.validate(type,x,y,{ignoreGold:true});p.preview={x,y,type,...result};
+if(result.pad)p.positionSprite(indicator,type,result.x,result.y);   // the builder snaps onto its pad
 sv.get('PlacementValid').setBoolean(!indicator.isHidden()&&result.valid);sv.get('MapPlacementFits').setBoolean(result.valid);sv.get('TowerCost').setNumber(result.cost||sv.get('TowerShopCatalog').toJSObject().find(i=>i.Type===type)?.Cost||0);
 sv.get('PlacementBlockReason').setString(result.reason);

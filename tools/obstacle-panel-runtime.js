@@ -10,7 +10,8 @@ if(!ui){
  ui.close=()=>{sv.get('SelectedObstacleId').setNumber(0);ui.message='';ui.screenRect=null;scene.getLayer('ObstacleUI').show(false);};
  ui.select=o=>{sv.get('SelectedTower').setNumber(0);sv.get('SelectedObstacleId').setNumber(o.getUniqueId());ui.message='';ui.render();};
  // Campaign maps price each kind: mining costs gold up front and pays the vein's reward.
- ui.spec=kind=>scene.__chapterMap?.economy?.[kind]||{Cost:250,Reward:0,Removable:true};
+ // Authored map scenery (kinds with a map outline: campaign set dressing, Prologue structures) is permanent, never sold as clearable.
+ ui.spec=kind=>scene.__chapterMap?.economy?.[kind]||(scene.__chapterMap?.config.Shapes?.[kind]?{Cost:0,Reward:0,Removable:false}:{Cost:250,Reward:0,Removable:true});
  ui.classify=()=>{
   const placement=scene.__freePlacement,outline=scene.__islandSurfacePolygon;if(!placement||!outline)return;
   const left=outline[0],top=outline[1],right=outline[2],bottom=outline[5];

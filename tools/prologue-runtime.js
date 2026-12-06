@@ -5,6 +5,9 @@ if(runtimeScene.__pauseUI?.frameBlocked)return; // Pause preserves the current o
 //  - scene.__prologue: Warden/Astra actors, the 7 training steps on the real shop/placement/upgrade/PLAY controls,
 //    Cinder Construct training waves. Training never costs Lives, never writes Gold/discovery/unlocks, and a missed
 //    construct is replaced (bounded retries) so the tutorial cannot softlock.
+//  - Guided placement: the map allows exactly two builds, on whitelisted pads (Training.Pads) enforced by the shared
+//    validator (free-placement-runtime p.pads); persistent animated arrows follow every objective; every structure
+//    collides on its real outline and is shown as a red no-build zone while building.
 const scene=runtimeScene,game=scene.getGame(),sv=scene.getVariables();
 if(!game.__storyKit){
  const SERIF="'Cinzel','Palatino Linotype',Georgia,serif",BODY="'Cormorant Garamond','Palatino Linotype',Georgia,serif";
@@ -97,10 +100,16 @@ if(!P){
  // completion banner
  P.bannerTitle=new PIXI.Text('TRAINING COMPLETE',{fontFamily:kit.SERIF,fontSize:40,fill:['#fff1c9','#e7c47c','#b38943'],fillGradientStops:[0,.55,1],fontWeight:'bold',letterSpacing:6,dropShadow:true,dropShadowBlur:10,dropShadowAlpha:1,dropShadowDistance:2});P.bannerTitle.anchor.set(.5);
  P.bannerSub=new PIXI.Text('',{fontFamily:kit.SERIF,fontSize:13,fill:'#ffcf9a',letterSpacing:4});P.bannerSub.anchor.set(.5);P.ui.addChild(P.bannerTitle,P.bannerSub);P.bannerTitle.alpha=P.bannerSub.alpha=0;
+ // rejected-placement notice and the guide arrows (drawn every frame from the live position of their target)
+ P.toastText=new PIXI.Text('',{fontFamily:kit.SERIF,fontSize:15,fill:'#ffd9d2',fontWeight:'bold',letterSpacing:2,stroke:'#2a0606',strokeThickness:4});P.toastText.anchor.set(.5);P.toastText.alpha=0;P.ui.addChild(P.toastText);
+ P.arrowG=new PIXI.Graphics();P.ui.addChild(P.arrowG);P.arrows=[];
  // world layer: actors, prop cannon, labels, effects (depth-sorted with props through zIndex)
  const worldRoot=scene.getLayer('').getRenderer().getRendererObject();
  P.fxWorld=new PIXI.Graphics();P.fxWorld.zIndex=29000;worldRoot.addChild(P.fxWorld);
- P.labels=['TRAINING SPAWN','TRAINING FINISH'].map(t=>{const x=new PIXI.Text(t,{fontFamily:kit.SERIF,fontSize:13,fill:'#ffcf9a',fontWeight:'bold',letterSpacing:3,dropShadow:true,dropShadowBlur:4,dropShadowAlpha:1,dropShadowDistance:1});x.anchor.set(.5);x.zIndex=28990;worldRoot.addChild(x);return x;});
+ P.zoneG=new PIXI.Graphics();P.zoneG.zIndex=28970;worldRoot.addChild(P.zoneG);   // red no-build zones (over the structures they belong to)
+ P.padG=new PIXI.Graphics();P.padG.zIndex=1;worldRoot.addChild(P.padG);           // gold build pads, on the ground under towers
+ P.pads=(T.Pads||[]).map(q=>({id:q.Id,type:q.Type,x:q.X,y:q.Y,snap:q.Snap}));P.rejectsSeen=0;P.flash=0;P.toast=null;
+ P.labels=['TRAINING CAVE','TRAINING FINISH'].map(t=>{const x=new PIXI.Text(t,{fontFamily:kit.SERIF,fontSize:13,fill:'#ffcf9a',fontWeight:'bold',letterSpacing:3,dropShadow:true,dropShadowBlur:4,dropShadowAlpha:1,dropShadowDistance:1});x.anchor.set(.5);x.zIndex=28990;worldRoot.addChild(x);return x;});
  P.actors={};
  for(const name of ['Warden','Astra']){const sp=new PIXI.Sprite(PIXI.Texture.EMPTY);sp.anchor.set(.5,.94);worldRoot.addChild(sp);const sh=new PIXI.Graphics();sh.zIndex=150;worldRoot.addChild(sh);P.actors[name]={name,sprite:sp,shadow:sh,x:0,y:0,face:'Down',target:null,anim:0,talk:false,frames:{}};}
  const cannonData=game.getSceneAndExtensionsData(scene.getName()).sceneData.objects.find(o=>o.name==='StarCannonTower');
@@ -145,8 +154,15 @@ if(!P){
   else{P.comms(st);if(st.Id==='select')P.ensureGold(T.Gold.Place);if(st.Id==='upgrade')P.ensureGold(T.Gold.Upgrade);}
  };
  P.next=()=>P.enter(P.step+1);
+ // A pad is taken while any tower stands on it; only the current objective's tower may be bought, and only while
+ // its pad is free, so the map never holds more than its two training towers.
+ P.pad=type=>P.pads.find(q=>q.type===type);
+ P.padTaken=q=>!!q&&!!scene.__freePlacement&&scene.__freePlacement.towers().some(o=>{const c=scene.__freePlacement.center(o);return Math.hypot(c[0]-q.x,c[1]-q.y)<8;});
  P.allowed={hud:[],select:['StarCannonTower'],place:['StarCannonTower'],train:[],upgrade:[],bloom:['NebulaBloomTower'],final:['StarCannonTower','NebulaBloomTower']};
- P.shopLocked=type=>P.mode!=='play'||!(P.allowed[P.stepId]||[]).includes(type);
+ P.allowedTypes=()=>(P.allowed[P.stepId]||[]).filter(t=>!P.padTaken(P.pad(t)));
+ P.shopLocked=type=>P.mode!=='play'||!P.allowedTypes().includes(type);
+ // Upgrade objective: only the highlighted path completes it; the other path is refused (no Gold spent).
+ P.allowUpgrade=(tower,path)=>{if(P.stepId!=='upgrade'||tower.getName()==='StarCannonTower'&&path===(T.UpgradePath||1))return true;P.comms(T.Comms.WrongPath);P.flash=.5;return false;};
  // ---------------------------------------------------------- Cinder Construct training waves
  P.startWave=name=>{
   const list=T.Waves[name]||[];P.wave={name,queue:list.map(x=>({...x})),timer:0,spawned:0,killed:0,missed:0,total:list.length};
@@ -223,6 +239,49 @@ if(!P){
   const key=row*8+col;let f=a.frames[key];if(!f){f=a.frames[key]=new PIXI.Texture(tex.baseTexture,new PIXI.Rectangle(col*64,row*80,64,80));}
   if(a.sprite.texture!==f)a.sprite.texture=f;
  };
+ P.arrow=(g,x,y,dir,s,t)=>{   // gold arrow whose tip is at (x,y); dir: down | up | right | left
+  const bob=Math.abs(Math.sin(t*4.2))*10*s,L=42*s,hw=15*s,sw=6*s,rot={down:0,up:Math.PI,right:-Math.PI/2,left:Math.PI/2}[dir]||0;
+  const pt=(px,py)=>{const c=Math.cos(rot),n=Math.sin(rot);py-=bob;return [x+px*c-py*n,y+px*n+py*c];};
+  const shape=[[0,0],[hw,-hw*1.15],[sw,-hw*1.15],[sw,-L],[-sw,-L],[-sw,-hw*1.15],[-hw,-hw*1.15]].map(([a,b])=>pt(a,b)).flat();
+  g.lineStyle(10*s,0xffb35c,.16+.08*Math.sin(t*6)).drawPolygon(shape);g.lineStyle(2.2*s,0x2a1606,.95).beginFill(0xffc463,1).drawPolygon(shape).endFill();
+  const hi=[[0,-3*s],[hw*.55,-hw*.85],[0,-hw*.85]].map(([a,b])=>pt(a,b)).flat();g.lineStyle(0).beginFill(0xfff1c9,.85).drawPolygon(hi).endFill();
+ };
+ // Points the arrow at a screen rect from the side that has room: shop/sidebar targets from the left, the rest from above.
+ P.arrowAt=(r,s,gameRight)=>{if(!r||!(r.w>0))return null;
+  if(r.x>=gameRight-4*s)return [r.x-8*s,r.y+r.h/2,'right'];
+  if(r.y<90*s)return [r.x+r.w/2,r.y+r.h+8*s,'up'];
+  return [r.x+r.w/2,r.y-8*s,'down'];};
+ P.drawGuide=(on,real,toScreen,zoom,s,W,H,gameRight,hl)=>{
+  const fp=scene.__freePlacement,ag=P.arrowG.clear(),zg=P.zoneG.clear(),pg=P.padG.clear();P.arrows=[];P.flash=Math.max(0,P.flash-real);
+  if(fp&&fp.pads!==P.pads)fp.pads=P.pads;
+  if(!on)return;
+  const t=P.realNow,pulse=.55+.45*Math.sin(t*5),box=r=>{if(r&&r.w>0)hl.lineStyle(2.5*s,0xffc463,pulse).drawRoundedRect(r.x-5*s,r.y-5*s,r.w+10*s,r.h+10*s,8*s);};
+  const point=(x,y,dir)=>{P.arrow(ag,x,y,dir,s,t);P.arrows.push({x,y,dir});};
+  const side=scene.__towerShopUI?.gameArea?.sidebarX??gameRight,at=r=>{const a=P.arrowAt(r,s,side);if(a)point(...a);};   // the shop sidebar's live left edge
+  const card=i=>P.screenRect(scene.__towerShopUI?.cards?.[i]?.background);
+  const building=!!fp?.active,type=building?fp.type:'';
+  // pads: the target pad glows; while its tower is being placed it pulses brighter and the arrow stands on it
+  const target=P.stepId==='select'||P.stepId==='place'?P.pad('StarCannonTower'):P.stepId==='bloom'?P.pad('NebulaBloomTower'):P.stepId==='final'?P.pads.find(q=>q.type===type):null;
+  for(const q of P.pads){if(q!==target||P.padTaken(q))continue;const r=fp?.config(q.type).Radius||46,live=building&&type===q.type,k=live?1:.6;
+   pg.lineStyle(0).beginFill(0x7dffb0,(.10+.08*pulse)*k).drawCircle(q.x,q.y,r).endFill();
+   pg.lineStyle(3,0xffc463,(.55+.4*pulse)*k).drawCircle(q.x,q.y,r);pg.lineStyle(1.5,0xfff1c9,.5*k).drawCircle(q.x,q.y,r*(.62+.08*Math.sin(t*3)));
+   for(let i=0;i<8;i++){const an=i/8*Math.PI*2+t*.6;pg.lineStyle(0).beginFill(0xffd27a,.85*k).drawRect(q.x+Math.cos(an)*(r+7)-2,q.y+Math.sin(an)*(r+7)-2,4,4).endFill();}
+   if(live){const sp=toScreen(q.x,q.y-r);point(sp[0],sp[1]-6*s,'down');}}
+  // red no-build zones while a tower is being placed: every structure outline and the road
+  if(building){const hit=fp.preview&&!fp.preview.valid?fp.preview:null,r=fp.config(type).Radius||46,f=P.flash>0?.22:0;
+   for(const b of fp.blockers||[]){if(!b.poly||b.owner.isHidden())continue;const over=hit&&fp.polygon(hit.x,hit.y,r+b.margin,b.poly);
+    zg.lineStyle(over?3:2,0xff3b30,over?.95:.62+f).beginFill(0xff2a20,over?.34:.13+f).drawPolygon(b.poly.flat()).endFill();}
+   const pp=P.points(),w=(scene.__chapterMap?.config.Width||32);if(pp.length){zg.lineStyle(w,0xff2a20,.14+f);pp.forEach((p,i)=>i?zg.lineTo(p.X,p.Y):zg.moveTo(p.X,p.Y));}}
+  switch(P.stepId){
+   case 'select':if(!building){const r=card(0);box(r);at(r);}break;
+   case 'bloom':if(!building&&!P.padTaken(P.pad('NebulaBloomTower'))){const r=card(1);box(r);at(r);}break;
+   case 'train':case 'final':if(!P.wave){const r=P.screenRect(get('ShopPlayButton')[0]);box(r);at(r);}break;
+   case 'upgrade':{const tw=P.towers('StarCannonTower')[0],sel=tw&&sv.get('SelectedTower').getAsNumber()===tw.getVariables().get('TowerId').getAsNumber(),cards=scene.__selectedPanel?.cards;
+    if(sel&&cards?.length){const c=cards.find(c=>c.path===(T.UpgradePath||1))||cards[0],r=P.screenRect(c?.background);box(r);at(r);P.objective='Buy Star Compression (the glowing card)';}
+    else if(tw){const c=fp.center(tw),rr=(fp.config('StarCannonTower').Radius||46),a=toScreen(c[0]-rr,c[1]-rr),b=toScreen(c[0]+rr,c[1]+rr);const r={x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1]};box(r);point(r.x+r.w/2,r.y-6*s,'down');P.objective='Click your Star Cannon';}
+    break;}
+  }
+ };
  P.after=(real,dt)=>{
   if(P.disposed)return;P.realNow+=real;
   const {W,H,s,display}=u.screen(),f=(n,min)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
@@ -239,7 +298,9 @@ if(!P){
   }
   if(P.prop.visible){const t=kit.tex(P.propImage);if(t&&P.prop.texture!==t){P.prop.texture=t;P.prop.scale.set(70/Math.max(1,t.width));}if(P.propFade){P.prop.alpha-=real/1.2;if(P.prop.alpha<=0)P.prop.visible=false;}}
   // ---- route labels and world effects
-  const pts=P.points();if(pts.length){const a=pts[0],b=pts[pts.length-1];P.labels[0].position.set(a.X+6,a.Y-86);P.labels[1].position.set(b.X-6,b.Y-92);P.labels.forEach(l=>{l.alpha=.75+.25*Math.sin(P.realNow*2);});}
+  // The cave and the finish flag (map structures) replace the native spawn/base portals on this map.
+  for(const o of [...get('SpawnMarker'),...get('BaseMarker')])if(!o.isHidden())o.hide();
+  const pts=P.points();if(pts.length){const a=T.Labels?.[0]||[pts[0].X,pts[0].Y-86],b=T.Labels?.[1]||[pts[pts.length-1].X,pts[pts.length-1].Y-92];P.labels[0].position.set(a[0],a[1]);P.labels[1].position.set(b[0],b[1]);P.labels.forEach(l=>{l.alpha=.75+.25*Math.sin(P.realNow*2);});}
   const g=P.fxWorld.clear();
   for(const p of P.particles){p.age+=real;const k=p.age/p.dur;if(k>=1)continue;
    if(p.ring){const r=p.r0+(p.r1-p.r0)*k;g.lineStyle(2,p.color,(1-k)*.9).drawEllipse(p.x,p.y,r,r*.55);if(p.runes)for(let i=0;i<6;i++){const an=i/6*Math.PI*2+k*2;g.lineStyle(0).beginFill(0xffd27a,(1-k)).drawRect(p.x+Math.cos(an)*r-1.5,p.y+Math.sin(an)*r*.55-1.5,3,3).endFill();}continue;}
@@ -284,20 +345,12 @@ if(!P){
    P.tipTitle.text=item[1];P.tipTitle.style.fontSize=f(15,11);P.tipTitle.position.set(tx+16*s,ty+12*s);P.tipBody.text=item[2];P.tipBody.style.fontSize=f(17,12);P.tipBody.style.wordWrapWidth=tw-32*s;P.tipBody.position.set(tx+16*s,ty+36*s);
    u.place(P.tipNext,tx+tw-74*s,ty+th-22*s,120*s,Math.max(28*s,22/display),f(11,9));P.tipNext.text.text=P.tour===P.steps[P.step].Tour.length-1?'BEGIN':'CONTINUE';allowed.push(P.tipNext);P.uiRects.push({x:tx,y:ty,w:tw,h:th});
   }
-  // gameplay highlight for the current objective
-  if(P.mode==='play'&&!archive){
-   const pulse=.55+.45*Math.sin(P.realNow*5),box=t=>{if(t&&t.w>0)hl.lineStyle(2.5*s,0xffc463,pulse).drawRoundedRect(t.x-5*s,t.y-5*s,t.w+10*s,t.h+10*s,8*s);};
-   const waitingPlay=(P.stepId==='train'||P.stepId==='final')&&!P.wave;
-   if(P.stepId==='select'&&!scene.__freePlacement?.active)box(P.screenRect(scene.__towerShopUI?.cards?.[0]?.background));
-   if(P.stepId==='bloom'&&!scene.__freePlacement?.active&&!P.towers('NebulaBloomTower').length)box(P.screenRect(scene.__towerShopUI?.cards?.[1]?.background));
-   if(waitingPlay)box(P.screenRect(get('ShopPlayButton')[0]));
-   if(P.stepId==='upgrade'){const t=P.towers('StarCannonTower')[0],sel=t&&sv.get('SelectedTower').getAsNumber()===t.getVariables().get('TowerId').getAsNumber(),cards=scene.__selectedPanel?.cards;
-    if(sel&&cards?.length){const c=cards.find(c=>!c.locked&&c.affordable)||cards[0];box(P.screenRect(c?.background));P.objective='Buy one upgrade';}else{box(P.screenRect(t));P.objective='Click your Star Cannon';}}
-   if(P.stepId==='place'&&scene.__freePlacement?.active){const p=P.points();if(p.length){const a=toScreen(p[0].X,p[0].Y),b=toScreen(p[p.length-1].X,p[p.length-1].Y),half=((scene.__chapterMap?.config.Width||32)/2+4)*zoom;hl.lineStyle(1.5*s,0xff7aa8,.35+.25*pulse).drawRect(a[0],a[1]-half,b[0]-a[0],half*2);}}
-  }
+  // gameplay guidance for the current objective: highlight box + persistent animated arrow on the live target
+  P.drawGuide(P.mode==='play'&&!archive,real,toScreen,zoom,s,W,H,gameRight,hl);
   // objective chip + skip
   P.obj.visible=!!P.objective&&P.mode==='play'&&!archive;
-  if(P.obj.visible){const ow=Math.min(380*s,gameRight*.46),ox=14*s,oy=hudBottom+10*s;P.objText.text=P.objective;P.objText.style.fontSize=f(17,12);P.objText.style.wordWrapWidth=ow-28*s;const oh=34*s+P.objText.height+40*s;
+  if(P.obj.visible){const ow=Math.min(380*s,gameRight*.46),sp=scene.__selectedPanel?.screenRect,oy=hudBottom+10*s;
+   let ox=14*s;if(sp&&sp.w>0&&sp.x<ox+ow&&sp.x+sp.w>ox&&sp.y<oy+140*s)ox=sp.x+sp.w+12*s;/* never cover the open tower panel (upgrade step) */P.objText.text=P.objective;P.objText.style.fontSize=f(17,12);P.objText.style.wordWrapWidth=ow-28*s;const oh=34*s+P.objText.height+40*s;
    P.objPlate.clear().beginFill(0x07050f,.88).lineStyle(1.2*s,0xc9a45e,.85).drawRoundedRect(ox,oy,ow,oh,7*s).endFill().lineStyle(0).beginFill(0xff8a3d,.9).drawRect(ox,oy+8*s,3*s,oh-16*s).endFill();
    P.objLabel.style.fontSize=f(9,7);P.objLabel.position.set(ox+14*s,oy+9*s);P.objText.position.set(ox+14*s,oy+24*s);
    P.skipArm=Math.max(0,P.skipArm-real);u.place(P.skipBtn,ox+ow-74*s,oy+oh-18*s,128*s,Math.max(24*s,20/display),f(9,7.5));P.skipBtn.text.text=P.skipArm>0?'CONFIRM SKIP?':P.replay?'END TUTORIAL':'SKIP TUTORIAL';allowed.push(P.skipBtn);P.uiRects.push({x:ox,y:oy,w:ow,h:oh});}
@@ -313,6 +366,8 @@ if(!P){
    for(let i=0;i<3;i++){const an=P.realNow*1.7+i*2.1;hl.beginFill(0xffd27a,.6*k).drawCircle(gameRight/2+Math.cos(an)*260*s,H*.4+Math.sin(an*1.3)*40*s,2.2*s).endFill();}
    if(P.banner>=3.4){P.bannerTitle.alpha=P.bannerSub.alpha=0;P.stepId='closing';P.objective='';P.play('PrologueClosing',()=>P.finish());}}
   else{P.bannerTitle.alpha=P.bannerSub.alpha=0;}
+  if(P.toast){P.toast.age+=real;const k=Math.min(1,P.toast.age/.15)*Math.min(1,(2.2-P.toast.age)/.4);P.toastText.text=P.toast.text;P.toastText.style.fontSize=f(15,11);P.toastText.position.set(gameRight/2,hudBottom+30*s+Math.max(0,.15-P.toast.age)*40*s);P.toastText.alpha=Math.max(0,k);if(P.toast.age>=2.2)P.toast=null;}
+  else P.toastText.alpha=0;
   // ---- input
   const action=P.mode==='leaving'||archive?u.input([]):u.input(allowed);P.d.paint(u.hover);u.paint(P.tipNext,u.hover==='tour_next');u.paint(P.skipBtn,u.hover==='skip_tutorial');
   const key=gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return');
@@ -329,6 +384,10 @@ if(!P){
   P.waveTick(dt);
   if(P.mode!=='play')return;
   const fp=scene.__freePlacement,stars=P.towers('StarCannonTower'),blooms=P.towers('NebulaBloomTower');
+  if(fp&&fp.pads!==P.pads)fp.pads=P.pads;
+  // A refused build click (off the pad, or anything else on the map): nothing is bought, the arrow stays, and the
+  // player is told where to build; the red zones flash.
+  if(fp&&(fp.rejects||0)>P.rejectsSeen){P.rejectsSeen=fp.rejects;if(!['ui','gold'].includes(fp.lastReject)){P.toast={text:T.PadHint||'Place the tower on the highlighted pad!',age:0};P.flash=.6;}}
   const playPressed=()=>{const want=sv.get('PlayWaveRequested').getAsBoolean()||!sv.get('IndexBlocksInput').getAsBoolean()&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Space');if(want)sv.get('PlayWaveRequested').setBoolean(false);return want;};
   // Selling the Star Cannon mid-training returns to the placement steps instead of stalling.
   if(['train','upgrade'].includes(P.stepId)&&!stars.length&&!P.wave){P.comms(['Warden','worried','Meriamnya hilang? Pasang lagi Star Cannon dulu.']);P.enter(P.steps.findIndex(s=>s.Id==='select'));return;}
@@ -336,7 +395,7 @@ if(!P){
    case 'select':if(fp?.active&&fp.type==='StarCannonTower')P.next();else if(stars.length){P.enter(P.steps.findIndex(s=>s.Id==='train'));}break;
    case 'place':if(sv.get('PlacementCommitted').getAsBoolean()&&stars.length||stars.length&&!fp?.active)P.next();else if(!fp?.active&&P.stepAge>.3){P.enter(P.steps.findIndex(s=>s.Id==='select'));}break;
    case 'train':if(!P.wave&&playPressed()){P.retryPending=false;P.startWave(P.retries?'Retry':'Training');}break;
-   case 'upgrade':{const t=stars.find(o=>o.getVariables().get('Path1Level').getAsNumber()+o.getVariables().get('Path2Level').getAsNumber()>0);if(t){P.comms(T.Comms.Upgraded);P.next();}break;}
+   case 'upgrade':{const t=stars.find(o=>o.getVariables().get('Path'+(T.UpgradePath||1)+'Level').getAsNumber()>0);if(t){P.comms(T.Comms.Upgraded);P.next();}break;}
    case 'bloom':if(blooms.length&&!fp?.active){P.comms(T.Comms.Bloomed);P.next();}break;
    case 'final':if(!P.wave&&!P.completed&&playPressed())P.startWave('Final');break;
   }

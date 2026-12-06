@@ -78,15 +78,28 @@ def blocked_circle(kind, x, y, size, hull):
     return cx, cy, max(math.dist((cx, cy), p) for p in pts) + 9
 
 
+def point_in_poly(q, poly):
+    x, y = q; inside = False
+    for (ax, ay), (bx, by) in zip(poly, poly[-1:] + poly[:-1]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax: inside = not inside
+    return inside
+
+
 def place_structures(m, points, width):
-    """Prologue: authored structures (house, greenhouse, magma pools). x, y is the footprint centre (model origin)."""
+    """Prologue: authored structures (house, greenhouse, cave, flag, volcanic set dressing). x, y is the footprint
+    centre (model origin). An optional sixth field {"Route": true} marks the route's own end pieces (the spawn cave
+    the road runs out of, the finish flag), which may meet the road; every other structure must stay clear of it."""
     placed, decorations, shapes = [], [], {}
-    for kind, asset, x, y, size in m['Structures']:
+    assert len(m['Structures']) <= MAX_PROPS + 2, (m['Id'], 'more structures than Ground_Decoration instances')
+    for kind, asset, x, y, size, *opt in m['Structures']:
+        opt = opt[0] if opt else {}
         shapes[kind] = shapes.get(kind) or structure_hull(asset)
         sy = y - (REF['Pivot'] - .5) * size          # exporter pivot 0.64: sprite centre above the footprint centre
-        cx, cy, r = blocked_circle(kind, x, sy, size, shapes[kind])
-        road = G['distance_to_route']((cx, cy), points)
-        assert road - r >= width / 2 + 6, (m['Id'], kind, 'structure collider touches the route', round(road - r, 1))
+        hull = [(x + (a - .5) * size, sy + (b - .5) * size) for a, b in shapes[kind]]
+        edge = [(a[0] + (b[0] - a[0]) * t / 8, a[1] + (b[1] - a[1]) * t / 8) for a, b in zip(hull, hull[1:] + hull[:1]) for t in range(8)]
+        road = min(G['distance_to_route'](q, points) for q in edge)
+        inside = any(point_in_poly(q, hull) for q in points)
+        assert opt.get('Route') or (road >= width / 2 + 2 and not inside), (m['Id'], kind, x, y, 'structure outline touches the route', round(road, 1))
         placed.append((kind, x, y, size, size * .3)); decorations.append([kind, round(x, 1), round(sy, 1), round(size / 64, 4)])
     return decorations, placed, shapes
 
@@ -99,12 +112,86 @@ def place_props(m, points, surface, width, econ, crossings):
     # 4. Astral Refinery sites (restorable ruins), from the widest open ground. x, y is the centre of the paved foundation baked into the level.
     for x, y in refinery_sites(m, points, surface, width, placed):
         placed.append(('Refinery', x, y, REF['Display'], REF['PlazaRadius']))
-    assert len(placed) <= MAX_PROPS
+    # 5. Chapter scenery (2026-12-07, user: "all chapters", but never so much that towers lose room): a few permanent
+    #    props from the map's own chapter set, one model each, on the island rim far from the road (see place_scenery).
+    # 6. Route ends (2026-12-07, user): the road runs out of a chapter spawn structure and ends in the chapter bastion.
+    #    Not terrain pads (the terrain already clears the route ends), so they never force a level re-render.
+    ends, end_shapes = route_end_structures(m, points, placed)
+    scenery, shapes = place_scenery(m, points, surface, width, placed + ends)
+    placed += scenery; shapes.update(end_shapes)
+    assert len(placed) + len(ends) <= MAX_PROPS
     def deco(k, x, y, size):
-        if k == 'Refinery':   # the sprite centre sits above the foundation centre (Blender pivot 0.64)
+        if k == 'Refinery' or k in shapes:   # the sprite centre sits above the footprint centre (Blender pivot 0.64)
             return [k, round(x, 1), round(y - (REF['Pivot'] - .5) * size, 1), round(size / 64, 4)]
         return [k, round(x, 1), round(y, 1), round(size / 64, 4)]
-    return [deco(k, x, y, size) for k, x, y, size, _ in placed], placed
+    return [deco(k, x, y, size) for k, x, y, size, _ in ends + placed], placed, shapes
+
+
+def route_end_structures(m, points, placed):
+    """Spawn: C0N_ENV_SPAWN_001, mouth facing +X, its front edge (1.2 m east of the model origin) at the route start;
+    only where the route leaves its start heading east (all campaign maps today). Base: C0N_ENV_BASE_001 centred on the
+    route end. Both are 12.8 m (structure1024) renders. Returns ([(kind, x, y, size, reach)], {kind: hull})."""
+    E = read('tools/chapter-maps.json')['RouteEnds']; ch = m['Chapter']; out, shapes = [], {}
+    (sx, sy), (nx, ny) = points[0], points[min(3, len(points) - 1)]
+    spawn, base = f'C0{ch}_ENV_SPAWN_001', f'C0{ch}_ENV_BASE_001'
+    if spawn in blender_states() and nx - sx > abs(ny - sy):
+        size = E['SpawnSize']; out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
+    if base in blender_states():
+        size = E['BaseSize']; out.append(('RouteBase', points[-1][0], points[-1][1], size, size * .26)); shapes['RouteBase'] = structure_hull(base)
+    for kind, x, y, size, _ in out:   # never on a Refinery foundation
+        for k, px, py, _, rad in placed:
+            if k == 'Refinery': assert math.hypot(px - x, py - y) > rad + size * .22, (m['Id'], kind, 'route end structure on a Refinery site')
+    return out, shapes
+
+
+def scenery_kind(asset):
+    return 'Scenery_' + asset
+
+
+def place_scenery(m, points, surface, width, placed):
+    """Deterministic rim placement. Each map takes Count[level] distinct models from its chapter's list (rotated per
+    level, so neighbouring maps differ). A prop goes where the road is farthest, but only on the island rim (its centre
+    within Rim px of the surface edge), so the open interior and the land beside the road stay buildable. The real
+    outline must keep RoadGap px off the road edge and stay clear of Refinery plazas, the spawn/base and other props."""
+    import numpy as np
+    S = read('tools/chapter-maps.json')['Scenery']; pool = S['Sets'].get(m['Kit'], [])
+    if not pool: return [], {}
+    want = S['Count'][m['Level'] - 1]; start = (m['Level'] - 1) * 2 % len(pool)
+    order = pool[start:] + pool[:start]
+    # Pass 1: full size on the rim. Pass 2 (tight maps): the models still unused, 80 % size, a little further in, but
+    # never nearer the road than RoadGap * .7.
+    passes = [(1.0, S['RoadGap'], S['Rim']), (.8, S['RoadGap'] * .7, S['Rim'] * 1.5)]
+    l, t, r, b = (surface[k] for k in ('left', 'top', 'right', 'bottom'))
+    gx, gy = np.meshgrid(np.arange(l + 20, r - 19, 8.0), np.arange(t + 20, b - 19, 8.0))
+    px, py = gx.ravel(), gy.ravel()
+    pts = np.array(points, float); d = np.full(px.shape, 1e9)
+    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+        dx, dy = bx - ax, by - ay; L = dx * dx + dy * dy or 1
+        u = np.clip(((px - ax) * dx + (py - ay) * dy) / L, 0, 1)
+        d = np.minimum(d, np.hypot(px - ax - u * dx, py - ay - u * dy))
+    edge = np.minimum.reduce([px - l, r - px, py - t, b - py])
+    out, shapes, others = [], {}, [(x, y, rad) for _, x, y, _, rad in placed]
+    for scale, gap, rim in passes:
+      for asset, size in order:
+        if len(out) >= want: break
+        kind = scenery_kind(asset)
+        if kind in shapes: continue
+        size = round(size * scale); hull = structure_hull(asset)
+        sy = -(REF['Pivot'] - .5) * size
+        rel = [((a - .5) * size, sy + (bb - .5) * size) for a, bb in hull]   # outline relative to the footprint centre
+        reach = max(math.hypot(*q) for q in rel); foot = reach * .62
+        x0, x1 = min(q[0] for q in rel), max(q[0] for q in rel); y0, y1 = min(q[1] for q in rel), max(q[1] for q in rel)
+        inside = (px + x0 >= l) & (px + x1 <= r) & (py + y0 >= t) & (py + y1 <= b)   # the whole outline stays on the island
+        ok = (d - width / 2 - reach >= gap) & inside & (edge <= rim)
+        for ex, ey in (points[0], points[-1]): ok &= np.hypot(px - ex, py - ey) >= reach + 130
+        for ox, oy, orad in others: ok &= np.hypot(px - ox, py - oy) >= reach + orad + S['Spacing']
+        if not ok.any(): continue
+        k = int(np.argmax(np.where(ok, d, -1))); x, y = float(px[k]), float(py[k])
+        poly = [(x + a, y + bb) for a, bb in rel]
+        road = min(G['distance_to_route'](q, points) for q in poly)
+        assert road >= width / 2 + gap * .8 and not any(point_in_poly(q, poly) for q in points), (m['Id'], asset, 'scenery outline near the route')
+        shapes[kind] = hull; out.append((kind, x, y, size, foot)); others.append((x, y, reach))
+    return out, shapes
 
 
 REF = read('tools/chapter-maps.json')['Refinery']
@@ -238,7 +325,7 @@ def compile_maps():
         crossings = check_route(m, points, surface, width)
         shapes = {}
         if m.get('Structures'): decorations, placed, shapes = place_structures(m, points, width)
-        else: decorations, placed = place_props(m, points, surface, width, econ, crossings)
+        else: decorations, placed, shapes = place_props(m, points, surface, width, econ, crossings)
         base = f'{OUT}/{m["Kit"]}'
         compiled = dict(
             Id=m['Id'], Chapter=m['Chapter'], Level=m['Level'], Kit=m['Kit'], Name=m['Name'], Baked=True,
@@ -249,7 +336,10 @@ def compile_maps():
             Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active')},
             Refinery={} if m.get('Prologue') else refinery_meta(m), Prologue=bool(m.get('Prologue')), Shapes=shapes,
             PropAnimations={**{k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
-                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', [])}},
+                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', [])},
+                            **{scenery_kind(a): f'{a}_default' for a, _ in cfg.get('Scenery', {}).get('Sets', {}).get(m['Kit'], []) if scenery_kind(a) in shapes},
+                            **{k: f'C0{m["Chapter"]}_ENV_{k[5:].upper()}_001_default' for k in ('RouteSpawn', 'RouteBase') if k in shapes}},
+            RouteEnds={'Spawn': 'RouteSpawn' in shapes, 'Base': 'RouteBase' in shapes},
             PropStates={k: blender_states()[cfg['BlenderProps'][m['Kit']][k]] for k in KINDS if blender_prop(m['Kit'], k, 'intact')},
             BackdropAnimation='Backdrop_' + m['Kit'],
             Palette=dict(kit['Palette'], Prop='255;255;255', Stone='#000000', Ground='#000000', Road='#000000', Edge='#000000'),

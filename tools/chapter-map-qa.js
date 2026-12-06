@@ -20,7 +20,20 @@
   ok(S.__chapterMap.groundReady&&get('Ground_Map')[0].getRendererObject().texture===G.getImageManager().getPIXITexture(meta.Ground)&&get('Ground_Map')[0].getRendererObject().texture.width>=128,'Selected seamless terrain is loaded without a fallback texture '+chapter);
   ok(L.width===60&&JSON.stringify(V.get('MonsterPathPoints').toJSObject())===JSON.stringify(L.points)&&L.points.length===n('MonsterPathPointCount'),'Rendering / movement / placement share one 60-unit centerline '+chapter);
   ok(S.__worldStyle.enemyVisualMultiplier===.9&&P.config('StarCannonTower').Radius===46&&P.config('NebulaBloomTower').Radius===68,'Render-only enemy reduction retains both tower footprints '+chapter);
-  ok(get('Ground_Decoration').length===meta.Decorations.length&&P.blockers.filter(b=>b.owner.getName()==='Ground_Decoration').every(b=>!P.pathOverlaps(b.x,b.y,b.r)),'All actual blocking props clear the selected route '+chapter);
+  const kindOf=o=>o.getVariables().get('Kind').getAsString(),routeEnd=k=>k==='RouteSpawn'||k==='RouteBase';
+  ok(get('Ground_Decoration').length===meta.Decorations.length&&P.blockers.filter(b=>b.owner.getName()==='Ground_Decoration'&&!routeEnd(kindOf(b.owner))).every(b=>b.poly?b.poly.every(q=>!P.pathOverlaps(q[0],q[1],0)):!P.pathOverlaps(b.x,b.y,b.r)),'All actual blocking props clear the selected route (route-end structures excepted) '+chapter);
+  // Chapter scenery (2026-12-07): a few permanent props, one model each, outline colliders, never clearable.
+  const scenery=get('Ground_Decoration').filter(o=>kindOf(o).startsWith('Scenery_C0'+chapter+'_'));
+  ok(scenery.length>=2&&scenery.length<=5&&new Set(scenery.map(kindOf)).size===scenery.length&&scenery.every(o=>meta.Shapes[kindOf(o)]&&P.blockedCircle(o).poly),'Chapter '+chapter+' scenery: 2-5 distinct own-chapter models with outline colliders');
+  S.__obstaclePanel?.classify?.();
+  ok(scenery.every(o=>o.getVariables().get('EnvironmentCategory').getAsString()==='PermanentEnvironment'),'Scenery is permanent (no Clear offer) '+chapter);
+  ok(!get('Ground_Decoration').some(o=>/^Scenery_C0[1-5]_/.test(kindOf(o))&&!kindOf(o).startsWith('Scenery_C0'+chapter+'_')),'No other chapter's scenery on a chapter '+chapter+' map');
+  // Route ends: the road runs out of the chapter spawn and ends inside the chapter bastion; portal markers are hidden blockers.
+  const spawnS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteSpawn'),baseS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteBase');
+  const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[i],[bx,by]=poly[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)c=!c;}return c;};
+  ok(spawnS&&baseS&&meta.RouteEnds.Spawn&&meta.RouteEnds.Base&&S.__chapterMap.config.PropAnimations.RouteSpawn.startsWith('C0'+chapter+'_ENV_SPAWN')&&S.__chapterMap.config.PropAnimations.RouteBase.startsWith('C0'+chapter+'_ENV_BASE'),'Chapter '+chapter+' spawn and bastion structures stand at the route ends');
+  ok(inPoly(L.base[0],L.base[1],P.blockedCircle(baseS).poly)&&Math.hypot(P.blockedCircle(spawnS).x-L.spawn[0],P.blockedCircle(spawnS).y-L.spawn[1])<P.blockedCircle(spawnS).r,'The road ends inside the bastion and starts at the spawn mouth '+chapter);
+  ok(get('SpawnMarker')[0].isHidden()&&get('BaseMarker')[0].isHidden()&&P.blockers.some(b=>b.owner.getName()==='BaseMarker'),'Portal markers hidden but still block building '+chapter);
   ok(get('SpawnMarker')[0].getCenterXInScene()===L.spawn[0]&&get('BaseMarker')[0].getCenterYInScene()===L.base[1],'Spawn and Finish markers share route endpoints '+chapter);
   const a=map.convertInverseCoords(shop.mapBounds.left,shop.mapBounds.top,0,[0,0]),b=map.convertInverseCoords(shop.mapBounds.right,shop.mapBounds.bottom,0,[0,0]);
   ok(a[0]>=shop.gameArea.frame.left-.1&&b[0]<shop.gameArea.sidebarX&&a[1]>=shop.gameArea.frame.top-.1&&b[1]<=shop.gameArea.frame.bottom+.1,'Fitted world stays inside gameplay viewport '+chapter);

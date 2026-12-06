@@ -37748,7 +37748,7 @@
                                 {
                                   "name": "2",
                                   "type": "string",
-                                  "value": "Constructs walk the straight path from TRAINING SPAWN to TRAINING FINISH."
+                                  "value": "Constructs leave the Training Cave and walk the straight path to the finish flag."
                                 }
                               ]
                             }
@@ -37799,7 +37799,7 @@
                         {
                           "name": "Objective",
                           "type": "string",
-                          "value": "Place Star Cannon on the training ground."
+                          "value": "Place Star Cannon on the glowing pad"
                         },
                         {
                           "name": "Speaker",
@@ -37861,7 +37861,7 @@
                         {
                           "name": "Objective",
                           "type": "string",
-                          "value": "Select the Star Cannon and buy one upgrade"
+                          "value": "Select the Star Cannon and buy Star Compression"
                         },
                         {
                           "name": "Speaker",
@@ -37892,7 +37892,7 @@
                         {
                           "name": "Objective",
                           "type": "string",
-                          "value": "Place a Nebula Bloom"
+                          "value": "Place a Nebula Bloom on the glowing pad"
                         },
                         {
                           "name": "Speaker",
@@ -38168,6 +38168,27 @@
                           "value": "Latihan selesai! Kamu masih ingat semuanya."
                         }
                       ]
+                    },
+                    {
+                      "name": "WrongPath",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "string",
+                          "value": "Astra"
+                        },
+                        {
+                          "name": "1",
+                          "type": "string",
+                          "value": "teasing"
+                        },
+                        {
+                          "name": "2",
+                          "type": "string",
+                          "value": "Yang bersinar dulu, ya: Star Compression di jalur pertama."
+                        }
+                      ]
                     }
                   ]
                 },
@@ -38175,6 +38196,122 @@
                   "name": "Ambience",
                   "type": "string",
                   "value": "assets/prologue/audio/magma_ambience.wav"
+                },
+                {
+                  "name": "Pads",
+                  "type": "array",
+                  "children": [
+                    {
+                      "name": "0",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "StarPad"
+                        },
+                        {
+                          "name": "Type",
+                          "type": "string",
+                          "value": "StarCannonTower"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 930
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 568
+                        },
+                        {
+                          "name": "Snap",
+                          "type": "number",
+                          "value": 70
+                        }
+                      ]
+                    },
+                    {
+                      "name": "1",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "BloomPad"
+                        },
+                        {
+                          "name": "Type",
+                          "type": "string",
+                          "value": "NebulaBloomTower"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 760
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 732
+                        },
+                        {
+                          "name": "Snap",
+                          "type": "number",
+                          "value": 80
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "UpgradePath",
+                  "type": "number",
+                  "value": 1
+                },
+                {
+                  "name": "PadHint",
+                  "type": "string",
+                  "value": "Place the tower on the highlighted pad!"
+                },
+                {
+                  "name": "Labels",
+                  "type": "array",
+                  "children": [
+                    {
+                      "name": "0",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "number",
+                          "value": 215
+                        },
+                        {
+                          "name": "1",
+                          "type": "number",
+                          "value": 468
+                        }
+                      ]
+                    },
+                    {
+                      "name": "1",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "number",
+                          "value": 1732
+                        },
+                        {
+                          "name": "1",
+                          "type": "number",
+                          "value": 520
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

@@ -2030,11 +2030,11 @@
       "Crossings": 0,
       "Corners": [
         [
-          132,
+          275,
           640
         ],
         [
-          1716,
+          1700,
           640
         ]
       ],
@@ -2042,6 +2042,26 @@
         "Seed": 11
       },
       "Structures": [
+        [
+          "PrologueCave",
+          "C01_ENV_PROLOGUE_CAVE_001",
+          235,
+          640,
+          420,
+          {
+            "Route": true
+          }
+        ],
+        [
+          "PrologueFlag",
+          "C01_ENV_PROLOGUE_FLAG_001",
+          1732,
+          640,
+          190,
+          {
+            "Route": true
+          }
+        ],
         [
           "PrologueHouse",
           "C01_ENV_PROLOGUE_HOUSE_001",
@@ -2064,18 +2084,151 @@
           250
         ],
         [
-          "PrologueMagma",
-          "C01_ENV_PROLOGUE_MAGMA_001",
+          "PrologueMagmaChannel",
+          "C01_ENV_PROLOGUE_MAGMA_002",
           1500,
           880,
           250
         ],
         [
-          "PrologueMagma",
-          "C01_ENV_PROLOGUE_MAGMA_001",
+          "PrologueMagmaTwin",
+          "C01_ENV_PROLOGUE_MAGMA_003",
           1560,
           250,
           210
+        ],
+        [
+          "PrologueDeadTree",
+          "C01_ENV_PROLOGUE_DEADTREE_001",
+          215,
+          330,
+          330
+        ],
+        [
+          "PrologueBasalt",
+          "C01_ENV_PROLOGUE_BASALT_001",
+          150,
+          170,
+          250
+        ],
+        [
+          "PrologueArch",
+          "C01_ENV_PROLOGUE_ARCH_001",
+          905,
+          300,
+          300
+        ],
+        [
+          "ProloguePillars",
+          "C01_ENV_PROLOGUE_PILLARS_001",
+          1060,
+          190,
+          230
+        ],
+        [
+          "PrologueDeadTreeB",
+          "C01_ENV_PROLOGUE_DEADTREE_003",
+          1380,
+          200,
+          320
+        ],
+        [
+          "PrologueMonument",
+          "C01_ENV_PROLOGUE_MONUMENT_001",
+          1420,
+          500,
+          240
+        ],
+        [
+          "PrologueBoulder",
+          "C01_ENV_PROLOGUE_BOULDER_001",
+          1690,
+          430,
+          230
+        ],
+        [
+          "PrologueSpikes",
+          "C01_ENV_PROLOGUE_SPIKES_001",
+          1030,
+          440,
+          170
+        ],
+        [
+          "PrologueBasaltRidge",
+          "C01_ENV_PROLOGUE_BASALT_002",
+          150,
+          960,
+          250
+        ],
+        [
+          "PrologueDeadTreeSmall",
+          "C01_ENV_PROLOGUE_DEADTREE_002",
+          580,
+          950,
+          330
+        ],
+        [
+          "PrologueRocks",
+          "C01_ENV_PROLOGUE_BOULDER_002",
+          440,
+          790,
+          240
+        ],
+        [
+          "PrologueObsidian",
+          "C01_ENV_PROLOGUE_OBSIDIAN_001",
+          980,
+          880,
+          290
+        ],
+        [
+          "PrologueWall",
+          "C01_ENV_PROLOGUE_WALL_001",
+          1200,
+          790,
+          280
+        ],
+        [
+          "PrologueDeadTreeSmallB",
+          "C01_ENV_PROLOGUE_DEADTREE_004",
+          1300,
+          1000,
+          320
+        ],
+        [
+          "PrologueBoulderSplit",
+          "C01_ENV_PROLOGUE_BOULDER_003",
+          1700,
+          975,
+          250
+        ],
+        [
+          "PrologueSpikesFan",
+          "C01_ENV_PROLOGUE_SPIKES_002",
+          1650,
+          770,
+          250
+        ],
+        [
+          "PrologueStump",
+          "C01_ENV_PROLOGUE_STUMP_001",
+          870,
+          1000,
+          220
+        ],
+        [
+          "PrologueStumpLog",
+          "C01_ENV_PROLOGUE_STUMP_002",
+          1090,
+          760,
+          240
+        ],
+        [
+          "PrologueSpikesCrag",
+          "C01_ENV_PROLOGUE_SPIKES_003",
+          700,
+          1000,
+          240
         ]
       ]
     }
@@ -2238,5 +2391,163 @@
     "Pivot": 0.64,
     "PlazaRadius": 62,
     "Clearance": 76
+  },
+  "Scenery": {
+    "Note": "2026-12-07 (user): campaign maps carry a few permanent props from their own chapter's world, one model each per map, on the island rim far from the road so towers keep their room. Count per level 1-5; RoadGap = px between a prop's outline and the road edge; Rim = max px from the surface edge to a prop's footprint centre; Spacing = px between props/plazas.",
+    "Count": [
+      4,
+      4,
+      4,
+      5,
+      5
+    ],
+    "RoadGap": 100,
+    "Rim": 210,
+    "Spacing": 70,
+    "Sets": {
+      "emberfall": [
+        [
+          "C01_ENV_PROLOGUE_DEADTREE_003",
+          190
+        ],
+        [
+          "C01_ENV_PROLOGUE_BOULDER_001",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_OBSIDIAN_001",
+          160
+        ],
+        [
+          "C01_ENV_PROLOGUE_BASALT_002",
+          180
+        ],
+        [
+          "C01_ENV_PROLOGUE_SPIKES_003",
+          160
+        ],
+        [
+          "C01_ENV_PROLOGUE_MAGMA_002",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_MONUMENT_001",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_STUMP_002",
+          160
+        ]
+      ],
+      "tidelands": [
+        [
+          "C02_ENV_PROP_CORAL_001",
+          175
+        ],
+        [
+          "C02_ENV_PROP_TIDEPOOL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_CRYSTAL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_STACK_001",
+          175
+        ],
+        [
+          "C02_ENV_PROP_SHELL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_RIBS_001",
+          180
+        ]
+      ],
+      "verdant": [
+        [
+          "C03_ENV_PROP_TREE_001",
+          190
+        ],
+        [
+          "C03_ENV_PROP_MENHIR_001",
+          175
+        ],
+        [
+          "C03_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C03_ENV_PROP_FLORA_001",
+          170
+        ],
+        [
+          "C03_ENV_PROP_BOULDER_001",
+          170
+        ],
+        [
+          "C03_ENV_PROP_STUMP_001",
+          170
+        ]
+      ],
+      "frostvoid": [
+        [
+          "C04_ENV_PROP_ICE_001",
+          175
+        ],
+        [
+          "C04_ENV_PROP_GLACIER_001",
+          175
+        ],
+        [
+          "C04_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C04_ENV_PROP_CRYSTAL_001",
+          170
+        ],
+        [
+          "C04_ENV_PROP_TREE_001",
+          185
+        ],
+        [
+          "C04_ENV_PROP_SLAB_001",
+          170
+        ]
+      ],
+      "nexus": [
+        [
+          "C05_ENV_PROP_OBELISK_001",
+          180
+        ],
+        [
+          "C05_ENV_PROP_GEAR_001",
+          175
+        ],
+        [
+          "C05_ENV_PROP_ORB_001",
+          170
+        ],
+        [
+          "C05_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C05_ENV_PROP_ORRERY_001",
+          175
+        ],
+        [
+          "C05_ENV_PROP_SPIRE_001",
+          175
+        ]
+      ]
+    }
+  },
+  "RouteEnds": {
+    "Note": "2026-12-07 (user): each campaign level's road runs out of a chapter spawn structure and ends in the chapter bastion (the Prologue uses its own cave and flag). Display sizes in px for the 12.8 m renders.",
+    "SpawnSize": 360,
+    "BaseSize": 300
   }
 }

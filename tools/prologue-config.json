@@ -123,7 +123,7 @@
         [
           "Field",
           "BATTLEFIELD",
-          "Constructs walk the straight path from TRAINING SPAWN to TRAINING FINISH."
+          "Constructs leave the Training Cave and walk the straight path to the finish flag."
         ]
       ]
     },
@@ -136,7 +136,7 @@
     },
     {
       "Id": "place",
-      "Objective": "Place Star Cannon on the training ground.",
+      "Objective": "Place Star Cannon on the glowing pad",
       "Speaker": "Astra",
       "Expression": "happy",
       "Line": "Taruh di dekat jalur, tapi jangan di atas jalan, rumah, atau magma."
@@ -150,14 +150,14 @@
     },
     {
       "Id": "upgrade",
-      "Objective": "Select the Star Cannon and buy one upgrade",
+      "Objective": "Select the Star Cannon and buy Star Compression",
       "Speaker": "Astra",
       "Expression": "teasing",
       "Line": "Star Cannon itu masih bisa lebih kuat. Coba tingkatkan kemampuannya!"
     },
     {
       "Id": "bloom",
-      "Objective": "Place a Nebula Bloom",
+      "Objective": "Place a Nebula Bloom on the glowing pad",
       "Speaker": "Astra",
       "Expression": "happy",
       "Line": "Sekarang giliranku! Aku ingin menunjukkan sesuatu.",
@@ -223,7 +223,40 @@
       "Astra",
       "happy",
       "Latihan selesai! Kamu masih ingat semuanya."
+    ],
+    "WrongPath": [
+      "Astra",
+      "teasing",
+      "Yang bersinar dulu, ya: Star Compression di jalur pertama."
     ]
   },
-  "Ambience": "assets/prologue/audio/magma_ambience.wav"
+  "Ambience": "assets/prologue/audio/magma_ambience.wav",
+  "Pads": [
+    {
+      "Id": "StarPad",
+      "Type": "StarCannonTower",
+      "X": 930,
+      "Y": 568,
+      "Snap": 70
+    },
+    {
+      "Id": "BloomPad",
+      "Type": "NebulaBloomTower",
+      "X": 760,
+      "Y": 732,
+      "Snap": 80
+    }
+  ],
+  "UpgradePath": 1,
+  "PadHint": "Place the tower on the highlighted pad!",
+  "Labels": [
+    [
+      215,
+      468
+    ],
+    [
+      1732,
+      520
+    ]
+  ]
 }

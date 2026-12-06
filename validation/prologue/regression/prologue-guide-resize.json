@@ -1,0 +1,194 @@
+{
+  "result": {
+    "resizeSequence": [
+      {
+        "checks": [
+          "brand-new player is routed from Levels straight into the Prologue stage P-1",
+          "first-run save: Prologue not done, no missions completed",
+          "the Prologue is not one of the 25 campaign stages",
+          "the Prologue map (32 px training path) is active",
+          "training route is one straight left-to-right path",
+          "cannot build on the path at 987.5,640",
+          "cannot build on the house at 540,420",
+          "cannot build on the greenhouse at 1190,450",
+          "cannot build on the magma at 330,900",
+          "cannot build on the magma at 1500,880",
+          "the fuller volcanic map holds 26 blocking structures (cave, flag, house, greenhouse, set dressing), each a unique model",
+          "every structure collides on its rendered outline (convex hull), not a decorative circle",
+          "the shared validator refuses a tower on PrologueCave",
+          "the shared validator refuses a tower on PrologueFlag",
+          "the shared validator refuses a tower on PrologueHouse",
+          "the shared validator refuses a tower on PrologueGreenhouse",
+          "the shared validator refuses a tower on PrologueMagma",
+          "the shared validator refuses a tower on PrologueMagmaChannel",
+          "the shared validator refuses a tower on PrologueMagmaTwin",
+          "the shared validator refuses a tower on PrologueDeadTree",
+          "the shared validator refuses a tower on PrologueBasalt",
+          "the shared validator refuses a tower on PrologueArch",
+          "the shared validator refuses a tower on ProloguePillars",
+          "the shared validator refuses a tower on PrologueDeadTreeB",
+          "the shared validator refuses a tower on PrologueMonument",
+          "the shared validator refuses a tower on PrologueBoulder",
+          "the shared validator refuses a tower on PrologueSpikes",
+          "the shared validator refuses a tower on PrologueBasaltRidge",
+          "the shared validator refuses a tower on PrologueDeadTreeSmall",
+          "the shared validator refuses a tower on PrologueRocks",
+          "the shared validator refuses a tower on PrologueObsidian",
+          "the shared validator refuses a tower on PrologueWall",
+          "the shared validator refuses a tower on PrologueDeadTreeSmallB",
+          "the shared validator refuses a tower on PrologueBoulderSplit",
+          "the shared validator refuses a tower on PrologueSpikesFan",
+          "the shared validator refuses a tower on PrologueStump",
+          "the shared validator refuses a tower on PrologueStumpLog",
+          "the shared validator refuses a tower on PrologueSpikesCrag",
+          "enemies spawn inside the cave mouth (route start lies within the cave outline)",
+          "the route ends at the finish flag",
+          "the old spawn/finish portals are not shown on the tutorial map",
+          "Cinder Construct is a training construct, not an EnemyTypes archetype",
+          "DEV Gold is locked while the Prologue tutorial runs",
+          "Prologue starts with its configured Lives",
+          "opening cinematic starts",
+          "opening is recorded as a seen Story Record",
+          "Warden, Astra and the Star Cannon prop are on stage",
+          "title card hands over to the dialogue box",
+          "opening dialogue advances with Space to the end",
+          "step 1 spotlights the HUD",
+          "tour item 1 shown",
+          "tour item 2 shown",
+          "tour item 3 shown",
+          "tour item 4 shown",
+          "tour item 5 shown",
+          "tour ends on step 2: select Star Cannon",
+          "training Gold covers the first Star Cannon",
+          "an animated arrow points at the Star Cannon card {\"r\":{\"x\":1064,\"y\":80,\"w\":84,\"h\":112},\"arrows\":[{\"x\":1056,\"y\":136,\"dir\":\"right\"}],\"step\":\"select\",\"mode\":\"play\"}",
+          "arrow animates",
+          "locked Tower (Nebula Bloom) cannot be picked before its step",
+          "selecting the Star Cannon card advances to placement",
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          1280,
+          720
+        ],
+        "arrow": {
+          "x": 522.2243589743589,
+          "y": 323.04435897435894,
+          "dir": "down"
+        },
+        "pad": [
+          522.2243589743589,
+          353.76444444444445
+        ]
+      },
+      {
+        "checks": [
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          960,
+          540
+        ],
+        "arrow": {
+          "x": 361.19871794871796,
+          "y": 243.11871794871794,
+          "dir": "down"
+        },
+        "pad": [
+          361.19871794871796,
+          264.47555555555556
+        ]
+      },
+      {
+        "checks": [
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          960,
+          540
+        ],
+        "arrow": {
+          "x": 361.19871794871796,
+          "y": 243.11871794871794,
+          "dir": "down"
+        },
+        "pad": [
+          361.19871794871796,
+          264.47555555555556
+        ]
+      },
+      {
+        "checks": [
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          1920,
+          1080
+        ],
+        "arrow": {
+          "x": 803.4153846153846,
+          "y": 485.0713846153845,
+          "dir": "down"
+        },
+        "pad": [
+          803.4153846153846,
+          532.5226666666665
+        ]
+      },
+      {
+        "checks": [
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          1280,
+          720
+        ],
+        "arrow": {
+          "x": 522.2243589743589,
+          "y": 323.04435897435894,
+          "dir": "down"
+        },
+        "pad": [
+          522.2243589743589,
+          353.76444444444445
+        ]
+      }
+    ],
+    "windowMinimize": {
+      "minimized": "minimized",
+      "hidden": true,
+      "restored": "normal",
+      "afterRestore": {
+        "checks": [
+          "the arrow stands on the Star Cannon pad (live world-to-screen position)",
+          "the pad is inside the playable view"
+        ],
+        "mode": "responsive-guide",
+        "size": [
+          1280,
+          720
+        ],
+        "arrow": {
+          "x": 522.2243589743589,
+          "y": 323.04435897435894,
+          "dir": "down"
+        },
+        "pad": [
+          522.2243589743589,
+          353.76444444444445
+        ]
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

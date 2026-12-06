@@ -51,7 +51,7 @@ if(!down&&ui.wasDown&&selected&&!modal&&ui.pressed===hover&&ui.pressedTower===se
   } else if(hover==='Fusion'){scene.__fusion?.begin(selected);selected=null;}
   else if(hover==='Evolve')evolution.upgrade(selected);
   else if(hover==="Close") {sv.get("SelectedTower").setNumber(0);selected=null;}
-  else if((hover==="Path1"||hover==="Path2"))(selected.getName()==='NebulaBloomTower'?scene.__nebulaBloom:selected.getName()==='SolarPrismTower'?scene.__solarPrism:scene.__starCannon)?.upgrade(selected,hover==="Path1"?1:2);
+  else if((hover==="Path1"||hover==="Path2")&&(scene.__prologue?.allowUpgrade?.(selected,hover==="Path1"?1:2)??true))(selected.getName()==='NebulaBloomTower'?scene.__nebulaBloom:selected.getName()==='SolarPrismTower'?scene.__solarPrism:scene.__starCannon)?.upgrade(selected,hover==="Path1"?1:2);
 }
 if(!down)ui.pressed="";ui.wasDown=down;
 ui.render=()=>{
