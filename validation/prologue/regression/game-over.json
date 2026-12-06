@@ -1,0 +1,98 @@
+{
+  "failure": "{'exceptionId': 1, 'text': 'Uncaught (in promise) Error: real placement works after Restart at unchanged300Gold', 'lineNumber': 4, 'columnNumber': 31, 'scriptId': '96', 'stackTrace': {'callFrames': [{'functionName': 'ok', 'scriptId': '96', 'url': '', 'lineNumber': 3, 'columnNumber': 30}, {'functionName': '', 'scriptId': '96', 'url': '', 'lineNumber': 66, 'columnNumber': 183}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: real placement works after Restart at unchanged300Gold\\n    at ok (<anonymous>:4:31)\\n    at <anonymous>:67:184', 'objectId': '7448884672046769728.2.1'}}",
+  "progress": [],
+  "consoleErrors": [
+    {
+      "method": "Runtime.consoleAPICalled",
+      "params": {
+        "type": "error",
+        "args": [
+          {
+            "type": "string",
+            "value": "[Audio manager] Error while loading audio file \"sacred_void_temple.ogg\": Decoding audio data failed."
+          }
+        ],
+        "executionContextId": 2,
+        "timestamp": 1796564290171.601,
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "log",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 334
+            },
+            {
+              "functionName": "error",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 680
+            },
+            {
+              "functionName": "onloaderror",
+              "scriptId": "65",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler-sound-manager.js",
+              "lineNumber": 0,
+              "columnNumber": 488
+            },
+            {
+              "functionName": "",
+              "scriptId": "64",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler.min.js",
+              "lineNumber": 2,
+              "columnNumber": 19769
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "Runtime.consoleAPICalled",
+      "params": {
+        "type": "error",
+        "args": [
+          {
+            "type": "string",
+            "value": "[Audio manager] Error while loading audio file \"ancient_galaxy_ambience.ogg\": Decoding audio data failed."
+          }
+        ],
+        "executionContextId": 2,
+        "timestamp": 1796564290171.759,
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "log",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 334
+            },
+            {
+              "functionName": "error",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 680
+            },
+            {
+              "functionName": "onloaderror",
+              "scriptId": "65",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler-sound-manager.js",
+              "lineNumber": 0,
+              "columnNumber": 488
+            },
+            {
+              "functionName": "",
+              "scriptId": "64",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler.min.js",
+              "lineNumber": 2,
+              "columnNumber": 19769
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

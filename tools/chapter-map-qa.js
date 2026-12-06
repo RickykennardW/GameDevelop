@@ -9,8 +9,8 @@
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
  const enter=async name=>{const old=S;for(let n=0;n<400;n++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(4);}S=stack.getCurrentScene();step(6);ok(S!==old&&S.getName()===name,'Native scene transition '+name);};
  step(5);const C=G.__campaign,mode=globalThis.BALANCE_MODE||'audit',visual=mode.startsWith('visual-'),only=visual?Number(mode.split('-')[1]):0;
- C.save.SelectTutorialDone=true;C.save.GameTutorialDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
- S.__levelsUI.stage=-1;
+ C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
+ 
  ok(C.config.ChapterCapacity===8&&C.config.FutureChapters.length===3&&[6,7,8].every(n=>!C.chapterUnlocked(n)&&!C.launch(n+'-1')),'Five playable chapters and three unlaunchable expansion definitions');
  const chapters=only?[only]:[1,2,3,4,5];
  for(const chapter of chapters){

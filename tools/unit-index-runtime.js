@@ -19,16 +19,20 @@ const wasOpen=sv.get('IndexOpen').getAsBoolean(),shop=scene.__towerShopUI;
 if(shop?.indexRequested){sv.get('IndexOpen').setBoolean(true);shop.indexRequested=false;}
 let open=sv.get('IndexOpen').getAsBoolean();sv.get('IndexBlocksInput').setBoolean(wasOpen||open);
 const down=input.isMouseButtonPressed(0);
+if(index.reader&&(!open||index.reader.step())){index.reader.close();index.reader=null;index.renderKey=null;index.wasDown=true;index.pressed='';if(open)return;}
+if(index.reader){for(const name of ['IndexUI','IndexList','IndexDetail'])scene.getLayer(name).show(false);index.wasDown=down;return;}
 if(!open){for(const name of ['IndexUI','IndexList','IndexDetail'])scene.getLayer(name).show(false);index.wasDown=down;index.pressed='';index.dragging=null;index.renderKey=null;return;}
 const archive=game.__fusionArchive,discovery=scene.__monsterDiscovery,portraits=sv.get('IndexPortraitCatalog').toJSObject(),star=sv.get('StarCannonConfig').toJSObject();
-const archetypes=sv.get('EnemyTypes').toJSObject(),catalog=sv.get('TowerShopCatalog').toJSObject(),categories=['Towers','Monsters','Fusion'];
+const archetypes=sv.get('EnemyTypes').toJSObject(),catalog=sv.get('TowerShopCatalog').toJSObject(),categories=['Towers','Monsters','Fusion','Story'];
+// Story Records (CampaignConfig.Story, shown by game.__storyKit.reader): only scenes already seen are readable; the rest stay '???'.
+const campaign=game.__campaign,storyData=campaign?.config.Story,storySeen=campaign?.save.Story||{};
 const mission=scene.__campaignRun;
 if(!categories.includes(index.category))index.category='Towers';
 const entries=index.category==='Towers'?catalog.flatMap(item=>{
  const def=data.objects.find(o=>o.name===item.Type);if(!def)return[];const v=Object.fromEntries(def.variables.map(v=>[v.name,v.value])),isStar=item.Type==='StarCannonTower',isNebula=item.Type==='NebulaBloomTower',isPrism=item.Type==='SolarPrismTower',cfg=isNebula?sv.get('NebulaBloomConfig').toJSObject():star;
  if(isPrism){const pc=sv.get('SolarPrismConfig').toJSObject();return[{id:item.Type,type:item.Type,name:v.TowerName||item.Name,price:item.Cost,damage:pc.BaseDPS+' DPS',range:pc.BaseRange,cooldown:pc.TickSeconds,projectileSpeed:undefined,locked:false}];}
  return[{id:item.Type,type:item.Type,name:v.TowerName||item.Name,price:item.Cost,damage:isStar||isNebula?cfg.BaseDamage:v.Damage,range:isStar||isNebula?cfg.BaseRange:v.AttackRange,cooldown:isStar||isNebula?cfg.BaseInterval:v.AttackInterval,projectileSpeed:isNebula?undefined:isStar?star.ProjectileSpeed:v.ProjectileSpeed,locked:false}];
-}):index.category==='Monsters'?discovery.ids.map(id=>({id,typeId:id,name:archetypes[id].Name||id,...archetypes[id],Reward:mission?.rewardFor(id)??archetypes[id].Reward,locked:!discovery.has(id),monster:true})):archive.catalog.map(def=>({id:def.Id,type:def.Id,name:def.Name,definition:def,fusion:true,locked:!archive.has(def.Id)}));
+}):index.category==='Story'?(storyData?.Records||[]).filter(id=>storyData.Scenes[id]).map(id=>{const d=storyData.Scenes[id];return{id,name:d.RecordTitle||d.Title,summary:d.RecordSummary||'',story:true,lines:d.Lines.length,locked:!storySeen[id]};}):index.category==='Monsters'?discovery.ids.map(id=>({id,typeId:id,name:archetypes[id].Name||id,...archetypes[id],Reward:mission?.rewardFor(id)??archetypes[id].Reward,locked:!discovery.has(id),monster:true})):archive.catalog.map(def=>({id:def.Id,type:def.Id,name:def.Name,definition:def,fusion:true,locked:!archive.has(def.Id)}));
 index.entries=entries;index.categories=categories;
 const categoryChanged=index.lastCategory!==index.category;
 if(categoryChanged){index.scroll=0;index.collectionScroll=0;index.lastCategory=index.category;}
@@ -39,7 +43,7 @@ const body={x:x+18,y:y+126,w:w-36,h:h-164},cw=Math.min(280,Math.max(196,w*.225))
 const collection=mobile?{x:body.x,y:body.y,w:body.w,h:92}:{x:body.x,y:body.y,w:cw,h:body.h};
 const detail=mobile?{x:body.x,y:body.y+106,w:body.w,h:body.h-106}:{x:body.x+cw+16,y:body.y,w:body.w-cw-16,h:body.h};
 index.geometry={x,y,w,h,content:detail,collection,detail,mobile};
-index.tabRects=categories.map((name,i)=>({name,x:x+20+i*(mobile?(w-40)/3:154),y:y+74,w:mobile?(w-56)/3:142,h:34}));
+index.tabRects=categories.map((name,i)=>({name,x:x+20+i*(mobile?(w-20)/categories.length:154),y:y+74,w:mobile?(w-20)/categories.length-4:142,h:34}));
 index.closeRect={x:x+w-58,y:y+20,w:36,h:36};
 const mx=gdjs.evtTools.input.getCursorX(scene,'IndexUI',0),my=gdjs.evtTools.input.getCursorY(scene,'IndexUI',0),inside=r=>!!r&&mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
 const stride=mobile?182:90,rowWidth=mobile?172:collection.w-14;
@@ -50,12 +54,13 @@ index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,index.colle
 const cardRects=()=>entries.map((e,i)=>({id:e.id,x:collection.x+(mobile?i*stride-index.collectionScroll:0),y:collection.y+(mobile?0:i*stride-index.collectionScroll),w:rowWidth,h:80}));
 index.cardRects=cardRects();
 const detailTrack={x:detail.x+detail.w-8,y:detail.y,w:8,h:detail.h},collectionTrack=mobile?null:{x:collection.x+collection.w-7,y:collection.y,w:7,h:collection.h};
-const hover=index.tabRects.find(inside)?.name||(inside(index.closeRect)?'Close':inside(detailTrack)&&index.maxScroll>0?'DetailTrack':inside(collectionTrack)&&index.collectionMaxScroll>0?'CollectionTrack':inside(collection)?index.cardRects.find(inside)?.id:'')||'';
+const hover=index.tabRects.find(inside)?.name||(inside(index.closeRect)?'Close':inside(index.readRect)?'ReadStory':inside(detailTrack)&&index.maxScroll>0?'DetailTrack':inside(collectionTrack)&&index.collectionMaxScroll>0?'CollectionTrack':inside(collection)?index.cardRects.find(inside)?.id:'')||'';
 if(down&&!index.wasDown){index.pressed=hover;if(hover.endsWith('Track'))index.dragging={list:hover==='CollectionTrack',y:my,value:hover==='CollectionTrack'?index.collectionScroll:index.scroll};}
 if(down&&index.dragging){const d=index.dragging,r=d.list?collection:detail,max=d.list?index.collectionMaxScroll:index.maxScroll,thumb=Math.max(24,r.h*r.h/(r.h+max)),value=d.value+(my-d.y)*max/Math.max(1,r.h-thumb);if(d.list)index.collectionScroll=value;else index.scroll=value;}
 index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,index.collectionScroll));index.cardRects=cardRects();
 if(!down&&index.wasDown&&index.pressed===hover){
  if(hover==='Close'){sv.get('IndexOpen').setBoolean(false);open=false;}
+ else if(hover==='ReadStory'&&index.readRect&&game.__storyKit){index.reader=game.__storyKit.reader(scene,index.readRect.id);index.readRect=null;index.wasDown=down;index.pressed='';return;}
  else if(categories.includes(hover)&&index.category!==hover){index.category=hover;index.renderKey=null;index.wasDown=down;index.pressed='';return;}
  else if(entries.some(e=>e.id===hover)){index.select(hover);index.wasDown=down;index.pressed='';return;}
 }
@@ -83,12 +88,13 @@ box('IndexUI',index.closeRect,hover==='Close'?0x443458:0x211c36);text('buttonTex
 for(const r of index.tabRects){const active=r.name===index.category;box('IndexUI',r,active?0x302446:0x17142b,active?C.gold:C.border,7);text('tabText'+r.name,r.name.toUpperCase(),r.x+15,r.y+10,r.w-20,11,active?'234;216;170':C.muted,true);}
 const found=entries.filter(e=>!e.locked).length;
 const compact=w<1000;
-text('subtitle',(index.category==='Towers'?'TOWER COLLECTION':index.category==='Monsters'?'MONSTER DISCOVERY':'FUSION ARCHIVE')+'  /  '+found+' / '+entries.length+' DISCOVERED',mobile?x+20:compact?x+w-338:x+w-350,compact?y+h-25:y+86,mobile?w-40:320,10,C.muted);
+text('subtitle',(index.category==='Towers'?'TOWER COLLECTION':index.category==='Monsters'?'MONSTER DISCOVERY':index.category==='Story'?'STORY RECORDS':'FUSION ARCHIVE')+'  /  '+found+' / '+entries.length+' DISCOVERED',mobile?x+20:compact?x+w-338:x+w-350,compact?y+h-25:y+86,mobile?w-40:320,10,C.muted);
 box('IndexUI',{x:collection.x-3,y:collection.y-3,w:collection.w+6,h:collection.h+6},0x121027,0x393152,10);
 box('IndexUI',{x:detail.x-3,y:detail.y-3,w:detail.w+6,h:detail.h+6},0x14122b,0x54435f,10);
 if(!mobile)text('footer',compact?'SCROLL EACH PANEL / ESC TO CLOSE':'SELECT AN ENTRY   /   SCROLL EACH PANEL   /   ESC TO CLOSE',x+32,y+h-25,compact?w-392:w-52,10,'139;137;167');
 const fit=(o,b,r)=>{o.setScale(1);const scale=Math.min(r.w/b[2],r.h/b[3]);o.setScale(scale);o.setPosition(r.x+r.w/2-(b[0]+b[2]/2)*scale,r.y+r.h/2-(b[1]+b[3]/2)*scale);index.artRects.push({id:o.__archiveId,object:o,x:o.getX()+b[0]*scale,y:o.getY()+b[1]*scale,w:b[2]*scale,h:b[3]*scale,frame:r});};
 const portrait=(key,e,r,layer)=>{
+ if(e.story){const g=index.graphics[layer],cx=r.x+r.w/2,cy=r.y+r.h/2,k=Math.min(r.w,r.h)/60;g.lineStyle(1.5,e.locked?0x4b4563:0xc5ab72,.9).beginFill(e.locked?0x15132a:0x2a2140,.95).drawRoundedRect(cx-18*k,cy-22*k,36*k,44*k,4*k).endFill();if(!e.locked){g.lineStyle(1,0xe8d7a8,.55);for(let n=0;n<4;n++)g.moveTo(cx-11*k,cy-10*k+n*7*k).lineTo(cx+11*k,cy-10*k+n*7*k);}else g.lineStyle(0).beginFill(0x6d6488,.8).drawCircle(cx,cy,4*k).endFill();return null;}
  if(e.monster){const o=index.ensure(key,'IndexMonsterImage',layer,2);o.__archivePortraitOwned=true;o.setAnimationName(e.Animation);o.setColor(e.locked?'0;0;0':'255;255;255');o.setOpacity(0);o.__discoveryLocked=e.locked;o.__discoveryPortrait={id:e.id,x:r.x+r.w/2,y:r.y+r.h/2,w:r.w,h:r.h};o.setWidth(r.w);o.setHeight(r.h);o.setPosition(r.x,r.y);o.hide(false);index.monsterCards.push({sprite:o});return o;}
  const meta=portraits[e.id],animation=meta&&data.objects.find(o=>o.name==='IndexShowcase').animations.find(a=>a.name===meta.Animation);
  if(!animation){label(key+'Pending','PORTRAIT PENDING',r.x+8,r.y+r.h/2-5,r.w-16,layer,'139;133;162');return null;}
@@ -99,7 +105,7 @@ for(const [i,e]of entries.entries()){
  if(active)index.graphics.IndexList.beginFill(C.gold,.9).drawRoundedRect(r.x+1,r.y+14,3,r.h-28,2).endFill();
  const sprite=portrait('collection'+index.category+i,e,{x:r.x+9,y:r.y+10,w:56,h:60},'IndexList');
  const name=text('collectionName'+i,e.locked?'???':e.name,r.x+74,r.y+14,r.w-82,13,C.white,true,'IndexList');
- const status=text('collectionStatus'+i,e.locked?'UNDISCOVERED':e.monster||e.fusion?'DISCOVERED':'TOWER / AVAILABLE',r.x+74,r.y+48,r.w-82,9,e.locked?'154;139;175':'168;198;218',false,'IndexList');
+ const status=text('collectionStatus'+i,e.locked?(e.story?'NOT YET SEEN':'UNDISCOVERED'):e.story?'STORY RECORD':e.monster||e.fusion?'DISCOVERED':'TOWER / AVAILABLE',r.x+74,r.y+48,r.w-82,9,e.locked?'154;139;175':'168;198;218',false,'IndexList');
  index.cards.push({name,status,sprite,locked:e.locked,id:e.id});
 }
 const scrollBar=(layer,r,max,value,horizontal=false)=>{if(max<=0)return;const g=index.graphics[layer],len=horizontal?r.w:r.h,thumb=Math.max(24,len*len/(len+max)),pos=value/max*(len-thumb);g.beginFill(0x3b3454).drawRoundedRect(r.x,r.y,r.w,r.h,3).endFill();g.beginFill(0x9b89ba).drawRoundedRect(r.x+(horizontal?pos:0),r.y+(horizontal?0:pos),horizontal?thumb:r.w,horizontal?r.h:thumb,3).endFill();};
@@ -112,14 +118,14 @@ if(selected){
  for(let k=0;k<5;k++)ag.beginFill(0x92a4cc,.4).drawCircle(artFrame.x+14+(k*37)%(artW-28),top+18+(k*53)%(artH-36),1).endFill();
  const art=portrait('detail'+index.category,e,{x:artFrame.x+16,y:artFrame.y+16,w:artW-32,h:artH-32},'IndexDetail');
  const tx=stack?dx:dx+artW+22,tw=stack?dw:dw-artW-22,ty=stack?top+artH+20:top+4;
- label('detailType',locked?'UNIDENTIFIED ARCHIVE':e.fusion?e.definition.Kind.toUpperCase()+' FUSION':e.monster?(e.Classification||'COMMON')+' ENEMY':'CELESTIAL ARTILLERY',tx,ty,tw);
+ label('detailType',e.story?(locked?'SEALED STORY RECORD':'STORY RECORD  /  '+e.lines+' LINES'):locked?'UNIDENTIFIED ARCHIVE':e.fusion?e.definition.Kind.toUpperCase()+' FUSION':e.monster?(e.Classification||'COMMON')+' ENEMY':'CELESTIAL ARTILLERY',tx,ty,tw);
  const title=text('detailName',locked?'???':e.name,tx,ty+20,tw,tw<250?24:30,C.white,true,'IndexDetail');
  let yy=ty+20+title.getHeight()+10;
- const desc=locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
+ const desc=e.story?(locked?'Play the story to unlock this record.':e.summary):locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
  const description=text('detailDescription',desc,tx,yy,tw,13,C.muted,false,'IndexDetail');yy+=description.getHeight()+18;
  const evolution=e.fusion&&scene.__fusionEvolution;
  const config=e.fusion?(evolution?.stats(e.id)|| (e.definition.StatsConfig?sv.get(e.definition.StatsConfig).toJSObject():e.definition.Stats||{})):null;
- const stats=locked?[]:e.monster?[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];
+ const stats=locked||e.story?[]:e.monster?[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];
  index.statValues=stats;const statsTop=yy,cellW=(tw-10)/2;
  for(const [i,[name,value]]of stats.entries()){
   const sx=tx+i%2*(cellW+10),sy=statsTop+Math.floor(i/2)*64;box('IndexDetail',{x:sx,y:sy,w:cellW,h:54},0x201d38,0x393551,6);
@@ -132,8 +138,10 @@ if(selected){
   label('statLabel'+i,name,sx+26,sy+8,cellW-36,'IndexDetail','151;164;192');text('statValue'+i,value,sx+10,sy+24,cellW-20,18,C.white,true,'IndexDetail');
  }
  yy+=stats.length?128:0;
- if(!locked&&!e.monster){const property=e.fusion?(Number.isFinite(config.SplashRadius)&&Number.isFinite(config.SplashRatio)?'SPLASH  /  '+config.SplashRadius+' px  /  '+Math.round(config.SplashRatio*100)+'% damage':''):e.type==='SolarPrismTower'?'CONTINUOUS BEAM  /  '+Math.round(1/sv.get('SolarPrismConfig').getChild('TickSeconds').getAsNumber())+' TICKS PER s  /  '+sv.get('SolarPrismConfig').getChild('ChargeSeconds').getAsNumber()+' s CHARGE  /  TARGETS FIRST':e.type==='NebulaBloomTower'?'ARC FLIGHT / '+sv.get('NebulaBloomConfig').getChild('FlightMin').getAsNumber()+'-'+sv.get('NebulaBloomConfig').getChild('FlightMax').getAsNumber()+' s / SPLASH '+sv.get('NebulaBloomConfig').getChild('BaseRadius').getAsNumber()+' px':(Number.isFinite(e.projectileSpeed)?'PROJECTILE SPEED  /  '+e.projectileSpeed+' px/s':'');if(property){const properties=text('detailProperties',property,tx,yy,tw,11,'151;170;198',false,'IndexDetail');yy+=properties.getHeight()+14;}}
- if(locked){label('detailLock','UNDISCOVERED  /  DETAILS LOCKED',tx,yy,tw,'IndexDetail','163;144;188');yy+=32;}
+ if(!locked&&!e.monster&&!e.story){const property=e.fusion?(Number.isFinite(config.SplashRadius)&&Number.isFinite(config.SplashRatio)?'SPLASH  /  '+config.SplashRadius+' px  /  '+Math.round(config.SplashRatio*100)+'% damage':''):e.type==='SolarPrismTower'?'CONTINUOUS BEAM  /  '+Math.round(1/sv.get('SolarPrismConfig').getChild('TickSeconds').getAsNumber())+' TICKS PER s  /  '+sv.get('SolarPrismConfig').getChild('ChargeSeconds').getAsNumber()+' s CHARGE  /  TARGETS FIRST':e.type==='NebulaBloomTower'?'ARC FLIGHT / '+sv.get('NebulaBloomConfig').getChild('FlightMin').getAsNumber()+'-'+sv.get('NebulaBloomConfig').getChild('FlightMax').getAsNumber()+' s / SPLASH '+sv.get('NebulaBloomConfig').getChild('BaseRadius').getAsNumber()+' px':(Number.isFinite(e.projectileSpeed)?'PROJECTILE SPEED  /  '+e.projectileSpeed+' px/s':'');if(property){const properties=text('detailProperties',property,tx,yy,tw,11,'151;170;198',false,'IndexDetail');yy+=properties.getHeight()+14;}}
+ index.readRect=null;
+ if(e.story&&!locked){const r={id:e.id,x:tx,y:yy,w:Math.min(220,tw),h:40};index.readRect=r;box('IndexDetail',r,hover==='ReadStory'?0x443458:0x292038,C.gold,8);text('storyRead','READ RECORD',r.x+18,r.y+12,r.w-30,13,'240;222;170',true,'IndexDetail');yy+=56;}
+ if(locked&&!e.story){label('detailLock','UNDISCOVERED  /  DETAILS LOCKED',tx,yy,tw,'IndexDetail','163;144;188');yy+=32;}
  let sectionY=Math.max(top+artH+24,yy+8);
  const section=(key,title)=>{line('IndexDetail',dx,sectionY,dx+dw,sectionY,0x655470);label(key,title,dx,sectionY+14,dw);sectionY+=40;};
  const paragraph=(key,value)=>{const t=text(key,value,dx,sectionY,dw,13,C.muted,false,'IndexDetail');sectionY+=t.getHeight()+18;return t;};

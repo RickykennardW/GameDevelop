@@ -4,9 +4,9 @@
  const step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};const ok=(v,m)=>{if(!v)throw Error(m);checks.push(m);};
  const click=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step();};const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
  const enter=async name=>{const old=S;for(let i=0;i<400;i++){step();if(G.getSceneStack().getCurrentScene()!==old&&G.getSceneStack().getCurrentScene()?.getName()===name)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);ok(S!==old&&S.getName()===name,'native boss scene transition '+name);};
- step(4);const C=G.__campaign,results=[];C.save.SelectTutorialDone=true;C.save.GameTutorialDone=true;
+ step(4);const C=G.__campaign,results=[];C.save.PrologueDone=true;
  for(let chapter=startChapter;chapter<=5;chapter++){
-  C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>l.Index<chapter*5).map(l=>[l.Id,true]));C.persist();const U=S.__levelsUI;U.stage=-1;U.chooseChapter(chapter);U.chooseLevel(chapter+'-5');step(3);button(U.launch);await enter('Game Scene');await wait(350);
+  C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>l.Index<chapter*5).map(l=>[l.Id,true]));C.persist();const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-5');step(3);button(U.launch);await enter('Game Scene');await wait(350);
   const R=S.__campaignRun,V=S.getVariables(),last=R.level.Waves.length;V.get('Wave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));
   if(balance){
    // Budget fixture = starting funds + configured previous-wave kill income;

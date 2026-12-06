@@ -47,8 +47,16 @@ async def main():
             r = await call('Runtime.evaluate', dict(expression=code, returnByValue=True, awaitPromise=True))
             if 'exceptionDetails' in r: raise RuntimeError(r['exceptionDetails'])
             return r.get('result', {}).get('value')
-        await call('Runtime.enable'); await call('Log.enable'); await call('Page.reload')
-        ready='__levelsUI' if '--levels' in sys.argv else '__mainMenu' if '--menu' in sys.argv else '__starCannon'
+        await call('Runtime.enable'); await call('Log.enable')
+        # Suites start as a returning player (PrologueDone) so first-run routing into the Prologue does not hijack them.
+        # Seeded once per tab (sessionStorage), so in-suite reloads and Fresh Start resets behave like a real player.
+        # --first-run skips the seed: the profile is a brand-new player (tools/prologue-qa.js).
+        # (The page already loaded once before this point, so the seed overwrites whatever that load stored.)
+        seed="s.PrologueDone=true;localStorage.setItem(k,JSON.stringify(s));" if '--first-run' not in sys.argv else "localStorage.removeItem(k);"
+        await call('Page.enable')
+        await call('Page.addScriptToEvaluateOnNewDocument', dict(source="try{if(!sessionStorage.getItem('qaPrologueSeed')){sessionStorage.setItem('qaPrologueSeed','1');const k='starfallBastionCampaign.v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};"+seed+"}}catch(e){}"))
+        await call('Page.reload')
+        ready='__prologue' if '--prologue' in sys.argv else '__levelsUI' if '--levels' in sys.argv else '__mainMenu' if '--menu' in sys.argv else '__starCannon'
         for _ in range(300):
             if await js('!!(window.testGame&&testGame.getSceneStack().getCurrentScene()?.'+ready+')'): break
             await asyncio.sleep(.1)
@@ -260,6 +268,9 @@ finally:
     if proc.poll() is None:
         subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     proc.wait(timeout=10)
+    # Edge can hand the session to a detached browser process that the launcher's tree kill misses; sweep every
+    # process still using this run's unique profile so suites never leave hidden browsers behind.
+    subprocess.run(['powershell','-NoProfile','-Command',"Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe'\" | Where-Object { $_.CommandLine -like '*"+Path(profile.name).name+"*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     try: profile.cleanup()
     except OSError: pass # A delayed Chromium child may still hold a cache file.
 # Flush evidence after native Chrome releases memory/cache pressure on the drive.

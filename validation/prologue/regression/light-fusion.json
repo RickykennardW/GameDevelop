@@ -1,0 +1,190 @@
+{
+  "result": {
+    "checks": [
+      "FusionCatalog holds 15 Fusions",
+      "StarCannonTower 5-2 + StarCannonTower 5-2 -> no Fusion in both orders",
+      "StarCannonTower 5-2 + StarCannonTower 2-5 -> StarburstCannon in both orders",
+      "StarCannonTower 2-5 + StarCannonTower 5-2 -> StarburstCannon in both orders",
+      "StarCannonTower 2-5 + StarCannonTower 2-5 -> no Fusion in both orders",
+      "StarCannonTower 5-2 + NebulaBloomTower 5-2 -> PlaguebreakerCannon in both orders",
+      "StarCannonTower 5-2 + NebulaBloomTower 2-5 -> SupernovaObliterator in both orders",
+      "StarCannonTower 2-5 + NebulaBloomTower 5-2 -> ToxicConstellation in both orders",
+      "StarCannonTower 2-5 + NebulaBloomTower 2-5 -> MeteorStormArray in both orders",
+      "StarCannonTower 5-2 + SolarPrismTower 5-2 -> HeliosLance in both orders",
+      "StarCannonTower 5-2 + SolarPrismTower 2-5 -> SunshardCannon in both orders",
+      "StarCannonTower 2-5 + SolarPrismTower 5-2 -> CoronaRepeater in both orders",
+      "StarCannonTower 2-5 + SolarPrismTower 2-5 -> SpectrumBarrage in both orders",
+      "NebulaBloomTower 5-2 + NebulaBloomTower 5-2 -> no Fusion in both orders",
+      "NebulaBloomTower 5-2 + NebulaBloomTower 2-5 -> VenomCataclysm in both orders",
+      "NebulaBloomTower 2-5 + NebulaBloomTower 5-2 -> VenomCataclysm in both orders",
+      "NebulaBloomTower 2-5 + NebulaBloomTower 2-5 -> no Fusion in both orders",
+      "NebulaBloomTower 5-2 + SolarPrismTower 5-2 -> AuroraBloom in both orders",
+      "NebulaBloomTower 5-2 + SolarPrismTower 2-5 -> PrismBlight in both orders",
+      "NebulaBloomTower 2-5 + SolarPrismTower 5-2 -> SolarflareBloom in both orders",
+      "NebulaBloomTower 2-5 + SolarPrismTower 2-5 -> HaloCataclysm in both orders",
+      "SolarPrismTower 5-2 + SolarPrismTower 5-2 -> no Fusion in both orders",
+      "SolarPrismTower 5-2 + SolarPrismTower 2-5 -> PrismaticSovereign in both orders",
+      "SolarPrismTower 2-5 + SolarPrismTower 5-2 -> PrismaticSovereign in both orders",
+      "SolarPrismTower 2-5 + SolarPrismTower 2-5 -> no Fusion in both orders",
+      "all 15 Fusions are reachable (StarburstCannon, PlaguebreakerCannon, SupernovaObliterator, ToxicConstellation, MeteorStormArray, HeliosLance, SunshardCannon, CoronaRepeater, SpectrumBarrage, VenomCataclysm, AuroraBloom, PrismBlight, SolarflareBloom, HaloCataclysm, PrismaticSovereign)",
+      "HeliosLance: one tower, one build-pair recipe, no adaptive variants",
+      "HeliosLance: 3 evolution tiers with art",
+      "SunshardCannon: one tower, one build-pair recipe, no adaptive variants",
+      "SunshardCannon: 3 evolution tiers with art",
+      "CoronaRepeater: one tower, one build-pair recipe, no adaptive variants",
+      "CoronaRepeater: 3 evolution tiers with art",
+      "SpectrumBarrage: one tower, one build-pair recipe, no adaptive variants",
+      "SpectrumBarrage: 3 evolution tiers with art",
+      "AuroraBloom: one tower, one build-pair recipe, no adaptive variants",
+      "AuroraBloom: 3 evolution tiers with art",
+      "PrismBlight: one tower, one build-pair recipe, no adaptive variants",
+      "PrismBlight: 3 evolution tiers with art",
+      "SolarflareBloom: one tower, one build-pair recipe, no adaptive variants",
+      "SolarflareBloom: 3 evolution tiers with art",
+      "HaloCataclysm: one tower, one build-pair recipe, no adaptive variants",
+      "HaloCataclysm: 3 evolution tiers with art"
+    ],
+    "resolved": 18,
+    "reached": [
+      "StarburstCannon",
+      "PlaguebreakerCannon",
+      "SupernovaObliterator",
+      "ToxicConstellation",
+      "MeteorStormArray",
+      "HeliosLance",
+      "SunshardCannon",
+      "CoronaRepeater",
+      "SpectrumBarrage",
+      "VenomCataclysm",
+      "AuroraBloom",
+      "PrismBlight",
+      "SolarflareBloom",
+      "HaloCataclysm",
+      "PrismaticSovereign"
+    ],
+    "table": [
+      [
+        "StarCannonTower 5-2",
+        "StarCannonTower 5-2",
+        null
+      ],
+      [
+        "StarCannonTower 5-2",
+        "StarCannonTower 2-5",
+        "StarburstCannon"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "StarCannonTower 5-2",
+        "StarburstCannon"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "StarCannonTower 2-5",
+        null
+      ],
+      [
+        "StarCannonTower 5-2",
+        "NebulaBloomTower 5-2",
+        "PlaguebreakerCannon"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "NebulaBloomTower 2-5",
+        "SupernovaObliterator"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "NebulaBloomTower 5-2",
+        "ToxicConstellation"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "NebulaBloomTower 2-5",
+        "MeteorStormArray"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "SolarPrismTower 5-2",
+        "HeliosLance"
+      ],
+      [
+        "StarCannonTower 5-2",
+        "SolarPrismTower 2-5",
+        "SunshardCannon"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "SolarPrismTower 5-2",
+        "CoronaRepeater"
+      ],
+      [
+        "StarCannonTower 2-5",
+        "SolarPrismTower 2-5",
+        "SpectrumBarrage"
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "NebulaBloomTower 5-2",
+        null
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "NebulaBloomTower 2-5",
+        "VenomCataclysm"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "NebulaBloomTower 5-2",
+        "VenomCataclysm"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "NebulaBloomTower 2-5",
+        null
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "SolarPrismTower 5-2",
+        "AuroraBloom"
+      ],
+      [
+        "NebulaBloomTower 5-2",
+        "SolarPrismTower 2-5",
+        "PrismBlight"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "SolarPrismTower 5-2",
+        "SolarflareBloom"
+      ],
+      [
+        "NebulaBloomTower 2-5",
+        "SolarPrismTower 2-5",
+        "HaloCataclysm"
+      ],
+      [
+        "SolarPrismTower 5-2",
+        "SolarPrismTower 5-2",
+        null
+      ],
+      [
+        "SolarPrismTower 5-2",
+        "SolarPrismTower 2-5",
+        "PrismaticSovereign"
+      ],
+      [
+        "SolarPrismTower 2-5",
+        "SolarPrismTower 5-2",
+        "PrismaticSovereign"
+      ],
+      [
+        "SolarPrismTower 2-5",
+        "SolarPrismTower 2-5",
+        null
+      ]
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

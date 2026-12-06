@@ -7,7 +7,7 @@
  const click=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step(2);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step(2);};
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
  const enter=async name=>{const old=S;for(let k=0;k<400;k++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(3);}S=stack.getCurrentScene();step(6);ok(S!==old&&S.getName()===name,'Native transition '+name);};
- step(4);const C=G.__campaign;C.save.SelectTutorialDone=C.save.GameTutorialDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));S.__levelsUI.stage=-1;
+ step(4);const C=G.__campaign;C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  const mode=globalThis.BALANCE_MODE||'mixed',mixed=!mode.includes('cannon'),legacy=mode.includes('legacy'),speed=mode.includes('cannon')&&!mode.includes('damage');
  const numbers=mode.match(/\d+/g)||[],start=Number(numbers[0])||1,onlyMission=Number(numbers[1])||0;
  if(legacy)for(const ch of C.config.Chapters)ch.MapId='legacy-benchmark';

@@ -15,13 +15,13 @@
  const object=o=>click(o.getCenterXInScene(),o.getCenterYInScene(),o.getLayer());
  game.pause(true);step(4);
  const levels=scene.__levelsUI;
- button(levels.skip);button(levels.launch);
+ button(levels.launch);
  for(let i=0;i<450&&stack.getCurrentScene()?.getName()!=='Game Scene';i++){step();await wait(8);}
  scene=stack.getCurrentScene();step(5);
  const run=scene.__campaignRun,v=scene.getVariables(),level=run?.level;
  const get=name=>scene.getObjects(name),num=name=>v.get(name).getAsNumber(),flag=name=>v.get(name).getAsBoolean();
  ok(level?.Id==='1-1'&&num('Money')===level.StartingGold&&num('MaximumWave')===level.Waves.length&&level.Waves.length===10,'Levels launches the 10-wave stage with the configured Gold');
- button(run.skip);ok(run.stage===-1,'Native tutorial skip releases controls for the strategy test');
+ ok(!level.Prologue&&!scene.__prologue,'1-1 starts with controls released (the tutorial is the separate Prologue stage)');
  const shop=scene.__towerShopUI,p=scene.__freePlacement;
  const types={star:'StarCannonTower',bloom:'NebulaBloomTower'};
  const select=type=>object(shop.cards.find(c=>c.item.Type===type).background);

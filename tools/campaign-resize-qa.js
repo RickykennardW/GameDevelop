@@ -13,9 +13,9 @@
   ok(U.title.getBounds().bottom<U.tabs[0].rect.y&&U.tabs[0].rect.y+U.tabs[0].rect.h<U.chapterTitle.getBounds().y&&U.chapterTitle.getBounds().bottom<U.description.getBounds().y,'header, chapter tabs and text never overlap: '+chapter);
   ok(U.mission.getBounds().bottom<=U.details.getBounds().y&&U.launch.rect.y>=U.details.getBounds().bottom&&U.launch.rect.y+U.launch.rect.h<U.progress.getBounds().y,'mission details, launch and footer never overlap: '+chapter);
  }
- // All onboarding steps can still point at their actual resized targets.
- for(const stage of [0,1,2,3]){U.stage=stage;step(2);ok(U.coach.visible&&U.coachTitle.getBounds().x>=0&&U.coachTitle.getBounds().right<=W&&U.coachBody.getBounds().x>=0&&U.coachBody.getBounds().right<=W,'tutorial title/body stay inside viewport: '+stage);}
- U.stage=-1;step();ok(U.root===fixture.root&&U.root.children.length===fixture.nodeCount&&U.bg.every((b,i)=>b===fixture.bgs[i])&&S.getObjects('CampaignBackdrop').length===2,'all chapter switches/resize reuse UI and two backgrounds');
+ // The Chapter 1 TUTORIAL (Prologue replay) button stays on screen and clear of LAUNCH at every resize.
+ U.chooseChapter(1);step(30);{const tb=U.tutorial.rect,lr=U.launch.rect;ok(U.tutorial.visible&&tb.x>=0&&tb.x+tb.w<=W&&tb.y>=0&&tb.y+tb.h<=H&&(tb.x+tb.w<=lr.x||tb.x>=lr.x+lr.w||tb.y+tb.h<=lr.y||tb.y>=lr.y+lr.h),'Chapter 1 TUTORIAL button stays inside the viewport, clear of LAUNCH');}
+ step();ok(U.root===fixture.root&&U.root.children.length===fixture.nodeCount&&U.bg.every((b,i)=>b===fixture.bgs[i])&&S.getObjects('CampaignBackdrop').length===2,'all chapter switches/resize reuse UI and two backgrounds');
  const getW=gdjs.RuntimeGameRenderer.getWindowInnerWidth,getH=gdjs.RuntimeGameRenderer.getWindowInnerHeight;
  try{gdjs.RuntimeGameRenderer.getWindowInnerWidth=()=>0;gdjs.RuntimeGameRenderer.getWindowInnerHeight=()=>NaN;G.onWindowInnerSizeChanged();step(3);ok(G.getGameResolutionWidth()===W&&G.getGameResolutionHeight()===H,'invalid minimize-like viewport preserves last valid canvas');}finally{gdjs.RuntimeGameRenderer.getWindowInnerWidth=getW;gdjs.RuntimeGameRenderer.getWindowInnerHeight=getH;G.onWindowInnerSizeChanged();step();}
  return{checks,physical:[innerWidth,innerHeight],logical:[W,H],children:U.root.children.length,invalidSizeSimulation:true};

@@ -10,10 +10,10 @@
  const click=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step(2);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step(2);};
  const enter=async name=>{const old=S;for(let n=0;n<400;n++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(4);}S=stack.getCurrentScene();step(6);ok(S!==old&&S.getName()===name,'Native scene transition '+name);};
  step(5);const C=G.__campaign;
- C.save.SelectTutorialDone=true;C.save.GameTutorialDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));S.__levelsUI.stage=-1;
+ C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  const visual=mode.startsWith('visual-'),chapters=visual?[Number(mode.split('-')[1])]:[1,2,3,4,5];
  for(const chapter of chapters){
-  if(S.getName()!=='Levels'){S.getGame().getSceneStack().replace('Levels',true);await enter('Levels');S.__levelsUI.stage=-1;}
+  if(S.getName()!=='Levels'){S.getGame().getSceneStack().replace('Levels',true);await enter('Levels');}
   const U=S.__levelsUI,id=chapter===5?'5-4':chapter+'-'+(chapter===1?3:chapter===2?3:chapter===3?2:1);
   U.chooseChapter(chapter);U.chooseLevel(id);step(3);click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2);
   await enter('Game Scene');await wait(150);step(4);

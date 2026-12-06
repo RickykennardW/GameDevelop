@@ -8,8 +8,8 @@
  // A disabled cached action cannot erase progress even with a dialog open.
  const before=G.__freshStart.resets;S.getVariables().get('DEV_CHEATS_ENABLED').setBoolean(false);ok(!d.freshStart()&&G.__freshStart.resets===before,'disabled development gate blocks cached destructive action');S.getVariables().get('DEV_CHEATS_ENABLED').setBoolean(true);
  b=d.confirmReset.r;click((b.x+b.w/2)*d.g.unit,(b.y+b.h/2)*d.g.unit,'DeveloperUI');
- for(let n=0;n<400;n++){step();if(G.getSceneStack().getCurrentScene()?.__levelsUI)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);
- ok(S.getName()==='Levels'&&S.__levelsUI.stage===0&&G.__campaign.frontier()===1&&!G.__campaign.save.GameTutorialDone,'direct sandbox reset initializes the real first-time campaign/tutorial');
+ for(let n=0;n<400;n++){step();{const c=G.getSceneStack().getCurrentScene();if(c?.__levelsUI||c?.__prologue)break;}await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);
+ ok(S.getName()==='Game Scene'&&!!S.__prologue&&G.__campaign.frontier()===1&&G.__campaign.save.PrologueDone===false,'direct sandbox reset initializes the real first-time campaign and starts the Prologue');
  ok(d.disposed&&d.root.destroyed&&!d.input.isConnected&&!S.getObjects('StarCannonTower').includes(tower),'native replacement unloads paid tower and cheat UI');
  ok(!p.active&&!G.__celestialMonsterDiscoverySession.found.size&&!G.__fusionArchive.found.size,'placement and discoveries cannot leak into a fresh campaign');
  return{checks};

@@ -92,10 +92,10 @@ if (shop && first("HUDPanel")) {
   // ---------------------------------------------------------------- Tower cards
   const list = g.list; list.clear();
   const indicator = first("TilePlacement_Indicator"), placing = indicator && !indicator.isHidden() ? indicator.getAnimationName() : "";
-  const run = scene.__campaignRun, tutorialLock = sv.get("CampaignTutorialActive").getAsBoolean() && run && run.stage <= 2;
+  const shopLock = scene.__prologue?.active() ? scene.__prologue.shopLocked : null; // the Prologue unlocks shop cards step by step
   shop.cards.forEach((card, i) => {
     const s = g.cards[i] || (g.cards[i] = { hover: 0, select: 0 });
-    const type = card.item.Type, selected = placing === type, locked = tutorialLock && type !== "StarCannonTower";
+    const type = card.item.Type, selected = placing === type, locked = !!shopLock && shopLock(type);
     const affordable = money >= card.item.Cost;
     s.hover = ease(s.hover, shop.hovered === i && !locked ? 1 : 0, 14);
     s.select = ease(s.select, selected ? 1 : 0, 12);

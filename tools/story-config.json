@@ -1,0 +1,83 @@
+{
+  "Version": 1,
+  "Note": "Structured story data. Scenes are played by tools/prologue-runtime.js (cinematic / pre-stage dialogue / in-game comms) and listed in Galactic Archives > Story once seen. Add future stage stories as new Scenes keyed by id; nothing here is hardcoded in events.",
+  "Speakers": {
+    "Warden": {
+      "Name": "WARDEN",
+      "Title": "Guardian of Emberfall",
+      "Color": "#a9c2ff",
+      "Sheet": "assets/prologue/characters/warden_sheet.png",
+      "Portraits": {
+        "happy": "assets/prologue/portraits/warden_happy.png",
+        "neutral": "assets/prologue/portraits/warden_neutral.png",
+        "worried": "assets/prologue/portraits/warden_worried.png",
+        "surprised": "assets/prologue/portraits/warden_surprised.png"
+      }
+    },
+    "Astra": {
+      "Name": "ASTRA",
+      "Title": "Celestial Flora Researcher",
+      "Color": "#d7b8ff",
+      "Sheet": "assets/prologue/characters/astra_sheet.png",
+      "Portraits": {
+        "happy": "assets/prologue/portraits/astra_happy.png",
+        "teasing": "assets/prologue/portraits/astra_teasing.png",
+        "neutral": "assets/prologue/portraits/astra_neutral.png",
+        "worried": "assets/prologue/portraits/astra_worried.png",
+        "surprised": "assets/prologue/portraits/astra_surprised.png"
+      }
+    }
+  },
+  "Scenes": {
+    "PrologueOpening": {
+      "Kind": "Cinematic",
+      "Chapter": 1,
+      "Title": "A WARM BEGINNING",
+      "Subtitle": "Emberfall Expanse  -  Morning",
+      "RecordTitle": "Prologue I  -  Emberfall Morning",
+      "RecordSummary": "Warden spends the morning tuning the Star Cannon. Astra reminds him that breakfast is getting cold.",
+      "Mood": "Morning",
+      "Actors": {"Warden": [785, 548, "Right"], "Astra": [540, 506, "Down"]},
+      "Props": [["StarCannon", 828, 536]],
+      "Focus": [700, 470],
+      "Lines": [
+        {"Speaker": "Astra", "Expression": "happy", "Text": "Sayang, kamu sudah memperbaiki meriam itu sejak pagi.", "Move": {"Astra": [728, 552]}, "Face": {"Astra": "Right"}},
+        {"Speaker": "Warden", "Expression": "neutral", "Text": "Sedikit lagi. Aku hanya memastikan sistemnya aman.", "Face": {"Warden": "Left"}},
+        {"Speaker": "Astra", "Expression": "teasing", "Text": "Kamu bilang begitu satu jam yang lalu."},
+        {"Speaker": "Warden", "Expression": "surprised", "Text": "Benarkah?"},
+        {"Speaker": "Astra", "Expression": "teasing", "Text": "Iya. Dan sarapanmu sudah dingin."},
+        {"Speaker": "Warden", "Expression": "happy", "Text": "Baiklah, setelah satu tes terakhir.", "Blush": "Warden"},
+        {"Speaker": "Astra", "Expression": "happy", "Text": "Hmm... baik. Tapi kali ini aku yang mengawasi!", "Focus": [924, 640]}
+      ]
+    },
+    "PrologueClosing": {
+      "Kind": "Cinematic",
+      "Chapter": 1,
+      "Title": "UNDER THE SAME STARS",
+      "Subtitle": "Emberfall Expanse  -  Evening",
+      "RecordTitle": "Prologue II  -  Under the Same Stars",
+      "RecordSummary": "Training is done. Dinner, the caldera's edge and a sketch of the house Astra dreams of.",
+      "Mood": "Dusk",
+      "Actors": {"Warden": [610, 540, "Right"], "Astra": [668, 540, "Left"]},
+      "Focus": [640, 470],
+      "Lines": [
+        {"Speaker": "Astra", "Expression": "happy", "Text": "Nah, selesai juga! Sekarang kamu sudah tidak punya alasan untuk melewatkan makan malam."},
+        {"Speaker": "Warden", "Expression": "neutral", "Text": "Aku bahkan tidak sempat membantah."},
+        {"Speaker": "Astra", "Expression": "teasing", "Text": "Bagus. Berarti kamu akhirnya belajar."},
+        {"Speaker": "Warden", "Expression": "happy", "Text": "Jadi, setelah makan malam?"},
+        {"Speaker": "Astra", "Expression": "happy", "Text": "Kita lihat bintang, seperti biasa."},
+        {"Speaker": "Warden", "Expression": "neutral", "Text": "Di tepi kaldera?"},
+        {"Speaker": "Astra", "Expression": "teasing", "Text": "Di mana lagi?", "Sky": true},
+        {"Speaker": "Astra", "Expression": "happy", "Text": "Suatu hari, aku ingin rumah kita punya jendela besar yang menghadap bintang.", "Sky": true, "Sketch": true},
+        {"Speaker": "Warden", "Expression": "happy", "Text": "Dan kebun penuh Nebula Bloom?", "Sky": true, "Sketch": true},
+        {"Speaker": "Astra", "Expression": "teasing", "Text": "Tentu! Tapi kamu yang harus menyiram semuanya.", "Sky": true, "Sketch": true},
+        {"Speaker": "Warden", "Expression": "neutral", "Text": "Sepertinya aku perlu membuat mesin penyiram otomatis.", "Sky": true},
+        {"Speaker": "Astra", "Expression": "surprised", "Text": "Jangan mulai bekerja lagi!", "Sky": true}
+      ]
+    }
+  },
+  "Records": ["PrologueOpening", "PrologueClosing"],
+  "Art": {
+    "Sketch": "assets/prologue/story/dream_sketch.png"
+  }
+}

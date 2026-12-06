@@ -239,6 +239,174 @@
       "exportedAt": "2026-12-05T03:04:45",
       "staleFiles": []
     },
+    "C01_ENV_PROLOGUE_GREENHOUSE_001": {
+      "assetId": "C01_ENV_PROLOGUE_GREENHOUSE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: Astra's small greenhouse with Nebula Bloom flowers",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_GREENHOUSE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_GREENHOUSE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_GREENHOUSE_001/C01_ENV_PROLOGUE_GREENHOUSE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                119,
+                198,
+                406,
+                512
+              ],
+              "opaqueFraction": 0.2564,
+              "sha256": "c9a4574c0f65e3a2e58b519a1fe26010b363a20f0461e18dc64f502083b3d927"
+            }
+          ]
+        }
+      },
+      "sourceHash": "16cd75ba8ec468ceba3e997ea3c4a06535b16437975e8144c862521900edb78f",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-06T19:04:26",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_HOUSE_001": {
+      "assetId": "C01_ENV_PROLOGUE_HOUSE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: Warden and Astra's Celestial house (ivory, gold, obsidian base, warm light)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_HOUSE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_HOUSE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_HOUSE_001/C01_ENV_PROLOGUE_HOUSE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                208,
+                350,
+                811,
+                847
+              ],
+              "opaqueFraction": 0.2474,
+              "sha256": "6358cd772bab9b0c70deb4673b8f069fc58abf4034c479a88a22c0948ae692c9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9cabadbe3a9dc704480bb8f593e8cd1caca147e796806501fe4c177a299fcc21",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-06T19:07:44",
+      "staleFiles": []
+    },
+    "C01_ENV_PROLOGUE_MAGMA_001": {
+      "assetId": "C01_ENV_PROLOGUE_MAGMA_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Prologue: small magma pool in an obsidian rim (non-buildable hazard)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_PROLOGUE_001.blend",
+      "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_PROLOGUE_MAGMA_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_PROLOGUE_MAGMA_001/C01_ENV_PROLOGUE_MAGMA_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                119,
+                228,
+                378,
+                428
+              ],
+              "opaqueFraction": 0.11,
+              "sha256": "beba871b6cd9d16aceb7dad3ed671effe67d43aa7b3dca208085d06a98b9a7bb"
+            }
+          ]
+        }
+      },
+      "sourceHash": "582545cc98db5cddf8f1827dd79d96c2d46ffe0b306d828c12995b0053245f52",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-06T19:05:23",
+      "staleFiles": []
+    },
     "C02_ENV_ASTRAL_REFINERY_001": {
       "assetId": "C02_ENV_ASTRAL_REFINERY_001",
       "chapterId": "C02",
@@ -800,5 +968,5 @@
       "staleFiles": []
     }
   },
-  "updated": "2026-12-05T17:54:14"
+  "updated": "2026-12-06T19:07:44"
 }

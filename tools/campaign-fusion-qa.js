@@ -3,7 +3,7 @@
  const G=testGame,I=G.getInputManager(),C=G.__campaign,checks=[],wait=ms=>new Promise(r=>setTimeout(r,ms));let S=G.getSceneStack().getCurrentScene();G.pause(true);
  const step=(n=1)=>{for(let i=0;i<n;i++){G.getSceneStack().step(16.667);I.onFrameEnded();}},ok=(v,m)=>{if(!v)throw Error(m);checks.push(m);};
  const click=(x,y,layer='')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step();};step(3);
- C.save.Completed=Object.fromEntries(C.config.Levels.slice(0,-1).map(l=>[l.Id,true]));C.save.SelectTutorialDone=C.save.GameTutorialDone=true;const U=S.__levelsUI;U.stage=-1;U.chooseChapter(5);U.chooseLevel('5-5');step();click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2,'CampaignUI');
+ C.save.Completed=Object.fromEntries(C.config.Levels.slice(0,-1).map(l=>[l.Id,true]));C.save.PrologueDone=true;const U=S.__levelsUI;U.chooseChapter(5);U.chooseLevel('5-5');step();click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2,'CampaignUI');
  for(let i=0;i<300;i++){step();if(G.getSceneStack().getCurrentScene()?.__campaignRun)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);const R=S.__campaignRun,V=S.getVariables(),F=S.__fusion,star=S.__starCannon;
  const funds=R.level.StartingGold+R.level.Waves.slice(0,-1).reduce((n,w)=>n+w.ExpectedGold,0);V.get('Money').setNumber(funds);
  const sites=[];for(let y=170;y<980;y+=16)for(let x=280;x<1650;x+=24)if(S.__freePlacement.validate('StarCannonTower',x,y,{cost:0}).valid)sites.push([x,y]);

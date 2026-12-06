@@ -95,7 +95,7 @@ if(!p){
  p.blockedCircle=o=>{
   let x=o.getCenterXInScene(),y=o.getCenterYInScene(),r;
   if(o.getName()==='Ground_Decoration'){
-   const kind=o.getVariables().get('Kind').getAsString(),shape=p.obstacleShapes[kind]||[[0,0],[1,0],[1,1],[0,1]],scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get("LocalScale").getAsNumber()||1);
+   const kind=o.getVariables().get('Kind').getAsString(),shape=p.obstacleShapes[kind]||scene.__chapterMap?.config.Shapes?.[kind]||[[0,0],[1,0],[1,1],[0,1]],scale=(scene.__worldStyle.props[kind]||1)*(o.getVariables().get("LocalScale").getAsNumber()||1);
    const points=shape.map(([a,b])=>[x+(a-.5)*o.getWidth()*scale,y+(b-.5)*o.getHeight()*scale]);
    const minX=Math.min(...points.map(v=>v[0])),maxX=Math.max(...points.map(v=>v[0])),minY=Math.min(...points.map(v=>v[1])),maxY=Math.max(...points.map(v=>v[1]));
    x=(minX+maxX)/2;y=(minY+maxY)/2;r=Math.max(...points.map(v=>Math.hypot(v[0]-x,v[1]-y)))+9;

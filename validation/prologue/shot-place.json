@@ -1,0 +1,69 @@
+{
+  "result": {
+    "checks": [
+      "brand-new player is routed from Levels straight into the Prologue stage P-1",
+      "first-run save: Prologue not done, no missions completed",
+      "the Prologue is not one of the 25 campaign stages",
+      "the Prologue map (32 px training path) is active",
+      "training route is one straight left-to-right path",
+      "cannot build on the path at 924,640",
+      "cannot build on the house at 540,420",
+      "cannot build on the greenhouse at 1190,450",
+      "cannot build on the magma at 330,900",
+      "cannot build on the magma at 1500,880",
+      "Cinder Construct is a training construct, not an EnemyTypes archetype",
+      "DEV Gold is locked while the Prologue tutorial runs",
+      "Prologue starts with its configured Lives",
+      "opening cinematic starts",
+      "opening is recorded as a seen Story Record",
+      "Warden, Astra and the Star Cannon prop are on stage",
+      "title card hands over to the dialogue box",
+      "opening dialogue advances with Space to the end",
+      "step 1 spotlights the HUD",
+      "tour item 1 shown",
+      "tour item 2 shown",
+      "tour item 3 shown",
+      "tour item 4 shown",
+      "tour item 5 shown",
+      "tour ends on step 2: select Star Cannon",
+      "training Gold covers the first Star Cannon",
+      "locked Tower (Nebula Bloom) cannot be picked before its step",
+      "selecting the Star Cannon card advances to placement"
+    ],
+    "mode": "shot-place",
+    "blockers": [
+      [
+        "PrologueHouse",
+        538,
+        394,
+        155
+      ],
+      [
+        "PrologueGreenhouse",
+        1189,
+        454,
+        86
+      ],
+      [
+        "PrologueMagma",
+        325,
+        899,
+        76
+      ],
+      [
+        "PrologueMagma",
+        1495,
+        879,
+        76
+      ],
+      [
+        "PrologueMagma",
+        1556,
+        249,
+        65
+      ]
+    ]
+  },
+  "progress": [],
+  "consoleErrors": []
+}

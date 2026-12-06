@@ -54,6 +54,43 @@ def check_route(m, points, surface, width):
 
 # ----------------------------------------------------------------------------- props
 
+def structure_hull(asset):
+    """Normalised convex hull of an exported structure's solid pixels: the same outline drives the blocked circle."""
+    from PIL import Image
+    im = Image.open(ROOT / blender_states()[asset]['default']).convert('RGBA').getchannel('A').resize((128, 128))
+    w, h = im.size; px = im.load()
+    pts = sorted({(x / w, y / h) for y in range(h) for x in range(w) if px[x, y] > 200})
+    def cross(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for q in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], q) <= 0: lower.pop()
+        lower.append(q)
+    for q in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], q) <= 0: upper.pop()
+        upper.append(q)
+    return [[round(x, 4), round(y, 4)] for x, y in lower[:-1] + upper[:-1]]
+
+
+def blocked_circle(kind, x, y, size, hull):
+    """Mirror of free-placement-runtime blockedCircle for a structure whose sprite centre is (x, y)."""
+    pts = [(x + (a - .5) * size, y + (b - .5) * size) for a, b in hull]
+    cx = (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2; cy = (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
+    return cx, cy, max(math.dist((cx, cy), p) for p in pts) + 9
+
+
+def place_structures(m, points, width):
+    """Prologue: authored structures (house, greenhouse, magma pools). x, y is the footprint centre (model origin)."""
+    placed, decorations, shapes = [], [], {}
+    for kind, asset, x, y, size in m['Structures']:
+        shapes[kind] = shapes.get(kind) or structure_hull(asset)
+        sy = y - (REF['Pivot'] - .5) * size          # exporter pivot 0.64: sprite centre above the footprint centre
+        cx, cy, r = blocked_circle(kind, x, sy, size, shapes[kind])
+        road = G['distance_to_route']((cx, cy), points)
+        assert road - r >= width / 2 + 6, (m['Id'], kind, 'structure collider touches the route', round(road - r, 1))
+        placed.append((kind, x, y, size, size * .3)); decorations.append([kind, round(x, 1), round(sy, 1), round(size / 64, 4)])
+    return decorations, placed, shapes
+
+
 def place_props(m, points, surface, width, econ, crossings):
     placed = []
     # 1. No landmark centrepieces: the Blender island render carries the chapter identity.
@@ -196,10 +233,12 @@ def compile_maps():
     maps, art, jobs = [], [], []
     sf = tuple(surface[k] for k in ('left', 'top', 'right', 'bottom'))
     for src in cfg['Maps']:
-        m = copy.deepcopy(src); kit = kits[m['Kit']]
+        m = copy.deepcopy(src); kit = kits[m['Kit']]; width = src.get('PathWidth', cfg['Scale']['PathWidth'])
         points = G['sample'](m['Corners'], m['Radius'])
         crossings = check_route(m, points, surface, width)
-        decorations, placed = place_props(m, points, surface, width, econ, crossings)
+        shapes = {}
+        if m.get('Structures'): decorations, placed, shapes = place_structures(m, points, width)
+        else: decorations, placed = place_props(m, points, surface, width, econ, crossings)
         base = f'{OUT}/{m["Kit"]}'
         compiled = dict(
             Id=m['Id'], Chapter=m['Chapter'], Level=m['Level'], Kit=m['Kit'], Name=m['Name'], Baked=True,
@@ -208,8 +247,9 @@ def compile_maps():
             Decorations=decorations, Animation='Map_baked', Image=f'{base}/level_{m["Id"]}.png', ImageRect=image_rect(surface),
             Ground=f'{base}/ground.png', Glow=f'{base}/glow_{m["Id"]}.png', Ambient=kit['Ambient'],
             Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active')},
-            Refinery=refinery_meta(m),
-            PropAnimations={k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
+            Refinery={} if m.get('Prologue') else refinery_meta(m), Prologue=bool(m.get('Prologue')), Shapes=shapes,
+            PropAnimations={**{k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
+                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', [])}},
             PropStates={k: blender_states()[cfg['BlenderProps'][m['Kit']][k]] for k in KINDS if blender_prop(m['Kit'], k, 'intact')},
             BackdropAnimation='Backdrop_' + m['Kit'],
             Palette=dict(kit['Palette'], Prop='255;255;255', Stone='#000000', Ground='#000000', Road='#000000', Edge='#000000'),

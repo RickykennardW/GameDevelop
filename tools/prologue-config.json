@@ -1,0 +1,229 @@
+{
+  "Version": 1,
+  "Note": "The Prologue training stage (not one of the 25 campaign missions). Read by tools/campaign-service.js (pseudo-level P-1) and tools/prologue-runtime.js. Tutorial Gold is isolated to this scene; nothing here is written to the campaign save except PrologueDone and seen Story Records.",
+  "Level": {
+    "Id": "P-1",
+    "Index": 0,
+    "Chapter": 1,
+    "Number": 0,
+    "Name": "Prologue - A Warm Beginning",
+    "MapId": "P-1",
+    "Prologue": true,
+    "StartingGold": 300,
+    "StartingLives": 20,
+    "Intermission": 3,
+    "Tutorial": false,
+    "Boss": false,
+    "Waves": [
+      {
+        "Number": 1,
+        "Enemies": {},
+        "SpawnInterval": 1.6,
+        "HealthScale": 1,
+        "SpeedScale": 1,
+        "Boss": false,
+        "ExpectedGold": 0
+      },
+      {
+        "Number": 2,
+        "Enemies": {},
+        "SpawnInterval": 1.6,
+        "HealthScale": 1,
+        "SpeedScale": 1,
+        "Boss": false,
+        "ExpectedGold": 0
+      }
+    ]
+  },
+  "Cinder": {
+    "Name": "Cinder Construct",
+    "Role": "Training Construct",
+    "Speed": 46,
+    "Armor": 0,
+    "Reward": 15,
+    "RenderScale": 1.5,
+    "HitDuration": 0.16,
+    "DeathDuration": 0.95,
+    "IdleDuration": 1.1,
+    "MoveDuration": 0.6
+  },
+  "Waves": {
+    "Training": [
+      {
+        "HP": 90,
+        "Scale": 1
+      }
+    ],
+    "Retry": [
+      {
+        "HP": 70,
+        "Scale": 1
+      }
+    ],
+    "Final": [
+      {
+        "HP": 80,
+        "Scale": 1
+      },
+      {
+        "HP": 80,
+        "Scale": 1
+      },
+      {
+        "HP": 80,
+        "Scale": 1
+      },
+      {
+        "HP": 80,
+        "Scale": 1
+      },
+      {
+        "HP": 420,
+        "Scale": 1.22,
+        "Strong": true
+      }
+    ],
+    "Spacing": 1.7,
+    "MaxRetries": 5
+  },
+  "Gold": {
+    "Place": 300,
+    "Upgrade": 150,
+    "Bloom": 450
+  },
+  "Steps": [
+    {
+      "Id": "hud",
+      "Objective": "MEET YOUR DEFENSES",
+      "Speaker": "Astra",
+      "Expression": "happy",
+      "Line": "Ini sistem pertahanan kita. Tidak rumit, kok. Aku yakin kamu masih ingat cara menggunakannya!",
+      "Modal": true,
+      "Tour": [
+        [
+          "Gold",
+          "GOLD",
+          "Gold buys and upgrades Towers. Defeating constructs earns more."
+        ],
+        [
+          "Lives",
+          "LIVES",
+          "Lives fall when an enemy reaches the Finish. Training never costs Lives."
+        ],
+        [
+          "Wave",
+          "WAVE",
+          "Waves arrive one at a time. PLAY starts the next one."
+        ],
+        [
+          "Shop",
+          "TOWER SHOP",
+          "Choose a Tower here, then place it on open ground."
+        ],
+        [
+          "Field",
+          "BATTLEFIELD",
+          "Constructs walk the straight path from TRAINING SPAWN to TRAINING FINISH."
+        ]
+      ]
+    },
+    {
+      "Id": "select",
+      "Objective": "Select Star Cannon",
+      "Speaker": "Warden",
+      "Expression": "neutral",
+      "Line": "Star Cannon dulu. Pilih kartunya di Tower Shop."
+    },
+    {
+      "Id": "place",
+      "Objective": "Place Star Cannon on the training ground.",
+      "Speaker": "Astra",
+      "Expression": "happy",
+      "Line": "Taruh di dekat jalur, tapi jangan di atas jalan, rumah, atau magma."
+    },
+    {
+      "Id": "train",
+      "Objective": "Press PLAY to start training",
+      "Speaker": "Astra",
+      "Expression": "happy",
+      "Line": "Bagus! Sekarang kita hidupkan Cinder Construct."
+    },
+    {
+      "Id": "upgrade",
+      "Objective": "Select the Star Cannon and buy one upgrade",
+      "Speaker": "Astra",
+      "Expression": "teasing",
+      "Line": "Star Cannon itu masih bisa lebih kuat. Coba tingkatkan kemampuannya!"
+    },
+    {
+      "Id": "bloom",
+      "Objective": "Place a Nebula Bloom",
+      "Speaker": "Astra",
+      "Expression": "happy",
+      "Line": "Sekarang giliranku! Aku ingin menunjukkan sesuatu.",
+      "Modal": true,
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Sekarang giliranku! Aku ingin menunjukkan sesuatu."
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Star Cannon hebat untuk serangan langsung. Nebula Bloom berbeda: ia meluncurkan seed pod yang pecah dan mengenai satu area."
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "teasing",
+          "Text": "Nanti Upgrade Path 1 menumbuhkan awan racun, dan Path 2 memperbesar ledakan areanya. Tanam satu di dekat jalur, ya!"
+        }
+      ]
+    },
+    {
+      "Id": "final",
+      "Objective": "Press PLAY for the final training wave",
+      "Speaker": "Astra",
+      "Expression": "happy",
+      "Line": "Lihat? Pertahanan yang baik bukan cuma soal kekuatan. Kita harus tahu kapan dan di mana menempatkan tower."
+    }
+  ],
+  "Comms": {
+    "Destroyed": [
+      "Astra",
+      "happy",
+      "Kena! Inti latihannya padam dengan aman."
+    ],
+    "Miss": [
+      "Warden",
+      "worried",
+      "Lolos satu. Tidak apa-apa, itu cuma latihan. Kita coba lagi."
+    ],
+    "Retry": [
+      "Astra",
+      "neutral",
+      "Construct cadangan siap. Tekan PLAY lagi."
+    ],
+    "Upgraded": [
+      "Warden",
+      "happy",
+      "Lihat jangkauannya. Jauh lebih stabil."
+    ],
+    "Bloomed": [
+      "Astra",
+      "happy",
+      "Dia mekar! Lihat seed pod-nya."
+    ],
+    "FinalMiss": [
+      "Warden",
+      "neutral",
+      "Satu lolos. Tidak masalah, latihan tetap berjalan."
+    ],
+    "Complete": [
+      "Astra",
+      "happy",
+      "Latihan selesai! Kamu masih ingat semuanya."
+    ]
+  },
+  "Ambience": "assets/prologue/audio/magma_ambience.wav"
+}

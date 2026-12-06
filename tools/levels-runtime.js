@@ -2,8 +2,12 @@
 // Presentation only: unlocks, saves and launching stay in campaign-service.js (game.__campaign).
 const scene=runtimeScene,game=scene.getGame(),C=game.__campaign,input=game.getInputManager();
 let ui=scene.__levelsUI;
+// First-time players (no PrologueDone) go straight into the Prologue training stage. Leaving it unfinished sets the
+// in-memory prologueBypass, so Levels stays usable for the rest of the session (it is offered again next launch).
+if(!ui&&!C.save.PrologueDone&&!C.prologueBypass&&C.startPrologue(false)){gdjs.evtTools.runtimeScene.replaceScene(scene,C.config.GameplayScene,false);return;}
+if(!ui&&(!C.available(C.selected)||C.known.get(C.selected)?.Prologue)){const f=C.config.Levels[C.frontier()-1];C.selected=f.Id;C.chapter=f.Chapter;}   // the Prologue is never a Levels selection
 if(!ui){
- const u=game.__campaignWidgets(scene),destroyUI=u.dispose,first=!C.save.SelectTutorialDone;ui=scene.__levelsUI=Object.assign(u,{age:0,chapter:first?1:C.chapter,selected:first?'1-1':C.selected,stage:first?0:-1,transition:null,disposed:false,bgMix:1,notice:'',noticeAge:0,panelAge:1,shown:''});C.active=null;
+ const u=game.__campaignWidgets(scene),destroyUI=u.dispose;ui=scene.__levelsUI=Object.assign(u,{age:0,chapter:C.chapter,selected:C.selected,transition:null,disposed:false,bgMix:1,notice:'',noticeAge:0,panelAge:1,shown:''});C.active=null;C.replay=false;
  ui.bg=[scene.createObject('CampaignBackdrop'),scene.createObject('CampaignBackdrop')];ui.bg.forEach((o,i)=>{o.setLayer('');o.setZOrder(i);o.setAnimationName('Chapter'+ui.chapter);});ui.bgFront=0;
  const images=game.getImageManager(),tex={},art={medal_available:'assets/ui/campaign/blender/ui_medal_available.png',medal_locked:'assets/ui/campaign/blender/ui_medal_locked.png',medal_boss:'assets/ui/campaign/blender/ui_medal_boss.png',lock:'assets/ui/campaign/blender/ui_lock.png',emblem_c1:'assets/ui/campaign/blender/ui_emblem_c1.png',emblem_c2:'assets/ui/campaign/blender/ui_emblem_c2.png',emblem_c3:'assets/ui/campaign/blender/ui_emblem_c3.png',emblem_c4:'assets/ui/campaign/blender/ui_emblem_c4.png',emblem_c5:'assets/ui/campaign/blender/ui_emblem_c5.png',icon_waves:'assets/ui/campaign/blender/ui_icon_waves.png',icon_gold:'assets/ui/campaign/blender/ui_icon_gold.png',icon_lives:'assets/ui/campaign/blender/ui_icon_lives.png',plate_launch:'assets/ui/campaign/blender/ui_plate_launch.png',plate_back:'assets/ui/campaign/blender/ui_plate_back.png',frame_panel:'assets/ui/campaign/blender/ui_frame_panel.png',frame_card:'assets/ui/campaign/blender/ui_frame_card.png',banner:'assets/ui/campaign/blender/ui_banner.png'};if(scene.getVariables().has('CampaignUIArt'))Object.assign(art,scene.getVariables().get('CampaignUIArt').toJSObject());for(const ch of C.config.Chapters)art['chapter'+ch.Id]='assets/ui/campaign/chapter_'+ch.Id+'.svg';ui.tex=tex;ui.artReady=false;
  const SERIF="'Cinzel','Palatino Linotype',Georgia,serif",SANS=SERIF,BODY="'Cormorant Garamond','Palatino Linotype',Georgia,serif";
@@ -45,9 +49,10 @@ if(!ui){
  ui.launch.text=T('LAUNCH MISSION',gold(22,{letterSpacing:3}),ui.launch.container);
  // footer progress
  ui.progress=caps(12,'#d8d1e6',5);ui.progressLine=new PIXI.Graphics();ui.root.addChild(ui.progressLine);ui.noticeText=T('',{fontFamily:BODY,fontWeight:'600',fontSize:18,fill:'#ffcf9a',fontStyle:'italic',dropShadow:true,dropShadowBlur:4,dropShadowAlpha:1,dropShadowDistance:1});
- // onboarding coach (unchanged behaviour)
- ui.coach=new PIXI.Container();ui.root.addChild(ui.coach);ui.coachShade=new PIXI.Graphics();ui.coach.addChild(ui.coachShade);ui.coachPanel=new PIXI.Graphics();ui.coach.addChild(ui.coachPanel);ui.coachTitle=u.text('',17,0xf2e2b8,true,ui.coach);ui.coachBody=u.text('',13,0xc7cbe0,false,ui.coach);ui.next=u.button('next','CONTINUE',ui.coach);ui.skip=u.button('skip','SKIP TUTORIAL',ui.coach);
- for(const t of [ui.coachTitle,ui.coachBody,ui.next.text,ui.skip.text])t.style.fontFamily=SERIF;
+ // Chapter 1 > TUTORIAL: replays the whole Prologue (opening story, training, closing story) in replay mode.
+ ui.tutorial={id:'tutorial',container:new PIXI.Container(),enabled:true,visible:true};ui.root.addChild(ui.tutorial.container);ui.tutorial.halo=glow(ui.tutorial.container,0xffb35c);ui.tutorial.plate=new PIXI.Graphics();ui.tutorial.container.addChild(ui.tutorial.plate);
+ ui.tutorial.text=T('TUTORIAL',{fontFamily:SERIF,fontSize:15,fill:GOLD,fillGradientStops:[0,.55,1],fontWeight:'bold',letterSpacing:3,dropShadow:true,dropShadowBlur:3,dropShadowAlpha:.9,dropShadowDistance:1},ui.tutorial.container);
+ ui.tutorial.sub=T('PROLOGUE',{fontFamily:SERIF,fontSize:9,fill:'#cdb8ef',letterSpacing:3},ui.tutorial.container);
  // art: Blender-rendered pieces listed in CampaignConfig.UIArt, loaded on demand
  game.__starfallFonts||=(()=>{const v=scene.getVariables().has('UIFonts')?scene.getVariables().get('UIFonts').toJSObject():{},url=f=>{const r=game.getGameData().resources.resources.find(x=>x.name===f),file=r?r.file:f;return game.getResourceLoader?.().getFullUrl?.(file)||file;},faces=[['Cinzel',v.Title,{weight:'400 900'}],['Cormorant Garamond',v.Body,{weight:'300 700'}],['Cormorant Garamond',v.Italic,{weight:'300 700',style:'italic'}]].filter(f=>f[1]&&typeof FontFace!=='undefined').map(([n,f,d])=>new FontFace(n,'url("'+url(f)+'")',d).load().then(face=>{document.fonts.add(face);}).catch(()=>{}));return Promise.all(faces);})();
  game.__starfallFonts.then(()=>{if(ui.disposed)return;const visit=n=>{if(n instanceof PIXI.Text)n.dirty=true;for(const c of n.children||[])visit(c);};visit(ui.root);ui.key='';});
@@ -62,7 +67,7 @@ if(!ui){
  document.addEventListener('pointerdown',ui.unlock);document.addEventListener('touchstart',ui.unlock,{passive:true});document.addEventListener('keydown',ui.unlock);if(game.__starfallMenuAudioReady)ui.unlock();
  ui.go=(target,id)=>{if(ui.transition)return false;if(id&&!C.launch(id))return false;ui.cue('UIClick');ui.transition={target,age:0};return true;};
  ui.chooseChapter=n=>{if(!C.chapterUnlocked(n)){ui.notice='Complete '+(n-1)+'-5 to unlock Chapter '+n;ui.noticeAge=3;ui.cue('InvalidAction');return false;}if(ui.chapter!==n){ui.chapter=C.chapter=n;ui.selected=C.config.Levels.find(l=>l.Chapter===n&&C.available(l.Id))?.Id||n+'-1';ui.bgFront=1-ui.bgFront;const o=ui.bg[ui.bgFront];o.setAnimationName('Chapter'+n);o.setZOrder(1);ui.bg[1-ui.bgFront].setZOrder(0);ui.bgMix=0;}return true;};
- ui.chooseLevel=id=>{if(!C.available(id)){ui.notice='Complete the previous mission to unlock '+id;ui.noticeAge=3;ui.cue('InvalidAction');return false;}ui.selected=C.selected=id;if(ui.stage===2)ui.stage=3;ui.cue('UIClick');return true;};
+ ui.chooseLevel=id=>{if(!C.available(id)){ui.notice='Complete the previous mission to unlock '+id;ui.noticeAge=3;ui.cue('InvalidAction');return false;}ui.selected=C.selected=id;ui.cue('UIClick');return true;};
  ui.dispose=()=>{if(ui.disposed)return;ui.disposed=true;if(ui.transition)game.__starfallMenuAudioReady=ui.unlocked;document.removeEventListener('pointerdown',ui.unlock);document.removeEventListener('touchstart',ui.unlock);document.removeEventListener('keydown',ui.unlock);ui.music?.stop();for(const b of ui.tabs){b.art.mask=null;}ui.missionArt.mask=null;ui.missionArtBg.mask=null;destroyUI();ui.glowTex.destroy(true);const canvas=game.getRenderer().getCanvas();if(canvas)canvas.style.cursor='default';};
  if(!gdjs.__campaignSceneCallbacks){gdjs.__campaignSceneCallbacks=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>{s.__levelsUI?.dispose();s.__campaignRun?.dispose();});}
 }
@@ -73,7 +78,7 @@ if(Number.isFinite(vw)&&Number.isFinite(vh)&&vw>=64&&vh>=64&&!document.hidden){c
 // One 1280x720 design canvas, scaled uniformly and centred; the backdrop alone covers the full window.
 const {W,H,s,display}=ui.screen(),ox=(W-1280*s)/2,oy=(H-720*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,font=(n,min=9)=>Math.max(n*s,min/display),chapter=C.config.Chapters[ui.chapter-1],level=C.known.get(ui.selected),done=Object.keys(C.save.Completed).length,total=C.config.Levels.length;
 if(ui.shown!==ui.selected){ui.shown=ui.selected;ui.panelAge=0;ui.loadMission(ui.selected);}
-const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.stage,ui.artReady].join(':');
+const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady].join(':');
 for(const name of ['','CampaignUI']){const l=scene.getLayer(name);l.setCameraZoom(1);l.setCameraX(W/2);l.setCameraY(H/2);}
 for(const [i,o]of ui.bg.entries()){o.setScale(1);o.setScale(Math.max(W/o.getWidth(),H/o.getHeight())*1.03);o.setPosition((W-o.getWidth())/2+Math.sin(ui.age*.05)*6*s,(H-o.getHeight())/2+Math.cos(ui.age*.04)*3*s);o.setOpacity(255*(i===ui.bgFront?ui.bgMix:1));}
 const fit=(sprite,w,h)=>{const t=sprite.texture;if(t&&t.width>1){const k=Math.min(w/t.width,h/t.height);sprite.scale.set(k);}else sprite.scale.set(0);};
@@ -146,6 +151,10 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  ui.launch.enabled=C.available(ui.selected);ui.launch.container.position.set(X(px+pw/2),Y(py+ph-36));ui.launch.rect={x:X(px+pw/2-150),y:Y(py+ph-36-24),w:300*s,h:48*s};ui.launch.w=300*s;ui.launch.h=48*s;
  for(const sp of [ui.launch.plate,ui.launch.shine]){sp.width=316*s;sp.height=60*s;if(sp.texture===PIXI.Texture.EMPTY)sp.scale.set(0);}ui.launch.baseScale=1;
  ui.launch.halo.width=380*s;ui.launch.halo.height=110*s;setText(ui.launch.text,'LAUNCH MISSION',16.5,10,210*s);ui.launch.text.position.set(0,1*s);
+ {const B=ui.tutorial,w=168,h=40,cx=214,cy=394;B.visible=ui.chapter===1;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};B.w=w*s;B.h=h*s;
+  B.plate.clear().lineStyle(1.2*s,0xc9a45e,.95).beginFill(0x120d22,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,6*s).endFill().lineStyle(1*s,0x8a6bc4,.55).drawRoundedRect((-w/2+4)*s,(-h/2+4)*s,(w-8)*s,(h-8)*s,4*s);
+  for(const sg of [-1,1])B.plate.lineStyle(0).beginFill(0xe0bd78).drawPolygon([sg*(w/2-14)*s,-4*s,sg*(w/2-10)*s,0,sg*(w/2-14)*s,4*s,sg*(w/2-18)*s,0]).endFill();
+  setText(B.text,'TUTORIAL',15,10,(w-40)*s);B.text.position.set(0,-4*s);setText(B.sub,'PROLOGUE  /  REPLAY',8.5,7,(w-30)*s);B.sub.position.set(0,10*s);B.halo.width=(w+70)*s;B.halo.height=(h+40)*s;}
  // footer: real completion count and bar
  setText(ui.progress,done+' / '+total+' MISSIONS COMPLETE'+(C.save.Completed[C.config.Levels.at(-1).Id]?'   /   CAMPAIGN COMPLETE':''),12,8);ui.progress.position.set(X(640),Y(680));
  const bw=440,bx=640-bw/2,by=699,pl=ui.progressLine.clear();pl.beginFill(0x0b0a14,.9).lineStyle(1*s,0x5a4a2e,.9).drawRect(X(bx),Y(by),bw*s,5*s).endFill();pl.lineStyle(0).beginFill(0xd6b066,1).drawRect(X(bx)+1*s,Y(by)+1*s,(bw-2)*s*done/total,3*s).endFill();
@@ -154,17 +163,9 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  ui.noticeText.position.set(X(445),Y(632));ui.noticeText.style.fontSize=font(15,10);
 }
 // per-frame animation: gentle pulses, hover emphasis, moving energy, panel transition
-const buttons=[ui.back,...ui.tabs,...ui.nodes,ui.launch];ui.coach.visible=ui.stage>=0;
+const buttons=[ui.back,...ui.tabs,...ui.nodes,ui.launch,ui.tutorial];
 const notice=ui.noticeAge>0?ui.notice:'';if(ui.noticeText.text!==notice)ui.noticeText.text=notice;ui.noticeText.visible=!!notice;ui.noticeText.alpha=Math.min(1,ui.noticeAge*2);
-if(ui.stage>=0){
- const captions=[['WELCOME, COMMANDER','Your journey begins here. Complete missions, discover threats, and defend the cosmos.'],['CHAPTER 1 - '+C.config.Chapters[0].ShortName.toUpperCase(),'Your first missions begin on the celestial basalt terraces of Emberfall.'],['MISSION 1-1 - '+C.known.get('1-1').Name.toUpperCase(),'Select the highlighted mission to begin your training.'],['MISSION SELECTED','Prepare your defenses, Commander.']][ui.stage];const panelW=Math.min(W-40*s,620*s),panelH=Math.max(148*s,90/display),bottom=H-22*s,top=bottom-panelH;
- ui.coachShade.clear().beginFill(0x030512,.68).drawRect(0,0,W,H);const target=ui.stage<2?ui.tabs[0].rect:ui.nodes[0].rect;ui.coachShade.beginHole().drawRoundedRect(target.x-7*s,target.y-7*s,target.w+14*s,target.h+14*s,10*s).endHole().endFill();
- ui.coachPanel.clear().lineStyle(1,0xc6ab6c,.9).beginFill(0x10142b,.98).drawRoundedRect(cxSafe(),top,panelW,panelH,9*s).endFill();function cxSafe(){return W/2-panelW/2;}ui.coachTitle.text=captions[0];ui.coachTitle.style.fontSize=font(17,12);ui.coachTitle.position.set(W/2,top+panelH*.19);ui.coachBody.text=captions[1];ui.coachBody.style.fontSize=font(13,9);ui.coachBody.style.wordWrap=true;ui.coachBody.style.wordWrapWidth=panelW-30*s;ui.coachBody.position.set(W/2,top+panelH*.48);
- ui.place(ui.next,W/2+panelW*.19,bottom-panelH*.16,panelW*.48,Math.max(28*s,23/display),font(11,9));ui.next.text.text=ui.stage===3?'LAUNCH MISSION':'CONTINUE';ui.next.visible=ui.stage!==2;
- ui.place(ui.skip,W/2-panelW*.29,bottom-panelH*.16,panelW*.27,Math.max(28*s,23/display),font(10,8));
- ui.paint(ui.next,ui.hover==='next');ui.paint(ui.skip,ui.hover==='skip');
-}
-const allowed=ui.transition?[]:ui.stage<0?buttons:ui.stage===2?[ui.nodes[0],ui.skip,ui.back]:[ui.next,ui.skip,ui.back];const action=ui.input(allowed);
+const allowed=ui.transition?[]:buttons;const action=ui.input(allowed);
 const t=ui.age,pulse=.5+.5*Math.sin(t*2.2);
 for(const b of ui.tabs){const hot=ui.hover===b.id;b.glow.alpha=b.sel?.22+.1*pulse:0;b.frame.alpha=b.sel?1:hot&&b.unlocked?.85:b.unlocked?.55:.35;if(b.unlocked)b.art.alpha+=((b.sel||hot?1:.78)-b.art.alpha)*Math.min(1,dt*8);}
 ui.back.plate.alpha=ui.hover==='back'?1:.88;ui.back.text.style.fill=ui.hover==='back'?'#fff3d2':'#efe3c4';
@@ -179,9 +180,9 @@ const sp=ui.sparks.clear();for(const p of ui.path||[]){const g=p.seg;if(!g||!g.l
  L.shine.alpha+=((hot?.28:0)-L.shine.alpha)*Math.min(1,dt*10);L.halo.alpha=L.enabled?.16+.08*pulse+(hot?.14:0):0;L.plate.tint=L.enabled?0xffffff:0x5c5a66;L.text.alpha=L.enabled?1:.55;L.rect={x:L.container.x-150*s,y:L.container.y-24*s,w:300*s,h:48*s};}
 // mission panel eases in when the selection changes
 {const e=1-Math.pow(1-ui.panelAge,3);ui.panel.alpha=e;ui.panel.position.set(0,(1-e)*8*s);}
-if(action==='back'||ui.stage<0&&!ui.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))ui.go(C.config.MenuScene);
-else if(action==='skip'){C.tutorialDone('SelectTutorialDone');ui.stage=-1;ui.cue('UIClick');}
-else if(action==='next'){if(ui.stage===3){C.tutorialDone('SelectTutorialDone');ui.go(C.config.GameplayScene,'1-1');}else{ui.stage++;ui.cue('UIClick');}}
+{const B=ui.tutorial,hot=ui.hover==='tutorial';B.halo.alpha=B.visible?.1+.06*pulse+(hot?.16:0):0;const k=hot?1.03:1;B.container.scale.x+=(k-B.container.scale.x)*Math.min(1,dt*14);B.container.scale.y=B.container.scale.x;}
+if(action==='back'||!ui.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))ui.go(C.config.MenuScene);
+else if(action==='tutorial'){if(!ui.transition&&C.startPrologue(true))ui.go(C.config.GameplayScene);}
 else if(action==='launch')ui.go(C.config.GameplayScene,ui.selected);
 else if(action.startsWith('chapter')){ui.chooseChapter(Number(action.slice(7)));ui.cue('UIClick');}
 else if(action.startsWith('level'))ui.chooseLevel(ui.nodes[Number(action.slice(5))-1].levelId);

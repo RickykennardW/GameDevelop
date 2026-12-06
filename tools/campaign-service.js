@@ -4,17 +4,28 @@ if(!campaignGame.__campaign){
  const config=runtimeScene.getVariables().get('CampaignConfig').toJSObject(),known=new Map(config.Levels.map(l=>[l.Id,l]));
  let saved={};try{saved=JSON.parse(localStorage.getItem(config.StorageKey)||'{}')||{};}catch(e){}
  const completed={};for(const level of config.Levels){if(!saved.Completed?.[level.Id])break;completed[level.Id]=true;}
- const c=campaignGame.__campaign={config,known,active:null,chapter:1,selected:'1-1',writes:0,save:{...saved,Version:1,Completed:completed,SelectTutorialDone:saved.SelectTutorialDone===true,GameTutorialDone:saved.GameTutorialDone===true}};
+ // Prologue (tutorial) is a pseudo-level outside config.Levels: it never counts toward Completed or the frontier.
+ // Save migration: the retired tutorial flags (SelectTutorialDone/GameTutorialDone) or any completed mission mark
+ // the Prologue as done, so returning players are never forced through it; seen story scenes live in Story.
+ if(config.Prologue)known.set(config.Prologue.Id,config.Prologue);
+ const prologueDone=saved.PrologueDone===true||saved.GameTutorialDone===true||Object.keys(completed).length>0;
+ const save={...saved,Version:1,Completed:completed,PrologueDone:prologueDone,Story:saved.Story&&typeof saved.Story==='object'?saved.Story:{}};delete save.SelectTutorialDone;delete save.GameTutorialDone;
+ const c=campaignGame.__campaign={config,known,active:null,chapter:1,selected:'1-1',writes:0,save,replay:false,prologueBypass:false};
  c.frontier=()=>Math.min(config.Levels.length,Object.keys(c.save.Completed).length+1);
  c.chapterUnlocked=n=>Number.isInteger(n)&&n>=1&&n<=config.Chapters.length&&(n===1||!!c.save.Completed[config.Levels.find(l=>l.Chapter===n-1&&l.Boss)?.Id]);
  c.available=id=>known.has(id)&&known.get(id).Index<=c.frontier();
  c.persist=()=>{try{localStorage.setItem(config.StorageKey,JSON.stringify(c.save));c.storageOK=true;c.writes++;}catch(e){c.storageOK=false;}};
  c.launch=id=>{if(!c.available(id))return false;c.active=id;c.selected=id;c.chapter=known.get(id).Chapter;return true;};
  c.complete=run=>{
+  if(known.get(c.active)?.Prologue)return false;
   if(!run||run!==run.scene.__campaignRun||run.level.Id!==c.active||!run.validVictory()||!c.available(c.active))return false;
   if(!c.save.Completed[c.active]){c.save.Completed[c.active]=true;c.persist();}return true;
  };
- c.tutorialDone=key=>{if(!c.save[key]){c.save[key]=true;c.persist();}};
+ c.prologueId=()=>config.Prologue?.Id||'';
+ // Replay (Chapter 1 > TUTORIAL) is an in-memory mode: training Gold stays in the scene, nothing else is written.
+ c.startPrologue=replay=>{if(!config.Prologue)return false;c.replay=!!replay&&c.save.PrologueDone;c.active=config.Prologue.Id;c.chapter=1;return true;};
+ c.finishPrologue=()=>{if(!c.save.PrologueDone){c.save.PrologueDone=true;c.persist();}};
+ c.storySeen=id=>{if(!c.save.Story[id]){c.save.Story[id]=true;c.persist();}};
  c.chapter=config.Levels[c.frontier()-1].Chapter;c.selected=config.Levels[c.frontier()-1].Id;
 }
 // PIXI is already the project's UI renderer. Text anchors are independent of

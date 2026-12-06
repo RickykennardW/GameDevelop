@@ -6,7 +6,7 @@ if(!resetGame.__freshStart){
  const service=resetGame.__freshStart={intentKey:'starfallBastionFreshStart.v1',keys:[config.StorageKey,'celestialVoidFusionDiscovery.v1','celestialVoidMonsterDiscovery.v1'],target:config.LevelsScene,pending:false,busy:false,error:'',resets:0};
  service.clearMemory=()=>{
   const c=resetGame.__campaign;
-  if(c){c.save={Version:1,Completed:{},SelectTutorialDone:false,GameTutorialDone:false};c.active=null;c.chapter=config.Levels[0].Chapter;c.selected=config.Levels[0].Id;c.storageOK=true;}
+  if(c){c.save={Version:1,Completed:{},PrologueDone:false,Story:{}};c.active=null;c.replay=false;c.prologueBypass=false;c.chapter=config.Levels[0].Chapter;c.selected=config.Levels[0].Id;c.storageOK=true;}
   const a=resetGame.__fusionArchive;
   if(a){a.state={version:1,entries:{}};a.found.clear();a.queue.length=0;a.active=null;a.revision++;for(const k of Object.keys(a.stats))a.stats[k]=0;}
   resetGame.__celestialMonsterDiscoverySession?.resetForNewGame();
@@ -30,8 +30,8 @@ if(!resetGame.__freshStart){
  };
  service.leave=scene=>{
   // Native scene replacement unloads towers, projectiles, wave/currency state,
-  // UI listeners and temporary placement. The existing Levels tutorial owns
-  // the first-time flow; mission 1-1 then starts its own step-zero tutorial.
+  // UI listeners and temporary placement. With PrologueDone cleared, Levels
+  // routes the fresh player into the Prologue (tutorial) stage.
   scene.__devCheats?.close();scene.__fusion?.finish();scene.__freePlacement?.stop();scene.__obstaclePanel?.close();
   if(scene.__audio?.dirty)scene.__audio.persist();
   resetGame.__starfallMenuAudioReady=!!scene.__audio?.unlocked||!!resetGame.__starfallMenuAudioReady;

@@ -12,7 +12,7 @@
  const G=testGame,I=G.getInputManager(),stack=G.getSceneStack();let S=stack.getCurrentScene();G.pause(true);
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){stack.step(ms);I.onFrameEnded();}};
  const click=(x,y,l='')=>{I.onMouseMove(...S.getLayer(l).convertInverseCoords(x,y,0,[0,0]));step(2);I.onMouseButtonPressed(0);step(2);I.onMouseButtonReleased(0);step(2);};
- step(4);const C=G.__campaign;C.save.SelectTutorialDone=C.save.GameTutorialDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));S.__levelsUI.stage=-1;
+ step(4);const C=G.__campaign;C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  const U=S.__levelsUI;U.chooseChapter(3);U.chooseLevel('3-1');step(3);click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2,'CampaignUI');
  for(let k=0;k<400&&stack.getCurrentScene()?.getName()!=='Game Scene';k++){step();await wait(3);}S=stack.getCurrentScene();step(6);await wait(60);
  const V=S.getVariables(),P=S.__freePlacement,F=S.__fusion,ev=S.__fusionEvolution,D=S.__devCheats;

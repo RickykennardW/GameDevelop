@@ -89,6 +89,15 @@
       "orthoScale": 6.4,
       "samples": 256,
       "note": "Map structures (Astral Refinery sites): 6.4 m frame at the same 80 px/m as prop256, so they share the rocks' scale."
+    },
+    "structure1024": {
+      "resolution": [
+        1024,
+        1024
+      ],
+      "orthoScale": 12.8,
+      "samples": 160,
+      "note": "Large map structures (Prologue house): 12.8 m frame at the same 80 px/m as structure512."
     }
   },
   "render": {

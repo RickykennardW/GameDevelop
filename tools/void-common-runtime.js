@@ -1,4 +1,5 @@
-// Three fixed-stat common enemies; native sprite frames, shared Enemy/Health/path.
+// Three fixed-stat common enemies (+ the Prologue's Cinder Construct, whose stats live in its VoidCommonConfig entry
+// so it never joins EnemyTypes, wave budgets, Monster Index or Discovery); native sprite frames, shared Enemy/Health/path.
 const scene=runtimeScene,sv=scene.getVariables();
 let common=scene.__voidCommon;
 if(!common){
@@ -8,7 +9,7 @@ if(!common){
  common.ensure=e=>{
   const type=e.getVariables().get('EnemyType').getAsString();if(!common.has(type))return null;
   if(e.__voidCommonUid===e.getUniqueId())return e.__voidCommonState;
-  const stats=types[type],cfg=configs[type],v=e.getVariables(),health=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),id=e.getUniqueId();
+  const cfg=configs[type],stats=types[type]||cfg,v=e.getVariables(),health=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),id=e.getUniqueId();
   e.setWidth(48);e.setHeight(48);e.setPosition(cx-24,cy-24);e.setAngle(0);e.flipX(false);e.setOpacity(255);e.setColor('255;255;255');
   v.get('EnemyName').setString(stats.Name);v.get('MoveSpeed').setNumber(stats.Speed);v.get('GoldReward').setNumber(stats.Reward);v.get('Armor').setNumber(stats.Armor);v.get('AnimationReferenceSpeed').setNumber(stats.Speed);v.get('RewardPaid').setBoolean(false);v.get('Facing').setString(v.get('Facing').getAsString()||'Right');
   health.SetMaxHealth(stats.HP);health.SetHealth(stats.HP);health.SetFlatDamageReduction(stats.Armor);health.SetPercentDamageReduction(0);

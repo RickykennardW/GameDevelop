@@ -20,7 +20,7 @@
  const step=(n=1,ms=16.667,draw=true)=>{for(let i=0;i<n;i++){if(draw)stack.step(ms);else S.renderAndStep(ms,{skipDrawing:true});I.onFrameEnded();}};
  const click=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step(2);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step(2);};
  const enter=async name=>{const old=S;for(let k=0;k<400;k++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(3);}S=stack.getCurrentScene();step(6);if(S.getName()!==name)throw Error('transition '+name);};
- step(4);const C=G.__campaign;C.save.SelectTutorialDone=C.save.GameTutorialDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));S.__levelsUI.stage=-1;
+ step(4);const C=G.__campaign;C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  const [strategy,list]=(globalThis.BALANCE_MODE||'mixed').split('@');
  const ids=list?list.split(','):C.config.Levels.map(l=>l.Id);
  const T={star:'StarCannonTower',bloom:'NebulaBloomTower',prism:'SolarPrismTower'};
