@@ -97,7 +97,7 @@
       "Objective": "MEET YOUR DEFENSES",
       "Speaker": "Astra",
       "Expression": "happy",
-      "Line": "Ini sistem pertahanan kita. Tidak rumit, kok. Aku yakin kamu masih ingat cara menggunakannya!",
+      "Line": "This is our defense system. It's not complicated. I'm sure you still remember how it works!",
       "Modal": true,
       "Tour": [
         [
@@ -132,51 +132,51 @@
       "Objective": "Select Star Cannon",
       "Speaker": "Warden",
       "Expression": "neutral",
-      "Line": "Star Cannon dulu. Pilih kartunya di Tower Shop."
+      "Line": "Star Cannon first. Pick its card in the Tower Shop."
     },
     {
       "Id": "place",
       "Objective": "Place Star Cannon on the glowing pad",
       "Speaker": "Astra",
       "Expression": "happy",
-      "Line": "Taruh di dekat jalur, tapi jangan di atas jalan, rumah, atau magma."
+      "Line": "Put it near the path, but not on the road, the house or the magma."
     },
     {
       "Id": "train",
       "Objective": "Press PLAY to start training",
       "Speaker": "Astra",
       "Expression": "happy",
-      "Line": "Bagus! Sekarang kita hidupkan Cinder Construct."
+      "Line": "Nice! Now let's wake up the Cinder Construct."
     },
     {
       "Id": "upgrade",
       "Objective": "Select the Star Cannon and buy Star Compression",
       "Speaker": "Astra",
       "Expression": "teasing",
-      "Line": "Star Cannon itu masih bisa lebih kuat. Coba tingkatkan kemampuannya!"
+      "Line": "That Star Cannon can get stronger. Try upgrading it!"
     },
     {
       "Id": "bloom",
       "Objective": "Place a Nebula Bloom on the glowing pad",
       "Speaker": "Astra",
       "Expression": "happy",
-      "Line": "Sekarang giliranku! Aku ingin menunjukkan sesuatu.",
+      "Line": "My turn now! I want to show you something.",
       "Modal": true,
       "Lines": [
         {
           "Speaker": "Astra",
           "Expression": "happy",
-          "Text": "Sekarang giliranku! Aku ingin menunjukkan sesuatu."
+          "Text": "My turn now! I want to show you something."
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "Star Cannon hebat untuk serangan langsung. Nebula Bloom berbeda: ia meluncurkan seed pod yang pecah dan mengenai satu area."
+          "Text": "Star Cannon is great for direct hits. Nebula Bloom is different: it launches seed pods that burst and hit a whole area."
         },
         {
           "Speaker": "Astra",
           "Expression": "teasing",
-          "Text": "Nanti Upgrade Path 1 menumbuhkan awan racun, dan Path 2 memperbesar ledakan areanya. Tanam satu di dekat jalur, ya!"
+          "Text": "Later, Upgrade Path 1 grows poison clouds and Path 2 makes the blast bigger. Plant one near the path, okay?"
         }
       ]
     },
@@ -185,49 +185,49 @@
       "Objective": "Press PLAY for the final training wave",
       "Speaker": "Astra",
       "Expression": "happy",
-      "Line": "Lihat? Pertahanan yang baik bukan cuma soal kekuatan. Kita harus tahu kapan dan di mana menempatkan tower."
+      "Line": "See? A good defense isn't only about power. You have to know when and where to place each tower."
     }
   ],
   "Comms": {
     "Destroyed": [
       "Astra",
       "happy",
-      "Kena! Inti latihannya padam dengan aman."
+      "Got it! The training core powered down safely."
     ],
     "Miss": [
       "Warden",
       "worried",
-      "Lolos satu. Tidak apa-apa, itu cuma latihan. Kita coba lagi."
+      "One slipped through. That's fine, it's only training. Let's go again."
     ],
     "Retry": [
       "Astra",
       "neutral",
-      "Construct cadangan siap. Tekan PLAY lagi."
+      "The spare construct is ready. Press PLAY again."
     ],
     "Upgraded": [
       "Warden",
       "happy",
-      "Lihat jangkauannya. Jauh lebih stabil."
+      "Look at that range. Much steadier."
     ],
     "Bloomed": [
       "Astra",
       "happy",
-      "Dia mekar! Lihat seed pod-nya."
+      "It bloomed! Watch the seed pods."
     ],
     "FinalMiss": [
       "Warden",
       "neutral",
-      "Satu lolos. Tidak masalah, latihan tetap berjalan."
+      "One got past. No problem, training goes on."
     ],
     "Complete": [
       "Astra",
       "happy",
-      "Latihan selesai! Kamu masih ingat semuanya."
+      "Training complete! You still remember everything."
     ],
     "WrongPath": [
       "Astra",
       "teasing",
-      "Yang bersinar dulu, ya: Star Compression di jalur pertama."
+      "The glowing one first: Star Compression, on the first path."
     ]
   },
   "Ambience": "assets/prologue/audio/magma_ambience.wav",

@@ -58,18 +58,18 @@ if(!game.__storyKit){
  // Story record reader for Galactic Archives (reading only; never starts training).
  kit.reader=(scene,id)=>{
   const story=kit.story(),def=story?.Scenes[id];if(!def)return null;
-  const u=game.__campaignWidgets(scene),R={u,id,def,i:0,closed:false};R.shade=new PIXI.Graphics();u.root.addChild(R.shade);R.head=new PIXI.Text('',{fontFamily:SERIF,fontSize:22,fill:'#f2dca4',fontWeight:'bold',letterSpacing:3});R.head.anchor.set(.5);u.root.addChild(R.head);
+  const u=game.__campaignWidgets(scene),R={u,id,def,i:0,closed:false,lines:[...def.Lines,...(def.Victory||[])]};R.shade=new PIXI.Graphics();u.root.addChild(R.shade);R.head=new PIXI.Text('',{fontFamily:SERIF,fontSize:22,fill:'#f2dca4',fontWeight:'bold',letterSpacing:3});R.head.anchor.set(.5);u.root.addChild(R.head);
   R.sub=new PIXI.Text('',{fontFamily:SERIF,fontSize:11,fill:'#b9a6dc',letterSpacing:3});R.sub.anchor.set(.5);u.root.addChild(R.sub);
-  R.d=kit.dialogue(u,u.root);R.d.skip.text.text='CLOSE';R.d.set(def.Lines[0]);R.sketch=new PIXI.Sprite(PIXI.Texture.EMPTY);R.sketch.anchor.set(.5);u.root.addChild(R.sketch);
+  R.d=kit.dialogue(u,u.root);R.d.skip.text.text='CLOSE';R.d.set(R.lines[0]);R.sketch=new PIXI.Sprite(PIXI.Texture.EMPTY);R.sketch.anchor.set(.5);u.root.addChild(R.sketch);
   R.step=()=>{if(R.closed)return true;const {W,H,s,display}=u.screen(),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
    const dt=Math.min(.1,scene.getTimeManager().getElapsedTime()/1000/Math.max(.01,scene.getTimeManager().getTimeScale()));R.d.update(dt);
-   R.shade.clear().beginFill(0x040310,.86).drawRect(0,0,W,H).endFill();R.head.text=(def.RecordTitle||def.Title).toUpperCase();R.head.style.fontSize=Math.max(22*s,14/display);R.head.position.set(W/2,H*.16);R.sub.text=(R.i+1)+' / '+def.Lines.length+'   -   STORY RECORD';R.sub.style.fontSize=Math.max(11*s,8/display);R.sub.position.set(W/2,H*.16+30*s);
-   const line=def.Lines[R.i],sk=line.Sketch?kit.tex(story.Art?.Sketch):null;R.sketch.visible=!!sk;if(sk){R.sketch.texture=sk;const k=Math.min(W*.32/sk.width,H*.3/sk.height);R.sketch.scale.set(k);R.sketch.position.set(W/2,H*.4);}
+   R.shade.clear().beginFill(0x040310,.86).drawRect(0,0,W,H).endFill();R.head.text=(def.RecordTitle||def.Title).toUpperCase();R.head.style.fontSize=Math.max(22*s,14/display);R.head.position.set(W/2,H*.16);R.sub.text=(R.i+1)+' / '+R.lines.length+'   -   '+(def.Category||'STORY RECORD').toUpperCase();R.sub.style.fontSize=Math.max(11*s,8/display);R.sub.position.set(W/2,H*.16+30*s);
+   const line=R.lines[R.i],sk=line.Sketch?kit.tex(story.Art?.Sketch):null;R.sketch.visible=!!sk;if(sk){R.sketch.texture=sk;const k=Math.min(W*.32/sk.width,H*.3/sk.height);R.sketch.scale.set(k);R.sketch.position.set(W/2,H*.4);}
    const w=Math.min(860*s,W-40*s),h=Math.max(150*s,110/display);R.d.layout((W-w)/2,H-h-30*s,w,h,s,display);
    const act=u.input([R.d.next,R.d.skip,{id:'story_panel',hit:(x,y)=>x>=R.d.rect.x&&x<R.d.rect.x+R.d.rect.w&&y>=R.d.rect.y&&y<R.d.rect.y+R.d.rect.h}]);R.d.paint(u.hover);
    const key=gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return');
    if(act==='story_skip'||gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){R.close();return true;}
-   if(act==='story_next'||act==='story_panel'||key){if(R.d.typing())R.d.finishTyping();else if(++R.i>=def.Lines.length){R.close();return true;}else R.d.set(def.Lines[R.i]);}
+   if(act==='story_next'||act==='story_panel'||key){if(R.d.typing())R.d.finishTyping();else if(++R.i>=R.lines.length){R.close();return true;}else R.d.set(R.lines[R.i]);}
    return false;};
   R.close=()=>{if(R.closed)return;R.closed=true;u.dispose();};
   return R;

@@ -1,0 +1,39 @@
+{
+  "result": {
+    "checks": [
+      "all 25 missions have a story scene",
+      "every mission has an intro (6-12), victory (5-10), 2-4 comms and a record summary",
+      "comms trigger only on configured waves or a real boss",
+      "every line has a known speaker and an existing expression portrait (490 lines)",
+      "story text is English",
+      "every record is categorized and unlocked by exactly a mission win (or the Prologue)",
+      "1-4 carries the Lumenari warning",
+      "the Hollow Star is foreshadowed, never named before Chapter 5",
+      "5-5 is the Hollow Star with four beacons",
+      "epilogue closes on the four final lines",
+      "--story profile starts with every campaign record sealed",
+      "native transition reaches Game Scene",
+      "first launch plays the 1-1 intro with title and location",
+      "intro is modal and consumes clicks",
+      "no wave, gold or lives change while the intro plays",
+      "speaker portrait is shown on the first intro line",
+      "dialogue panel sits low and left of the shop sidebar",
+      "NEXT finishes typing, then advances one line",
+      "SKIP ends the intro and returns control",
+      "watching or skipping the intro writes no story flag",
+      "wave 1 starts after the intro",
+      "wave 1 comms show without blocking play",
+      "comms panel stays bottom-left, off the boss bar and the sidebar",
+      "defeat hides comms and writes no story flag",
+      "native transition reaches Levels",
+      "native transition reaches Game Scene",
+      "a retry in the same session shows only the non-blocking mission card",
+      "native victory: 1-1",
+      "first win plays the victory scene before the result screen",
+      "first win unlocks and persists only the 1-1 record"
+    ],
+    "mode": "shot-victory"
+  },
+  "progress": [],
+  "consoleErrors": []
+}

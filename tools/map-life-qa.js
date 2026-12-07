@@ -20,7 +20,10 @@
   const meta=S.__chapterMap.config,fx=S.__mapFx,L=fx?.life,P=S.__freePlacement,sf=meta.Surface;
   ok(meta.Id===id,'Launched '+id);
   const kinds=S.getObjects('Ground_Decoration').map(o=>o.getVariables().get('Kind').getAsString());
-  ok(kinds.every(k=>k==='Refinery')&&kinds.length>=1,'No rocks on '+id+' (only '+kinds.length+' refinery site(s))');
+  // 2026-12-05 "no rocks" still holds for mineable veins/debris; since 2026-12-07 (user) the map also carries its own
+  // chapter's permanent scenery and the spawn/bastion route-end structures.
+  const allowed=k=>k==='Refinery'||k==='RouteSpawn'||k==='RouteBase'||k.startsWith('Scenery_C0'+chapter+'_');
+  ok(kinds.every(allowed)&&kinds.filter(k=>k==='Refinery').length>=1,'No mineable rocks on '+id+': only Refinery sites, chapter scenery and route ends ('+kinds.length+' props)');
   ok(!!L&&L.kit===meta.Kit&&meta.Life.Open.length>=6,'Living layer built for '+meta.Kit+' with '+meta.Life.Open.length+' open spots');
   if(L.kind!=='Open')ok(L.spots.length>=6,L.kind+' spots found: '+L.spots.length);
   ok([...L.spots,...L.open.map(([x,y])=>({x,y}))].every(q=>!P.pathOverlaps(q.x,q.y,8)),'No life spot sits on the enemy route');
@@ -33,7 +36,7 @@
   const moved=L.critters.filter((c,i)=>Math.hypot(c.x-start[i][0],c.y-start[i][1])>4).length;
   ok(L.critters.length>=2&&moved>=1,'Creatures wander ('+moved+'/'+L.critters.length+' moved)');
   ok(L.critters.every(c=>c.x>sf.left-40&&c.x<sf.right+40&&c.y>sf.top-40&&c.y<sf.bottom+40),'Creatures stay over the island');
-  ok(!P.blockers.some(b=>b.owner?.getName?.()==='Ground_Decoration'&&b.owner.getVariables().get('Kind').getAsString()!=='Refinery'),'No rock blockers remain (refinery footprints only)');
+  ok(!P.blockers.some(b=>{if(b.owner?.getName?.()!=='Ground_Decoration')return false;const k=b.owner.getVariables().get('Kind').getAsString();return k!=='Refinery'&&k!=='RouteSpawn'&&k!=='RouteBase'&&!(k.startsWith('Scenery_C0')&&b.poly);}),'No rock blockers remain (refinery footprints, chapter scenery outlines and route ends only)');
   report.push({id,kit:meta.Kit,kind:L.kind,spots:L.spots.length,open:L.open.length,critters:L.critters.length,spawned,maxLive,msPerFrame:+(cost/360).toFixed(2)});
   if(visual)return{checks,report};
  }

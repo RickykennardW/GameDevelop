@@ -1,0 +1,59 @@
+{
+  "result": {
+    "checks": [
+      "Five playable chapters and three unlaunchable expansion definitions",
+      "Native scene transition Game Scene",
+      "Selected chapter owns one native road 4",
+      "Selected seamless terrain is loaded without a fallback texture 4",
+      "Rendering / movement / placement share one 60-unit centerline 4",
+      "Render-only enemy reduction retains both tower footprints 4",
+      "All actual blocking props clear the selected route (route-end structures excepted) 4",
+      "Chapter 4 scenery: 2-5 distinct own-chapter models with outline colliders",
+      "Scenery is permanent (no Clear offer) 4",
+      "No scenery from another chapter on a chapter 4 map",
+      "Chapter 4 spawn and bastion structures stand at the route ends",
+      "The road ends inside the bastion and starts at the spawn mouth 4",
+      "Portal markers hidden but still block building 4",
+      "Spawn and Finish markers share route endpoints 4",
+      "Fitted world stays inside gameplay viewport 4",
+      "Every normal/Fusion footprint has at least forty legal sample sites 4"
+    ],
+    "results": [
+      {
+        "chapter": 4,
+        "map": "4-1",
+        "length": 6324.677,
+        "turns": 12,
+        "width": 60,
+        "props": 8,
+        "sites": {
+          "StarCannonTower": 729,
+          "NebulaBloomTower": 249,
+          "SolarPrismTower": 545,
+          "AuroraBloom": 412,
+          "CoronaRepeater": 412,
+          "HaloCataclysm": 412,
+          "HeliosLance": 412,
+          "MeteorStormArray": 412,
+          "PlaguebreakerCannon": 501,
+          "PrismBlight": 412,
+          "PrismaticSovereign": 293,
+          "SolarflareBloom": 412,
+          "SpectrumBarrage": 412,
+          "SunshardCannon": 412,
+          "SupernovaObliterator": 332,
+          "ToxicConstellation": 545,
+          "VenomCataclysm": 332
+        },
+        "zoom": 0.8358974358974359,
+        "samples": {},
+        "travel": {}
+      }
+    ],
+    "visualOnly": true
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"chapter\":4,\"sites\":{\"StarCannonTower\":729,\"NebulaBloomTower\":249,\"SolarPrismTower\":545,\"AuroraBloom\":412,\"CoronaRepeater\":412,\"HaloCataclysm\":412,\"HeliosLance\":412,\"MeteorStormArray\":412,\"PlaguebreakerCannon\":501,\"PrismBlight\":412,\"PrismaticSovereign\":293,\"SolarflareBloom\":412,\"SpectrumBarrage\":412,\"SunshardCannon\":412,\"SupernovaObliterator\":332,\"ToxicConstellation\":545,\"VenomCataclysm\":332}}"
+  ],
+  "consoleErrors": []
+}

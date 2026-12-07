@@ -27,7 +27,7 @@
   ok(scenery.length>=2&&scenery.length<=5&&new Set(scenery.map(kindOf)).size===scenery.length&&scenery.every(o=>meta.Shapes[kindOf(o)]&&P.blockedCircle(o).poly),'Chapter '+chapter+' scenery: 2-5 distinct own-chapter models with outline colliders');
   S.__obstaclePanel?.classify?.();
   ok(scenery.every(o=>o.getVariables().get('EnvironmentCategory').getAsString()==='PermanentEnvironment'),'Scenery is permanent (no Clear offer) '+chapter);
-  ok(!get('Ground_Decoration').some(o=>/^Scenery_C0[1-5]_/.test(kindOf(o))&&!kindOf(o).startsWith('Scenery_C0'+chapter+'_')),'No other chapter's scenery on a chapter '+chapter+' map');
+  ok(!get('Ground_Decoration').some(o=>/^Scenery_C0[1-5]_/.test(kindOf(o))&&!kindOf(o).startsWith('Scenery_C0'+chapter+'_')),'No scenery from another chapter on a chapter '+chapter+' map');
   // Route ends: the road runs out of the chapter spawn and ends inside the chapter bastion; portal markers are hidden blockers.
   const spawnS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteSpawn'),baseS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteBase');
   const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[i],[bx,by]=poly[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)c=!c;}return c;};

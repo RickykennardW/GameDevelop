@@ -13,13 +13,14 @@ if(!campaignGame.__campaign){
  const c=campaignGame.__campaign={config,known,active:null,chapter:1,selected:'1-1',writes:0,save,replay:false,prologueBypass:false};
  c.frontier=()=>Math.min(config.Levels.length,Object.keys(c.save.Completed).length+1);
  c.chapterUnlocked=n=>Number.isInteger(n)&&n>=1&&n<=config.Chapters.length&&(n===1||!!c.save.Completed[config.Levels.find(l=>l.Chapter===n-1&&l.Boss)?.Id]);
- c.available=id=>known.has(id)&&known.get(id).Index<=c.frontier();
+ // devOpen: DEV > PLAY FINAL MISSION, in memory only; a mission reached that way never writes Completed out of order.
+ c.available=id=>known.has(id)&&(known.get(id).Index<=c.frontier()||!!c.devOpen);
  c.persist=()=>{try{localStorage.setItem(config.StorageKey,JSON.stringify(c.save));c.storageOK=true;c.writes++;}catch(e){c.storageOK=false;}};
  c.launch=id=>{if(!c.available(id))return false;c.active=id;c.selected=id;c.chapter=known.get(id).Chapter;return true;};
  c.complete=run=>{
   if(known.get(c.active)?.Prologue)return false;
   if(!run||run!==run.scene.__campaignRun||run.level.Id!==c.active||!run.validVictory()||!c.available(c.active))return false;
-  if(!c.save.Completed[c.active]){c.save.Completed[c.active]=true;c.persist();}return true;
+  if(!c.save.Completed[c.active]&&known.get(c.active).Index<=c.frontier()){c.save.Completed[c.active]=true;c.persist();}return true;
  };
  c.prologueId=()=>config.Prologue?.Id||'';
  // Replay (Chapter 1 > TUTORIAL) is an in-memory mode: training Gold stays in the scene, nothing else is written.

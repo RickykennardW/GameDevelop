@@ -52,7 +52,10 @@ async def main():
         # Seeded once per tab (sessionStorage), so in-suite reloads and Fresh Start resets behave like a real player.
         # --first-run skips the seed: the profile is a brand-new player (tools/prologue-qa.js).
         # (The page already loaded once before this point, so the seed overwrites whatever that load stored.)
-        seed="s.PrologueDone=true;localStorage.setItem(k,JSON.stringify(s));" if '--first-run' not in sys.argv else "localStorage.removeItem(k);"
+        # Gameplay suites also start with every story record seen (no mission intros/victory scenes in their way);
+        # --story keeps the story sealed for tools/campaign-story-qa.js.
+        story_ids = [] if '--story' in sys.argv else json.loads((Path(__file__).resolve().parent / 'story-config.json').read_text(encoding='utf-8-sig'))['Records']
+        seed=("s.PrologueDone=true;s.Story=Object.assign(s.Story||{},"+json.dumps({i: True for i in story_ids})+");localStorage.setItem(k,JSON.stringify(s));") if '--first-run' not in sys.argv else "localStorage.removeItem(k);"
         await call('Page.enable')
         await call('Page.addScriptToEvaluateOnNewDocument', dict(source="try{if(!sessionStorage.getItem('qaPrologueSeed')){sessionStorage.setItem('qaPrologueSeed','1');const k='starfallBastionCampaign.v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};"+seed+"}}catch(e){}"))
         await call('Page.reload')

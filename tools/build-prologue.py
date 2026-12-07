@@ -52,7 +52,7 @@ def register(path, kind='image', smoothed=True):
     else: entry.update(preloadAsSound=True, preloadAsMusic=False, preloadInCache=False)
     resources.append(entry)
 for sp in story['Speakers'].values():
-    register(sp['Sheet'], smoothed=False)
+    if sp.get('Sheet'): register(sp['Sheet'], smoothed=False)  # voice-only speakers (Silence, Archive) have no art
     for p in sp['Portraits'].values(): register(p, smoothed=False)
 register(story['Art']['Sketch'], smoothed=False)
 for mode, n in MODES.items():
@@ -94,6 +94,15 @@ if not any(e[2] == 'prologue-runtime.js' for e in mapping):
     index = len(scene['events'][0]['events'])
     scene['events'][0]['events'].append({'type': 'BuiltinCommonInstructions::JsCode', 'parameterObjects': '', 'useStrict': True, 'inlineCode': []})
     mapping.append([0, [index], 'prologue-runtime.js'])
+    save('layouts/game-scene.json', scene)
+    (ROOT / 'tools/source-mapping.json').write_text(json.dumps(mapping, indent=2) + '\n', encoding='utf-8')
+mapping = load('tools/source-mapping.json')
+if not any(e[2] == 'campaign-story-runtime.js' for e in mapping):
+    # Campaign story director, after prologue-runtime.js (needs game.__storyKit) and before campaign-game-after.js.
+    scene = load('layouts/game-scene.json')
+    index = len(scene['events'][0]['events'])
+    scene['events'][0]['events'].append({'type': 'BuiltinCommonInstructions::JsCode', 'parameterObjects': '', 'useStrict': True, 'inlineCode': []})
+    mapping.append([0, [index], 'campaign-story-runtime.js'])
     save('layouts/game-scene.json', scene)
     (ROOT / 'tools/source-mapping.json').write_text(json.dumps(mapping, indent=2) + '\n', encoding='utf-8')
 print('prologue wired:', len(prologue['Steps']), 'steps,', len(story['Scenes']), 'scenes,', sum(MODES.values()) * 4, 'Cinder frames')

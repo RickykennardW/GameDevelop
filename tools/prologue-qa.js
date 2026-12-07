@@ -169,7 +169,7 @@
  n=0;while(P.mode!=='tour'&&n<200){if(P.mode==='story'&&P.d.root.visible)button(P.d.skip);else key(32);n++;}ok(P.mode==='tour','story Skip jumps past the opening');
  // Galactic Archives > Story (in the Game Scene)
  V.get('IndexOpen').setBoolean(true);step(3);const ix=S.__unitIndex;ix.category='Story';ix.renderKey=null;step(3);
- ok(ix.entries.length===2&&ix.entries.every(e=>e.story&&!e.locked)&&!(ix.statValues||[]).length,'Archives > Story lists both seen records (no tower stat grid)');
+ ok(ix.entries.length===C.config.Story.Records.length&&ix.entries.every(e=>e.story)&&ix.entries.filter(e=>!e.locked).map(e=>e.id).join()==='PrologueOpening,PrologueClosing'&&!(ix.statValues||[]).length,'Archives > Story lists every record, only the two seen Prologue records unsealed (no tower stat grid)');
  ok(ix.readRect,'a seen record offers READ RECORD');if(shot('archive')){step(30);return{checks,mode};}
  const rr=ix.readRect;click(rr.x+rr.w/2,rr.y+rr.h/2,'IndexDetail');step(3);ok(ix.reader&&!ix.reader.closed,'READ RECORD opens the story reader');
  button(ix.reader.d.skip);step(3);ok(!ix.reader,'CLOSE returns to the Archives');V.get('IndexOpen').setBoolean(false);step(3);
