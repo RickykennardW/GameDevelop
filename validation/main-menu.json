@@ -1,0 +1,68 @@
+{
+  "result": {
+    "checks": [
+      "MainMenu is configured startup scene",
+      "gameplay does not run behind menu",
+      "exactly one native button per action",
+      "logo, tagline and buttons stack in the command column without overlap",
+      "button centered in the command column inside viewport: Start",
+      "button artwork keeps aspect ratio: Start",
+      "button centered in the command column inside viewport: Settings",
+      "button centered in the command column inside viewport: Exit",
+      "button artwork keeps aspect ratio: Exit",
+      "background covers viewport without stretching",
+      "action labels preserve readable minimum font in small windows",
+      "title key art aspect ratio preserved",
+      "unchanged viewport does not rebuild layout",
+      "zero/minimized viewport retains last valid layout",
+      "hover interpolates smoothly from base: Start",
+      "hover reaches stable1.06 and highlights: Start",
+      "twenty hover cycles restore exact base: Start",
+      "hover interpolates smoothly from base: Settings",
+      "hover reaches stable1.06 and highlights: Settings",
+      "twenty hover cycles restore exact base: Settings",
+      "hover interpolates smoothly from base: Exit",
+      "hover reaches stable1.06 and highlights: Exit",
+      "twenty hover cycles restore exact base: Exit",
+      "menu music is started at most once per scene",
+      "native Sacred Void Temple plays at saved mix level",
+      "default language is English",
+      "Settings opens the Language / Bahasa panel",
+      "choosing Bahasa Indonesia switches at once and saves the language key",
+      "visible menu text re-renders in Indonesian without a restart",
+      "language is stored apart from the campaign save",
+      "switching back restores English text and saves en",
+      "Close returns to the main menu",
+      "Exit invokes actual supported GDevelop quit path once",
+      "browser no-op quit stays on menu with honest close-tab message",
+      "Start enters one guarded fade transition",
+      "Start opens Levels without bypassing mission selection",
+      "Back returns to MainMenu without changing campaign progress",
+      "next Start safely reopens Levels with no extra unlocks",
+      "Chapter 1 offers the TUTORIAL (Prologue replay) without unlocking anything",
+      "explicit Launch Mission enters configured gameplay",
+      "menu nodes/audio/listeners released and transition requested once",
+      "Labyrinth and the three Tower cards (Star Cannon, Nebula Bloom, Solar Prism) initialize once",
+      "gameplay uses chosen mission Gold/Lives/Wave initialization",
+      "Start preserves archive and unrelated saved progress",
+      "trusted menu audio gesture transfers to existing gameplay mixer"
+    ],
+    "exit": {
+      "nativeQuitCalls": 1,
+      "actualPlatform": "browser",
+      "desktopCloseNotTested": true
+    },
+    "transition": {
+      "scene": "Game Scene",
+      "requests": 1
+    },
+    "audio": {
+      "menuStarts": 1,
+      "clicks": 6,
+      "gameplayUnlocked": true
+    },
+    "nodes": 0
+  },
+  "progress": [],
+  "consoleErrors": []
+}

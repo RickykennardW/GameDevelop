@@ -62,7 +62,7 @@
       "boss corpse cannot duplicate Gold: 4",
       "native boss scene transition Levels",
       "native boss scene transition Game Scene",
-      "boss is actual configured native enemy: 5-5",
+      "boss is actual configured native enemy: 4-5",
       "boss has dedicated name/health display: 5",
       "Index separates standard elite and named boss reward: 5",
       "telegraphed stationary cast begins: 5",
@@ -103,15 +103,15 @@
         "level": "4-5",
         "castCount": 1,
         "releases": 1,
-        "reserves": 10,
+        "reserves": 8,
         "shield": 10
       },
       {
-        "level": "5-5",
+        "level": "4-5",
         "castCount": 1,
         "releases": 1,
-        "reserves": 12,
-        "shield": 15
+        "reserves": 8,
+        "shield": 10
       }
     ],
     "fixture": "forced cast/health thresholds / native skill and reward handlers",

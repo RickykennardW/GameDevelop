@@ -106,25 +106,28 @@ def place_structures(m, points, width):
 
 def place_props(m, points, surface, width, econ, crossings):
     placed = []
+    # 0. Authored landmarks (2026-12-07, Stage 1-1 Western Caldera Guard Post): named structures placed by hand with
+    #    the Prologue rules (real outline clear of the road). Everything placed after them keeps its distance.
+    land_deco, land_placed, land_shapes = place_structures(dict(m, Structures=m['Landmarks']), points, width) if m.get('Landmarks') else ([], [], {})
     # 1. No landmark centrepieces: the Blender island render carries the chapter identity.
     # 2-3. No rocks (2026-12-05, user): mineable veins, debris and permanent boulders are no longer placed on campaign
     #      maps. The ground is kept open and brought to life by the baked terrain plus the living layer (see life_meta).
     # 4. Astral Refinery sites (restorable ruins), from the widest open ground. x, y is the centre of the paved foundation baked into the level.
-    for x, y in refinery_sites(m, points, surface, width, placed):
+    for x, y in refinery_sites(m, points, surface, width, placed + land_placed):
         placed.append(('Refinery', x, y, REF['Display'], REF['PlazaRadius']))
     # 5. Chapter scenery (2026-12-07, user: "all chapters", but never so much that towers lose room): a few permanent
     #    props from the map's own chapter set, one model each, on the island rim far from the road (see place_scenery).
     # 6. Route ends (2026-12-07, user): the road runs out of a chapter spawn structure and ends in the chapter bastion.
     #    Not terrain pads (the terrain already clears the route ends), so they never force a level re-render.
     ends, end_shapes = route_end_structures(m, points, placed)
-    scenery, shapes = place_scenery(m, points, surface, width, placed + ends)
-    placed += scenery; shapes.update(end_shapes)
-    assert len(placed) + len(ends) <= MAX_PROPS
+    scenery, shapes = place_scenery(m, points, surface, width, placed + ends + land_placed)
+    placed += scenery; shapes.update(end_shapes); shapes.update(land_shapes)
+    assert len(placed) + len(ends) + len(land_placed) <= MAX_PROPS
     def deco(k, x, y, size):
         if k == 'Refinery' or k in shapes:   # the sprite centre sits above the footprint centre (Blender pivot 0.64)
             return [k, round(x, 1), round(y - (REF['Pivot'] - .5) * size, 1), round(size / 64, 4)]
         return [k, round(x, 1), round(y, 1), round(size / 64, 4)]
-    return [deco(k, x, y, size) for k, x, y, size, _ in ends + placed], placed, shapes
+    return land_deco + [deco(k, x, y, size) for k, x, y, size, _ in ends + placed], placed + land_placed, shapes
 
 
 def route_end_structures(m, points, placed):
@@ -133,11 +136,11 @@ def route_end_structures(m, points, placed):
     route end. Both are 12.8 m (structure1024) renders. Returns ([(kind, x, y, size, reach)], {kind: hull})."""
     E = read('tools/chapter-maps.json')['RouteEnds']; ch = m['Chapter']; out, shapes = [], {}
     (sx, sy), (nx, ny) = points[0], points[min(3, len(points) - 1)]
-    spawn, base = f'C0{ch}_ENV_SPAWN_001', f'C0{ch}_ENV_BASE_001'
+    spawn, base = f'C0{ch}_ENV_SPAWN_001', m.get('RouteBase') or f'C0{ch}_ENV_BASE_001'   # a map may name its own finish
     if spawn in blender_states() and nx - sx > abs(ny - sy):
         size = E['SpawnSize']; out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
     if base in blender_states():
-        size = E['BaseSize']; out.append(('RouteBase', points[-1][0], points[-1][1], size, size * .26)); shapes['RouteBase'] = structure_hull(base)
+        size = m.get('RouteBaseSize', E['BaseSize']); out.append(('RouteBase', points[-1][0], points[-1][1], size, size * .26)); shapes['RouteBase'] = structure_hull(base)
     for kind, x, y, size, _ in out:   # never on a Refinery foundation
         for k, px, py, _, rad in placed:
             if k == 'Refinery': assert math.hypot(px - x, py - y) > rad + size * .22, (m['Id'], kind, 'route end structure on a Refinery site')
@@ -156,7 +159,7 @@ def place_scenery(m, points, surface, width, placed):
     import numpy as np
     S = read('tools/chapter-maps.json')['Scenery']; pool = S['Sets'].get(m['Kit'], [])
     if not pool: return [], {}
-    want = S['Count'][m['Level'] - 1]; start = (m['Level'] - 1) * 2 % len(pool)
+    want = m.get('SceneryCount', S['Count'][m['Level'] - 1]); start = (m['Level'] - 1) * 2 % len(pool)
     order = pool[start:] + pool[:start]
     # Pass 1: full size on the rim. Pass 2 (tight maps): the models still unused, 80 % size, a little further in, but
     # never nearer the road than RoadGap * .7.
@@ -207,6 +210,12 @@ def refinery_sites(m, points, surface, width, placed):
     import numpy as np
     if not refinery_asset(m['Kit']): return []
     want = REF['Sites'][str(m['Chapter'])][m['Level'] - 1]
+    if m.get('RefinerySites'):   # authored site(s): still checked against the road, the route ends and other props
+        for x, y in m['RefinerySites']:
+            road = G['distance_to_route']((x, y), points) - width / 2
+            assert road >= REF['Clearance'], (m['Id'], 'authored Refinery site too close to the road', round(road))
+            for _, px, py, _, rad in placed: assert math.hypot(px - x, py - y) >= rad + REF['PlazaRadius'], (m['Id'], 'Refinery site on a landmark')
+        return [tuple(p) for p in m['RefinerySites']]
     l, t, r, b = (surface[k] for k in ('left', 'top', 'right', 'bottom'))
     gx, gy = np.meshgrid(np.arange(l + 70, r - 69, 10.0), np.arange(t + 70, b - 69, 10.0))
     px, py = gx.ravel(), gy.ravel()
@@ -336,9 +345,10 @@ def compile_maps():
             Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active')},
             Refinery={} if m.get('Prologue') else refinery_meta(m), Prologue=bool(m.get('Prologue')), Shapes=shapes,
             PropAnimations={**{k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
-                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', [])},
+                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', []) + m.get('Landmarks', [])},
                             **{scenery_kind(a): f'{a}_default' for a, _ in cfg.get('Scenery', {}).get('Sets', {}).get(m['Kit'], []) if scenery_kind(a) in shapes},
-                            **{k: f'C0{m["Chapter"]}_ENV_{k[5:].upper()}_001_default' for k in ('RouteSpawn', 'RouteBase') if k in shapes}},
+                            **{k: f'C0{m["Chapter"]}_ENV_{k[5:].upper()}_001_default' for k in ('RouteSpawn', 'RouteBase') if k in shapes},
+                            **({'RouteBase': m['RouteBase'] + '_default'} if m.get('RouteBase') and 'RouteBase' in shapes else {})},
             RouteEnds={'Spawn': 'RouteSpawn' in shapes, 'Base': 'RouteBase' in shapes},
             PropStates={k: blender_states()[cfg['BlenderProps'][m['Kit']][k]] for k in KINDS if blender_prop(m['Kit'], k, 'intact')},
             BackdropAnimation='Backdrop_' + m['Kit'],

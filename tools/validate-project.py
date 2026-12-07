@@ -95,13 +95,13 @@ for index,path,name in mapping:
 menu=next((s for s in scenes if s['name']=='MainMenu'),None)
 if menu:
     ok(p['firstLayout']=='MainMenu' and scenes[0]['name']=='MainMenu','MainMenu is explicit first layout')
-    ok(menu['events'][0]['inlineCode']==(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines(),'MainMenu maintained event/source match')
+    ok(menu['events'][-1]['inlineCode']==(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines(),'MainMenu maintained event/source match')
     menu_variables={v['name']:v for v in menu['variables']}
     target=next(v['value'] for v in menu_variables['MenuConfig']['children'] if v['name']=='GameplayScene')
     ok(target==gameplay['name'],'MainMenu gameplay/audio configuration reference resolves')
 campaign=next((s for s in scenes if s['name']=='Levels'),None)
 if campaign:
-    for index,name in enumerate(['fresh-start-service.js','campaign-service.js','levels-runtime.js']):
+    for index,name in enumerate(['localization-runtime.js','fresh-start-service.js','campaign-service.js','levels-runtime.js']):
         ok(campaign['events'][index]['inlineCode']==(ROOT/'tools'/name).read_text(encoding='utf-8-sig').splitlines(),'Levels maintained event/source match: '+name)
     start=next(v['value'] for v in menu_variables['MenuConfig']['children'] if v['name']=='StartScene')
     ok(start=='Levels','MainMenu Start explicitly routes to Levels')

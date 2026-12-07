@@ -65,7 +65,7 @@ scene={'name':'MainMenu','mangledName':'MainMenu','title':'Starfall Bastion','r'
 scene_path=ROOT/'layouts/main-menu.json'
 if scene_path.exists():
     # Rebuild only the maintained event, preserving user-authored menu data.
-    existing=json.loads(scene_path.read_text(encoding='utf-8'));existing['events'][0]['inlineCode']=scene['events'][0]['inlineCode'];scene=existing
+    existing=json.loads(scene_path.read_text(encoding='utf-8'));existing['events'][-1]['inlineCode']=scene['events'][0]['inlineCode'];scene=existing
 scene_path.write_text(json.dumps(scene,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 for file in ['starfall_bastion_background.png','starfall_title.svg','start_normal.svg','start_hover.svg','exit_normal.svg','exit_hover.svg']:
     path=resource(file)

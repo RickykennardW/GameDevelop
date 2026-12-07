@@ -18,7 +18,10 @@ if(!game.__storyKit){
   const images=game.getImageManager();images.loadResource(path).then(()=>{const tex=images.getPIXITexture(path);if(tex?.baseTexture){tex.baseTexture.scaleMode=PIXI.SCALE_MODES.NEAREST;tex.baseTexture.update?.();}kit.textures.set(path,tex);}).catch(()=>{});
   return null;
  };
- kit.story=()=>game.__campaign?.config.Story||null;
+ // Story lines carry a stable Key (tools/build-localization.py): their Text follows the current language, live.
+ kit.story=()=>{const st=game.__campaign?.config.Story||null,I=game.__i18n;
+  if(st&&I&&!st.__i18n){st.__i18n=true;for(const d of Object.values(st.Scenes||{}))for(const v of Object.values(d))if(Array.isArray(v))for(const l of v)if(l&&typeof l==='object'&&l.Key&&typeof l.Text==='string'){const en=l.Text,k=l.Key;Object.defineProperty(l,'Text',{configurable:true,enumerable:true,get(){return I.has(k)?I.t(k):en;}});}}
+  return st;};
  kit.portrait=(speaker,expr)=>{const sp=kit.story()?.Speakers[speaker];return sp?kit.tex(sp.Portraits[expr]||sp.Portraits.neutral||sp.Portraits.happy):null;};
  // Dialogue box: portrait, name plate, typewriter text, NEXT and SKIP. Layout is recomputed from the live screen
  // every frame (no accumulated scaling across minimize/restore).
@@ -27,15 +30,16 @@ if(!game.__storyKit){
   d.plate=new PIXI.Graphics();d.portraitFrame=new PIXI.Graphics();d.portrait=new PIXI.Sprite(PIXI.Texture.EMPTY);d.portrait.anchor.set(.5,1);
   d.name=new PIXI.Text('',{fontFamily:SERIF,fontSize:16,fill:'#f2dca4',fontWeight:'bold',letterSpacing:2});
   d.title=new PIXI.Text('',{fontFamily:SERIF,fontSize:10,fill:'#b9a6dc',letterSpacing:2});
-  d.body=new PIXI.Text('',{fontFamily:BODY,fontSize:20,fill:'#f1ebdd',fontWeight:'600',wordWrap:true,wordWrapWidth:400,lineHeight:24});
+  d.body=new PIXI.Text('',{fontFamily:BODY,fontSize:20,fill:'#f1ebdd',fontWeight:'600',wordWrap:true,wordWrapWidth:400,lineHeight:24});d.body.__i18nRaw=true;   // the typewriter slices a line already translated as a whole
   d.hint=new PIXI.Text('',{fontFamily:SERIF,fontSize:9,fill:'#9f92bf',letterSpacing:2});d.hint.anchor.set(1,.5);
   d.root.addChild(d.plate,d.portraitFrame,d.portrait,d.name,d.title,d.body,d.hint);
   d.next=u.button('story_next','NEXT',d.root);d.skip=u.button('story_skip','SKIP',d.root);
   for(const b of [d.next,d.skip])b.text.style.fontFamily=SERIF;
   d.set=line=>{d.line=line;d.chars=0;d.age=0;const sp=kit.story()?.Speakers[line.Speaker]||{Name:line.Speaker,Title:'',Color:'#f2dca4'};d.name.text=sp.Name||line.Speaker;d.name.style.fill=sp.Color||'#f2dca4';d.title.text=(sp.Title||'').toUpperCase();};
-  d.typing=()=>!!d.line&&d.chars<d.line.Text.length;
-  d.finishTyping=()=>{if(d.line)d.chars=d.line.Text.length;};
-  d.update=dt=>{if(!d.line)return;d.age+=dt;d.chars=Math.min(d.line.Text.length,d.chars+dt*46);const shown=d.line.Text.slice(0,Math.floor(d.chars));if(d.body.text!==shown)d.body.text=shown;
+  d.full=()=>d.line?(game.__i18n?game.__i18n.tr(d.line.Text):d.line.Text):'';   // the line in the current language
+  d.typing=()=>!!d.line&&d.chars<d.full().length;
+  d.finishTyping=()=>{if(d.line)d.chars=d.full().length;};
+  d.update=dt=>{if(!d.line)return;d.age+=dt;const full=d.full();d.chars=Math.min(full.length,d.chars+dt*46);const shown=full.slice(0,Math.floor(d.chars));if(d.body.text!==shown)d.body.text=shown;
    const tex=kit.portrait(d.line.Speaker,d.line.Expression);if(tex&&d.portrait.texture!==tex)d.portrait.texture=tex;d.portrait.visible=!!tex;d.hint.text=d.typing()?'':'CLICK  /  SPACE';d.hint.alpha=.55+.45*Math.sin(d.age*4);};
   // rect: {x,y,w,h} panel; s: UI scale; display: CSS px per game px.
   d.layout=(x,y,w,h,s,display,canSkip=true)=>{
@@ -58,7 +62,7 @@ if(!game.__storyKit){
  // Story record reader for Galactic Archives (reading only; never starts training).
  kit.reader=(scene,id)=>{
   const story=kit.story(),def=story?.Scenes[id];if(!def)return null;
-  const u=game.__campaignWidgets(scene),R={u,id,def,i:0,closed:false,lines:[...def.Lines,...(def.Victory||[])]};R.shade=new PIXI.Graphics();u.root.addChild(R.shade);R.head=new PIXI.Text('',{fontFamily:SERIF,fontSize:22,fill:'#f2dca4',fontWeight:'bold',letterSpacing:3});R.head.anchor.set(.5);u.root.addChild(R.head);
+  const u=game.__campaignWidgets(scene),R={u,id,def,i:0,closed:false,lines:[...(def.Lines||[]),...(def.Shield||[]),...(def.Refinery||[]),...(def.Cinematic||[]),...(def.Ending||[]),...(def.Victory||[])]};R.shade=new PIXI.Graphics();u.root.addChild(R.shade);R.head=new PIXI.Text('',{fontFamily:SERIF,fontSize:22,fill:'#f2dca4',fontWeight:'bold',letterSpacing:3});R.head.anchor.set(.5);u.root.addChild(R.head);
   R.sub=new PIXI.Text('',{fontFamily:SERIF,fontSize:11,fill:'#b9a6dc',letterSpacing:3});R.sub.anchor.set(.5);u.root.addChild(R.sub);
   R.d=kit.dialogue(u,u.root);R.d.skip.text.text='CLOSE';R.d.set(R.lines[0]);R.sketch=new PIXI.Sprite(PIXI.Texture.EMPTY);R.sketch.anchor.set(.5);u.root.addChild(R.sketch);
   R.step=()=>{if(R.closed)return true;const {W,H,s,display}=u.screen(),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);

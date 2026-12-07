@@ -6,7 +6,8 @@ if(!menu){
  const config=scene.getVariables().get('MenuConfig').toJSObject();
  menu=scene.__mainMenu={config,age:0,down:false,pressed:'',hover:'',focus:'',transition:null,disposed:false,layoutCount:0,exitAttempts:0,sceneRequests:0};
  menu.objects=Object.fromEntries(['MenuBackground','MenuTitle','MenuStart','MenuExit','MenuStartLabel','MenuExitLabel','MenuSubtitle','MenuStatus'].map(n=>[n,scene.getObjects(n)[0]||scene.createObject(n)]));
- menu.buttons=['Start','Exit'].map(id=>({id,frame:menu.objects['Menu'+id],label:menu.objects['Menu'+id+'Label'],scale:1}));
+ // Settings is drawn only (no native frame/label objects); Start and Exit mirror their native objects.
+ menu.buttons=['Start','Settings','Exit'].map(id=>({id,frame:menu.objects['Menu'+id]||null,label:menu.objects['Menu'+id+'Label']||null,scale:1}));
  const gameplay=game.getSceneAndExtensionsData(config.GameplayScene).sceneData;
  const audio=new gdjs.VariablesContainer(gameplay.variables.filter(v=>v.name==='AudioConfig')).get('AudioConfig').toJSObject();
  let saved=game.__celestialAudioSettings;try{if(!saved)saved=JSON.parse(localStorage.getItem(audio.StorageKey)||'null');}catch(e){}
@@ -51,7 +52,7 @@ if(!menu){
  ui.sheen=new PIXI.Graphics();ui.sheen.blendMode=PIXI.BLEND_MODES.ADD;ui.sheen.mask=ui.sheenMask;ui.addChild(ui.sheen);
  ui.ornament=new PIXI.Graphics();ui.addChild(ui.ornament);
  ui.tagline=T({fontFamily:BODY,fontSize:22,fontStyle:'italic',fontWeight:'500',fill:'#e4dcf0',dropShadow:true,dropShadowBlur:6,dropShadowAlpha:1,dropShadowDistance:1});
- ui.plates=menu.buttons.map(b=>{const c=new PIXI.Container();ui.addChild(c);const halo=new PIXI.Sprite(ui.glowTex);halo.anchor.set(.5);halo.tint=b.id==='Start'?0xffc463:0xb48cff;halo.blendMode=PIXI.BLEND_MODES.ADD;c.addChild(halo);
+ ui.plates=menu.buttons.map(b=>{const c=new PIXI.Container();ui.addChild(c);const halo=new PIXI.Sprite(ui.glowTex);halo.anchor.set(.5);halo.tint=b.id==='Start'?0xffc463:b.id==='Settings'?0x8fc8ff:0xb48cff;halo.blendMode=PIXI.BLEND_MODES.ADD;c.addChild(halo);
   const plate=new PIXI.Sprite(PIXI.Texture.EMPTY);plate.anchor.set(.5);c.addChild(plate);const shine=new PIXI.Sprite(PIXI.Texture.EMPTY);shine.anchor.set(.5);shine.blendMode=PIXI.BLEND_MODES.ADD;shine.alpha=0;c.addChild(shine);
   const marks=new PIXI.Graphics();c.addChild(marks);const label=new PIXI.Text('',gold(b.id==='Start'?24:19,{letterSpacing:5,dropShadowBlur:4,dropShadowDistance:1}));label.anchor.set(.5);c.addChild(label);return{button:b,c,halo,plate,shine,marks,label};});
  ui.status=T({fontFamily:BODY,fontSize:18,fontStyle:'italic',fontWeight:'600',fill:'#ffd9a0',align:'center',wordWrap:true,wordWrapWidth:520,dropShadow:true,dropShadowBlur:4,dropShadowAlpha:1,dropShadowDistance:1});
@@ -60,6 +61,44 @@ if(!menu){
  images.loadResource(plateArt).then(()=>{if(menu.disposed)return;const t=images.getPIXITexture(plateArt);for(const p of ui.plates){p.plate.texture=t;p.shine.texture=t;}menu.layoutKey='';}).catch(()=>{});
  game.__starfallFonts||=(()=>{const v=scene.getVariables().has('UIFonts')?scene.getVariables().get('UIFonts').toJSObject():{},url=f=>{const r=game.getGameData().resources.resources.find(x=>x.name===f),file=r?r.file:f;return game.getResourceLoader?.().getFullUrl?.(file)||file;},faces=[['Cinzel',v.Title,{weight:'400 900'}],['Cormorant Garamond',v.Body,{weight:'300 700'}],['Cormorant Garamond',v.Italic,{weight:'300 700',style:'italic'}]].filter(f=>f[1]&&typeof FontFace!=='undefined').map(([n,f,d])=>new FontFace(n,'url("'+url(f)+'")',d).load().then(face=>{document.fonts.add(face);}).catch(()=>{}));return Promise.all(faces);})();
  game.__starfallFonts.then(()=>{if(menu.disposed)return;const visit=n=>{if(n instanceof PIXI.Text)n.dirty=true;for(const c of n.children||[])visit(c);};visit(ui);menu.layoutKey='';});
+ // Settings: Language / Bahasa (English, Bahasa Indonesia). The choice is a device preference (game.__i18n), saved
+ // at once; every visible text is re-rendered in the new language without a restart.
+ {const S=menu.settingsUI={open:false,age:0,pressed:'',hover:''},root=new PIXI.Container();root.zIndex=90;root.visible=false;parent.addChild(root);S.root=root;
+  S.shade=new PIXI.Graphics();S.panel=new PIXI.Graphics();root.addChild(S.shade,S.panel);
+  const t=(style,ax=.5)=>{const x=new PIXI.Text('',style);x.anchor.set(ax,.5);root.addChild(x);return x;};
+  S.title=t(gold(30,{letterSpacing:6}));S.title.text='SETTINGS';
+  S.label=t({fontFamily:TITLE,fontSize:13,fontWeight:'700',fill:'#d8bd85',letterSpacing:4});
+  S.note=t({fontFamily:BODY,fontSize:16,fontStyle:'italic',fontWeight:'600',fill:'#cfc6e4',align:'center',wordWrap:true,wordWrapWidth:380});
+  S.options=['en','id'].map(lang=>{const c=new PIXI.Container();root.addChild(c);const g=new PIXI.Graphics();c.addChild(g);const tx=new PIXI.Text('',{fontFamily:TITLE,fontSize:18,fontWeight:'700',fill:'#f2e2bc',letterSpacing:2});tx.anchor.set(0,.5);c.addChild(tx);return{id:'lang_'+lang,lang,c,g,tx};});
+  S.close={id:'close',c:new PIXI.Container(),g:new PIXI.Graphics()};S.close.c.addChild(S.close.g);S.close.tx=new PIXI.Text('',gold(16,{letterSpacing:4,dropShadowBlur:3,dropShadowDistance:1}));S.close.tx.anchor.set(.5);S.close.c.addChild(S.close.tx);root.addChild(S.close.c);
+  menu.openSettings=()=>{if(menu.transition)return;menu.clickSound();S.open=true;S.age=0;S.pressed='';};
+  menu.closeSettings=()=>{S.open=false;S.pressed='';menu.clickSound();};
+  menu.setLanguage=lang=>{const I=game.__i18n;if(!I)return;if(I.set(lang)){I.refresh(scene.getRenderer().getRendererObject());I.refresh(parent);menu.layoutKey='';}menu.clickSound();};
+  menu.settingsFrame=(mx,my,down,dt)=>{
+   S.age+=dt;const a=S.open?Math.min(1,S.age/.18):0;root.visible=S.open;if(!S.open)return;
+   const W=game.getGameResolutionWidth(),H=game.getGameResolutionHeight(),s=Math.min(W/1280,H/720,1.5),I=game.__i18n,lang=I?I.lang:'en';
+   const pw=Math.min(520*s,W-24),ph=330*s,px=(W-pw)/2,py=(H-ph)/2,in_=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
+   S.shade.clear().beginFill(0x030510,.72*a).drawRect(0,0,W,H).endFill();
+   S.panel.clear().beginFill(0x0b0918,.96*a).lineStyle(Math.max(1,2*s),0xc9a45e,.9*a).drawRoundedRect(px,py,pw,ph,10*s).endFill().lineStyle(Math.max(1,s),0x6d5a9a,.6*a).drawRoundedRect(px+6*s,py+6*s,pw-12*s,ph-12*s,7*s);
+   S.title.style.fontSize=Math.max(30*s,18);S.title.position.set(W/2,py+38*s);S.title.alpha=a;
+   S.label.text='LANGUAGE  /  BAHASA';S.label.style.fontSize=Math.max(13*s,10);S.label.position.set(W/2,py+80*s);S.label.alpha=a;
+   const ow=pw-80*s,oh=Math.max(46*s,30),hits=[];
+   S.options.forEach((o,i)=>{const x=px+40*s,y=py+104*s+i*(oh+12*s),r={x,y,w:ow,h:oh},sel=o.lang===lang,hot=in_(r);o.rect=r;hits.push(o);
+    o.g.clear().beginFill(sel?0x2a2148:hot?0x1c1730:0x120f22,a).lineStyle(Math.max(1,(sel?2:1)*s),sel?0xf0d08a:hot?0xb48cff:0x5a4b7c,a).drawRoundedRect(x,y,ow,oh,6*s).endFill();
+    o.g.lineStyle(Math.max(1,1.5*s),sel?0xf0d08a:0x7f70a0,a).drawCircle(x+24*s,y+oh/2,8*s);if(sel)o.g.lineStyle(0).beginFill(0xf0d08a,a).drawCircle(x+24*s,y+oh/2,4.5*s).endFill();
+    I?.rawSet?I.rawSet.call(o.tx,I.name(o.lang)):(o.tx.text=o.lang==='en'?'English':'Bahasa Indonesia');o.tx.__i18nSrc=undefined;o.tx.style.fontSize=Math.max(18*s,12);o.tx.position.set(x+44*s,y+oh/2);o.tx.alpha=a;});
+   S.note.text='Applies to menus, story and battle text. Your choice is saved on this device.';S.note.style.fontSize=Math.max(15*s,11);S.note.style.wordWrapWidth=pw-60*s;S.note.position.set(W/2,py+104*s+2*(oh+12*s)+26*s);S.note.alpha=a;
+   const cw=200*s,ch=Math.max(44*s,28),cr={x:W/2-cw/2,y:py+ph-ch-22*s,w:cw,h:ch},chot=in_(cr);S.close.rect=cr;hits.push(S.close);
+   S.close.g.clear().beginFill(chot?0x3a2b16:0x221a10,a).lineStyle(Math.max(1,1.5*s),chot?0xf7dc9a:0xc9a45e,a).drawRoundedRect(cr.x,cr.y,cw,ch,6*s).endFill();
+   S.close.tx.text='CLOSE';S.close.tx.style.fontSize=Math.max(16*s,11);S.close.tx.position.set(W/2,cr.y+ch/2);S.close.tx.alpha=a;
+   const hit=hits.find(o=>in_(o.rect))?.id||'';S.hover=hit;
+   const pressed=down&&!menu.down,released=!down&&menu.down;
+   if(pressed){S.pressed=hit;if(!hit&&!in_({x:px,y:py,w:pw,h:ph}))S.pressed='outside';}
+   if(released&&S.pressed){const p=S.pressed;S.pressed='';if(p==='outside'&&!hit)menu.closeSettings();else if(p===hit){if(p==='close')menu.closeSettings();else menu.setLanguage(p.slice(5));}}
+   if(gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))menu.closeSettings();
+   const canvas=game.getRenderer().getCanvas();if(canvas&&hit)canvas.style.cursor='pointer';
+  };
+ }
  menu.begin=()=>{if(menu.transition)return;menu.clickSound();menu.transition={age:0};};
  menu.exit=()=>{
   if(menu.age<(menu.nextExit||0)||menu.transition)return;
@@ -111,7 +150,7 @@ function layoutTitle(W,H,s,X,Y,CX){
  ui.tagline.text=O.MenuSubtitle.getString();ui.tagline.style.fontSize=min(22,14);ui.tagline.style.wordWrap=true;ui.tagline.style.wordWrapWidth=520*s;ui.tagline.style.align='center';ui.tagline.position.set(CX,Y(366));
  for(const p of ui.plates){const b=p.button;p.c.position.set(b.x,b.y);const w=(b.id==='Start'?340:290)*s,h=(b.id==='Start'?66:56)*s;b.rect={x:b.x-w/2,y:b.y-h/2,w,h};
   for(const sp of [p.plate,p.shine]){if(sp.texture.width>1){sp.width=w;sp.height=h;}else sp.scale.set(0);}
-  p.halo.width=w*1.35;p.halo.height=h*2.2;p.label.text=b.label.getString().toUpperCase();p.label.style.fontSize=min(b.id==='Start'?24:19,13);p.label.style.letterSpacing=5*s;p.w=w;p.h=h;}
+  p.halo.width=w*1.35;p.halo.height=h*2.2;p.label.text=b.label?b.label.getString().toUpperCase():'SETTINGS';p.label.style.fontSize=min(b.id==='Start'?24:19,13);p.label.style.letterSpacing=5*s;p.w=w;p.h=h;}
  ui.status.style.fontSize=min(18,12);ui.status.style.wordWrapWidth=560*s;ui.status.position.set(CX,Y(636));
  ui.footer.style.fontSize=min(10,8);ui.footer.position.set(W-24*s,H-20*s);
 }
@@ -126,7 +165,7 @@ if(menu.layoutKey!==key){
  O.MenuBackground.setScale(1);const fit=Math.max(W/O.MenuBackground.getWidth(),H/O.MenuBackground.getHeight());O.MenuBackground.setScale(fit);O.MenuBackground.setPosition((W-O.MenuBackground.getWidth())/2,(H-O.MenuBackground.getHeight())/2);
  const ox=(W-1280*scale)/2,oy=(H-720*scale)/2,X=x=>ox+x*scale,Y=y=>oy+y*scale,CX=X(370);menu.columnX=CX;
  O.MenuTitle.setScale(scale);O.MenuTitle.setPosition(CX-O.MenuTitle.getWidth()/2,Y(222)-O.MenuTitle.getHeight()/2);
- for(const button of menu.buttons){button.x=CX;button.y=Y(button.id==='Start'?448:528);button.baseScale=scale;button.rect={x:button.x-160*scale,y:button.y-36*scale,w:320*scale,h:72*scale};}
+ for(const button of menu.buttons){button.x=CX;button.y=Y({Start:436,Settings:506,Exit:570}[button.id]);button.baseScale=scale;button.rect={x:button.x-160*scale,y:button.y-36*scale,w:320*scale,h:72*scale};}
  for(const name of ['MenuSubtitle','MenuStatus']){const o=O[name];o.setScale(scale);o.setWrapping(true);o.setWrappingWidth(name==='MenuStatus'?600:500);o.setTextAlignment('center');}
  O.MenuSubtitle.setPosition(CX-250*scale,Y(360));
  O.MenuStatus.setPosition(CX-300*scale,Y(640));
@@ -138,11 +177,17 @@ const mx=gdjs.evtTools.input.getCursorX(scene,'MenuUI',0),my=gdjs.evtTools.input
 const hit=menu.buttons.find(b=>mx>=b.rect.x&&mx<b.rect.x+b.rect.w&&my>=b.rect.y&&my<b.rect.y+b.rect.h)?.id||'';
 menu.hover=menu.transition?'':hit;
 if(down&&!menu.down&&!menu.transition)menu.pressed=hit;
-if(!down&&menu.down&&!menu.transition&&menu.pressed&&menu.pressed===hit){if(hit==='Start')menu.begin();else menu.exit();}
-if(!down)menu.pressed='';menu.down=down;
-if(!menu.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'))menu.begin();
+const settingsOpen=!!menu.settingsUI?.open;
+if(!settingsOpen){
+ if(!down&&menu.down&&!menu.transition&&menu.pressed&&menu.pressed===hit){if(hit==='Start')menu.begin();else if(hit==='Settings')menu.openSettings();else menu.exit();}
+ if(!down)menu.pressed='';
+ if(!menu.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'))menu.begin();
+}else{menu.hover='';menu.pressed='';}
+menu.settingsFrame(mx,my,down,dt);
+menu.down=down;
 for(const b of menu.buttons){
  const target=menu.hover===b.id?menu.config.HoverScale:1;b.scale=game.__starfallHoverStep(b.scale,target,dt);
+ if(!b.frame)continue;
  b.frame.setAnimationName(menu.hover===b.id?'Hover':'Normal');b.frame.setScale(b.baseScale*b.scale);b.frame.setPosition(b.x-b.frame.getWidth()/2,b.y-b.frame.getHeight()/2);
  // Native wrapped Text centers in its unscaled wrapping width. Keep labels at
  // the viewport's base scale; only the frame receives animated hover scale.
@@ -165,7 +210,7 @@ for(const b of menu.buttons){
   for(let j=0;j<8;j++){const a=(1-j/8)*k;g.lineStyle(Math.max(1,(2.6-j*.25)*s),j<2?0xfff2d8:0xd8b8ff,.55*a).moveTo(f.x-ux*f.len*j/8,f.y-uy*f.len*j/8).lineTo(f.x-ux*f.len*(j+1)/8,f.y-uy*f.len*(j+1)/8);}
   g.lineStyle(0).beginFill(0xffffff,.9*k).drawCircle(f.x,f.y,2.2*s).endFill().beginFill(0xffd9a0,.2*k).drawCircle(f.x,f.y,8*s).endFill();return f.life<f.max;});
 }
-const canvas=game.getRenderer().getCanvas();if(canvas)canvas.style.cursor=menu.hover&&!menu.transition?'pointer':'default';
+const canvas=game.getRenderer().getCanvas();if(canvas)canvas.style.cursor=(menu.hover&&!menu.transition)||menu.settingsUI?.hover?'pointer':'default';
 const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 menu.particles.children.forEach((star,i)=>{star.position.set(((i*137+71)%1280)/1280*W,((i*79+31)%720)/720*H+(reduced?0:Math.sin(menu.age*.12+i)*5*scale));star.alpha=.08+(reduced?.12:.16*(.5+.5*Math.sin(menu.age*.4+i)));});
 menu.fade.alpha=Math.max(0,1-menu.age/.5);

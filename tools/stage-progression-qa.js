@@ -37,6 +37,10 @@
   for(const [x,y] of preferred)if(clearSite(type,x,y))return[x,y];
   const hit=candidates.find(([x,y])=>clearSite(type,x,y));return hit&&[hit[0],hit[1]];
  };
+ // 2026-12-08: 1-1 is the shorter Guard Post route. The old fixed bloom spots now sit beside the last lane, where the cannons have
+ // already killed everything; the bloom goes beside the first lane instead (the valid road-side site earliest along the route).
+ const progress=(px,py)=>{let best=1e9,at=0,walked=0;for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i],dx=b.X-a.X,dy=b.Y-a.Y,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-a.X)*dx+(py-a.Y)*dy)/l2)),d=Math.hypot(a.X+dx*t-px,a.Y+dy*t-py);if(d<best-1){best=d;at=walked+t*Math.sqrt(l2);}walked+=Math.sqrt(l2);}return at;};
+ const earlySites=candidates.map(([x,y])=>[x,y,progress(x,y)]).sort((a,b)=>a[2]-b[2]).slice(0,400).map(([x,y])=>[x,y]);
  let spent=0,purchases=[];
  const buy=(type,xy)=>{
   close();const before=num('Money'),cost=shop.cards.find(c=>c.item.Type===type).item.Cost;
@@ -92,9 +96,9 @@
  // step it can afford before each wave (each purchase still goes through the native shop / upgrade panel and is asserted).
  const plan=[
   ()=>[150,()=>upgrade(star,1)],
-  ()=>prioritizeArea?[450,()=>{bloom=buy(types.bloom,site(types.bloom,[[900,355],[780,540]]));}]:[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}],
+  ()=>prioritizeArea?[450,()=>{bloom=buy(types.bloom,site(types.bloom,earlySites));}]:[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}],
   ()=>[130,()=>upgrade(star,2)],
-  ()=>prioritizeArea?[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}]:[450,()=>{bloom=buy(types.bloom,site(types.bloom,[[900,355],[780,540]]));}],
+  ()=>prioritizeArea?[300,()=>{extraStar=buy(types.star,site(types.star,[[1380,181],[1550,181],[1360,355]]));}]:[450,()=>{bloom=buy(types.bloom,site(types.bloom,earlySites));}],
   ()=>[180,()=>upgrade(bloom,1)],
   ()=>[130,()=>upgrade(extraStar,2)],
   ()=>[400,()=>upgrade(bloom,1)],
@@ -145,7 +149,7 @@
   ok(num('Lives')<=0&&!run.finished&&rows.at(-1).wave>=3,'One unupgraded Star Cannon reaches the introduction then fails the pressure curve');
  }else{
   ok(run.finished&&num('Lives')>0&&num('LastRewardedWave')===level.Waves.length&&game.__campaign.save.Completed['1-1']&&game.__campaign.available('1-2'),'Earned-income defense wins all '+level.Waves.length+' waves and unlocks the next mission');
-  {const m=scene.__nebulaBloom.metrics;ok(m.directHits>0&&m.poisonsApplied>0&&m.poisonTicks>0,'Native Nebula splash and spore poison contribute during the strategy (Poison Zones start at Path 1 tier 3, beyond the 10-wave tutorial budget; covered by the Nebula suites)');}
+  {const m=scene.__nebulaBloom.metrics;console.log('BALANCE PROGRESS NEBULA '+JSON.stringify({m,purchases}));ok(m.directHits>0&&m.poisonsApplied>0&&m.poisonTicks>0,'Native Nebula splash and spore poison contribute during the strategy (Poison Zones start at Path 1 tier 3, beyond the 10-wave tutorial budget; covered by the Nebula suites)');}
  }
  return{checks,control,planStepsBought:next,nebulaMetrics:scene.__nebulaBloom.metrics,prioritizeArea,startingGold:level.StartingGold,initialStar:purchases[0].site,purchases,rows,finalGold:num('Money'),lives:num('Lives'),nativeCombatOnly:true};
 })()

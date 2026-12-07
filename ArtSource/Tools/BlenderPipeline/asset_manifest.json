@@ -295,6 +295,342 @@
       "exportedAt": "2026-12-05T03:04:45",
       "staleFiles": []
     },
+    "C01_ENV_GUARDPOST_BANNER_001": {
+      "assetId": "C01_ENV_GUARDPOST_BANNER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: Celestial Defense Command standard",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_BANNER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_BANNER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_BANNER_001/C01_ENV_GUARDPOST_BANNER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                166,
+                182,
+                449,
+                443
+              ],
+              "opaqueFraction": 0.0635,
+              "sha256": "5a44f985ccf2ee7018a1008c3e7a9e8aad849cf7abc96c218ae40e3ff85c30a1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b717bf5f5ebdde4377a3a7998c86ea038838029488c148a7de58a4bc3b45ea72",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:21:29",
+      "staleFiles": []
+    },
+    "C01_ENV_GUARDPOST_BANNER_002": {
+      "assetId": "C01_ENV_GUARDPOST_BANNER_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: Celestial Defense Command twin standards on a crossbar",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_BANNER_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_BANNER_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_BANNER_002/C01_ENV_GUARDPOST_BANNER_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                189,
+                202,
+                427,
+                427
+              ],
+              "opaqueFraction": 0.077,
+              "sha256": "c1b224d30bc6c4101e51e662270e5586214d06b3e3e4d1c06d6d6f976b244691"
+            }
+          ]
+        }
+      },
+      "sourceHash": "68efea7167efb0b698325d3fb71ebb9169de4fdb8ba2394d63275f9d0e95806a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:21:34",
+      "staleFiles": []
+    },
+    "C01_ENV_GUARDPOST_BARRACKS_001": {
+      "assetId": "C01_ENV_GUARDPOST_BARRACKS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: Guard Barracks of the Caldera Guard Post (exterior only)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_BARRACKS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_BARRACKS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_BARRACKS_001/C01_ENV_GUARDPOST_BARRACKS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                75,
+                171,
+                471,
+                466
+              ],
+              "opaqueFraction": 0.3505,
+              "sha256": "35e10e70c4d038b81e19c36aaa90ed1492d27a9b601792c2bc3f930e1ad94ac1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "564e3ee57278f25db1528dd3abaa7769b61cd0ef15b96af00cd48e809e890888",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:21:52",
+      "staleFiles": []
+    },
+    "C01_ENV_GUARDPOST_BARRICADE_001": {
+      "assetId": "C01_ENV_GUARDPOST_BARRICADE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: basalt barricade with gold-capped posts and spikes",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_BARRICADE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_BARRICADE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_BARRICADE_001/C01_ENV_GUARDPOST_BARRICADE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                206,
+                444,
+                436
+              ],
+              "opaqueFraction": 0.1034,
+              "sha256": "b58139c00cec0df2a35f23baa8eaa76527e5ccc37a64996edab527064e87b6fe"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d225e423b934dd6db42f7836a62a0dce4505bc0a277060ab183222c2d8507046",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:22:09",
+      "staleFiles": []
+    },
+    "C01_ENV_GUARDPOST_RELAY_001": {
+      "assetId": "C01_ENV_GUARDPOST_RELAY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: Celestial Defense Relay (finish structure of the Western Caldera Guard Post)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_RELAY_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_RELAY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_RELAY_001/C01_ENV_GUARDPOST_RELAY_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                264,
+                432,
+                765,
+                871
+              ],
+              "opaqueFraction": 0.1156,
+              "sha256": "b6404614e9d4b01c715da50056d36470dcc2f618ce8c851af4d464a1bff95217"
+            }
+          ]
+        }
+      },
+      "sourceHash": "843d0925ec78f78ea00f2d6f05492c705bd8bbbd2d6a6c15d39b88b349fca8bd",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:22:17",
+      "staleFiles": []
+    },
+    "C01_ENV_GUARDPOST_TOWER_001": {
+      "assetId": "C01_ENV_GUARDPOST_TOWER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-1: Western Watchtower of the Caldera Guard Post",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_GUARDPOST_001.blend",
+      "sourceCollection": "C01_ENV_GUARDPOST_TOWER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_GUARDPOST_TOWER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_GUARDPOST_TOWER_001/C01_ENV_GUARDPOST_TOWER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                110,
+                94,
+                504,
+                512
+              ],
+              "opaqueFraction": 0.3001,
+              "sha256": "1acc085aab09c6aeb1375a870adc65a9f5ab4a9fd75b5d88808de44ab335e1af"
+            }
+          ]
+        }
+      },
+      "sourceHash": "06f8c7d0e5028283934e4f4323182e4b6a05128e775064c30a133d795e81395d",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-07T23:22:38",
+      "staleFiles": []
+    },
     "C01_ENV_PROLOGUE_ARCH_001": {
       "assetId": "C01_ENV_PROLOGUE_ARCH_001",
       "chapterId": "C01",
@@ -4160,5 +4496,5 @@
       "staleFiles": []
     }
   },
-  "updated": "2026-12-07T01:49:06"
+  "updated": "2026-12-07T23:22:38"
 }

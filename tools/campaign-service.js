@@ -12,9 +12,17 @@ if(!campaignGame.__campaign){
  const save={...saved,Version:1,Completed:completed,PrologueDone:prologueDone,Story:saved.Story&&typeof saved.Story==='object'?saved.Story:{}};delete save.SelectTutorialDone;delete save.GameTutorialDone;
  const c=campaignGame.__campaign={config,known,active:null,chapter:1,selected:'1-1',writes:0,save,replay:false,prologueBypass:false};
  c.frontier=()=>Math.min(config.Levels.length,Object.keys(c.save.Completed).length+1);
- c.chapterUnlocked=n=>Number.isInteger(n)&&n>=1&&n<=config.Chapters.length&&(n===1||!!c.save.Completed[config.Levels.find(l=>l.Chapter===n-1&&l.Boss)?.Id]);
+ c.chapterUnlocked=n=>Number.isInteger(n)&&n>=1&&n<=config.Chapters.length&&c.chapterVisible(n)&&(n===1||!!c.devOpen||!!c.save.Completed[config.Levels.find(l=>l.Chapter===n-1&&l.Boss)?.Id]);
+ // Secret chapter (Chapter 5, Celestial Nexus): its data stays, but players see only Chapters 1-4 until the reveal
+ // after 4-5 (c.revealSecret(), called by the future Stage 4-5 reveal cinematic; nothing calls it yet). Completing
+ // 4-5 alone never shows it. DEV > PLAY FINAL MISSION (devOpen, in memory only) may show it for testing.
+ c.secretChapter=config.SecretChapter||5;
+ c.chapterVisible=n=>n<c.secretChapter||c.save.SecretRevealed===true||!!c.devOpen;
+ c.visibleLevels=()=>config.Levels.filter(l=>c.chapterVisible(l.Chapter));
+ c.revealSecret=()=>{if(c.save.SecretRevealed!==true){c.save.SecretRevealed=true;c.persist();}};
+ c.defaultLevel=()=>{const f=config.Levels[c.frontier()-1];return c.chapterVisible(f.Chapter)?f:c.visibleLevels().at(-1);};
  // devOpen: DEV > PLAY FINAL MISSION, in memory only; a mission reached that way never writes Completed out of order.
- c.available=id=>known.has(id)&&(known.get(id).Index<=c.frontier()||!!c.devOpen);
+ c.available=id=>known.has(id)&&(known.get(id).Prologue||c.chapterVisible(known.get(id).Chapter))&&(known.get(id).Index<=c.frontier()||!!c.devOpen);
  c.persist=()=>{try{localStorage.setItem(config.StorageKey,JSON.stringify(c.save));c.storageOK=true;c.writes++;}catch(e){c.storageOK=false;}};
  c.launch=id=>{if(!c.available(id))return false;c.active=id;c.selected=id;c.chapter=known.get(id).Chapter;return true;};
  c.complete=run=>{
@@ -27,7 +35,7 @@ if(!campaignGame.__campaign){
  c.startPrologue=replay=>{if(!config.Prologue)return false;c.replay=!!replay&&c.save.PrologueDone;c.active=config.Prologue.Id;c.chapter=1;return true;};
  c.finishPrologue=()=>{if(!c.save.PrologueDone){c.save.PrologueDone=true;c.persist();}};
  c.storySeen=id=>{if(!c.save.Story[id]){c.save.Story[id]=true;c.persist();}};
- c.chapter=config.Levels[c.frontier()-1].Chapter;c.selected=config.Levels[c.frontier()-1].Id;
+ c.chapter=c.defaultLevel().Chapter;c.selected=c.defaultLevel().Id;
 }
 // PIXI is already the project's UI renderer. Text anchors are independent of
 // decorative hover scaling, including at small physical viewport sizes.

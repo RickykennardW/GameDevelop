@@ -33,6 +33,14 @@ SFX = {   # key: (file, group, gain, duration, cooldown)
     'CinderBreak': ('cinder_break', 'medium', .65, .9, .05), 'CinderShutdown': ('cinder_shutdown', 'medium', .5, .8, .05),
     'StoryChime': ('story_chime', 'ui', .45, .9, .1), 'TrainingComplete': ('training_complete', 'high', .7, 2.2, 1.0)}
 
+STORY_SFX = {   # key: (file, group, gain, duration, cooldown), Stage 1-1 field and cinematic
+    'ShieldActivate': ('shield_activate', 'medium', .55, 1.5, .5), 'ShieldImpact': ('shield_impact', 'medium', .5, .7, .25),
+    'SignalCorruption': ('signal_corruption', 'medium', .5, 2.0, 1.0), 'SignalTransmission': ('signal_transmission', 'medium', .45, 2.6, 1.0),
+    'CoreInstability': ('core_instability', 'medium', .55, 2.2, 1.0), 'CoreRupture': ('core_rupture', 'high', .7, 2.2, 1.0),
+    'EnergyDissipate': ('energy_dissipate', 'medium', .45, 2.6, 1.0)}
+MUSIC = {'WarmBeginning': 'a_warm_beginning', 'CalderaSignal': 'the_caldera_signal'}
+LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal'}
+
 # ---------------------------------------------------------------- campaign config (Levels scene and source json)
 campaign = load('tools/campaign-config.json')
 campaign['Prologue'] = {**prologue['Level'], 'Training': {k: v for k, v in prologue.items() if k not in ('Level', 'Note', 'Version')}}
@@ -60,6 +68,13 @@ for mode, n in MODES.items():
         for i in range(n): register(f'assets/prologue/cinder/{mode}_{d}_{i}.png', smoothed=False)
 for f, *_ in SFX.values(): register(f'assets/prologue/audio/{f}.wav', 'audio')
 register('assets/prologue/audio/magma_ambience.wav', 'audio')
+# Story soundtrack and Stage 1-1 SFX (tools/compose-story-audio.py). Music streams (not preloaded), like the other tracks.
+for f in MUSIC.values():
+    path = f'assets/audio/music/{f}.ogg'; assert (ROOT / path).is_file(), path
+    if not any(r['name'] == path for r in resources):
+        resources.append({'file': path, 'kind': 'audio', 'metadata': '', 'name': path, 'preloadAsMusic': False, 'preloadAsSound': False, 'preloadInCache': False, 'userAdded': True})
+for f, *_ in STORY_SFX.values(): register(f'assets/audio/story/{f}.ogg', 'audio')
+register('assets/audio/story/caldera_ambience.ogg', 'audio')
 save('Tower Defense.json', project)
 
 # ---------------------------------------------------------------- Game Scene
@@ -73,6 +88,11 @@ child(hp, 'CinderConstruct', {'HeadOffset': 46, 'Width': 26})
 audio = next(ch for ch in V['AudioConfig']['children'] if ch['name'] == 'SFX')
 for key, (f, group, gain, dur, cool) in SFX.items():
     child(audio, key, {'Cooldown': cool, 'Duration': dur, 'File': f'assets/prologue/audio/{f}.wav', 'Gain': gain, 'Group': group, 'VaryPitch': key in ('CinderStep', 'CinderImpact')})
+for key, (f, group, gain, dur, cool) in STORY_SFX.items():
+    child(audio, key, {'Cooldown': cool, 'Duration': dur, 'File': f'assets/audio/story/{f}.ogg', 'Gain': gain, 'Group': group, 'VaryPitch': key == 'ShieldImpact'})
+music = next(ch for ch in V['AudioConfig']['children'] if ch['name'] == 'Music')
+for key, f in MUSIC.items(): child(music, key, {'Duration': 144 if key == 'WarmBeginning' else 131, 'File': f'assets/audio/music/{f}.ogg'})
+child(V['AudioConfig'], 'LevelMusic', LEVEL_MUSIC)   # read by tools/audio-runtime.js: a stage that owns its soundtrack
 enemy = next(o for o in scene['objects'] if o['name'] == 'Enemy')
 template = next(a for a in enemy['animations'] if a['name'] == 'VoidGuardIdle_Down')
 frame = copy.deepcopy(template['directions'][0]['sprites'][0])

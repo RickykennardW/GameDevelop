@@ -85,6 +85,46 @@
       "Title": "MAGMA POOL",
       "Badge": "",
       "Removable": false
+    },
+    "GuardWatchtower": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "WESTERN WATCHTOWER",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBarracks": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "GUARD BARRACKS",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBarricade": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "GUARD POST BARRICADE",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBanner": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "CELESTIAL DEFENSE COMMAND BANNER",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBannerTwin": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "CELESTIAL DEFENSE COMMAND BANNERS",
+      "Badge": "",
+      "Removable": false
     }
   },
   "Kits": [
@@ -165,70 +205,93 @@
       "Chapter": 1,
       "Level": 1,
       "Kit": "emberfall",
-      "Name": "Scorched Gate",
+      "Name": "Western Caldera Guard Post",
       "Radius": 70,
       "Crossings": 0,
       "Corners": [
         [
           132,
-          170
+          175
         ],
         [
-          1540,
-          170
+          1620,
+          175
         ],
         [
-          1660,
-          272
+          1620,
+          455
         ],
         [
-          1540,
-          375
+          320,
+          455
         ],
         [
-          330,
-          375
+          320,
+          735
         ],
         [
-          210,
-          477
+          1600,
+          735
         ],
         [
-          330,
-          580
+          1600,
+          985
         ],
         [
-          1540,
-          580
-        ],
-        [
-          1660,
-          682
-        ],
-        [
-          1540,
-          785
-        ],
-        [
-          330,
-          785
-        ],
-        [
-          210,
-          887
-        ],
-        [
-          330,
-          990
-        ],
-        [
-          1716,
-          990
+          560,
+          985
         ]
       ],
       "Props": {
         "Seed": 101
-      }
+      },
+      "Note": "2026-12-07 (user, THE LAST STARLIGHT Stage 1-1): redesigned from the 'Scorched Gate' serpentine (7687 px, 12 turns) to the Western Caldera Guard Post: about 75% of the old route length, 6 turns, ending at the Celestial Defense Relay where Warden and Astra stand inside the Celestial Defense Shield (drawn by campaign-story-runtime). Landmarks are authored; the Refinery site is authored near the post.",
+      "RouteBase": "C01_ENV_GUARDPOST_RELAY_001",
+      "RouteBaseSize": 330,
+      "SceneryCount": 2,
+      "RefinerySites": [
+        [
+          575,
+          595
+        ]
+      ],
+      "Landmarks": [
+        [
+          "GuardWatchtower",
+          "C01_ENV_GUARDPOST_TOWER_001",
+          175,
+          610,
+          250
+        ],
+        [
+          "GuardBarracks",
+          "C01_ENV_GUARDPOST_BARRACKS_001",
+          1330,
+          600,
+          270
+        ],
+        [
+          "GuardBarricade",
+          "C01_ENV_GUARDPOST_BARRICADE_001",
+          980,
+          318,
+          220
+        ],
+        [
+          "GuardBanner",
+          "C01_ENV_GUARDPOST_BANNER_001",
+          400,
+          870,
+          200
+        ],
+        [
+          "GuardBannerTwin",
+          "C01_ENV_GUARDPOST_BANNER_002",
+          760,
+          866,
+          210
+        ]
+      ]
     },
     {
       "Id": "1-2",

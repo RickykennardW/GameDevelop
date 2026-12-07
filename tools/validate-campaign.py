@@ -53,7 +53,7 @@ if 'LabyrinthMap' in vars:
 ok(hash_json(scope.original_objects(objects))==before['objectsHash'] and hash_json(instances)==before['instancesHash'],'Original definitions and pre-labyrinth instances match historical scope after approved additions')
 for name,expected in before['variables'].items():ok(hash_json(scope.original_variable(next(v for v in g['variables'] if v['name']==name)))==expected,'Original gameplay config preserved apart from additive Nebula catalog: '+name)
 for file,expected in before['audioHashes'].items():ok(hashlib.sha256((ROOT/file).read_bytes()).hexdigest()==expected,'Audio asset unchanged: '+file)
-for index,source in enumerate(['fresh-start-service.js','campaign-service.js','levels-runtime.js']):ok(l['events'][index]['inlineCode']==(ROOT/'tools'/source).read_text(encoding='utf-8-sig').splitlines(),'Levels embedded source match: '+source)
+for index,source in enumerate(['localization-runtime.js','fresh-start-service.js','campaign-service.js','levels-runtime.js']):ok(l['events'][index]['inlineCode']==(ROOT/'tools'/source).read_text(encoding='utf-8-sig').splitlines(),'Levels embedded source match: '+source)
 background_hashes=[]
 for chapter in cfg['Chapters']:
     r=byname[chapter['Background']];ok(r['file']==chapter['Background'] and (ROOT/r['file']).is_file(),'Chapter resource identifier/file resolves: '+str(chapter['Id']))

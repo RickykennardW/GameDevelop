@@ -25,6 +25,13 @@ if not any(entry[2]=='fresh-start-service.js' for entry in mapping):
         if root==0:children[0]+=1
     mapping.append([0,[0],'fresh-start-service.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+'\n',encoding='utf-8')
+if not any(entry[2]=='localization-runtime.js' for entry in mapping):
+    # EN/ID localization (game.__i18n) must exist before any other owner draws text.
+    scene['events'][0]['events'].insert(0,{'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    for root,children,_ in mapping:
+        if root==0:children[0]+=1
+    mapping.append([0,[0],'localization-runtime.js'])
+    (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+'\n',encoding='utf-8')
 for root,children,filename in mapping:
     event=scene['events'][root]
     for child in children:event=event['events'][child]
@@ -48,7 +55,11 @@ while cursor<len(source):
 menu_path=ROOT/'layouts/main-menu.json'
 if menu_path.exists():
     menu_source=menu_path.read_text(encoding='utf-8');menu=json.loads(menu_source)
-    menu['events'][0]['inlineCode']=(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines()
+    LOC='// Localization (English / Bahasa Indonesia)'
+    if not (menu['events'][0].get('inlineCode') or [''])[0].startswith(LOC):
+        menu['events'].insert(0,{'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    menu['events'][0]['inlineCode']=(ROOT/'tools/localization-runtime.js').read_text(encoding='utf-8-sig').splitlines()
+    menu['events'][1]['inlineCode']=(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines()
     updated=json.dumps(menu,ensure_ascii=False,indent=2)+'\n'
     if updated!=menu_source:menu_path.write_text(updated,encoding='utf-8')
 levels_path=ROOT/'layouts/levels.json'
@@ -56,7 +67,9 @@ if levels_path.exists():
     levels_source=levels_path.read_text(encoding='utf-8');levels=json.loads(levels_source)
     if len(levels['events'])==2:
         levels['events'].insert(0,{'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
-    for index,name in enumerate(['fresh-start-service.js','campaign-service.js','levels-runtime.js']):
+    if len(levels['events'])==3:
+        levels['events'].insert(0,{'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    for index,name in enumerate(['localization-runtime.js','fresh-start-service.js','campaign-service.js','levels-runtime.js']):
         levels['events'][index]['inlineCode']=(ROOT/'tools'/name).read_text(encoding='utf-8-sig').splitlines()
     updated=json.dumps(levels,ensure_ascii=False,indent=2)+'\n'
     if updated!=levels_source:levels_path.write_text(updated,encoding='utf-8')

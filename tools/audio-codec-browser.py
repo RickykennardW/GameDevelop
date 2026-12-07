@@ -6,23 +6,30 @@ from pathlib import Path
 import numpy as np
 import websockets
 ROOT=Path(__file__).resolve().parent.parent
-W=Path(r'C:\Users\My ASUS\.codex\visualizations\2026\10\06\01a11249-1cf3-7f03-9834-01083d6fb50c\gdevelop-shop-rework-validation')
+import os
+# Work folder for the throwaway browser profile (CODEC_WORKDIR, else the system temp) and the Chromium browser
+# (GD_BROWSER: Chrome or Edge). The encoder needs only WebCodecs, so a blank page is enough when no preview exists.
+W=Path(os.environ.get('CODEC_WORKDIR') or tempfile.gettempdir());PAGE=W/'preview/clean-sidebar-live.html'
+BROWSER=os.environ.get('GD_BROWSER') or 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 class Codec:
  async def __aenter__(self):
   sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close()
   self.profile=tempfile.TemporaryDirectory(prefix='audio-codec-profile-',dir=W)
   assert Path(self.profile.name).resolve().parent==W.resolve()
-  self.proc=subprocess.Popen(['C:/Program Files/Google/Chrome/Application/chrome.exe','--headless','--disable-extensions','--disable-background-networking','--no-first-run','--allow-file-access-from-files','--remote-debugging-port='+str(port),'--user-data-dir='+self.profile.name,(W/'preview/clean-sidebar-live.html').as_uri()],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  blank=Path(self.profile.name)/'codec.html';blank.write_text('<!DOCTYPE html><title>codec</title>',encoding='utf-8')   # file:// is a secure context (WebCodecs)
+  self.proc=subprocess.Popen([BROWSER,'--headless','--disable-extensions','--disable-background-networking','--no-first-run','--allow-file-access-from-files','--remote-debugging-port='+str(port),'--user-data-dir='+self.profile.name,PAGE.as_uri() if PAGE.is_file() else blank.as_uri()],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   target=None
   for _ in range(100):
    try:target=next(t for t in json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json',timeout=1)) if t['type']=='page');break
    except Exception:await asyncio.sleep(.1)
   if not target:raise RuntimeError('Local codec browser unavailable')
   self.ws=await websockets.connect(target['webSocketDebuggerUrl'],max_size=40000000);self.index=0
-  for _ in range(150):
-   if await self.js('!!window.testGame'):break
-   await asyncio.sleep(.1)
-  await self.js('testGame.pause(true);true');return self
+  if PAGE.is_file():
+   for _ in range(150):
+    if await self.js('!!window.testGame'):break
+    await asyncio.sleep(.1)
+   await self.js('testGame.pause(true);true')
+  return self
  async def js(self,code):
   self.index+=1;await self.ws.send(json.dumps({'id':self.index,'method':'Runtime.evaluate','params':{'expression':code,'returnByValue':True,'awaitPromise':True}}))
   while True:

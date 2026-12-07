@@ -16,7 +16,7 @@ if(!a){
  a.persist=()=>{game.__celestialAudioSettings=a.settings;try{localStorage.setItem(config.StorageKey,JSON.stringify(a.settings));a.storageOK=true;}catch(e){a.storageOK=false;}a.dirty=false;};
  a.mixVolume=(group,gain=1)=>a.settings.Master/100*(group==='ui'?a.settings.UI:a.settings.SFX)/100*gain*(a.settings.MuteSFX?0:1);
  a.applyMix=()=>{
-  for(const s of a.music)if(s.sound)s.sound.setVolume(s.gain*a.settings.Master/100*a.settings.Music/100*a.duck*(a.settings.MuteMusic?0:1));
+  for(const s of a.music)if(s.sound)s.sound.setVolume(s.gain*a.settings.Master/100*a.settings.Music/100*a.duck*(a.storyDuck??1)*(a.settings.MuteMusic?0:1));
   for(const v of a.voices)if(v.sound)v.sound.setVolume(a.mixVolume(v.group,v.gain));
  };
  a.setSetting=(key,value)=>{
@@ -207,7 +207,8 @@ if(!a){
   if(selected>0&&selected!==last.selected)a.play('TowerSelect');
   if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}
   const mapping={MENU:'SacredVoidTemple',PREPARATION:'AncientGalaxyAmbience',NORMAL_COMBAT:'CosmicDefense',MILESTONE_COMBAT:'VoidAwakening',GAME_OVER:'',VICTORY:''};
-  const song=mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
+  // A stage may own its soundtrack (AudioConfig.LevelMusic[level id]); result screens keep the existing silence/stingers.
+  const own=config.LevelMusic?.[scene.__campaignRun?.level?.Id],song=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?own:mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
   a.updateMusic(a.dt||0);
   if(a.goldPending&&a.now-a.goldStarted>=.35&&a.now-a.lastGold>=.8){a.play('GoldReward');a.stats.goldBatches++;a.lastGold=a.now;a.goldPending=0;}
   a.last={wave,reward,lives,index,category,selected,mode};a.draw();

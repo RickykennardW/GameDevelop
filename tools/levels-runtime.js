@@ -5,7 +5,7 @@ let ui=scene.__levelsUI;
 // First-time players (no PrologueDone) go straight into the Prologue training stage. Leaving it unfinished sets the
 // in-memory prologueBypass, so Levels stays usable for the rest of the session (it is offered again next launch).
 if(!ui&&!C.save.PrologueDone&&!C.prologueBypass&&C.startPrologue(false)){gdjs.evtTools.runtimeScene.replaceScene(scene,C.config.GameplayScene,false);return;}
-if(!ui&&(!C.available(C.selected)||C.known.get(C.selected)?.Prologue)){const f=C.config.Levels[C.frontier()-1];C.selected=f.Id;C.chapter=f.Chapter;}   // the Prologue is never a Levels selection
+if(!ui&&(!C.available(C.selected)||C.known.get(C.selected)?.Prologue)){const f=C.defaultLevel();C.selected=f.Id;C.chapter=f.Chapter;}   // the Prologue is never a Levels selection
 if(!ui){
  const u=game.__campaignWidgets(scene),destroyUI=u.dispose;ui=scene.__levelsUI=Object.assign(u,{age:0,chapter:C.chapter,selected:C.selected,transition:null,disposed:false,bgMix:1,notice:'',noticeAge:0,panelAge:1,shown:''});C.active=null;C.replay=false;
  ui.bg=[scene.createObject('CampaignBackdrop'),scene.createObject('CampaignBackdrop')];ui.bg.forEach((o,i)=>{o.setLayer('');o.setZOrder(i);o.setAnimationName('Chapter'+ui.chapter);});ui.bgFront=0;
@@ -53,6 +53,9 @@ if(!ui){
  ui.tutorial={id:'tutorial',container:new PIXI.Container(),enabled:true,visible:true};ui.root.addChild(ui.tutorial.container);ui.tutorial.halo=glow(ui.tutorial.container,0xffb35c);ui.tutorial.plate=new PIXI.Graphics();ui.tutorial.container.addChild(ui.tutorial.plate);
  ui.tutorial.text=T('TUTORIAL',{fontFamily:SERIF,fontSize:15,fill:GOLD,fillGradientStops:[0,.55,1],fontWeight:'bold',letterSpacing:3,dropShadow:true,dropShadowBlur:3,dropShadowAlpha:.9,dropShadowDistance:1},ui.tutorial.container);
  ui.tutorial.sub=T('PROLOGUE',{fontFamily:SERIF,fontSize:9,fill:'#cdb8ef',letterSpacing:3},ui.tutorial.container);
+// DEV (preview builds only): UNLOCK ALL LEVELS for this session. C.devOpen lives in memory only, so the saved campaign is never changed.
+ui.dev={id:'devUnlock',container:new PIXI.Container(),enabled:true,visible:game.isPreview?.()===true};ui.root.addChild(ui.dev.container);ui.dev.plate=new PIXI.Graphics();ui.dev.container.addChild(ui.dev.plate);
+ui.dev.text=T('DEV: UNLOCK ALL',{fontFamily:SERIF,fontSize:12,fill:'#9fe3c9',fontWeight:'bold',letterSpacing:2},ui.dev.container);
  // art: Blender-rendered pieces listed in CampaignConfig.UIArt, loaded on demand
  game.__starfallFonts||=(()=>{const v=scene.getVariables().has('UIFonts')?scene.getVariables().get('UIFonts').toJSObject():{},url=f=>{const r=game.getGameData().resources.resources.find(x=>x.name===f),file=r?r.file:f;return game.getResourceLoader?.().getFullUrl?.(file)||file;},faces=[['Cinzel',v.Title,{weight:'400 900'}],['Cormorant Garamond',v.Body,{weight:'300 700'}],['Cormorant Garamond',v.Italic,{weight:'300 700',style:'italic'}]].filter(f=>f[1]&&typeof FontFace!=='undefined').map(([n,f,d])=>new FontFace(n,'url("'+url(f)+'")',d).load().then(face=>{document.fonts.add(face);}).catch(()=>{}));return Promise.all(faces);})();
  game.__starfallFonts.then(()=>{if(ui.disposed)return;const visit=n=>{if(n instanceof PIXI.Text)n.dirty=true;for(const c of n.children||[])visit(c);};visit(ui.root);ui.key='';});
@@ -76,9 +79,9 @@ const vw=Math.round(gdjs.RuntimeGameRenderer.getWindowInnerWidth()),vh=Math.roun
 if(Number.isFinite(vw)&&Number.isFinite(vh)&&vw>=64&&vh>=64&&!document.hidden){const factor=Math.max(1,960/vw,540/vh),w=Math.round(vw*factor),h=Math.round(vh*factor);if(game.getGameResolutionWidth()!==w||game.getGameResolutionHeight()!==h){game.setGameResolutionSize(w,h);scene.onGameResolutionResized();}}
 {const R=game.getRenderer(),pr=R.getPIXIRenderer(),tr=R.getThreeRenderer?.(),dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));if(pr&&pr.resolution!==dpr){pr.resolution=dpr;const w=game.getGameResolutionWidth(),h=game.getGameResolutionHeight();if(tr){tr.setPixelRatio(dpr);tr.setSize(w,h,false);}pr.resize(w,h);}const root=scene.getRenderer().getRendererObject();if(root.scale.x!==1||root.scale.y!==1)root.scale.set(1);} // HiDPI: draw at the screen's pixel density (max 2x) so art stays sharp; input stays in CSS pixels. GDevelop scales the scene root by canvas pixels / game width, so it is reset to 1 (PIXI already applies the resolution).
 // One 1280x720 design canvas, scaled uniformly and centred; the backdrop alone covers the full window.
-const {W,H,s,display}=ui.screen(),ox=(W-1280*s)/2,oy=(H-720*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,font=(n,min=9)=>Math.max(n*s,min/display),chapter=C.config.Chapters[ui.chapter-1],level=C.known.get(ui.selected),done=Object.keys(C.save.Completed).length,total=C.config.Levels.length;
+const {W,H,s,display}=ui.screen(),ox=(W-1280*s)/2,oy=(H-720*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,font=(n,min=9)=>Math.max(n*s,min/display),chapter=C.config.Chapters[ui.chapter-1],level=C.known.get(ui.selected),visibleLevels=C.visibleLevels(),done=visibleLevels.filter(l=>C.save.Completed[l.Id]).length,total=visibleLevels.length;
 if(ui.shown!==ui.selected){ui.shown=ui.selected;ui.panelAge=0;ui.loadMission(ui.selected);}
-const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady].join(':');
+const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady,!!C.devOpen].join(':');
 for(const name of ['','CampaignUI']){const l=scene.getLayer(name);l.setCameraZoom(1);l.setCameraX(W/2);l.setCameraY(H/2);}
 for(const [i,o]of ui.bg.entries()){o.setScale(1);o.setScale(Math.max(W/o.getWidth(),H/o.getHeight())*1.03);o.setPosition((W-o.getWidth())/2+Math.sin(ui.age*.05)*6*s,(H-o.getHeight())/2+Math.cos(ui.age*.04)*3*s);o.setOpacity(255*(i===ui.bgFront?ui.bgMix:1));}
 const fit=(sprite,w,h)=>{const t=sprite.texture;if(t&&t.width>1){const k=Math.min(w/t.width,h/t.height);sprite.scale.set(k);}else sprite.scale.set(0);};
@@ -99,8 +102,10 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  const o=ui.ornament.clear(),kw=ui.kicker.width/2+16*s;o.lineStyle(1*s,0xb48f4c,.8);for(const sg of [-1,1]){o.moveTo(X(640)+sg*kw,Y(22)).lineTo(X(640)+sg*(kw+230*s),Y(22));o.beginFill(0xe0bd78).drawPolygon([X(640)+sg*kw,Y(22)-3*s,X(640)+sg*(kw+5*s),Y(22),X(640)+sg*kw,Y(22)+3*s,X(640)+sg*(kw-5*s),Y(22)]).endFill();}
  o.lineStyle(1*s,0x8e7547,.6).moveTo(X(400),Y(80)).lineTo(X(880),Y(80));
  // chapter cards
- const cw=230,ch=92,gap=12.5;
- ui.tabs.forEach((b,i)=>{const n=i+1,unlocked=C.chapterUnlocked(n),sel=n===ui.chapter,cx=40+cw/2+i*(cw+gap),cy=172;b.container.position.set(X(cx),Y(cy));b.rect={x:X(cx-cw/2),y:Y(cy-ch/2),w:cw*s,h:ch*s};b.w=cw*s;b.h=ch*s;b.unlocked=unlocked;b.sel=sel;
+ // Only player-visible chapters get a card (the secret chapter has no slot, silhouette or placeholder).
+ const shown=ui.tabs.filter(b=>C.chapterVisible(b.chapterId)),gap=12.5,cw=(1200-(shown.length-1)*gap)/shown.length,ch=92;
+ for(const b of ui.tabs){b.visible=shown.includes(b);b.container.visible=b.visible;}
+ shown.forEach((b,i)=>{const n=b.chapterId,unlocked=C.chapterUnlocked(n),sel=n===ui.chapter,cx=40+cw/2+i*(cw+gap),cy=172;b.container.position.set(X(cx),Y(cy));b.rect={x:X(cx-cw/2),y:Y(cy-ch/2),w:cw*s,h:ch*s};b.w=cw*s;b.h=ch*s;b.unlocked=unlocked;b.sel=sel;
   b.mask.clear().beginFill(0xffffff).drawRect(-cw/2*s,-ch/2*s,cw*s,ch*s).endFill();
   const base=ui.tex['chapter'+n];
   if(base&&base.width>1){if(!b.artTex||b.artTex.baseTexture!==base.baseTexture){const fw=base.width*.5,fh=fw*ch/cw;b.artTex=new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(base.width*.27,base.height*.3,fw,fh));}b.art.texture=b.artTex;b.art.width=cw*s;b.art.height=ch*s;}
@@ -155,6 +160,9 @@ if(ui.key!==key||ui.mapShown!==mapTex){
   B.plate.clear().lineStyle(1.2*s,0xc9a45e,.95).beginFill(0x120d22,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,6*s).endFill().lineStyle(1*s,0x8a6bc4,.55).drawRoundedRect((-w/2+4)*s,(-h/2+4)*s,(w-8)*s,(h-8)*s,4*s);
   for(const sg of [-1,1])B.plate.lineStyle(0).beginFill(0xe0bd78).drawPolygon([sg*(w/2-14)*s,-4*s,sg*(w/2-10)*s,0,sg*(w/2-14)*s,4*s,sg*(w/2-18)*s,0]).endFill();
   setText(B.text,'TUTORIAL',15,10,(w-40)*s);B.text.position.set(0,-4*s);setText(B.sub,'PROLOGUE  /  REPLAY',8.5,7,(w-30)*s);B.sub.position.set(0,10*s);B.halo.width=(w+70)*s;B.halo.height=(h+40)*s;}
+ {const B=ui.dev,w=190,h=32,cx=1160,cy=690;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};
+  B.plate.clear().lineStyle(1.2*s,C.devOpen?0x7fe0b8:0x4f8f7a,.95).beginFill(C.devOpen?0x123528:0x0c1a18,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,5*s).endFill();
+  setText(B.text,C.devOpen?'DEV: ALL UNLOCKED':'DEV: UNLOCK ALL',12,8,(w-16)*s);B.text.position.set(0,0);}
  // footer: real completion count and bar
  setText(ui.progress,done+' / '+total+' MISSIONS COMPLETE'+(C.save.Completed[C.config.Levels.at(-1).Id]?'   /   CAMPAIGN COMPLETE':''),12,8);ui.progress.position.set(X(640),Y(680));
  const bw=440,bx=640-bw/2,by=699,pl=ui.progressLine.clear();pl.beginFill(0x0b0a14,.9).lineStyle(1*s,0x5a4a2e,.9).drawRect(X(bx),Y(by),bw*s,5*s).endFill();pl.lineStyle(0).beginFill(0xd6b066,1).drawRect(X(bx)+1*s,Y(by)+1*s,(bw-2)*s*done/total,3*s).endFill();
@@ -163,7 +171,7 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  ui.noticeText.position.set(X(445),Y(632));ui.noticeText.style.fontSize=font(15,10);
 }
 // per-frame animation: gentle pulses, hover emphasis, moving energy, panel transition
-const buttons=[ui.back,...ui.tabs,...ui.nodes,ui.launch,ui.tutorial];
+const buttons=[ui.back,...ui.tabs,...ui.nodes,ui.launch,ui.tutorial,ui.dev];
 const notice=ui.noticeAge>0?ui.notice:'';if(ui.noticeText.text!==notice)ui.noticeText.text=notice;ui.noticeText.visible=!!notice;ui.noticeText.alpha=Math.min(1,ui.noticeAge*2);
 const allowed=ui.transition?[]:buttons;const action=ui.input(allowed);
 const t=ui.age,pulse=.5+.5*Math.sin(t*2.2);
@@ -182,6 +190,7 @@ const sp=ui.sparks.clear();for(const p of ui.path||[]){const g=p.seg;if(!g||!g.l
 {const e=1-Math.pow(1-ui.panelAge,3);ui.panel.alpha=e;ui.panel.position.set(0,(1-e)*8*s);}
 {const B=ui.tutorial,hot=ui.hover==='tutorial';B.halo.alpha=B.visible?.1+.06*pulse+(hot?.16:0):0;const k=hot?1.03:1;B.container.scale.x+=(k-B.container.scale.x)*Math.min(1,dt*14);B.container.scale.y=B.container.scale.x;}
 if(action==='back'||!ui.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))ui.go(C.config.MenuScene);
+else if(action==='devUnlock'){C.devOpen=!C.devOpen;ui.notice=C.devOpen?'DEV: every level and chapter is open for this session (save unchanged)':'DEV: unlocks restored to your saved progress';ui.noticeAge=3;ui.cue('UIClick');if(!C.devOpen&&!C.available(ui.selected)){const f=C.defaultLevel();ui.chooseChapter(f.Chapter);ui.chooseLevel(f.Id);}}
 else if(action==='tutorial'){if(!ui.transition&&C.startPrologue(true))ui.go(C.config.GameplayScene);}
 else if(action==='launch')ui.go(C.config.GameplayScene,ui.selected);
 else if(action.startsWith('chapter')){ui.chooseChapter(Number(action.slice(7)));ui.cue('UIClick');}

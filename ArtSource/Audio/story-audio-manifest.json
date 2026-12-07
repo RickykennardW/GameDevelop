@@ -1,0 +1,182 @@
+{
+  "method": "Original note-level score, numpy additive/modal synthesis, circular convolution reverb, local Chromium WebCodecs Opus (112k stereo music, 64k mono SFX); no samples or downloads",
+  "sampleRate": 48000,
+  "assets": [
+    {
+      "id": "WarmBeginning",
+      "file": "assets/audio/music/a_warm_beginning.ogg",
+      "bytes": 2232296,
+      "sha256": "192a8c6aacd3718cd6f80fdec9901a63c86529c8511b3a4c010bfd2f4853d75a",
+      "score": {
+        "bpm": 80,
+        "bars": 48,
+        "seconds": 144.0,
+        "key": "F major",
+        "layers": [
+          "harp arpeggios",
+          "celesta (Starlight motif)",
+          "flute melody",
+          "bowed strings",
+          "warm pads",
+          "bells",
+          "circular hall reverb"
+        ]
+      },
+      "decoded": {
+        "duration": 144,
+        "samples": 6912000,
+        "channels": 2,
+        "rms": 0.06893682576297191,
+        "peak": 0.3066382110118866,
+        "loopJump": 0.012637555599212646,
+        "edgeRMS": 0.07329759529858597
+      }
+    },
+    {
+      "id": "CalderaSignal",
+      "file": "assets/audio/music/the_caldera_signal.ogg",
+      "bytes": 2029072,
+      "sha256": "c76c686fd3d45744aacc1e9078d2856378beb2e26e7f2ee0706251b4db45d854",
+      "score": {
+        "bpm": 88,
+        "bars": 48,
+        "seconds": 130.91,
+        "key": "D minor (harmonic)",
+        "layers": [
+          "D drone",
+          "magma rumble bed",
+          "wordless choir",
+          "low bowed strings + ostinato",
+          "taiko-like low drums",
+          "horn (Starlight motif, minor)",
+          "celesta (motif, tutorial major form)",
+          "distant bells",
+          "signal pings",
+          "lava crackles",
+          "circular hall reverb"
+        ]
+      },
+      "decoded": {
+        "duration": 130.90908333333334,
+        "samples": 6283636,
+        "channels": 2,
+        "rms": 0.07321322623537728,
+        "peak": 0.4144335985183716,
+        "loopJump": 0.011831849813461304,
+        "edgeRMS": 0.056679950619222166
+      }
+    },
+    {
+      "id": "shield_activate",
+      "file": "assets/audio/story/shield_activate.ogg",
+      "bytes": 14643,
+      "decoded": {
+        "duration": 1.5,
+        "samples": 72000,
+        "channels": 1,
+        "rms": 0.16187296504491464,
+        "peak": 0.7042732238769531,
+        "loopJump": 0.00028346949511615094,
+        "edgeRMS": 0.03414879371445287
+      }
+    },
+    {
+      "id": "shield_impact",
+      "file": "assets/audio/story/shield_impact.ogg",
+      "bytes": 7083,
+      "decoded": {
+        "duration": 0.7,
+        "samples": 33600,
+        "channels": 1,
+        "rms": 0.08882072969707289,
+        "peak": 0.7194457054138184,
+        "loopJump": 0.010548970312811434,
+        "edgeRMS": 0.1935478386731401
+      }
+    },
+    {
+      "id": "signal_corruption",
+      "file": "assets/audio/story/signal_corruption.ogg",
+      "bytes": 19365,
+      "decoded": {
+        "duration": 2,
+        "samples": 96000,
+        "channels": 1,
+        "rms": 0.28224642217544477,
+        "peak": 0.7034903764724731,
+        "loopJump": 0.0010690019698813558,
+        "edgeRMS": 0.3011406152598733
+      }
+    },
+    {
+      "id": "signal_transmission",
+      "file": "assets/audio/story/signal_transmission.ogg",
+      "bytes": 25037,
+      "decoded": {
+        "duration": 2.6,
+        "samples": 124800,
+        "channels": 1,
+        "rms": 0.25986401331192643,
+        "peak": 0.7193492650985718,
+        "loopJump": 0.00036364677362143993,
+        "edgeRMS": 0.16626464665334836
+      }
+    },
+    {
+      "id": "core_instability",
+      "file": "assets/audio/story/core_instability.ogg",
+      "bytes": 21258,
+      "decoded": {
+        "duration": 2.2,
+        "samples": 105600,
+        "channels": 1,
+        "rms": 0.22361385766973604,
+        "peak": 0.7298644781112671,
+        "loopJump": 0.004340379717177711,
+        "edgeRMS": 0.08251818969211137
+      }
+    },
+    {
+      "id": "core_rupture",
+      "file": "assets/audio/story/core_rupture.ogg",
+      "bytes": 21253,
+      "decoded": {
+        "duration": 2.2,
+        "samples": 105600,
+        "channels": 1,
+        "rms": 0.10569403196875438,
+        "peak": 0.6869489550590515,
+        "loopJump": 0.0004549908791204871,
+        "edgeRMS": 0.0007770608743588983
+      }
+    },
+    {
+      "id": "energy_dissipate",
+      "file": "assets/audio/story/energy_dissipate.ogg",
+      "bytes": 24919,
+      "decoded": {
+        "duration": 2.6,
+        "samples": 124800,
+        "channels": 1,
+        "rms": 0.1583872933493239,
+        "peak": 0.715531051158905,
+        "loopJump": 0.002796317101456225,
+        "edgeRMS": 0.1589176838657135
+      }
+    },
+    {
+      "id": "caldera_ambience",
+      "file": "assets/audio/story/caldera_ambience.ogg",
+      "bytes": 151627,
+      "decoded": {
+        "duration": 16,
+        "samples": 768000,
+        "channels": 1,
+        "rms": 0.12642443404059692,
+        "peak": 0.48919957876205444,
+        "loopJump": 0.004579000174999237,
+        "edgeRMS": 0.12241395593819138
+      }
+    }
+  ]
+}

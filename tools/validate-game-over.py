@@ -34,7 +34,7 @@ for index,children,file in read('tools/source-mapping.json'):
     e=s['events'][index]
     for child in children:e=e['events'][child]
     ok(e['inlineCode']==(ROOT/'tools'/file).read_text(encoding='utf-8-sig').splitlines(),'Embedded event matches maintained source: '+file)
-ok(m['events'][0]['inlineCode']==(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines(),'Lobby event/source synchronized')
+ok(m['events'][-1]['inlineCode']==(ROOT/'tools/main-menu-runtime.js').read_text(encoding='utf-8-sig').splitlines(),'Lobby event/source synchronized')
 for name,source in [('DefeatRestart','MenuStart'),('DefeatMainMenu','MenuExit')]:
     original=next(o for o in m['objects'] if o['name']==source)
     current=next(o for o in s['objects'] if o['name']==name)

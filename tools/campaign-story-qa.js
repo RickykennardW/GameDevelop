@@ -1,94 +1,110 @@
-// Campaign story contracts (tools/campaign-story-runtime.js + CampaignConfig.Story). Run with --levels --story:
+// THE LAST STARLIGHT, Stage 1-1 "The Caldera Signal" (tools/campaign-story-runtime.js + CampaignConfig.Story) and the
+// global features that came with it (EN/ID localization, hidden Chapter 5, stage soundtracks). Run with --levels --story:
 // PrologueDone is seeded, every story record starts sealed. Fast-clear fixture hits only shorten combat.
-// Modes: full (default); shot-intro / shot-comms / shot-victory / shot-finale / shot-epilogue / shot-end / shot-archive stop there.
+//   python -B tools/balance-browser.py tools/campaign-story-qa.js validation/stage-1-1-story.json --levels --story
+//   ... --mode=id        the same run in Bahasa Indonesia (rendered text checked, untranslated text reported)
+//   ... --mode=shot-intro | shot-field | shot-refinery | shot-comms | shot-cinematic | shot-clear   stop there (screenshot)
 (async()=>{
- const G=testGame,I=G.getInputManager(),checks=[],wait=ms=>new Promise(r=>setTimeout(r,ms)),mode=globalThis.BALANCE_MODE||'full';let S=G.getSceneStack().getCurrentScene();G.pause(true);
- const ok=(v,m)=>{if(!v)throw Error(m);checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};
+ const G=testGame,I=G.getInputManager(),checks=[],info={},wait=ms=>new Promise(r=>setTimeout(r,ms)),mode=globalThis.BALANCE_MODE||'full';let S=G.getSceneStack().getCurrentScene();G.pause(true);
+ const ok=(v,m)=>{if(!v)throw Error(m+' | '+JSON.stringify(info).slice(0,600));checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};
  const move=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();};
  const click=(x,y,layer='CampaignUI')=>{move(x,y,layer);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step();};
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
- const enter=async name=>{const previous=S;for(let i=0;i<300;i++){step();const current=G.getSceneStack().getCurrentScene();if(current&&current!==previous&&current.getName()===name)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);ok(S!==previous&&S?.getName()===name,'native transition reaches '+name);};
- const shot=name=>mode==='shot-'+name;
- step(4);const C=G.__campaign,story=C.config.Story,stored=()=>JSON.parse(localStorage.getItem(C.config.StorageKey)||'{}');
- // ------------------------------------------------------------------ A. data
- const missions=C.config.Levels.map(l=>story.Scenes['Mission'+l.Id]);
- ok(missions.every(Boolean)&&missions.length===25,'all 25 missions have a story scene');
- ok(missions.every(m=>m.Lines.length>=6&&m.Lines.length<=12&&m.Victory.length>=5&&m.Victory.length<=10&&m.Comms.length>=2&&m.Comms.length<=4&&m.Title&&m.Subtitle&&m.RecordSummary),'every mission has an intro (6-12), victory (5-10), 2-4 comms and a record summary');
- ok(missions.every((m,i)=>m.Comms.every(c=>c.Boss?C.config.Levels[i].Boss:c.Wave>=1&&c.Wave<=C.config.Levels[i].Waves.length)),'comms trigger only on configured waves or a real boss');
- const allLines=Object.values(story.Scenes).flatMap(s=>[...s.Lines,...(s.Victory||[]),...(s.Comms||[])]);
- ok(allLines.every(l=>story.Speakers[l.Speaker]&&l.Text&&(!Object.keys(story.Speakers[l.Speaker].Portraits).length||story.Speakers[l.Speaker].Portraits[l.Expression])),'every line has a known speaker and an existing expression portrait ('+allLines.length+' lines)');
- ok(!/[ÀàáäèéêìíòóöùúüÑñ]|sayang|kamu|aku\b/i.test(JSON.stringify(story)),'story text is English');
- const unlockIds=Object.values(story.Unlocks).flat();
- ok(story.Records.length===Object.keys(story.Scenes).length&&story.Records.every(id=>story.Scenes[id]&&story.Categories.includes(story.Scenes[id].Category))&&unlockIds.every(id=>story.Records.includes(id))&&story.Records.every(id=>id.startsWith('Prologue')||unlockIds.includes(id)),'every record is categorized and unlocked by exactly a mission win (or the Prologue)');
- ok(story.Scenes['Mission1-4'].Victory.some(l=>l.Text==='WHEN THE LAST LIGHT FALLS, THE SILENCE SHALL REMEMBER.'),'1-4 carries the Lumenari warning');
- ok(missions.slice(0,20).every(m=>!JSON.stringify(m).includes('Hollow Star')),'the Hollow Star is foreshadowed, never named before Chapter 5');
- ok(story.Scenes['Mission5-5'].BossTitle==='The Hollow Star'&&story.Scenes['Mission5-5'].Finale.Beacons.length===4,'5-5 is the Hollow Star with four beacons');
- ok(['Well... the stars are beautiful tonight.','You would\'ve loved this.','I kept my promise.','I just wish you were here to see it.'].every((t,i)=>story.Scenes.Epilogue.Lines[i].Text===t),'epilogue closes on the four final lines');
- ok(Object.keys(C.save.Story).every(id=>id.startsWith('Prologue')),'--story profile starts with every campaign record sealed');
- // ------------------------------------------------------------------ B. intro on first launch
- const U=S.__levelsUI;U.chooseLevel('1-1');step();button(U.launch);await enter('Game Scene');
- let R=S.__campaignRun,V=S.getVariables(),M=S.__missionStory;const writes0=C.writes;step(30);await wait(400);step(2);
- ok(M&&M.phase==='intro'&&M.d.root.visible&&M.title.text==='ASHES THAT ANSWER'&&M.sub.text.includes('Scorched Gate'),'first launch plays the 1-1 intro with title and location');
- ok(V.get('CampaignModal').getAsBoolean()&&V.get('CampaignUIConsumesClick').getAsBoolean(),'intro is modal and consumes clicks');
- R.pendingWave=true;step(20);ok(V.get('Wave').getAsNumber()===0&&!V.get('WaveActive').getAsBoolean()&&V.get('Money').getAsNumber()===R.level.StartingGold&&V.get('Lives').getAsNumber()===R.level.StartingLives,'no wave, gold or lives change while the intro plays');R.pendingWave=false;
- const {W,H}=R.screen(),mapW=S.__towerShopUI?.sidebarX||W;ok(M.d.portrait.visible&&M.d.portrait.texture.width>1,'speaker portrait is shown on the first intro line');ok(M.d.rect.x>=0&&M.d.rect.x+M.d.rect.w<=mapW+1&&M.d.rect.y>H*.5,'dialogue panel sits low and left of the shop sidebar');
+ const enter=async name=>{const previous=S;for(let i=0;i<300;i++){step();const c=G.getSceneStack().getCurrentScene();if(c&&c!==previous&&c.getName()===name)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);ok(S!==previous&&S?.getName()===name,'native transition reaches '+name);};
+ const shot=name=>mode==='shot-'+name,shown=t=>t._text;   // what PIXI draws (t.text returns the English source)
+ step(4);const C=G.__campaign,L=G.__i18n,story=C.config.Story;
+ // ------------------------------------------------------------------ 1. language: default English, persisted apart from the campaign save
+ ok(L&&L.lang==='en'&&!localStorage.getItem(L.storageKey),'a new player starts in English (no language stored yet)');
+ const save0=localStorage.getItem(C.config.StorageKey);
+ if(mode==='id'){ok(L.set('id')&&L.lang==='id'&&localStorage.getItem(L.storageKey)==='id','choosing Bahasa Indonesia is stored as language = "id"');ok(localStorage.getItem(C.config.StorageKey)===save0,'changing language never touches the campaign save');}
+ ok(L.t('story.emberfall_01_01.lines_01').startsWith(mode==='id'?'Selamat pagi, Tukang Tidur!':'Good morning, sleepyhead.'),'keyed story text follows the language');
+ ok(L.tr('Need 450 More Gold')===(mode==='id'?'Butuh 450 Gold Lagi':'Need 450 More Gold'),'dynamic values survive translation ("Need {amount} More Gold")');
+ // ------------------------------------------------------------------ 2. Chapter 5 hidden
+ const U=S.__levelsUI;step(2);ok(!C.chapterVisible(5)&&C.chapterVisible(4)&&!C.available('5-1'),'Chapter 5 is hidden and not launchable');
+ ok(U.tabs.filter(b=>b.container.visible).length===4&&!U.tabs.find(b=>b.chapterId===5).container.visible,'the chapter selection shows exactly four chapter cards');
+ ok(C.config.Levels.filter(l=>l.Chapter===5).length===5,'Chapter 5 data is kept for the later reveal');
+ C.devOpen=true;ok(C.chapterVisible(5),'DEV access can open Chapter 5 for the session');C.devOpen=false;step(2);
+ // ------------------------------------------------------------------ 3. Stage 1-1 intro on first launch
+ U.chooseLevel('1-1');step();button(U.launch);await enter('Game Scene');
+ let R=S.__campaignRun,V=S.getVariables(),M=S.__missionStory;step(30);await wait(300);step(2);
+ const def=M.def;ok(M.phase==='intro'&&M.d.root.visible&&M.title.text==='THE CALDERA SIGNAL'&&def.Lines.length===8,'first launch plays the 8-line pre-stage dialogue');
+ if(mode==='id')ok(shown(M.title)==='SINYAL DARI KALDERA'&&M.d.full().startsWith('Selamat pagi'),'the intro is drawn in Bahasa Indonesia');
+ ok(V.get('CampaignModal').getAsBoolean()&&V.get('Wave').getAsNumber()===0,'the intro is modal and no wave starts under it');
+ ok(M.actors.Warden.sprite.parent&&M.actors.Astra.sprite.visible&&M.actors.Warden.sprite.texture.width>1,'Warden and Astra are on the battlefield');
  if(shot('intro')){step(60);return{checks,mode};}
- const first=M.d.line;button(M.d.next);if(M.d.line===first)button(M.d.next);ok(M.i===1&&M.d.line===M.def.Lines[1],'NEXT finishes typing, then advances one line');
- button(M.d.skip);step(2);ok(M.phase===''&&!V.get('CampaignModal').getAsBoolean()&&!M.root.visible,'SKIP ends the intro and returns control');
- ok(C.writes===writes0&&!C.save.Story['Mission1-1'],'watching or skipping the intro writes no story flag');
- // ------------------------------------------------------------------ C. comms (non-blocking)
- const clearWave=()=>{const W=S.__waveManager;W.elapsed+=10000;step();for(const e of S.getObjects('Enemy'))S.__starCannon.deal(null,e,1e9);step();for(const e of S.getObjects('Enemy').slice())if(e.getBehavior('Health').IsDead()&&e.getVariables().get('RewardPaid').getAsBoolean())e.deleteFromScene();for(const n of ['NovaWispDeathVisual','HoundDeathVisual'])for(const e of S.getObjects(n).slice())e.deleteFromScene();step(3);};
- R.pendingWave=true;step(3);ok(V.get('Wave').getAsNumber()===1,'wave 1 starts after the intro');step(30);
- ok(M.c.visible&&M.comm?.Wave===1&&!V.get('CampaignModal').getAsBoolean()&&!V.get('CampaignUIConsumesClick').getAsBoolean(),'wave 1 comms show without blocking play');
- const cb=M.c.getBounds();ok(cb.y>H*.5&&cb.x<mapW*.5&&cb.x+cb.width<=mapW,'comms panel stays bottom-left, off the boss bar and the sidebar');
+ for(let n=0;n<60&&M.phase==='intro';n++)button(M.d.next);
+ ok(M.phase==='shield'&&def.Shield.length===5,'arrival at the relay: the 5 shield lines follow');
+ for(let n=0;n<40&&M.phase==='shield';n++){button(M.d.next);step(2);}
+ ok(M.phase===''&&M.shieldOn&&!V.get('CampaignModal').getAsBoolean(),'the Celestial Defense Shield is up and control returns');
+ // ------------------------------------------------------------------ 4. field: route, hub at the relay, characters inside its blocking hull
+ const pts=S.__chapterMap.config.Points,end=pts.at(-1);let len=0,turns=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i].X-pts[i-1].X,pts[i].Y-pts[i-1].Y);
+ for(let i=1;i<pts.length-1;i++){const a=Math.atan2(pts[i].Y-pts[i-1].Y,pts[i].X-pts[i-1].X),b=Math.atan2(pts[i+1].Y-pts[i].Y,pts[i+1].X-pts[i].X);let d=Math.abs(b-a);if(d>Math.PI)d=2*Math.PI-d;if(d>.5)turns++;}
+ info.route={length:Math.round(len),points:pts.length};ok(len>5300&&len<6200,'1-1 route is about 75% of the old 7687 px ('+Math.round(len)+' px)');
+ const P=S.__freePlacement;ok(['Warden','Astra'].every(n=>!P.validate('StarCannonTower',M.actors[n].x,M.actors[n].y,{cost:0}).valid),'no tower can be placed on Warden or Astra (they stand inside the relay hull)');
+ ok(Math.hypot(M.hub.x-end.X,M.hub.y-end.Y)<90,'the shield hub sits at the route end (Celestial Defense Relay)');
+ if(shot('field')){step(90);return{checks,mode};}
+ // ------------------------------------------------------------------ 5. Refinery introduction: non-blocking, nothing bought, re-readable note
+ const ref=S.__refinery,ro=M.refineryObject(),gold0=V.get('Money').getAsNumber();
+ ok(M.talk&&M.d.root.visible&&M.talk.guide&&!V.get('CampaignModal').getAsBoolean()&&def.Refinery.length===9,'the 9-line Refinery talk starts with a highlight and does not pause the game');
+ ok(C.save.Story[def.RefineryRecord]===true,'the Refinery field note is unlocked in the Archives');
+ ok(ref.nextCost(ref.site(ro))===300&&ref.income(1)===60,'Refinery economy kept: Restore 300 / 60 Gold per wave');
+ if(shot('refinery')){step(40);return{checks,mode};}
+ for(let n=0;n<4;n++)button(M.d.next);ok(M.talk&&M.talk.i>=1,'the talk advances line by line');
+ const g=ref.geo(ro);click(g.fx,g.fy,'');step(3);
+ ok(V.get('SelectedObstacleId').getAsNumber()===ro.getUniqueId()&&!M.talk.guide,'selecting the Refinery opens its panel and ends the highlight');
+ ok(V.get('Money').getAsNumber()===gold0&&ref.site(ro).tier===0,'nothing is bought for the player');
+ for(let n=0;n<30&&M.talk;n++)button(M.d.next);ok(!M.talk&&!V.get('CampaignUIConsumesClick').getAsBoolean(),'the talk ends and input is free (no softlock)');
+ V.get('SelectedObstacleId').setNumber(0);step(3);
+ // ------------------------------------------------------------------ 6. comms and shield impacts during a real wave (no towers: every enemy leaks)
+ const A=S.__audio;ok(A.config.LevelMusic?.['1-1']==='CalderaSignal'&&A.config.LevelMusic?.['P-1']==='WarmBeginning'&&A.desired==='CalderaSignal','Stage 1-1 requests The Caldera Signal (the Prologue uses A Warm Beginning)');
+ R.pendingWave=true;step(3);ok(V.get('Wave').getAsNumber()===1,'wave 1 starts');step(40);
+ ok(M.c.visible&&M.comm?.Wave===1&&!V.get('CampaignModal').getAsBoolean()&&!V.get('CampaignUIConsumesClick').getAsBoolean(),'early-wave comms show without pausing or taking input');
+ const {W,H}=R.screen(),mapW=S.__towerShopUI?.gameArea?.sidebarX||S.__towerShopUI?.sidebarX||W,cb=M.c.getBounds();const hs=S.getLayer('').convertInverseCoords(M.hub.cx,M.hub.cy,0,[0,0]);ok(cb.y>H*.5&&cb.x+cb.width<=mapW&&(hs[0]<cb.x||hs[0]>cb.x+cb.width),'comms sit low, clear of the shop sidebar and of Warden and Astra');
  if(shot('comms'))return{checks,mode};
- // ------------------------------------------------------------------ D. defeat writes nothing; retry has no forced intro
- V.get('Lives').setNumber(0);step(160);ok(V.get('DefeatActive').getAsBoolean()&&!M.c.visible&&!C.save.Story['Mission1-1']&&!stored().Story?.['Mission1-1'],'defeat hides comms and writes no story flag');
- const retry=S.__gameOverUI.buttons.find(b=>b.id==='Levels');click(10,10,'GameOverUI');step(60);click(retry.x,retry.y,'GameOverUI');await enter('Levels');
- S.__levelsUI.chooseLevel('1-1');step();button(S.__levelsUI.launch);await enter('Game Scene');R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);
- ok(M.phase==='card'&&!V.get('CampaignModal').getAsBoolean()&&M.title.text==='ASHES THAT ANSWER','a retry in the same session shows only the non-blocking mission card');
- // ------------------------------------------------------------------ E. first win: victory scene, unlock, then result
- const clearMission=()=>{for(let loop=0;loop<60&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(2);clearWave();}ok(R.finished&&C.save.Completed[R.level.Id],'native victory: '+R.level.Id);};
- clearMission();step(5);
- ok(M.phase==='victory'&&M.d.root.visible&&!R.result.visible&&V.get('CampaignModal').getAsBoolean(),'first win plays the victory scene before the result screen');
- ok(C.save.Story['Mission1-1']===true&&stored().Story['Mission1-1']===true&&!C.save.Story['Mission1-2'],'first win unlocks and persists only the 1-1 record');
- if(shot('victory')){step(40);return{checks,mode};}
- for(let n=0;n<80&&M.phase==='victory';n++)button(M.d.next);step(30);ok(M.phase===''&&R.result.visible&&R.resultTitle.text==='MISSION COMPLETE','reading every victory line hands over to the result screen');
- // ------------------------------------------------------------------ F. replay: no intro, no victory scene, no extra writes
- button(R.resultButtons[1]);await enter('Levels');S.__levelsUI.chooseLevel('1-1');step();button(S.__levelsUI.launch);await enter('Game Scene');R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(5);
- ok(M.phase==='card'&&!V.get('CampaignModal').getAsBoolean(),'replay of a seen mission skips the intro');
- const replayWrites=C.writes;clearMission();step(5);
- ok(M.phase===''&&R.result.visible&&C.writes===replayWrites+0,'replay win goes straight to the result, no story or completion rewrite');
- // ------------------------------------------------------------------ G. Archives: sealed records stay spoiler-free
+ const lives0=V.get('Lives').getAsNumber(),drops=[];let leaked=0,overlap=false,prevLives=lives0;
+ for(let n=0;n<6000&&(V.get('WaveActive').getAsBoolean()||S.getObjects('Enemy').length);n++){step(1,33.3);
+  const lv=V.get('Lives').getAsNumber();if(lv<prevLives){leaked++;drops.push({frame:n,lost:prevLives-lv,hits:M.stats.shieldHits,phase:M.phase,finished:R.finished,wave:V.get('Wave').getAsNumber()});}prevLives=lv;
+  if(M.c.visible&&(S.__monsterDiscovery?.active||V.get('IndexOpen').getAsBoolean()||V.get('FusionActive').getAsBoolean()))overlap=true;}
+ step(2);   // the shield reacts on the frame after the Lives change (event order)
+ const lost=lives0-V.get('Lives').getAsNumber();info.leak={leaked,lost,shieldHits:M.stats.shieldHits,sightings:M.stats.sightings,comms:M.stats.comms,drops};
+ ok(leaked>0&&lost===leaked&&M.stats.shieldHits===lost,'each leak costs exactly one Life and flashes the shield once ('+leaked+' leaks)');delete info.leak.drops;
+ ok(M.stats.sightings.includes('NovaWisp')&&!overlap,'the first Nova Wisp sighting gets its comms, never on top of Discovery / Archives / Fusion');
+ // ------------------------------------------------------------------ 7. clear the stage, final-wave comms, cinematic
+ const clearWave=(keepOne=false)=>{const Wm=S.__waveManager;Wm.elapsed+=10000;step();const list=S.getObjects('Enemy');for(const e of (keepOne?list.slice(1):list))S.__starCannon.deal(null,e,1e9);step();for(const e of S.getObjects('Enemy').slice())if(e.getBehavior('Health').IsDead()&&e.getVariables().get('RewardPaid').getAsBoolean())e.deleteFromScene();for(const n of ['NovaWispDeathVisual','HoundDeathVisual'])for(const e of S.getObjects(n).slice())e.deleteFromScene();step(3);};
+ V.get('Lives').setNumber(Math.max(V.get('Lives').getAsNumber(),5));M.lives=V.get('Lives').getAsNumber();
+ const last=R.level.Waves.length;let finalComms=false;
+ for(let loop=0;loop<80&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);
+  if(V.get('Wave').getAsNumber()===last&&!R.finished){clearWave(true);step(10);clearWave();}else clearWave();
+  if(V.get('Wave').getAsNumber()===last-1&&!V.get('WaveActive').getAsBoolean()&&!finalComms){for(let n=0;n<900&&!finalComms;n++){step();finalComms=M.comm?.BeforeWave===last&&M.c.visible;}}}
+ ok(R.finished&&C.save.Completed['1-1'],'native victory on 1-1');ok(finalComms,'comms play before the final wave');
+ step(3);ok(M.phase==='cinematic'&&M.wisp&&!R.result.visible,'first clear: the final cinematic plays before the result screen');
+ ok(S.getObjects('Enemy').length===0&&R.validVictory(),'the lingering Nova Wisp is scripted (not an Enemy: no targeting, reward or Lives)');
+ ok(C.save.Story['Mission1-1']===true&&C.save.Story['story_emberfall_01_01']===true&&!story.Scenes['Mission1-2'],'first clear unlocks the 1-1 story and "The Unknown Signal"; there is no 1-2 story');
+ ok(C.available('1-2'),'Stage 1-2 unlocks normally');
+ if(shot('cinematic')){step(150);return{checks,mode};}
+ const beats=new Set();let simT=0,minDuck=1;
+ for(let n=0;n<60*60&&M.phase==='cinematic';n++){step();simT+=1/60;if(M.wisp)beats.add(M.wisp.beat);minDuck=Math.min(minDuck,A.storyDuck??1);}
+ info.cinematic={seconds:+simT.toFixed(1),beats:[...beats],minDuck:+minDuck.toFixed(2)};
+ ok(simT>=25&&simT<=40,'the cinematic lasts 25-40 s on its own ('+simT.toFixed(1)+' s)');
+ ok(['linger','voice','gaze','rupture'].every(b=>beats.has(b))&&minDuck<.05,'cinematic beats: linger, the voice, it faces Astra, core rupture; the music falls to silence');
+ ok(M.phase==='ending'&&!M.wisp&&def.Ending.length===6,'the wisp is cleaned up and the 6 ending lines follow');
+ for(let n=0;n<60&&M.phase==='ending';n++)button(M.d.next);
+ step(2);
+ ok(M.phase==='clear'&&M.big.text==='STAGE CLEAR'&&M.small.text==='WESTERN CALDERA GUARD POST SECURED','STAGE CLEAR / WESTERN CALDERA GUARD POST SECURED');
+ if(mode==='id')ok(shown(M.big)==='STAGE SELESAI'&&shown(M.small)==='POS PENJAGAAN KALDERA BARAT AMAN','stage clear is drawn in Bahasa Indonesia');
+ if(shot('clear')){step(30);return{checks,mode};}
+ for(let n=0;n<400&&!R.result.visible;n++)step();ok(R.result.visible&&(A.storyDuck??1)>.9,'the existing result screen follows and the music is restored');
+ // ------------------------------------------------------------------ 8. replay: card only, no cinematic
+ button(R.resultButtons[1]);await enter('Levels');S.__levelsUI.chooseLevel('1-1');step();button(S.__levelsUI.launch);await enter('Game Scene');R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);
+ ok(M.phase==='card'&&!V.get('CampaignModal').getAsBoolean()&&!M.talk&&M.shieldOn,'replay: short title card, shield already up, no Refinery talk');
+ for(let loop=0;loop<80&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);clearWave();}
+ step(5);ok(R.finished&&M.phase===''&&R.result.visible,'replay win goes straight to the result');
+ // ------------------------------------------------------------------ 9. Archives
  V.get('IndexOpen').setBoolean(true);step(3);const ix=S.__unitIndex;ix.category='Story';ix.renderKey=null;step(3);
- const entry=id=>ix.entries.find(e=>e.id===id);
- ok(ix.entries.length===story.Records.length&&!entry('Mission1-1').locked&&entry('Mission1-2').locked&&entry('LoreLumenari').locked,'Archives list every record; only seen ones are open');
- ok(entry('Mission1-1').category.startsWith('Chronicle I')&&entry('LoreHollowStar').category==='The Silence'&&entry('MemFirstBloom').category==='Character Memories','records carry their Archives category');
- ix.select('LoreHollowStar');step(3);ok(ix.objects.detailName.getString()==='???'&&!Object.values(ix.objects).filter(o=>o.getString&&!o.isHidden()).map(o=>o.getString()).join('|').includes('Hollow Star'),'a sealed record shows neither its title nor its text');
- ix.select('Mission1-1');step(3);ok(ix.readRect,'an open mission record offers READ RECORD');if(shot('archive')){step(20);return{checks,mode};}
- const rr=ix.readRect;click(rr.x+rr.w/2,rr.y+rr.h/2,'IndexDetail');step(3);ok(ix.reader&&ix.reader.lines.length===story.Scenes['Mission1-1'].Lines.length+story.Scenes['Mission1-1'].Victory.length,'the record replays intro and victory lines');
- button(ix.reader.d.skip);step(3);ok(!ix.reader&&JSON.stringify(stored().Completed)===JSON.stringify(C.save.Completed),'closing the record changes no progress');V.get('IndexOpen').setBoolean(false);step(3);
- // ------------------------------------------------------------------ H. 5-5: boss title, finale beacons, epilogue, THE END, credits
- for(const l of C.config.Levels.slice(0,24))C.save.Completed[l.Id]=true;C.persist();
- button(R.resultButtons[1]);await enter('Levels');ok(C.available('5-5'),'fixture opens 5-5');S.__levelsUI.chooseChapter(5);S.__levelsUI.chooseLevel('5-5');step();button(S.__levelsUI.launch);await enter('Game Scene');
- R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);await wait(400);ok(M.phase==='intro'&&M.title.text==='THE LAST BLOOM','5-5 intro plays');button(M.d.skip);step(2);
- let bossLabel='',bossComms=0;
- for(let loop=0;loop<60&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(2);S.__waveManager.elapsed+=10000;step(3);if(R.boss&&!R.bossKilled){step(2);bossLabel=R.bossName.text;bossComms=Math.max(bossComms,(M.comm?.Boss?1:0)+M.comms.filter(c=>c.Boss).length);}clearWave();}
- ok(R.finished&&R.bossKilled,'5-5 native victory with the boss killed');
- ok(bossLabel==='THE HOLLOW STAR'&&R.chapter.Boss.Name!=='The Hollow Star','boss bar names the Hollow Star (display only; boss data unchanged)');
- ok(bossComms>=1,'boss arrival triggers boss comms');
- step(5);ok(M.phase==='victory'&&!R.result.visible,'5-5 victory scene holds the result');
- for(const id of story.Unlocks['5-5'])ok(C.save.Story[id]===true,'5-5 unlocks '+id);
- step(60*7);ok([0,1,2,3].every(n=>M['beaconLabel'+n]?.visible&&M['beaconLabel'+n].alpha===1),'the four beacons light in sequence');
- if(shot('finale'))return{checks,mode};
- for(let n=0;n<80&&M.phase==='victory';n++)button(M.d.next);ok(M.phase==='epilogue','the last victory line leads into the epilogue');
- const audioSettings=JSON.stringify(S.__audio?.settings);step(60*2);ok(!S.__audio||S.__audio.duckUntil>S.__audio.now&&JSON.stringify(S.__audio.settings)===audioSettings,'the epilogue asks the mixer to duck music and leaves player audio settings untouched (headless: no audible check)');
- let sawCups=false,sawLines=[];for(let n=0;n<60*60&&M.phase==='epilogue';n++){step();if(M.beat===3)sawCups=true;if(M.small.visible&&M.small.text&&!sawLines.includes(M.small.text))sawLines.push(M.small.text);if(shot('epilogue')&&M.beat===4+story.Scenes.Epilogue.Lines.length&&M.beatAge>2)return{checks,mode};}
- ok(sawCups&&story.Scenes.Epilogue.Lines.every(l=>sawLines.includes(l.Text)),'epilogue shows the two cups and every final line');
- ok(M.phase==='end','epilogue ends on the title card');step(60*3);ok(M.big.text==='STARFALL BASTION'&&M.small.text==='THE END'&&M.small.visible,'STARFALL BASTION / THE END');
- if(shot('end'))return{checks,mode};
- step(60*4);ok(M.credits.visible&&M.credits.children.length>0,'credits roll');
- button(M.skip);step(30);ok(M.phase===''&&R.result.visible&&R.resultTitle.text==='CAMPAIGN COMPLETE','SKIP leaves the credits for the campaign result');
- ok(Object.keys(stored().Completed).length===25&&story.Unlocks['5-5'].every(id=>stored().Story[id]===true)&&!stored().Story['Mission4-5'],'save holds the full campaign and the ending records, and nothing from missions not won here');
- return{checks,mode,records:story.Records.length,lines:allLines.length};
+ const entry=id=>ix.entries.find(e=>e.id===id);ok(['story_emberfall_01_01','field_emberfall_refinery','Mission1-1'].every(id=>entry(id)&&!entry(id).locked),'Archives: The Unknown Signal, the Refinery field note and the 1-1 story are open');
+ ok(!ix.entries.some(e=>/joker|bloodline|fusion/i.test(e.name+' '+e.summary)),'records carry no Joker / bloodline / Fusion spoilers');
+ V.get('IndexOpen').setBoolean(false);step(3);
+ if(mode==='id'){const miss=L.report().missing;info.untranslated=miss.filter(m=>m.kind==='text').map(m=>m.text).slice(0,40);ok(!miss.some(m=>m.kind!=='text'),'every keyed text has an Indonesian translation');}
+ ok(localStorage.getItem(L.storageKey)===(mode==='id'?'id':null),'the language choice is unchanged by play');
+ return{checks,mode,info};
 })()

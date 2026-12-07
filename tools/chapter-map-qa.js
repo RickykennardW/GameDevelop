@@ -9,7 +9,7 @@
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
  const enter=async name=>{const old=S;for(let n=0;n<400;n++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(4);}S=stack.getCurrentScene();step(6);ok(S!==old&&S.getName()===name,'Native scene transition '+name);};
  step(5);const C=G.__campaign,mode=globalThis.BALANCE_MODE||'audit',visual=mode.startsWith('visual-'),only=visual?Number(mode.split('-')[1]):0;
- C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
+ C.devOpen=true;/* Chapter 5 is hidden for players (2026-12-08); DEV access opens it for map checks */C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  
  ok(C.config.ChapterCapacity===8&&C.config.FutureChapters.length===3&&[6,7,8].every(n=>!C.chapterUnlocked(n)&&!C.launch(n+'-1')),'Five playable chapters and three unlaunchable expansion definitions');
  const chapters=only?[only]:[1,2,3,4,5];
@@ -31,7 +31,7 @@
   // Route ends: the road runs out of the chapter spawn and ends inside the chapter bastion; portal markers are hidden blockers.
   const spawnS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteSpawn'),baseS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteBase');
   const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[i],[bx,by]=poly[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)c=!c;}return c;};
-  ok(spawnS&&baseS&&meta.RouteEnds.Spawn&&meta.RouteEnds.Base&&S.__chapterMap.config.PropAnimations.RouteSpawn.startsWith('C0'+chapter+'_ENV_SPAWN')&&S.__chapterMap.config.PropAnimations.RouteBase.startsWith('C0'+chapter+'_ENV_BASE'),'Chapter '+chapter+' spawn and bastion structures stand at the route ends');
+  ok(spawnS&&baseS&&meta.RouteEnds.Spawn&&meta.RouteEnds.Base&&S.__chapterMap.config.PropAnimations.RouteSpawn.startsWith('C0'+chapter+'_ENV_SPAWN')&&/^C0\d_ENV_(BASE|GUARDPOST_RELAY)_/.test(S.__chapterMap.config.PropAnimations.RouteBase)&&S.__chapterMap.config.PropAnimations.RouteBase.startsWith('C0'+chapter+'_ENV_')/* 1-1 ends at its own Guard Post relay (2026-12-08) */,'Chapter '+chapter+' spawn and bastion structures stand at the route ends');
   ok(inPoly(L.base[0],L.base[1],P.blockedCircle(baseS).poly)&&Math.hypot(P.blockedCircle(spawnS).x-L.spawn[0],P.blockedCircle(spawnS).y-L.spawn[1])<P.blockedCircle(spawnS).r,'The road ends inside the bastion and starts at the spawn mouth '+chapter);
   ok(get('SpawnMarker')[0].isHidden()&&get('BaseMarker')[0].isHidden()&&P.blockers.some(b=>b.owner.getName()==='BaseMarker'),'Portal markers hidden but still block building '+chapter);
   ok(get('SpawnMarker')[0].getCenterXInScene()===L.spawn[0]&&get('BaseMarker')[0].getCenterYInScene()===L.base[1],'Spawn and Finish markers share route endpoints '+chapter);
@@ -81,7 +81,8 @@
    if(frames%600===0)await wait(1);
   }
   console.log('BALANCE PROGRESS '+JSON.stringify({chapter,records:[...records.values()].map(r=>({type:r.type,finished:r.finished,directions:[...r.directions],frames:[...r.frames],age:r.age})),live:get('Enemy').length}));
-  ok(records.size===6&&[...records.values()].every(r=>r.finished&&r.directions.size===4&&r.frames.size>1),'Six archetypes animate and traverse every heading to Finish '+chapter);
+  const headings=new Set(L.points.slice(1).map((q,i)=>{const a=L.points[i],dx=q.X-a.X,dy=q.Y-a.Y;return Math.abs(dx)>=Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');}));/* 2026-12-08: the 1-1 Guard Post serpentine never heads Up; check every heading the route actually has */
+  ok(records.size===6&&[...records.values()].every(r=>r.finished&&[...headings].every(h=>r.directions.has(h))&&r.frames.size>1),'Six archetypes animate and traverse every route heading ('+[...headings].join('/')+') to Finish '+chapter);
   ok([...records.values()].find(r=>r.type==='VoidGolem').casts>0,'Stationary Golem casting remains active during travel '+chapter);
   ok(n('Lives')===R.level.StartingLives-6,'Exactly six valid arrivals deduct six Lives '+chapter);
   row.travel=Object.fromEntries([...records.values()].map(r=>[r.type,{seconds:r.age,dimensions:r.dimensions,headings:[...r.directions],animationFrames:r.frames.size,castingFrames:r.casts}]));row.simulatedSeconds=time;
