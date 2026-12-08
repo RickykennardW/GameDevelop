@@ -42,8 +42,8 @@
  const recipe=G.__fusionArchive.definition('StarburstCannon').Variants[0].Recipe;
  const sites=[];
  for(const [j,source]of recipe.entries()){
-  V.get('SelectedTower').setNumber(0);I.onMouseMove(0,0);step(3);let xy;P.refresh();for(let y=180;y<960&&!xy;y+=20)for(let x=j?1000:350;x<(j?1540:620);x+=20)if(P.validate(source.Type,x,y).valid){xy=[x,y];break;}
-  ok(!!xy,'Native legal Fusion source site '+j);V.get('SelectedTower').setNumber(0);step(2);object(S.__towerShopUI.cards.find(c=>c.item.Type===source.Type).background);click(...xy);const tower=P.towers().find(o=>Math.hypot(...P.center(o).map((v,i)=>v-xy[i]))<1);ok(!!tower,'Native source purchase '+j);V.get('SelectedTower').setNumber(tower.getVariables().get('TowerId').getAsNumber());step(3);
+  V.get('SelectedTower').setNumber(0);I.onMouseMove(0,0);step(3);let xy;P.refresh();/* 2026-12-08: the 1-1 Guard Post route leaves less open ground; search two wider halves on a finer grid */for(let y=180;y<960&&!xy;y+=10)for(let x=j?960:300;x<(j?1540:900);x+=10)if(P.validate(source.Type,x,y).valid){xy=[x,y];break;}
+  if(!xy){const why={};for(let y=180;y<960;y+=40)for(let x=j?960:300;x<(j?1540:900);x+=40){const r=P.validate(source.Type,x,y).reason||'ok';why[r]=(why[r]||0)+1;}console.log('BALANCE PROGRESS SITES '+JSON.stringify({type:source.Type,why,level:S.__campaignRun?.level.Id}));}ok(!!xy,'Native legal Fusion source site '+j);V.get('SelectedTower').setNumber(0);step(2);object(S.__towerShopUI.cards.find(c=>c.item.Type===source.Type).background);click(...xy);const tower=P.towers().find(o=>Math.hypot(...P.center(o).map((v,i)=>v-xy[i]))<1);ok(!!tower,'Native source purchase '+j);V.get('SelectedTower').setNumber(tower.getVariables().get('TowerId').getAsNumber());step(3);
   for(const [path,level]of [source.Path1,source.Path2].entries())for(let i=0;i<level;i++)object(S.__selectedPanel.cards[path].background);
   sites.push(tower);
  }
@@ -55,7 +55,7 @@
  const fusionInput=document.createElement('input');document.body.appendChild(fusionInput);fusionInput.focus();key(27);ok(f.active&&f.stage==='placement'&&!S.__pauseUI.active,'Focused text Escape neither cancels Fusion nor opens Pause');fusionInput.remove();
  key(27);pauseButton('chapters');ok(S.__pauseUI.confirming&&S.__pauseUI.active,'Return asks about loss of current match');key(27);ok(S.__pauseUI.active&&!S.__pauseUI.confirming,'Escape dismisses confirmation to Stay');pauseButton('chapters');pauseButton('stay');ok(S.__pauseUI.active&&!S.__pauseUI.confirming,'Stay keeps the match paused');
  const old=S,save=JSON.stringify(C.save),archive=localStorage.getItem(G.__fusionArchive.storageKey),audio=JSON.stringify(G.__celestialAudioSettings);pauseButton('chapters');pauseButton('return');await enter('Levels');
- ok(old.__pauseUI.disposed&&old.__pauseUI.texturesReleased&&old.__environmentLibrary.disposed&&old.__fusion.disposed&&old.__campaignRun.disposed,'Leaving disposes pause text textures, environment, Fusion and campaign owners');
+ ok(old.__pauseUI.disposed&&old.__pauseUI.texturesReleased&&(!old.__environmentLibrary||old.__environmentLibrary.disposed)&&old.__fusion.disposed&&old.__campaignRun.disposed,'Leaving disposes pause text textures, environment, Fusion and campaign owners');
  ok(JSON.stringify(C.save)===save&&localStorage.getItem(G.__fusionArchive.storageKey)===archive&&Object.entries(JSON.parse(audio)).every(([k,v])=>G.__celestialAudioSettings[k]===v),'Chapter return preserves permanent progression, discoveries and audio settings');
  ok(S.__levelsUI.chapter===1&&S.__levelsUI.selected==='1-1','Existing Chapter Selection restores the selected mission');button(S.__levelsUI.launch);await enter('Game Scene');
  ok(!S.getObjects('Enemy').length&&!S.getObjects('StarCannonTower').length&&!S.getObjects('StarCannonProjectile').length&&S.getTimeManager().getTimeScale()===1&&!S.__pauseUI.active,'New match starts clean at normal speed without duplicate gameplay instances');

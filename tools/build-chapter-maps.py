@@ -139,7 +139,9 @@ def route_end_structures(m, points, placed):
     spawn, base = f'C0{ch}_ENV_SPAWN_001', m.get('RouteBase') or f'C0{ch}_ENV_BASE_001'   # a map may name its own finish
     if spawn in blender_states() and nx - sx > abs(ny - sy):
         size = E['SpawnSize']; out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
-    if base in blender_states():
+    if m.get('RouteBase') == 'none':   # 1-1 (2026-12-08): no finish structure; Warden and Astra in the Celestial Defense Shield mark the finish (campaign-story-runtime)
+        base = None
+    if base and base in blender_states():
         size = m.get('RouteBaseSize', E['BaseSize']); out.append(('RouteBase', points[-1][0], points[-1][1], size, size * .26)); shapes['RouteBase'] = structure_hull(base)
     for kind, x, y, size, _ in out:   # never on a Refinery foundation
         for k, px, py, _, rad in placed:

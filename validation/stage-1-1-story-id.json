@@ -18,8 +18,12 @@
       "arrival at the relay: the 5 shield lines follow",
       "the Celestial Defense Shield is up and control returns",
       "1-1 route is about 75% of the old 7687 px (5735 px)",
-      "no tower can be placed on Warden or Astra (they stand inside the relay hull)",
-      "the shield hub sits at the route end (Celestial Defense Relay)",
+      "no tower can be placed on Warden or Astra (the shield dome blocks building)",
+      "Warden and Astra stand at the Finish (the route end)",
+      "the large relay / bastion structure is removed from the 1-1 battlefield",
+      "the Finish endpoint (path end + BaseMarker, now hidden: no crystal structure) is unchanged",
+      "Warden and Astra do not stand on the enemy road",
+      "both are drawn at a readable size inside the shield dome",
       "the 9-line Refinery talk starts with a highlight and does not pause the game",
       "the Refinery field note is unlocked in the Archives",
       "Refinery economy kept: Restore 300 / 60 Gold per wave",
@@ -35,20 +39,33 @@
       "the first Nova Wisp sighting gets its comms, never on top of Discovery / Archives / Fusion",
       "native victory on 1-1",
       "comms play before the final wave",
-      "first clear: the final cinematic plays before the result screen",
+      "wave 10/10 cleared: the Nova Wisp cinematic plays, the result screen is not shown",
       "the lingering Nova Wisp is scripted (not an Enemy: no targeting, reward or Lives)",
       "first clear unlocks the 1-1 story and \"The Unknown Signal\"; there is no 1-2 story",
       "Stage 1-2 unlocks normally",
       "the cinematic lasts 25-40 s on its own (28.7 s)",
       "cinematic beats: linger, the voice, it faces Astra, core rupture; the music falls to silence",
-      "the wisp is cleaned up and the 6 ending lines follow",
+      "at the rupture Warden steps in front of Astra",
+      "the wisp is cleaned up and the 6 post-stage lines follow, still before the result",
       "STAGE CLEAR / WESTERN CALDERA GUARD POST SECURED",
       "stage clear is drawn in Bahasa Indonesia",
       "the existing result screen follows and the music is restored",
+      "Mission Complete appears only after the last dialogue line (state order kept)",
+      "Warden and Astra are back at their places",
       "native transition reaches Levels",
       "native transition reaches Game Scene",
       "replay: short title card, shield already up, no Refinery talk",
-      "replay win goes straight to the result",
+      "replay with the story already seen still plays the cinematic before the result",
+      "all enemies dying at once still gives a safe wisp position (never inside the shield)",
+      "SKIP is offered",
+      "SKIP ends the cinematic state, removes the wisp and goes to STAGE CLEAR",
+      "after SKIP the result screen follows (no softlock)",
+      "replays and SKIP add no reward, completion or duplicate story record",
+      "native transition reaches Levels",
+      "native transition reaches Game Scene",
+      "an escaping last enemy costs one Life once; the cinematic still plays",
+      "the escaped enemy does not put the wisp inside the shield (fallback on the road)",
+      "the scene and its dialogue complete, then the result follows",
       "Archives: The Unknown Signal, the Refinery field note and the 1-1 story are open",
       "records carry no Joker / bloodline / Fusion spoilers",
       "every keyed text has an Indonesian translation",
@@ -69,6 +86,7 @@
         ],
         "comms": 6
       },
+      "wispFrom": "lastWisp",
       "cinematic": {
         "seconds": 28.7,
         "beats": [
@@ -80,9 +98,22 @@
         ],
         "minDuck": 0
       },
+      "states": [
+        "STORY_CINEMATIC",
+        "POST_STAGE_DIALOGUE",
+        "STAGE_CLEAR_READY",
+        "STAGE_CLEAR_DISPLAYED"
+      ],
+      "replayWispFrom": "lastWisp",
+      "escape": {
+        "lost": 1,
+        "hits": 1
+      },
+      "escapeWispFrom": "lastWisp",
       "untranslated": [
         "Text",
-        "Emberfall Thermal Astral Refinery"
+        "Emberfall Thermal Astral Refinery",
+        "DEV: UNLOCK ALL"
       ]
     }
   },

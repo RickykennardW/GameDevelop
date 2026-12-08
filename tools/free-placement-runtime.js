@@ -106,7 +106,7 @@ if(!p){
   return {owner:o,x,y,r};
  };
  p.refresh=()=>{
-  p.blockers=[...get('Ground_Decoration').filter(o=>o.getVariables().get('Blocking').getAsBoolean()),...get('SpawnMarker'),...get('BaseMarker')].map(p.blockedCircle);
+  p.blockers=[...get('Ground_Decoration').filter(o=>o.getVariables().get('Blocking').getAsBoolean()),...get('SpawnMarker'),...get('BaseMarker')].map(p.blockedCircle).concat(p.extraBlockers||[]);   // extraBlockers: story actors' shield (1-1)
 
  };
  p.footprintMargin=6;
