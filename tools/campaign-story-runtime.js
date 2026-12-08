@@ -27,20 +27,20 @@ if(!M){
  const sealed=!C.save.Story['Mission'+level.Id];C.introShown=C.introShown||new Set();
  M=scene.__missionStory={def,u,phase:'',lines:null,i:0,age:0,comms:[],comm:null,commAge:0,wavesSeen:new Set(),sightings:new Set(),firstWin:sealed,log:[],
   bossTitle:def.BossTitle||'',released:false,talk:null,shieldOn:!sealed||C.introShown.has(level.Id),shieldFade:0,flash:0,impacts:[],lives:sv.get('Lives').getAsNumber(),
-  stats:{shieldHits:0,comms:0,refineryGuide:false,cinematic:false,skipped:false,ending:false,clear:false,sightings:[]},last:null,wisp:null,stageClear:0};
+  stats:{shieldHits:0,comms:0,refineryGuide:false,cinematic:false,skipped:false,ending:false,clear:false,sightings:[]},wisp:null,stageClear:0};
  M.root=new PIXI.Container();u.root.addChild(M.root);M.root.zIndex=50;
  M.spot=new PIXI.Graphics();M.shade=new PIXI.Graphics();M.fx=new PIXI.Graphics();M.root.addChild(M.spot,M.shade,M.fx);
  const txt=(size,fill,font=SERIF,bold=true,spacing=2)=>{const t=new PIXI.Text('',{fontFamily:font,fontSize:size,fill,fontWeight:bold?'bold':'normal',letterSpacing:spacing,align:'center'});t.anchor.set(.5);M.root.addChild(t);return t;};
  M.kicker=txt(12,'#b9a6dc');M.title=txt(30,'#f2dca4');M.sub=txt(13,'#d8cdb4',BODY,false,1);
  M.big=txt(46,'#f2dca4');M.small=txt(18,'#e8dcc0',SERIF,true,4);
- M.d=kit.dialogue(u,M.root);M.d.root.visible=false;
+ M.d=kit.dialogue(u,M.root);M.d.caldera=level.Id==='1-1';M.d.root.visible=false;
  // Comms strip (non-blocking): portrait, name, one line.
  M.c=new PIXI.Container();M.cPlate=new PIXI.Graphics();M.cPortrait=new PIXI.Sprite(PIXI.Texture.EMPTY);M.cPortrait.anchor.set(.5);
  M.cName=new PIXI.Text('',{fontFamily:SERIF,fontSize:11,fill:'#f2dca4',fontWeight:'bold',letterSpacing:2});
  M.cText=new PIXI.Text('',{fontFamily:BODY,fontSize:15,fill:'#f1ebdd',fontWeight:'600',wordWrap:true,wordWrapWidth:300,lineHeight:18});
  M.cText.__i18nRaw=true;M.c.addChild(M.cPlate,M.cPortrait,M.cName,M.cText);u.root.addChild(M.c);M.c.visible=false;
  M.skip=u.button('story_scene_skip','SKIP',M.root);M.skip.text.style.fontFamily=SERIF;M.skip.visible=false;
- M.modal=()=>['intro','shield','cinematic','ending','clear'].includes(M.phase);
+ M.modal=()=>['intro','shield','approach','cinematic','ending','clear'].includes(M.phase);
  M.holding=()=>run.finished&&!M.released&&(M.victoryStarted||(run.validVictory?.()??true));
  M.over=r=>!!r&&M.mx>=r.x&&M.mx<r.x+r.w&&M.my>=r.y&&M.my<r.y+r.h;
  // The non-blocking Refinery talk panel and its buttons own the clicks that land on them.
@@ -77,33 +77,55 @@ if(!M){
  M.endTalk=()=>{M.talk=null;M.d.root.visible=false;};
  // ---------------------------------------------------------------- the scripted Nova Wisp (victory cinematic)
  M.texFor=dir=>{const path='assets/nova_wisp/NovaWisp_'+dir+'.png';try{return images.getPIXITexture(path);}catch(e){return PIXI.Texture.EMPTY;}};
+ M.keepFinalWisp=e=>{
+  const wm=scene.__waveManager;
+  if(!wm||!run.started.has(level.Waves.length)||wm.index<wm.queue.length||e.__devDummy===e.getUniqueId()||
+     scene.getObjects('Enemy').length!==1||sv.get('Lives').getAsNumber()<=0)return false;
+  M.finalWisp={x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:48*scene.__worldStyle.enemy*(scene.__worldStyle.enemyVisualMultiplier||1),dir:e.getVariables().get('Facing').getAsString()};
+  return true;
+ };
  M.startCinematic=()=>{
-  // Fallback (killed in the same frame as the rest, escaped into the Finish, or never tracked): a point on the road
-  // back from the Finish, so the wisp never appears inside the shield.
-  const fb={x:end.X+(pts.length>2?(pts[pts.length-2].X-end.X)*.3:160),y:end.Y-6,w:46,h:46},near=q=>!q||!M.hub||Math.hypot(q.x-M.hub.cx,q.y-M.hub.cy)<M.hub.rx+110;
-  const p=!near(M.lastWisp)?M.lastWisp:!near(M.last)?M.last:fb;M.stats.wispFrom=p===fb?'fallback':p===M.lastWisp?'lastWisp':'lastEnemy';
+  // Prefer the exact combat handoff. The road fallback supports a missing last-known position.
+  const fb={x:(end.X+pts[pts.length-2].X)/2,y:(end.Y+pts[pts.length-2].Y)/2,w:46};
+  const p=M.finalWisp||M.lastWisp||fb;
+  M.stats.wispFrom=M.finalWisp?'resolved':M.lastWisp?'lastWisp':'fallback';
   const c=new PIXI.Container();c.zIndex=29010;worldRoot.addChild(c);
   const glow=new PIXI.Graphics();glow.blendMode=PIXI.BLEND_MODES.ADD;const red=new PIXI.Sprite(PIXI.Texture.EMPTY),cyan=new PIXI.Sprite(PIXI.Texture.EMPTY),body=new PIXI.Sprite(PIXI.Texture.EMPTY);
   for(const s of [red,cyan,body])s.anchor.set(.5);red.tint=0xff3355;cyan.tint=0x55e0ff;red.blendMode=cyan.blendMode=PIXI.BLEND_MODES.ADD;red.alpha=cyan.alpha=0;
   const dust=new PIXI.Graphics();c.addChild(glow,red,cyan,body,dust);
-  M.wisp={c,glow,red,cyan,body,dust,x:p.x,y:p.y,size:Math.max(34,Math.min(70,p.w||46)),age:0,beat:'linger',beatAge:0,dir:'Left',fade:1,parts:[],gone:false,tx:p.x,ty:p.y};
-  M.stats.cinematic=true;scene.__audio?.play('SignalCorruption');
-  M.say('cinematic',def.Cinematic||[]);
+  M.wisp={c,glow,red,cyan,body,dust,x:p.x,y:p.y,size:Math.max(34,Math.min(70,p.w||46)),age:0,beat:'linger',beatAge:0,dir:p.dir||'Left',fade:1,parts:[],gone:false,tx:p.x,ty:p.y};
+  M.stats.cinematic=true;
+  M.say('approach',null);
+  const nav=calderaWalkable(scene,M.wisp);
+  M.planWalk=nav;
+  let lead=null;
+  const actors=Object.values(M.actors||{});
+  const dx=M.hub.x-p.x,dy=M.hub.y-p.y,len=Math.hypot(dx,dy)||1;
+  // Even when the Wisp reaches the shield, Astra should step closer.
+  const nearest=Math.min(...actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y)));
+  const rear=Math.min(119,Math.max(55,nearest-8));
+  for(const actor of actors){
+   const front=actor.name==='Warden',distance=front?Math.min(76,rear-9):rear;
+   const angle=front?-.46:.46,along=distance*Math.cos(angle),side=distance*Math.sin(angle);
+   const goal={x:p.x+(dx*along-dy*side)/len,y:p.y+(dy*along+dx*side)/len};
+   actor.path=nav.route(actor,goal,front?null:lead);actor.delay=front?0:.38;
+   lead=actor.path.at(-1)||actor;
+  }
  };
  M.beat=b=>{const w=M.wisp;if(!w||w.beat===b)return;w.beat=b;w.beatAge=0;const a=scene.__audio;
-  if(b==='voice'){M.audioDuck(.18);a?.play('SignalTransmission');}
-  else if(b==='gaze'){M.audioDuck(0);if(M.hub){const dx=M.hub.cx-w.x,dy=M.hub.cy-w.y,d=Math.hypot(dx,dy)||1,k=Math.max(0,Math.min(.35,(d-150)/d));w.tx=w.x+dx*k;w.ty=w.y+dy*k;w.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');}if(M.actors){const A=M.actors.Astra;A.face=w.x<A.x?'Left':'Right';A.hop=1;}a?.play('CoreInstability');}
-  else if(b==='rupture'){if(M.actors){const A=M.actors.Astra,Wd=M.actors.Warden,sx=Math.sign(w.x-A.x)||1;Wd.tx=A.hx+sx*30;Wd.ty=A.hy+6;Wd.face=sx>0?'Right':'Left';}a?.play('CoreRupture');w.rupture=0;for(let k=0;k<46;k++){const ang=k*2.399,sp=40+(k*53%90);w.parts.push({x:w.x,y:w.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp*.8-20,age:0,max:.9+(k%7)*.12,c:k%3?0x2a0f3d:0x9b5cff,r:1.6+(k%4)*.7});}M.flashSoft=1;}
+  if(b==='voice'){a?.play('SignalCorruption');M.audioDuck(.18);a?.play('SignalTransmission');}
+  else if(b==='gaze'){M.audioDuck(0);if(M.actors){const target=M.actors.Astra;w.dir=calderaFacing(target.x-w.x,target.y-w.y);target.hop=1;}a?.play('CoreInstability');}
+  else if(b==='rupture'){a?.play('CoreRupture');w.rupture=0;for(let k=0;k<46;k++){const ang=k*2.399,sp=40+(k*53%90);w.parts.push({x:w.x,y:w.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp*.8-20,age:0,max:.9+(k%7)*.12,c:k%3?0x2a0f3d:0x9b5cff,r:1.6+(k%4)*.7});}M.flashSoft=1;}
   else if(b==='after'){M.audioDuck(.45);a?.play('EnergyDissipate');if(M.actors)M.actors.Astra.hop=.6;}
  };
  M.clearWisp=()=>{if(M.wisp){M.wisp.c.destroy({children:true});M.wisp=null;}};
- M.home=()=>{for(const a of Object.values(M.actors||{})){a.tx=a.hx;a.ty=a.hy;a.face=a.home;}};
- M.toClear=()=>{M.clearWisp();M.audioDuck(1);M.say('clear',null);M.d.root.visible=false;M.stageClear=0;M.stats.clear=true;scene.__audio?.play('StoryChime');M.home();};
+ M.stopWalk=()=>{for(const a of Object.values(M.actors||{})){a.path=[];a.tx=a.x;a.ty=a.y;}};
+ M.toClear=()=>{M.stopWalk();M.planWalk=null;M.clearWisp();M.audioDuck(1);M.say('clear',null);M.d.root.visible=false;M.stageClear=0;M.stats.clear=true;scene.__audio?.play('StoryChime');};
  M.release=()=>{M.clearWisp();M.audioDuck(1);M.phase='';M.released=true;M.state='STAGE_CLEAR_DISPLAYED';M.d.root.visible=false;M.skip.visible=false;M.root.visible=false;};
  M.next=()=>{
   if(M.phase==='intro'){if(M.field&&def.Shield?.length){M.say('shield',def.Shield);return;}M.phase='';M.d.root.visible=false;M.startRefinery();return;}
   if(M.phase==='shield'){M.phase='';M.d.root.visible=false;M.shieldOn=true;M.startRefinery();return;}
-  if(M.phase==='cinematic'){M.clearWisp();M.audioDuck(1);if(def.Ending?.length){M.stats.ending=true;M.say('ending',def.Ending);if(M.actors){M.home();M.actors.Astra.face='Left';M.actors.Warden.face='Right';}return;}M.toClear();return;}
+  if(M.phase==='cinematic'){M.clearWisp();M.audioDuck(1);if(def.Ending?.length){M.stats.ending=true;M.say('ending',def.Ending);if(M.actors){const {Warden,Astra}=M.actors;Warden.face=calderaFacing(Astra.x-Warden.x,Astra.y-Warden.y);Astra.face=calderaFacing(Warden.x-Astra.x,Warden.y-Astra.y);}return;}M.toClear();return;}
   if(M.phase==='ending'){M.toClear();return;}
   M.release();
  };
@@ -135,8 +157,21 @@ if(M.field){
  // No finish structure on this map: the hidden BaseMarker keeps the Finish and its build block, the two characters are the visual.
  if(!scene.__chapterMap?.config?.RouteEnds?.Base)for(const bm of scene.getObjects('BaseMarker'))if(!bm.isHidden())bm.hide();
  const hub=M.hub,t=M.age,critical=scene.__celestialSonar?.state==='CRITICAL';
- for(const a of Object.values(M.actors)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);a.sprite.visible=!defeat||true;
+ for(const a of Object.values(M.actors)){
+  if(M.phase==='approach'&&a.path?.length){
+   a.delay=Math.max(0,a.delay-real);
+   if(!a.delay){
+    const q=a.path[0],dx=q.x-a.x,dy=q.y-a.y,mv=Math.hypot(dx,dy),step=Math.min(mv,real*(a.name==='Warden'?170:161));
+    a.tx=q.x;a.ty=q.y;a.face=calderaFacing(dx,dy);
+    if(mv<=step){a.x=q.x;a.y=q.y;a.path.shift();}else{a.x+=dx*step/mv;a.y+=dy*step/mv;}
+   }
+  }
+  a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);a.sprite.visible=!defeat||true;
   a.shadow.clear().beginFill(0x000000,.28).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
+ if(M.phase==='approach'&&Object.values(M.actors).every(a=>!a.path.length)){
+  for(const a of Object.values(M.actors)){a.face=calderaFacing(M.wisp.x-a.x,M.wisp.y-a.y);a.tx=a.x;a.ty=a.y;}
+  M.say('cinematic',def.Cinematic);
+ }
  // Leak reaction: the existing Lives system already counted it; the shield only shows it.
  const lives=sv.get('Lives').getAsNumber();
  if(lives<M.lives&&!defeat){   // also the leak that ends the stage (the last enemy escaping into the Finish)
@@ -185,8 +220,8 @@ if(!M.modal()&&!run.finished&&!defeat){
  const wm=scene.__waveManager,enemies=scene.getObjects('Enemy');
  if(run.started.has(run.level.Waves.length)&&wm&&wm.index>=wm.queue.length){
   // Prefer the last Nova Wisp of the final wave (its last known spot), else the last enemy standing.
-  const pos=e=>({x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:e.getWidth()}),wisps=enemies.filter(e=>['Basic','NovaWisp'].includes(e.getVariables().get('EnemyType').getAsString()));
-  if(wisps.length)M.lastWisp=pos(wisps[0]);if(enemies.length===1)M.last=pos(enemies[0]);}
+  const pos=e=>({x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:e.getWidth(),dir:e.getVariables().get('Facing').getAsString()}),wisps=enemies.filter(e=>['Basic','NovaWisp'].includes(e.getVariables().get('EnemyType').getAsString()));
+  if(wisps.length)M.lastWisp=pos(wisps[0]);}
 }
 if(run.finished||defeat){M.comms.length=0;M.comm=null;}
 if(!M.comm&&M.comms.length&&!held){M.comm=M.comms.shift();M.commAge=0;M.stats.comms++;}
@@ -216,7 +251,7 @@ if(run.finished&&!M.released&&!M.victoryStarted&&!defeat&&(run.validVictory?.()?
  if(def.Cinematic?.length)M.startCinematic();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
  M.root.visible=true;
 }
-M.state=M.released?'STAGE_CLEAR_DISPLAYED':M.phase==='cinematic'?'STORY_CINEMATIC':M.phase==='ending'?'POST_STAGE_DIALOGUE':M.phase==='clear'?'STAGE_CLEAR_READY':run.finished?'FINAL_WAVE_RESOLVED':'PLAYING';
+M.state=M.released?'STAGE_CLEAR_DISPLAYED':M.phase==='approach'?'CHARACTER_APPROACH':M.phase==='cinematic'?'STORY_CINEMATIC':M.phase==='ending'?'POST_STAGE_DIALOGUE':M.phase==='clear'?'STAGE_CLEAR_READY':run.finished?'FINAL_WAVE_RESOLVED':'PLAYING';
 // ---------------------------------------------------------------- scripted wisp
 if(M.wisp){
  const w=M.wisp,t=(w.age+=real);w.beatAge+=real;
@@ -260,25 +295,96 @@ if(M.phase==='clear'){
  M.big.style.wordWrap=M.small.style.wordWrap=true;M.big.style.wordWrapWidth=M.small.style.wordWrapWidth=W-40*s;
  M.big.position.set(W/2,H*.42);M.small.position.set(W/2,H*.42+50*s);M.big.alpha=a;M.small.alpha=Math.min(1,Math.max(0,(t-.4)/.5));
  const o=M.fx.clear(),hw=Math.min(W*.4,260*s)*a;o.lineStyle(Math.max(1,1.2*s),0xc9a45e,.9*a).moveTo(W/2-hw,H*.42+28*s).lineTo(W/2+hw,H*.42+28*s);
- if(t>=3.2)M.release();
+
 }else M.fx.clear();
 // ---------------------------------------------------------------- dialogue panels and input
 const buttons=[];
 const talking=M.talk&&M.d.root.visible,story=M.d.root.visible&&M.lines&&['intro','shield','cinematic','ending'].includes(M.phase);
-if(story){d.update(real);d.layout(px,py,panelW,panelH,s,display,true);buttons.push(d.next,d.skip,{id:'story_panel',hit:(x,y)=>x>=d.rect.x&&x<d.rect.x+d.rect.w&&y>=d.rect.y&&y<d.rect.y+d.rect.h});}
+if(story){
+ d.update(real);d.layout(px,py,panelW,panelH,s,display,true);
+ if(M.wisp||M.phase==='ending'){
+  const subjects=[...Object.values(M.actors||{}),...(M.wisp?[M.wisp]:[])];
+  const overlaps=subjects.some(q=>{const [x,y]=toScreen(q.x,q.y);return x>=d.rect.x-32*s&&x<=d.rect.x+d.rect.w+32*s&&y>=d.rect.y-16*s&&y<=d.rect.y+d.rect.h+80*s;});
+  if(overlaps)d.layout(px,76*s+d.rect.h-panelH,panelW,panelH,s,display,true);
+ }
+ buttons.push(d.next,d.skip,{id:'story_panel',hit:(x,y)=>x>=d.rect.x&&x<d.rect.x+d.rect.w&&y>=d.rect.y&&y<d.rect.y+d.rect.h});}
 else if(talking){const tw=Math.min(620*s,mapW-32*s,awayRight?Math.max(420*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),th=Math.max(128*s,96/display);d.update(real);d.layout(awayRight?mapW-tw-14*s:14*s,H-th-14*s,tw,th,s,display,true);buttons.push(d.next,d.skip,{id:'story_panel',hit:(x,y)=>x>=d.rect.x&&x<d.rect.x+d.rect.w&&y>=d.rect.y&&y<d.rect.y+d.rect.h});}
-M.skip.visible=M.phase==='cinematic'||M.phase==='ending';if(M.skip.visible){u.place(M.skip,mapW-90*s,48*s,140*s,Math.max(32*s,22/display),f(12,9));buttons.push(M.skip);}
-if(M.phase==='clear')buttons.push({id:'story_clear',hit:()=>true});
+M.skip.visible=M.phase==='approach';M.skip.container.visible=M.skip.visible;if(M.skip.visible){u.place(M.skip,mapW-90*s,48*s,140*s,Math.max(32*s,22/display),f(12,9));buttons.push(M.skip);}
+if(M.phase==='clear'){u.place(M.skip,W/2,H*.42+102*s,140*s,Math.max(32*s,22/display),f(12,9));M.skip.text.text='NEXT';M.skip.visible=true;buttons.push(M.skip);}else M.skip.text.text='SKIP';
 const act=buttons.length?u.input(buttons):'';if(d.root.visible)d.paint(u.hover);if(M.skip.visible)u.paint(M.skip,u.hover===M.skip.id);
-const key=(story||M.phase==='clear')&&(gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'));
-if(act==='story_scene_skip'){M.stats.skipped=true;M.toClear();}
-else if(M.phase==='clear'&&(act==='story_clear'||key)&&M.stageClear>.6)M.release();
+const heldKey=gdjs.evtTools.input.isKeyPressed(scene,'Space')||gdjs.evtTools.input.isKeyPressed(scene,'Return');
+const key=(story||M.phase==='clear')&&!M.keyHeld&&(gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'));
+M.keyHeld=heldKey;
+if(M.phase==='clear'&&(act==='story_scene_skip'||key))M.release();
+else if(act==='story_scene_skip'){M.stats.skipped=true;M.toClear();}
 else if(story){
- // Cinematic lines also advance on their own (25-40 s scene); a click or key always advances.
- const auto=M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;   // ~3 s to read each line: 8 lines play in about 28-32 s
  if(act==='story_skip'){if(M.phase==='intro'||M.phase==='shield'){M.shieldOn=true;M.phase='';M.d.root.visible=false;M.startRefinery();}else{M.stats.skipped=true;M.toClear();}}
- else if(act==='story_next'||act==='story_panel'||key||auto){if(d.typing())d.finishTyping();else if(++M.i>=M.lines.length)M.next();else{d.set(M.lines[M.i]);M.onLine(M.lines[M.i]);}}
+ else if(act==='story_next'||act==='story_panel'||key){if(d.typing())d.finishTyping();else if(++M.i>=M.lines.length)M.next();else{d.set(M.lines[M.i]);M.onLine(M.lines[M.i]);}}
 }else if(talking){
  if(act==='story_skip')M.endTalk();
  else if(act==='story_next'||act==='story_panel'){if(d.typing())d.finishTyping();else if(++M.talk.i>=M.talk.lines.length)M.endTalk();else d.set(M.talk.lines[M.talk.i]);}
+}
+
+function calderaFacing(dx,dy){
+ return Math.abs(dx)>Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');
+}
+
+// The frozen field supplies exactly the live placement footprints. The hidden finish
+// marker and its own shield are traversable by the two inhabitants of that shield.
+function calderaWalkable(scene,wisp){
+ const p=scene.__freePlacement,{left,right,top,bottom}=scene.__chapterMap.config.Surface;
+ const radius=12,cell=22,cols=Math.ceil((right-left)/cell),rows=Math.ceil((bottom-top)/cell);
+ p.refresh();
+ const obstacles=p.blockers.filter(b=>!(b.owner?.getName()==='BaseMarker'&&b.owner.isHidden()));
+ for(const o of p.towers()){const [x,y]=p.center(o);obstacles.push({x,y,r:p.radius(o)});}
+ obstacles.push({x:wisp.x,y:wisp.y,r:32});
+ for(const poly of scene.__islandRockRegions||[]){
+  const x=poly[0][0],y=poly[0][1],r=Math.max(...poly.map(q=>Math.hypot(q[0]-x,q[1]-y)));
+  obstacles.push({x,y,r,poly,margin:0});
+ }
+ // Segment checks use samples no more than four units apart. Two extra units of
+ // clearance cover the entire swept foot disc between samples, including corners.
+ const safe=(x,y)=>{
+  const r=radius+2;
+  if(x<left+r||x>right-r||y<top+r||y>bottom-r)return false;
+  for(const b of obstacles){
+   if(Math.abs(x-b.x)>r+b.r||Math.abs(y-b.y)>r+b.r)continue;
+   if(b.poly?p.polygon(x,y,r+(b.margin||0),b.poly):Math.hypot(x-b.x,y-b.y)<=r+b.r)return false;
+  }
+  return true;
+ };
+ const segment=(a,b)=>{
+  const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/4));
+  for(let i=0;i<=n;i++)if(!safe(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;
+  return true;
+ };
+ const point=i=>({x:left+(i%cols+.5)*cell,y:top+(Math.floor(i/cols)+.5)*cell});
+ const route=(start,goal,lead)=>{
+  const spaced=q=>!lead||Math.hypot(q.x-lead.x,q.y-lead.y)>=36;
+  if(spaced(goal)&&segment(start,goal))return [goal];
+  const parent=new Int32Array(rows*cols).fill(-2),queue=[];
+  let best=-1,score=spaced(start)?Math.hypot(start.x-goal.x,start.y-goal.y):Infinity,join=false;
+  const visit=(i,from,a)=>{
+   if(i<0||i>=parent.length||parent[i]!==-2)return;
+   const b=point(i);if(!segment(a,b))return;
+   parent[i]=from;queue.push(i);
+  };
+  const sx=Math.floor((start.x-left)/cell),sy=Math.floor((start.y-top)/cell);
+  for(let y=Math.max(0,sy-1);y<=Math.min(rows-1,sy+1);y++)
+   for(let x=Math.max(0,sx-1);x<=Math.min(cols-1,sx+1);x++)visit(y*cols+x,-1,start);
+  for(let k=0;k<queue.length;k++){
+   const i=queue[k],q=point(i),d=Math.hypot(q.x-goal.x,q.y-goal.y);
+   if(spaced(goal)&&d<2*cell&&segment(q,goal)){best=i;join=true;break;}
+   if(spaced(q)&&d<score){score=d;best=i;}
+   if(i%cols>0)visit(i-1,i,q);if(i%cols<cols-1)visit(i+1,i,q);
+   visit(i-cols,i,q);visit(i+cols,i,q);
+  }
+  const path=join?[goal]:[];
+  for(let i=best;i>=0;i=parent[i])path.push(point(i));
+  path.reverse();
+  const smooth=[];let a=start;
+  for(let i=0;i<path.length;){let j=i;while(j+1<path.length&&segment(a,path[j+1]))j++;a=path[j];smooth.push(a);i=j+1;}
+  return smooth;
+ };
+ return {route,segment,safe};
 }

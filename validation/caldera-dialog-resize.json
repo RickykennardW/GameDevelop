@@ -1,0 +1,196 @@
+{
+  "result": {
+    "resizeSequence": [
+      {
+        "checks": [
+          "a new player starts in English (no language stored yet)",
+          "keyed story text follows the language",
+          "dynamic values survive translation (\"Need {amount} More Gold\")",
+          "Chapter 5 is hidden and not launchable",
+          "the chapter selection shows exactly four chapter cards",
+          "Chapter 5 data is kept for the later reveal",
+          "DEV access can open Chapter 5 for the session",
+          "native transition reaches Game Scene",
+          "first launch plays the 8-line pre-stage dialogue",
+          "the intro is modal and no wave starts under it",
+          "Warden and Astra are on the battlefield",
+          "arrival at the relay: the 5 shield lines follow",
+          "the Celestial Defense Shield is up and control returns",
+          "1-1 route is about 75% of the old 7687 px (5735 px)",
+          "no tower can be placed on Warden or Astra (the shield dome blocks building)",
+          "Warden and Astra stand at the Finish (the route end)",
+          "the large relay / bastion structure is removed from the 1-1 battlefield",
+          "the Finish endpoint (path end + BaseMarker, now hidden: no crystal structure) is unchanged",
+          "Warden and Astra do not stand on the enemy road",
+          "both are drawn at a readable size inside the shield dome",
+          "the 9-line Refinery talk starts with a highlight and does not pause the game",
+          "the Refinery field note is unlocked in the Archives",
+          "Refinery economy kept: Restore 300 / 60 Gold per wave",
+          "the talk advances line by line",
+          "selecting the Refinery opens its panel and ends the highlight",
+          "nothing is bought for the player",
+          "the talk ends and input is free (no softlock)",
+          "Stage 1-1 requests The Caldera Signal (the Prologue uses A Warm Beginning)",
+          "wave 1 starts",
+          "early-wave comms show without pausing or taking input",
+          "comms sit low, clear of the shop sidebar and of Warden and Astra",
+          "each leak costs exactly one Life and flashes the shield once (6 leaks)",
+          "the first Nova Wisp sighting gets its comms, never on top of Discovery / Archives / Fusion",
+          "a legal tower site is available",
+          "a player-built cannon provides a live cinematic blocker",
+          "native victory on 1-1",
+          "comms play before the final wave",
+          "both characters approach before any dialogue",
+          "exact final defeated Wisp becomes scenery, outside combat",
+          "first clear unlocks the mission and both story records",
+          "an unreachable goal inside the actual tower yields a reachable nearby stop",
+          "a player tower across the direct line forces a complete alternative route",
+          "Warden leads, Astra follows, both walk continuously on safe terrain",
+          "Warden stops ahead of Astra and both face the Wisp",
+          "exactly one advance to cinematic line 1",
+          "first input reveals the complete line 1",
+          "cinematic line 1 waits for the player with combat frozen",
+          "anonymous portrait is exclusive to the transmission",
+          "exactly one advance to cinematic line 2",
+          "first input reveals the complete line 2",
+          "cinematic line 2 waits for the player with combat frozen",
+          "anonymous portrait is exclusive to the transmission",
+          "exactly one advance to cinematic line 3",
+          "first input reveals the complete line 3",
+          "cinematic line 3 waits for the player with combat frozen",
+          "anonymous portrait and localized transmission labels",
+          "exactly one advance to cinematic line 4",
+          "first input reveals the complete line 4",
+          "cinematic line 4 waits for the player with combat frozen",
+          "anonymous portrait and localized transmission labels"
+        ],
+        "mode": "resize",
+        "info": {
+          "route": {
+            "length": 5735,
+            "points": 246
+          },
+          "leak": {
+            "leaked": 6,
+            "lost": 6,
+            "shieldHits": 6,
+            "sightings": [
+              "NovaWisp"
+            ],
+            "comms": 6
+          },
+          "wispFrom": "resolved",
+          "walk": {
+            "distance": [
+              803.1518990127748,
+              851.728330698302
+            ],
+            "firstMover": "Warden",
+            "clearance": true,
+            "end": [
+              [
+                215,
+                251
+              ],
+              [
+                141.23490793026485,
+                293.54536343521386
+              ]
+            ],
+            "wisp": [
+              151.62705920000008,
+              175
+            ]
+          }
+        },
+        "viewport": [
+          1280,
+          720
+        ],
+        "rect": {
+          "x": 382.2478632478633,
+          "y": 548,
+          "w": 649.7521367521367,
+          "h": 150
+        }
+      },
+      {
+        "viewport": [
+          960,
+          540
+        ],
+        "line": 3,
+        "rect": {
+          "x": 272.8290598290598,
+          "y": 411,
+          "w": 443.1709401709402,
+          "h": 112.5
+        },
+        "language": "en"
+      },
+      {
+        "viewport": [
+          640,
+          360
+        ],
+        "line": 3,
+        "rect": {
+          "x": 272.8290598290598,
+          "y": 358.5,
+          "w": 443.1709401709402,
+          "h": 165
+        },
+        "language": "en"
+      },
+      {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "line": 3,
+        "rect": {
+          "x": 579.9179487179488,
+          "y": 822,
+          "w": 1002.8820512820512,
+          "h": 225
+        },
+        "language": "en"
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "line": 3,
+        "rect": {
+          "x": 382.2478632478633,
+          "y": 548,
+          "w": 649.7521367521367,
+          "h": 150
+        },
+        "language": "en"
+      }
+    ],
+    "windowMinimize": {
+      "minimized": "minimized",
+      "hidden": true,
+      "restored": "normal",
+      "afterRestore": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "line": 3,
+        "rect": {
+          "x": 382.2478632478633,
+          "y": 548,
+          "w": 649.7521367521367,
+          "h": 150
+        },
+        "language": "en"
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

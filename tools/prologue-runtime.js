@@ -35,7 +35,9 @@ if(!game.__storyKit){
   d.root.addChild(d.plate,d.portraitFrame,d.portrait,d.name,d.title,d.body,d.hint);
   d.next=u.button('story_next','NEXT',d.root);d.skip=u.button('story_skip','SKIP',d.root);
   for(const b of [d.next,d.skip])b.text.style.fontFamily=SERIF;
-  d.set=line=>{d.line=line;d.chars=0;d.age=0;const sp=kit.story()?.Speakers[line.Speaker]||{Name:line.Speaker,Title:'',Color:'#f2dca4'};d.name.text=sp.Name||line.Speaker;d.name.style.fill=sp.Color||'#f2dca4';d.title.text=(sp.Title||'').toUpperCase();};
+  d.set=line=>{d.line=line;d.chars=0;d.age=0;const sp=kit.story()?.Speakers[line.Speaker]||{Name:line.Speaker,Title:'',Color:'#f2dca4'};d.name.text=sp.Name||line.Speaker;d.name.style.fill=sp.Color||'#f2dca4';d.title.text=(sp.Title||'').toUpperCase();
+   if(d.caldera){d.body.text='';const tex=kit.portrait(line.Speaker,line.Expression);d.portrait.visible=!!tex;if(tex)d.portrait.texture=tex;}
+  };
   d.full=()=>d.line?(game.__i18n?game.__i18n.tr(d.line.Text):d.line.Text):'';   // the line in the current language
   d.typing=()=>!!d.line&&d.chars<d.full().length;
   d.finishTyping=()=>{if(d.line)d.chars=d.full().length;};
@@ -43,6 +45,29 @@ if(!game.__storyKit){
    const tex=kit.portrait(d.line.Speaker,d.line.Expression);if(tex&&d.portrait.texture!==tex)d.portrait.texture=tex;d.portrait.visible=!!tex;d.hint.text=d.typing()?'':'CLICK  /  SPACE';d.hint.alpha=.55+.45*Math.sin(d.age*4);};
   // rect: {x,y,w,h} panel; s: UI scale; display: CSS px per game px.
   d.layout=(x,y,w,h,s,display,canSkip=true)=>{
+   if(d.caldera){
+    // All three bands (heading, full translated line, controls) share the inner rectangle.
+    const pad=12*s,gap=8*s,pw=Math.min(138*s,h-2*pad,w*.22),tx=x+2*pad+pw,tw=x+w-pad-tx;
+    const fs=(size,min)=>Math.max(size*s,min/display),bh=fs(28,21);
+    d.name.style.fontSize=fs(16,11);d.title.style.fontSize=fs(10,8);
+    const stack=d.name.width+d.title.width+gap>tw;
+    d.body.style.fontSize=fs(19,13);d.body.style.lineHeight=d.body.style.fontSize*1.16;d.body.style.wordWrapWidth=tw;
+    const top=d.name.height+(stack?d.title.height:0)+gap;
+    const bodyH=PIXI.TextMetrics.measureText(d.full(),d.body.style).height;
+    const height=Math.max(h,2*pad+top+bodyH+gap+bh);y-=height-h;h=height;
+    d.rect={x,y,w,h};d.name.position.set(tx,y+pad);
+    d.title.position.set(stack?tx:tx+d.name.width+gap,stack?y+pad+d.name.height:y+pad+(d.name.height-d.title.height)/2);
+    d.body.position.set(tx,y+pad+top);d.hint.visible=false;
+    d.plate.clear().lineStyle(1.4*s,0xc9a45e,.95).beginFill(0x07050f,.96).drawRoundedRect(x+s,y+s,w-2*s,h-2*s,8*s).endFill();
+    d.plate.lineStyle(s,0x7c5cc0,.45).drawRoundedRect(x+5*s,y+5*s,w-10*s,h-10*s,5*s);
+    const cy=y+h/2,cx=x+pad+pw/2;
+    d.portraitFrame.clear().lineStyle(s,0xc9a45e,.85).beginFill(0x1b1233).drawRoundedRect(x+pad,cy-pw/2,pw,pw,6*s).endFill();
+    if(d.portrait.texture.width>1)d.portrait.scale.set((pw-8*s)/Math.max(d.portrait.texture.width,d.portrait.texture.height));
+    d.portrait.position.set(cx,cy+d.portrait.height/2);
+    const bw=Math.min(104*s,(tw-gap)/2),right=x+w-pad,by=y+h-pad-bh/2;
+    u.place(d.next,right-bw/2,by,bw,bh,fs(12,9));u.place(d.skip,right-1.5*bw-gap,by,bw,bh,fs(12,9));
+    d.skip.visible=canSkip;d.next.text.text='NEXT';return;
+   }
    const f=(n,min)=>Math.max(n*s,min/display),pw=Math.min(h*1.25,170*s),ph=pw;
    d.plate.clear().beginFill(0x07050f,.94).lineStyle(1.4*s,0xc9a45e,.95).drawRoundedRect(x,y,w,h,8*s).endFill();
    d.plate.lineStyle(1*s,0x7c5cc0,.45).drawRoundedRect(x+5*s,y+5*s,w-10*s,h-10*s,5*s);
@@ -64,7 +89,7 @@ if(!game.__storyKit){
   const story=kit.story(),def=story?.Scenes[id];if(!def)return null;
   const u=game.__campaignWidgets(scene),R={u,id,def,i:0,closed:false,lines:[...(def.Lines||[]),...(def.Shield||[]),...(def.Refinery||[]),...(def.Cinematic||[]),...(def.Ending||[]),...(def.Victory||[])]};R.shade=new PIXI.Graphics();u.root.addChild(R.shade);R.head=new PIXI.Text('',{fontFamily:SERIF,fontSize:22,fill:'#f2dca4',fontWeight:'bold',letterSpacing:3});R.head.anchor.set(.5);u.root.addChild(R.head);
   R.sub=new PIXI.Text('',{fontFamily:SERIF,fontSize:11,fill:'#b9a6dc',letterSpacing:3});R.sub.anchor.set(.5);u.root.addChild(R.sub);
-  R.d=kit.dialogue(u,u.root);R.d.skip.text.text='CLOSE';R.d.set(R.lines[0]);R.sketch=new PIXI.Sprite(PIXI.Texture.EMPTY);R.sketch.anchor.set(.5);u.root.addChild(R.sketch);
+  R.d=kit.dialogue(u,u.root);R.d.caldera=id==='Mission1-1';R.d.skip.text.text='CLOSE';R.d.set(R.lines[0]);R.sketch=new PIXI.Sprite(PIXI.Texture.EMPTY);R.sketch.anchor.set(.5);u.root.addChild(R.sketch);
   R.step=()=>{if(R.closed)return true;const {W,H,s,display}=u.screen(),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
    const dt=Math.min(.1,scene.getTimeManager().getElapsedTime()/1000/Math.max(.01,scene.getTimeManager().getTimeScale()));R.d.update(dt);
    R.shade.clear().beginFill(0x040310,.86).drawRect(0,0,W,H).endFill();R.head.text=(def.RecordTitle||def.Title).toUpperCase();R.head.style.fontSize=Math.max(22*s,14/display);R.head.position.set(W/2,H*.16);R.sub.text=(R.i+1)+' / '+R.lines.length+'   -   '+(def.Category||'STORY RECORD').toUpperCase();R.sub.style.fontSize=Math.max(11*s,8/display);R.sub.position.set(W/2,H*.16+30*s);

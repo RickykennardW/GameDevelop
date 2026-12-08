@@ -1,0 +1,220 @@
+{
+  "result": {
+    "checks": [
+      "a new player starts in English (no language stored yet)",
+      "keyed story text follows the language",
+      "dynamic values survive translation (\"Need {amount} More Gold\")",
+      "Chapter 5 is hidden and not launchable",
+      "the chapter selection shows exactly four chapter cards",
+      "Chapter 5 data is kept for the later reveal",
+      "DEV access can open Chapter 5 for the session",
+      "native transition reaches Game Scene",
+      "first launch plays the 8-line pre-stage dialogue",
+      "the intro is modal and no wave starts under it",
+      "Warden and Astra are on the battlefield",
+      "arrival at the relay: the 5 shield lines follow",
+      "the Celestial Defense Shield is up and control returns",
+      "1-1 route is about 75% of the old 7687 px (5735 px)",
+      "no tower can be placed on Warden or Astra (the shield dome blocks building)",
+      "Warden and Astra stand at the Finish (the route end)",
+      "the large relay / bastion structure is removed from the 1-1 battlefield",
+      "the Finish endpoint (path end + BaseMarker, now hidden: no crystal structure) is unchanged",
+      "Warden and Astra do not stand on the enemy road",
+      "both are drawn at a readable size inside the shield dome",
+      "the 9-line Refinery talk starts with a highlight and does not pause the game",
+      "the Refinery field note is unlocked in the Archives",
+      "Refinery economy kept: Restore 300 / 60 Gold per wave",
+      "the talk advances line by line",
+      "selecting the Refinery opens its panel and ends the highlight",
+      "nothing is bought for the player",
+      "the talk ends and input is free (no softlock)",
+      "Stage 1-1 requests The Caldera Signal (the Prologue uses A Warm Beginning)",
+      "the Caldera soundtrack decodes and plays after browser audio activation",
+      "wave 1 starts",
+      "early-wave comms show without pausing or taking input",
+      "comms sit low, clear of the shop sidebar and of Warden and Astra",
+      "each leak costs exactly one Life and flashes the shield once (6 leaks)",
+      "the first Nova Wisp sighting gets its comms, never on top of Discovery / Archives / Fusion",
+      "a legal tower site is available",
+      "a player-built cannon provides a live cinematic blocker",
+      "native victory on 1-1",
+      "comms play before the final wave",
+      "both characters approach before any dialogue",
+      "exact final defeated Wisp becomes scenery, outside combat",
+      "first clear unlocks the mission and both story records",
+      "an unreachable goal inside the actual tower yields a reachable nearby stop",
+      "a player tower across the direct line forces a complete alternative route",
+      "Warden leads, Astra follows, both walk continuously on safe terrain",
+      "Warden stops ahead of Astra and both face the Wisp",
+      "exactly one advance to cinematic line 1",
+      "first input reveals the complete line 1",
+      "cinematic line 1 waits for the player with combat frozen",
+      "anonymous portrait is exclusive to the transmission",
+      "exactly one advance to cinematic line 2",
+      "first input reveals the complete line 2",
+      "cinematic line 2 waits for the player with combat frozen",
+      "anonymous portrait is exclusive to the transmission",
+      "exactly one advance to cinematic line 3",
+      "first input reveals the complete line 3",
+      "cinematic line 3 waits for the player with combat frozen",
+      "anonymous portrait and localized transmission labels",
+      "exactly one advance to cinematic line 4",
+      "first input reveals the complete line 4",
+      "cinematic line 4 waits for the player with combat frozen",
+      "anonymous portrait and localized transmission labels",
+      "exact transmission text",
+      "holding and repeating Space advances exactly one line",
+      "exactly one advance to cinematic line 5",
+      "cinematic line 5 waits for the player with combat frozen",
+      "anonymous portrait is exclusive to the transmission",
+      "exactly one advance to cinematic line 6",
+      "first input reveals the complete line 6",
+      "cinematic line 6 waits for the player with combat frozen",
+      "anonymous portrait and localized transmission labels",
+      "exact transmission text",
+      "exactly one advance to cinematic line 7",
+      "first input reveals the complete line 7",
+      "cinematic line 7 waits for the player with combat frozen",
+      "anonymous portrait is exclusive to the transmission",
+      "exactly one advance to cinematic line 8",
+      "first input reveals the complete line 8",
+      "cinematic line 8 waits for the player with combat frozen",
+      "anonymous portrait is exclusive to the transmission",
+      "all cinematic beats played in order",
+      "the wisp is cleaned up and the 6 post-stage lines follow, still before the result",
+      "post-stage line 1 also waits for input",
+      "post-stage line 2 also waits for input",
+      "post-stage line 3 also waits for input",
+      "post-stage line 4 also waits for input",
+      "post-stage line 5 also waits for input",
+      "post-stage line 6 also waits for input",
+      "STAGE CLEAR / WESTERN CALDERA GUARD POST SECURED",
+      "the clear banner awaits acknowledgement",
+      "the existing result screen follows and the music is restored",
+      "Mission Complete appears only after the last dialogue line (state order kept)",
+      "no cinematic Gold, kill credit or Life changes",
+      "native transition reaches Levels",
+      "native transition reaches Game Scene",
+      "replay: short title card, shield already up, no Refinery talk",
+      "replay with the story already seen still plays the cinematic before the result",
+      "simultaneous kills retain the final resolved Wisp",
+      "SKIP is offered",
+      "SKIP ends the cinematic state, removes the wisp and goes to STAGE CLEAR",
+      "after SKIP the result screen follows (no softlock)",
+      "replays and SKIP add no reward, completion or duplicate story record",
+      "native transition reaches Levels",
+      "native transition reaches Game Scene",
+      "an escaping last enemy costs one Life once; the cinematic still plays",
+      "escaped final Wisp lingers at the actual Finish",
+      "last leak enters manual dialogue",
+      "both actors also close the distance on a Wisp at the Finish",
+      "dialogue Skip cleans up and preserves completion",
+      "Archives: The Unknown Signal, the Refinery field note and the 1-1 story are open",
+      "records carry no Joker / bloodline / Fusion spoilers",
+      "Archive reader advances independently",
+      "Archive replay preserves the serialized save",
+      "the language choice is unchanged by play"
+    ],
+    "mode": "full",
+    "info": {
+      "route": {
+        "length": 5735,
+        "points": 246
+      },
+      "leak": {
+        "leaked": 6,
+        "lost": 6,
+        "shieldHits": 6,
+        "sightings": [
+          "NovaWisp"
+        ],
+        "comms": 6
+      },
+      "wispFrom": "resolved",
+      "walk": {
+        "distance": [
+          803.1518990127748,
+          851.728330698302
+        ],
+        "firstMover": "Warden",
+        "clearance": true,
+        "end": [
+          [
+            215,
+            251
+          ],
+          [
+            141.23490793026485,
+            293.54536343521386
+          ]
+        ],
+        "wisp": [
+          151.62705920000008,
+          175
+        ]
+      },
+      "states": [
+        "CHARACTER_APPROACH",
+        "STORY_CINEMATIC",
+        "POST_STAGE_DIALOGUE",
+        "STAGE_CLEAR_READY",
+        "STAGE_CLEAR_DISPLAYED"
+      ],
+      "replayWispFrom": "resolved",
+      "escape": {
+        "lost": 1,
+        "hits": 1
+      },
+      "escapeWispFrom": "resolved"
+    }
+  },
+  "progress": [],
+  "consoleErrors": [
+    {
+      "method": "Runtime.consoleAPICalled",
+      "params": {
+        "type": "error",
+        "args": [
+          {
+            "type": "string",
+            "value": "[Audio manager] Error while loading audio file \"the_caldera_signal.ogg\": Decoding audio data failed."
+          }
+        ],
+        "executionContextId": 2,
+        "timestamp": 1796742995675.676,
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "log",
+              "scriptId": "4",
+              "url": "file:///C:/Users/My%20ASUS/.codex/visualizations/2026/11/24/01a20c44-7491-7e53-95d8-ce8b225695a5/gdevelop-native-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 334
+            },
+            {
+              "functionName": "error",
+              "scriptId": "4",
+              "url": "file:///C:/Users/My%20ASUS/.codex/visualizations/2026/11/24/01a20c44-7491-7e53-95d8-ce8b225695a5/gdevelop-native-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 680
+            },
+            {
+              "functionName": "onloaderror",
+              "scriptId": "65",
+              "url": "file:///C:/Users/My%20ASUS/.codex/visualizations/2026/11/24/01a20c44-7491-7e53-95d8-ce8b225695a5/gdevelop-native-validation/preview/howler-sound-manager/howler-sound-manager.js",
+              "lineNumber": 0,
+              "columnNumber": 488
+            },
+            {
+              "functionName": "",
+              "scriptId": "64",
+              "url": "file:///C:/Users/My%20ASUS/.codex/visualizations/2026/11/24/01a20c44-7491-7e53-95d8-ce8b225695a5/gdevelop-native-validation/preview/howler-sound-manager/howler.min.js",
+              "lineNumber": 2,
+              "columnNumber": 19769
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

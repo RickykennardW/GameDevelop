@@ -212,7 +212,7 @@ SECTIONS = [
  ]),
  ('story', [
   ('NEXT', 'LANJUT'), ('SKIP', 'LEWATI'), ('CLICK  /  SPACE', 'KLIK  /  SPASI'), ('STORY RECORD', 'CATATAN CERITA'),
-  ('UNKNOWN VOICE', 'SUARA TAK DIKENAL'), ('FIELD LOG', 'LOG LAPANGAN'), ('ASTRA  -  COMMS', 'ASTRA  -  KOMUNIKASI'), ('WARDEN  -  COMMS', 'WARDEN  -  KOMUNIKASI'), ('UNKNOWN VOICE  -  COMMS', 'SUARA TAK DIKENAL  -  KOMUNIKASI'),
+  ('UNKNOWN VOICE — ???', 'SUARA TAK DIKENAL — ???', 'story.unknown_voice'), ('FIELD LOG', 'LOG LAPANGAN'), ('ASTRA  -  COMMS', 'ASTRA  -  KOMUNIKASI'), ('WARDEN  -  COMMS', 'WARDEN  -  KOMUNIKASI'), ('UNKNOWN VOICE  -  COMMS', 'SUARA TAK DIKENAL  -  KOMUNIKASI'),
   ('MISSION {c}-{m}   /   EMBERFALL CHRONICLES', 'MISI {c}-{m}   /   KRONIK EMBERFALL'),
   ('{n} / {n}   -   PROLOGUE', '{n} / {n}   -   PROLOG'),
  ]),
@@ -431,7 +431,7 @@ STORY_ID = {
  'story.emberfall_01_01.cinematic_03': '...Ketemu...',
  'story.emberfall_01_01.cinematic_04': '...Akhirnya aku menemukanmu.',
  'story.emberfall_01_01.cinematic_05': '...Siapa kamu?',
- 'story.emberfall_01_01.cinematic_06': 'Jadi... kamu masih hidup.',
+ 'story.emberfall_01_01.cinematic_06': 'Jadi... kau masih hidup.',
  'story.emberfall_01_01.cinematic_07': 'Astra! Mundur!',
  'story.emberfall_01_01.cinematic_08': 'Aku tidak apa-apa... Tapi apa itu tadi?',
  'story.emberfall_01_01.ending_01': 'Apa pun itu, ia tahu sesuatu tentang dirimu.',
