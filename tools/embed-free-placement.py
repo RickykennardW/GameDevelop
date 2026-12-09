@@ -32,6 +32,19 @@ if not any(entry[2]=='localization-runtime.js' for entry in mapping):
         if root==0:children[0]+=1
     mapping.append([0,[0],'localization-runtime.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+'\n',encoding='utf-8')
+if not any(entry[2]=='jack-runtime.js' for entry in mapping):
+    # Chapter 1 boss Jack: per-frame owner right after the Void Golem / gold budget owners (group 10.0.0).
+    group=scene['events'][10]['events'][0]['events'][0]
+    group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    mapping.append([10,[0,0,len(group['events'])-1],'jack-runtime.js'])
+    (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
+for filename in ['enemy-variant-runtime.js']:
+    # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
+    if not any(entry[2]==filename for entry in mapping):
+        index=len(scene['events'][0]['events'])
+        scene['events'][0]['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+        mapping.append([0,[index],filename])
+        (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
 for root,children,filename in mapping:
     event=scene['events'][root]
     for child in children:event=event['events'][child]

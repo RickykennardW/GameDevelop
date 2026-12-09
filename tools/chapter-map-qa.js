@@ -66,14 +66,14 @@
   // All six live archetypes use their own speed, animations, collision and skill.
   S.__campaignRun.pendingWave=true;step(2);const manager=S.__waveManager;
   ok(manager.index===0,'Movement fixture starts before first spawn '+chapter);
-  manager.queue=Object.keys(V.get('EnemyTypes').toJSObject());manager.index=0;V.get('EnemiesToSpawn').setNumber(manager.queue.length);V.get('WaveEnemyCount').setNumber(manager.queue.length);
+  manager.queue=Object.entries(V.get('EnemyTypes').toJSObject()).filter(([,t])=>t.Classification!=='Boss'&&t.DiscoverOn!=='Summon').map(([k])=>k); // the six wave archetypes; boss-only Jack and his summon-only Vanguard Squire have tools/jack-boss-qa.jsmanager.index=0;V.get('EnemiesToSpawn').setNumber(manager.queue.length);V.get('WaveEnemyCount').setNumber(manager.queue.length);
   const R=S.__campaignRun,spawned=R.spawned,records=new Map(),types=manager.queue.slice();
-  R.spawned=(e,type,index)=>{spawned(e,type,index);const id=e.getUniqueId(),rec={e,type,age:0,finished:false,directions:new Set(),frames:new Set(),casts:0,dimensions:[e.getWidth(),e.getHeight()]};records.set(id,rec);const cleanup=()=>{rec.finished=e.getVariables().get('PathFinished').getAsBoolean();e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);};
+  R.spawned=(e,type,index)=>{spawned(e,type,index);const id=e.getUniqueId(),rec={e,type,age:0,finished:false,directions:new Set(),frames:new Set(),casts:0,dimensions:[e.getWidth(),e.getHeight()]};records.set(id,rec);const cleanup=()=>{rec.finished=e.getVariables().get('PathFinished').getAsBoolean();rec.gone=true;e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);};
   let time=0;
   for(let frames=0;frames<9000&&[...records.values()].filter(r=>r.finished).length<types.length;frames++){
    step(1,80,false);time+=S.getTimeManager().getElapsedTime()/1000;
    for(const rec of records.values()){
-    if(!get('Enemy').includes(rec.e))continue;
+    if(rec.gone||!get('Enemy').includes(rec.e))continue; // GDevelop recycles destroyed objects (e.g. as Jack's troops): stop tracking at destruction
     const e=rec.e,v=e.getVariables(),waypoint=v.get('Waypoint').getAsNumber();rec.age+=.08;
     rec.directions.add(v.get('Facing').getAsString());rec.frames.add(rec.type==='VoidHound'?e.__houndRig?.frame:rec.type==='Basic'?Math.floor((e.__novaState?.age||0)*8)%4:e.getAnimationFrame());
     if(waypoint>0&&waypoint<L.points.length){const prev=L.points[waypoint-1],next=L.points[waypoint];if(P.segment(e.getCenterXInScene(),e.getCenterYInScene(),[prev.X,prev.Y],[next.X,next.Y])>.04)throw Error('Off-route '+chapter+' '+rec.type);}

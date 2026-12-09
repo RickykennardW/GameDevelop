@@ -69,7 +69,7 @@ if(!down)index.dragging=null;
 index.scroll=Math.max(0,Math.min(index.maxScroll||0,index.scroll));
 const key=JSON.stringify([index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);
 if(index.renderKey===key){index.wasDown=down;if(!down)index.pressed='';return;}index.renderKey=key;index.renderCount=(index.renderCount||0)+1;
-Object.values(index.objects).forEach(o=>o.hide());index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];
+Object.values(index.objects).forEach(o=>o.hide());if(index.variantStrip&&!index.variantStrip.destroyed){index.variantStrip.removeChildren().forEach(c=>c.destroy({texture:false,baseTexture:false}));index.variantStrip.visible=false;}index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];
 for(const g of Object.values(index.graphics))g.clear();
 for(const [name,r]of [['IndexList',collection],['IndexDetail',detail]])index.masks[name].clear().beginFill(0xffffff).drawRect(r.x,r.y,r.w,r.h).endFill();
 const C={border:0x494169,gold:0xc5ab72,white:'242;236;255',muted:'172;166;197'};
@@ -121,7 +121,7 @@ if(selected){
  label('detailType',e.story?(locked?'SEALED  /  '+e.category.toUpperCase():e.category.toUpperCase()+'  /  '+e.lines+' LINES'):locked?'UNIDENTIFIED ARCHIVE':e.fusion?e.definition.Kind.toUpperCase()+' FUSION':e.monster?(e.Classification||'COMMON')+' ENEMY':'CELESTIAL ARTILLERY',tx,ty,tw);
  const title=text('detailName',locked?'???':e.name,tx,ty+20,tw,tw<250?24:30,C.white,true,'IndexDetail');
  let yy=ty+20+title.getHeight()+10;
- const desc=e.story?(locked?(e.from?'Complete mission '+e.from+' to unlock this record.':'Play the Prologue to unlock this record.'):e.summary):locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
+ const desc=e.story?(locked?(e.from?'Complete mission '+e.from+' to unlock this record.':'Play the Prologue to unlock this record.'):e.summary):locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:e.Hint?'CRYPTIC HINT\n'+e.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
  const description=text('detailDescription',desc,tx,yy,tw,13,C.muted,false,'IndexDetail');yy+=description.getHeight()+18;
  const evolution=e.fusion&&scene.__fusionEvolution;
  const config=e.fusion?(evolution?.stats(e.id)|| (e.definition.StatsConfig?sv.get(e.definition.StatsConfig).toJSObject():e.definition.Stats||{})):null;
@@ -168,7 +168,29 @@ if(selected){
    paragraph('golemSkill','Stops to cast '+skill.Name+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
-  paragraph('monsterFirstWave','FIRST APPEARANCE  /  WAVE '+e.MinimumWave+'+');
+  if(e.id==='Jack'&&sv.has('JackConfig')){
+   const sum=sv.get('JackConfig').toJSObject().Summon;
+   paragraph('jackSkill','Stops, raises his glaive and opens a crimson portal: '+sum.CountMin+'-'+sum.CountMax+' troops every '+sum.CooldownMin+'-'+sum.CooldownMax+' s, at most '+sum.MaxActive+' at once. Not shielded while summoning.');
+   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  }
+  paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
+  // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
+  const EV=scene.__enemyVariant;
+  if(EV&&EV.locked(e.id))paragraph('variantNote','CHAPTER VARIANTS  /  Nova Wisp keeps one form in every chapter.');
+  else if(EV&&EV.has(e.id)){
+   section('variantHeading','CHAPTER VARIANTS');const meta=discovery.portraits[e.id]||{},img=meta.Image||data.objects.find(o=>o.name==='IndexMonsterImage').animations.find(a=>a.name===e.Animation)?.directions[0].sprites[0].image;
+   const keys=Object.keys(EV.cfg.Chapters),gap=8,bw=Math.min(92,(dw-gap*(keys.length-1))/keys.length),now=EV.key(),IM=game.getImageManager();
+   if(!index.variantStrip||index.variantStrip.destroyed){index.variantStrip=new PIXI.Container();scene.getLayer('IndexDetail').getRenderer().getRendererObject().addChild(index.variantStrip);}
+   const strip=index.variantStrip;strip.visible=true;let pending=false;
+   const camp=game.__campaign,seen=k=>!camp?.chapterVisible||camp.chapterVisible(k+1); // the secret chapter stays sealed until it is revealed
+   keys.forEach((key,k)=>{const c=EV.cfg.Chapters[key],bx=dx+k*(bw+gap),current=key===now,open=seen(k);box('IndexDetail',{x:bx,y:sectionY,w:bw,h:bw},current?0x2c2140:0x17142a,current?C.gold:0x3d3656,6);
+    const base=EV.texture(EV.resource(img,key));if(!base){pending=true;}
+    else{const tex=meta.Frame?new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(...meta.Frame)):new PIXI.Texture(base.baseTexture),vb=meta.VisualBounds||[0,0,tex.width,tex.height],sp=new PIXI.Sprite(tex);
+     sp.anchor.set((vb[0]+vb[2]/2)/tex.width,(vb[1]+vb[3]/2)/tex.height);sp.scale.set(Math.min((bw-12)/vb[2],(bw-12)/vb[3]));sp.position.set(bx+bw/2,sectionY+bw/2);if(!open){sp.tint=0x000000;sp.alpha=.85;}strip.addChild(sp);}
+    label('variantName'+k,open?c.Name.toUpperCase():'SEALED',bx,sectionY+bw+6,bw,'IndexDetail',current?'232;205;140':'170;160;190');});
+   if(pending)index.renderKey=null;
+   sectionY+=bw+30;
+  }
  }else if(e.fusion){
   section('recipeHeading',locked?'SEALED COMBINATION':'FUSION COMBINATION');const recipe=v=>v.Recipe.map(p=>p.Label||p.Type+' '+p.Path1+'-'+p.Path2).join(' + '),known=e.definition.Variants.filter(v=>archive.hasVariant(e.id,v.Id));
   paragraph('fusionRecipe'+selectedIndex,locked?'Combination locked':e.definition.AdaptiveVariants?'Each adaptive variant is discovered separately.':known.map(recipe).join('\n')||'Combination not yet recorded');

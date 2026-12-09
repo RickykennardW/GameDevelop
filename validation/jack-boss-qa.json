@@ -1,0 +1,141 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 1-5 boss block selects Jack, the Vanguard",
+      "Monster Index lists Jack as a locked silhouette with a cryptic hint",
+      "boss wave queue opens with Jack",
+      "Jack is the native boss enemy with the configured HP",
+      "Jack keeps an invisible logical hitbox of 72 px",
+      "boss bar shows JACK, THE VANGUARD",
+      "boss intro starts with Jack",
+      "intro darkens the field, Jack rises as a silhouette, title JACK / THE VANGUARD / CHAPTER 1 \u2014 EMBERFALL shows",
+      "intro ends cleanly; Jack held his place during it",
+      "Jack marches along the route with his Move animation from the Jack atlas",
+      "boss bar shows the summon countdown (NEXT SUMMON IN 5 S)",
+      "Spawn Troop begins after the configured first delay (7.0 s after the intro)",
+      "first summon timing matches FirstDelay",
+      "preparation: summoning circle drawn and boss bar warns SUMMONING TROOPS",
+      "Jack is not invulnerable while summoning",
+      "preparation plays the raise-weapon frames (4 distinct)",
+      "summoning portal opens after preparation",
+      "portal emits 3 troops (2-3)",
+      "troops are the Vanguard Squires of Jack, his own Vanguard Squires (JackSquire) with the configured 3 Gold bounty",
+      "wave enemy count includes the summoned troops",
+      "Jack stays in place while summoning",
+      "troops are drawn from the Vanguard Squire atlas over an invisible hitbox (not a regular mob)",
+      "a SQUIRES SUMMONED callout marks the portal",
+      "the first summon records the Vanguard Squire in the Monster Index",
+      "portal closes and leaves residue; Jack recovers",
+      "next summon in 20.57 s (configured 18-22)",
+      "troops advance along the road (max 0.0 px off its line)",
+      "a killed troop pays exactly its 3 Gold bounty",
+      "a troop reaching the Finish costs Lives under the normal rule (20 -> 19)",
+      "never more than 6 summoned troops alive; further summons wait",
+      "at 86% of the route the portal opens near the route start (22%)",
+      "a hit flashes Jack",
+      "second test summon reaches the portal",
+      "killing Jack mid-summon closes his portal",
+      "boss defeat pays the configured 300 Gold",
+      "death animation plays, Jack is removed, no troop emerges after death",
+      "first defeat records Jack in the Monster Archive",
+      "Monster Index now shows Jack, the Vanguard",
+      "all eight Jack cues are requested through the audio owner",
+      "boss wave completes and Stage 1-5 is won"
+    ],
+    "mode": "full",
+    "info": {
+      "lockedDesc": "CRYPTIC HINT\nA crowned silhouette waits where the Emberfall road ends. It never marches al",
+      "walkModes": [
+        "Move"
+      ],
+      "hint": "NEXT SUMMON IN 5 S",
+      "troops": [
+        "JackSquire@15",
+        "JackSquire@13",
+        "JackSquire@11"
+      ],
+      "cap": {
+        "maxActive": 6,
+        "blocked": 4,
+        "summons": 3
+      },
+      "fallback": {
+        "spot": {
+          "x": 1648.1627390073368,
+          "y": 188.84628772564153,
+          "waypoint": 65,
+          "progress": 0.22,
+          "fallback": true
+        },
+        "progress": [
+          0.235,
+          0.228,
+          0.221
+        ]
+      },
+      "unlockedName": "Jack, the Vanguard",
+      "sounds": {
+        "JackAppear": 1,
+        "JackStep": 23,
+        "JackCharge": 7,
+        "JackPortal": 5,
+        "JackEmerge": 11,
+        "JackSummonDone": 4,
+        "JackHit": 2,
+        "JackDeath": 1
+      },
+      "stats": {
+        "summons": 4,
+        "troops": 11,
+        "blocked": 4,
+        "fallback": 2,
+        "portals": 5,
+        "closed": 5,
+        "cancelled": 1,
+        "intros": 1,
+        "charges": 5,
+        "sounds": {
+          "JackAppear": 1,
+          "JackStep": 23,
+          "JackCharge": 7,
+          "JackHit": 2,
+          "JackPortal": 5,
+          "JackEmerge": 11,
+          "JackSummonDone": 4,
+          "JackDeath": 1
+        },
+        "spots": [
+          {
+            "fallback": false,
+            "progress": 0.034,
+            "spot": 0.041
+          },
+          {
+            "fallback": false,
+            "progress": 0.045,
+            "spot": 0.052
+          },
+          {
+            "fallback": false,
+            "progress": 0.046,
+            "spot": 0.053
+          },
+          {
+            "fallback": true,
+            "progress": 0.86,
+            "spot": 0.22
+          },
+          {
+            "fallback": true,
+            "progress": 0.861,
+            "spot": 0.22
+          }
+        ],
+        "callouts": 5
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

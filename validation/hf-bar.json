@@ -1,0 +1,53 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "hit number system is live in the campaign scene",
+      "Jack is on the field",
+      "Star Cannon shells each pop their own number (7 hits)",
+      "Star Cannon numbers come out one by one as separate popups",
+      "a Star Cannon number never merges with the next hit",
+      "Solar Prism beam damage shows as a stacked number",
+      "Nebula Bloom mortar / poison damage shows as a stacked number",
+      "stacked numbers keep adding up while the damage continues (26 increases seen)",
+      "one stacked number per mob and source, never a pile of duplicates",
+      "hit numbers stay small but readable on screen (max 12.2 px)",
+      "numbers appear on the mob being hit (552 on / 0 off)",
+      "boss bar shows Jack",
+      "a hit on Jack flashes the bar and leaves a lagging damage trail",
+      "a running damage counter (-55) sits beside the bar",
+      "no boss bar text overlaps another over 177 frames (name, subtitle, HP, hint, damage counter)",
+      "HP readout shows current / max and percent (2745 / 2800   99%)"
+    ],
+    "mode": "shot-bar",
+    "info": {
+      "towers": [
+        "StarCannonTower@517,208",
+        "SolarPrismTower@517,68",
+        "NebulaBloomTower@240,213"
+      ],
+      "stats": {
+        "single": 7,
+        "stack": 45,
+        "shown": 26
+      },
+      "kinds": [
+        "beam",
+        "bloom"
+      ],
+      "growth": 26,
+      "onMob": 552,
+      "offMob": 0,
+      "font": 12.1532,
+      "bar": {
+        "trail": 1,
+        "ratio": 0.9803571428571428,
+        "flash": 0.835,
+        "burst": "-55"
+      },
+      "overlaps": []
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

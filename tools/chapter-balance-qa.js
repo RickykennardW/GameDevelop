@@ -18,7 +18,10 @@
   const types=['StarCannonTower','NebulaBloomTower'],initial=num('Money'),rows=[],purchases=[];
   let spent=0,killGold=0,clearGold=0,observed=0;
   const spawn=R.spawned;
-  R.spawned=(e,t,i)=>{spawn(e,t,i);observed++;const health=e.getBehavior('Health'),ev=e.getVariables(),release=()=>{if(health.IsDead()&&!ev.get('PathFinished').getAsBoolean())killGold+=ev.get('GoldReward').getAsNumber();e.unregisterDestroyCallback(release);};e.registerDestroyCallback(release);};
+  const watch=e=>{const health=e.getBehavior('Health'),ev=e.getVariables(),release=()=>{if(health.IsDead()&&!ev.get('PathFinished').getAsBoolean())killGold+=ev.get('GoldReward').getAsNumber();e.unregisterDestroyCallback(release);};e.registerDestroyCallback(release);};
+  R.spawned=(e,t,i)=>{spawn(e,t,i);observed++;watch(e);};
+  // Jack, the Vanguard (1-5 boss) summons troops outside the wave queue: their bounty is native kill Gold too.
+  const J=S.__jack;if(J&&!J.__balanceWatch){J.__balanceWatch=true;const summon=J.spawnTroop;J.spawnTroop=(...a)=>{const e=summon(...a);observed++;watch(e);return e;};}
   const samples=[];
   for(let i=1;i<shop.level.points.length;i++){
    const a=shop.level.points[i-1],b=shop.level.points[i],d=Math.hypot(b.X-a.X,b.Y-a.Y);

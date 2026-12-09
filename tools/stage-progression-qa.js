@@ -148,6 +148,9 @@
  if(control){
   ok(num('Lives')<=0&&!run.finished&&rows.at(-1).wave>=3,'One unupgraded Star Cannon reaches the introduction then fails the pressure curve');
  }else{
+  // 1-1 is recorded as complete only when its closing scene ends (user decision 2026-12-10): play it through as a player does
+  {const ms=scene.__missionStory;ok(run.finished&&!game.__campaign.save.Completed['1-1'],'1-1 is not recorded before its closing scene ends');
+   for(let n=0;n<6000&&ms&&!ms.none&&ms.holding();n++){if(ms.skip.visible)button(ms.skip);else if(ms.d.root.visible&&ms.d.next?.rect)button(ms.d.next);else step();}}
   ok(run.finished&&num('Lives')>0&&num('LastRewardedWave')===level.Waves.length&&game.__campaign.save.Completed['1-1']&&game.__campaign.available('1-2'),'Earned-income defense wins all '+level.Waves.length+' waves and unlocks the next mission');
   {const m=scene.__nebulaBloom.metrics;console.log('BALANCE PROGRESS NEBULA '+JSON.stringify({m,purchases}));ok(m.directHits>0&&m.poisonsApplied>0&&m.poisonTicks>0,'Native Nebula splash and spore poison contribute during the strategy (Poison Zones start at Path 1 tier 3, beyond the 10-wave tutorial budget; covered by the Nebula suites)');}
  }

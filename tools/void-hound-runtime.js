@@ -14,8 +14,10 @@ if(!hound){
   return e.__houndState;
  };
  hound.texture=(direction,row,column)=>{
-  const key=direction+':'+row+':'+column;if(hound.textures.has(key))return hound.textures.get(key);
-  const meta=config.Views[direction],sheet=scene.getGame().getImageManager().getPIXITexture(meta.Image),rect=meta.Frames[row*config.Columns+column];
+  // chapter material variant atlas (tools/enemy-variant-runtime.js); same frame rectangles as the original
+  const meta=config.Views[direction],image=scene.__enemyVariant?.atlas('VoidHound',direction,meta.Image)||meta.Image;
+  const key=image+':'+row+':'+column;if(hound.textures.has(key))return hound.textures.get(key);
+  const sheet=scene.getGame().getImageManager().getPIXITexture(image),rect=meta.Frames[row*config.Columns+column];
   const texture=new PIXI.Texture(sheet.baseTexture,new PIXI.Rectangle(...rect));hound.textures.set(key,texture);return texture;
  };
  hound.setAnimation=(e,name)=>{
@@ -53,7 +55,7 @@ if(!hound){
    const scale=config.RenderSize/meta.CellWidth;rig.body.scale.set(scale);rig.body.alpha=state.dying?Math.max(0,1-state.deathAge/config.DeathDuration):1;
    const recoil=state.hit>0?Math.sin((config.HitDuration-state.hit)/config.HitDuration*Math.PI)*2:0,d={Right:[-1,0],Left:[1,0],Down:[0,-1],Up:[0,1]}[direction];
    rig.body.position.set(d[0]*recoil,d[1]*recoil+(mode==='Idle'?Math.sin(state.age*3+state.phase)*.35:0));
-   rig.body.tint=state.hit>0?0xf0ceff:0xffffff;
+   rig.body.tint=state.hit>0?(scene.__enemyVariant?.hitTint('VoidHound')??0xf0ceff):0xffffff;
    rig.shadow.clear().beginFill(0x130b27,.22*rig.body.alpha).drawEllipse(0,config.RenderSize*.19,config.RenderSize*.22,config.RenderSize*.04).endFill();
    const fx=rig.fx;fx.clear();
    if(mode==='Move')for(let i=0;i<4;i++){const q=(state.age*3+i/4)%1;fx.beginFill(i%2?0xad5fff:0x8650d5,(1-q)*.25).drawCircle(d[0]*(24+q*15),d[1]*(24+q*15)+(i%2?3:-3),.7+q).endFill();}

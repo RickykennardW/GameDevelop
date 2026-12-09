@@ -1,0 +1,71 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "chapter 1 (1-1) selects variant set c1",
+      "all six enemy types spawned natively in 1-1",
+      "Nova Wisp keeps its original animation and texture (NovaMove_Right)",
+      "VoidSentinel wears its c1 animation (VoidSentinelMove_Right_c1)",
+      "VoidSentinel size, campaign HP and speed unchanged by the variant",
+      "VoidSentinel variant animation has the original hitboxes, origins and timing",
+      "VoidGuard wears its c1 animation (VoidGuardMove_Right_c1)",
+      "VoidGuard size, campaign HP and speed unchanged by the variant",
+      "VoidGuard variant animation has the original hitboxes, origins and timing",
+      "VoidBrute wears its c1 animation (VoidBruteMove_Right_c1)",
+      "VoidBrute size, campaign HP and speed unchanged by the variant",
+      "VoidBrute variant animation has the original hitboxes, origins and timing",
+      "VoidHound draws its c1 atlas",
+      "VoidGolem draws its c1 atlas",
+      "no other chapter's variant appears in 1-1",
+      "variant enemies stay on the road (max 0.0 px from its line)",
+      "chapter particles (ember) drift off the variant enemies",
+      "a hit throws chapter-coloured sparks",
+      "hit flash uses the chapter tint (255;196;160)",
+      "variant enemies die in a chapter death burst (5)",
+      "Index shows all five chapter variants of Void Guard",
+      "Index highlights the current chapter variant (EMBERFALL)",
+      "Nova Wisp entry shows no variants (locked)"
+    ],
+    "mode": "shot-index",
+    "info": {
+      "nova": [
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png"
+      ],
+      "VoidSentinelc1": "assets/enemies/variants/c1/enemies/void_sentinel/Move_Right_3.png",
+      "VoidGuardc1": "assets/enemies/variants/c1/enemies/void_guard/Move_Right_0.png",
+      "VoidBrutec1": "assets/enemies/variants/c1/enemies/void_brute/Move_Right_0.png",
+      "VoidHoundc1": "assets/enemies/variants/c1/void_hound/VoidHound_Right_Atlas.png",
+      "VoidGolemc1": "assets/enemies/variants/c1/enemies/void_golem/VoidGolem_Right.png",
+      "offc1": 0,
+      "chapter1": {
+        "particles": 171,
+        "bursts": 5,
+        "sparks": 1,
+        "suffix": 2184,
+        "atlas": 778
+      },
+      "indexc1": {
+        "kids": 5,
+        "names": [
+          "EMBERFALL",
+          "TIDELANDS",
+          "AETHERGROVE",
+          "FROSTVOID",
+          "CELESTIAL NEXUS"
+        ],
+        "tex": [
+          "assets/enemies/variants/c1/enemies/void_guard/Idle_Down_0.png",
+          "assets/enemies/variants/c2/enemies/void_guard/Idle_Down_0.png",
+          "assets/enemies/variants/c3/enemies/void_guard/Idle_Down_0.png",
+          "assets/enemies/variants/c4/enemies/void_guard/Idle_Down_0.png",
+          "assets/enemies/variants/c5/enemies/void_guard/Idle_Down_0.png"
+        ]
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,70 @@
+{
+  "Note": "JACK, THE VANGUARD: Chapter 1 boss (user, 2026-12-10). Visuals and Spawn Troop behaviour; HP, armour, speed and reward come from the Chapter 1 Boss block of tools/campaign-config.json. Built into the JackConfig scene variable and EnemyTypes.Jack by tools/build-jack.py.",
+  "Type": "Jack",
+  "EnemyType": {
+    "Name": "Jack, the Vanguard",
+    "Role": "Commander of the Ember Vanguard. A summoner: every few seconds he stops, raises his glaive and opens a crimson card-marked portal that sends troops onto the road.",
+    "Hint": "A crowned silhouette waits where the Emberfall road ends. It never marches alone.",
+    "Classification": "Boss",
+    "SpecialAbility": "Spawn Troop",
+    "FirstAppearance": "STAGE 1-5 BOSS",
+    "DiscoverOn": "Defeat",
+    "MinimumWave": 9999,
+    "Scale": 1,
+    "Tint": "255;255;255"
+  },
+  "LogicalSize": 72,
+  "RenderSize": 190,
+  "Modes": [
+    "Idle",
+    "Move",
+    "Prep",
+    "Summon",
+    "Recover",
+    "Hit",
+    "Death"
+  ],
+  "IdleDuration": 1.4,
+  "MoveDuration": 0.95,
+  "HitDuration": 0.2,
+  "DeathDuration": 1.5,
+  "Summon": {
+    "FirstDelay": 7,
+    "CooldownMin": 18,
+    "CooldownMax": 22,
+    "CountMin": 2,
+    "CountMax": 3,
+    "MaxActive": 6,
+    "PrepDuration": 1.3,
+    "PortalDuration": 1.5,
+    "EmergeTimes": [
+      0.35,
+      0.7,
+      1.05
+    ],
+    "RecoverDuration": 0.7,
+    "WarningLead": 3,
+    "Troops": [
+      "JackSquire"
+    ],
+    "TroopReward": 3,
+    "MaxRouteProgress": 0.7,
+    "FallbackProgress": 0.22,
+    "RetryDelay": 2,
+    "PortalAhead": 48,
+    "TroopSpacing": 22
+  },
+  "Intro": {
+    "Duration": 3.4,
+    "Darken": 0.6,
+    "Title": "JACK",
+    "Subtitle": "THE VANGUARD",
+    "Chapter": "CHAPTER 1 — EMBERFALL"
+  },
+  "Colors": {
+    "Crimson": "#ff2a44",
+    "Ember": "#ff7a3a",
+    "Violet": "#a05cff",
+    "Card": "#ffd0d6"
+  }
+}

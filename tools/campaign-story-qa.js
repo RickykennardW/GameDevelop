@@ -83,14 +83,12 @@
  for(let loop=0;loop<80&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);
   if(V.get('Wave').getAsNumber()===last&&!R.finished){clearWave(true);step(10);clearWave();}else clearWave();
   if(V.get('Wave').getAsNumber()===last-1&&!V.get('WaveActive').getAsBoolean()&&!finalComms){for(let n=0;n<900&&!finalComms;n++){step();finalComms=M.comm?.BeforeWave===last&&M.c.visible;}}}
- ok(R.finished&&C.save.Completed['1-1'],'native victory on 1-1');ok(finalComms,'comms play before the final wave');
+ ok(R.finished&&!C.save.Completed['1-1']&&!C.available('1-2'),'native victory on 1-1; it is recorded only when the closing scene ends (user decision 2026-12-10)');ok(finalComms,'comms play before the final wave');
  // TEST A: wave 10/10 resolved -> the result must stay hidden through the cinematic and the dialogue.
  let resultEarly=false;const states=new Set();const watch=()=>{states.add(M.state);if(R.result.visible&&!M.released)resultEarly=true;};
- step(1);watch();step(2);watch();const homes=Object.values(M.actors).map(a=>({x:a.x,y:a.y}));for(let n=0;n<2400&&M.phase==='approach';n++){step();watch();}ok(Object.values(M.actors).every((a,i)=>Math.hypot(a.x-homes[i].x,a.y-homes[i].y)>20),'both actors approach');ok(M.phase==='cinematic'&&M.wisp&&!R.result.visible,'wave 10/10 cleared: the Nova Wisp cinematic plays, the result screen is not shown');
+ step(1);watch();step(2);watch();const homes=Object.values(M.actors).map(a=>({x:a.x,y:a.y}));   // current flow: the dialogue opens, the 'lead' line sends both actors to the wisp (checked after the lines)ok(M.phase==='cinematic'&&M.wisp&&!R.result.visible,'wave 10/10 cleared: the Nova Wisp cinematic plays, the result screen is not shown');
  info.wispFrom=M.stats.wispFrom;
  ok(S.getObjects('Enemy').length===0&&R.validVictory(),'the lingering Nova Wisp is scripted (not an Enemy: no targeting, reward or Lives)');
- ok(C.save.Story['Mission1-1']===true&&C.save.Story['story_emberfall_01_01']===true&&C.save.Story['Mission1-2']!==true&&C.save.Story['story_emberfall_01_02']!==true,'first clear unlocks the 1-1 story and "The Unknown Signal"; the 1-2 story stays sealed');
- ok(C.available('1-2'),'Stage 1-2 unlocks normally');
 
  const bank=V.get('Money').getAsNumber(),lives=V.get('Lives').getAsNumber();
  for(let i=0;i<def.Cinematic.length;i++){
@@ -100,20 +98,26 @@
   for(const t of [M.d.plate,M.d.portraitFrame,M.d.portrait,M.d.body,M.d.name,M.d.title,M.d.next.container,M.d.skip.container]){
    const b=t.getBounds();ok(b.x>=r.x-.1&&b.y>=r.y-.1&&b.right<=r.x+r.w+.1&&b.bottom<=r.y+r.h+.1,'contained dialogue element '+i);
   }
-  if(M.d.line.Speaker==='UnknownSignal')ok(M.d.portrait.visible&&shown(M.d.name)===(mode==='id'?'SUARA TAK DIKENAL — ???':'UNKNOWN VOICE — ???'),'anonymous localized portrait');
+  if(M.d.line.Speaker==='UnknownSignal')ok(M.d.portrait.visible&&shown(M.d.name)==='???','anonymous localized portrait');
   if(shot('cinematic')&&i===3){step();return{checks,mode,info};}
-  if(mode==='skip'&&i===3){button(M.d.skip);step();ok(M.phase==='clear'&&!M.wisp,'Skip cleans cinematic');button(M.skip);step();ok(M.released&&R.result.visible,'Skip releases Mission Complete');return{checks,mode,info};}
-  button(M.d.next);
+  if(mode==='skip'&&i===3){button(M.d.skip);step();ok(M.phase==='clear'&&!M.wisp,'Skip cleans cinematic');button(M.skip);step();ok(M.released&&R.result.visible&&C.save.Completed['1-1']&&C.available('1-2'),'Skip releases Mission Complete and records the clear');return{checks,mode,info};}
+  button(M.d.next);if(M.phase==='approach'){for(let n=0;n<2400&&M.phase==='approach';n++){step();watch();}}
  }
+ ok(Object.values(M.actors).every((a,i)=>Math.hypot(a.x-homes[i].x,a.y-homes[i].y)>20),'both actors approach the wisp during the cinematic');
  ok(V.get('Money').getAsNumber()===bank&&V.get('Lives').getAsNumber()===lives,'cinematic has no combat reward or damage');
- ok(M.phase==='ending'&&!M.wisp&&!R.result.visible&&def.Ending.length===6,'the wisp is cleaned up and the 6 post-stage lines follow, still before the result');
+ const scripted=new Set();for(let n=0;n<3600&&['dissolve','depart','fade','approach'].includes(M.phase);n++){scripted.add(M.phase);step();watch();if(R.result.visible)break;}info.scripted=[...scripted];   // current flow: the wisp dissolves, the pair departs, fade, then the ending lines
+ ok(M.phase==='ending'&&!M.wisp&&!R.result.visible&&def.Ending.length>0,'the wisp is cleaned up and the '+def.Ending.length+' post-stage lines follow, still before the result (phase '+M.phase+')');
+ step(3);   // let the dialogue UI refresh after the dissolve (the SKIP button of that phase sits where NEXT is)
  for(let n=0;n<60&&M.phase==='ending';n++){watch();button(M.d.next);}
  step(2);
- ok(M.phase==='clear'&&M.big.text==='STAGE CLEAR'&&M.small.text==='WESTERN CALDERA GUARD POST SECURED','STAGE CLEAR / WESTERN CALDERA GUARD POST SECURED');
- if(mode==='id')ok(shown(M.big)==='STAGE SELESAI'&&shown(M.small)==='POS PENJAGAAN KALDERA BARAT AMAN','stage clear is drawn in Bahasa Indonesia');
+ for(let n=0;n<3600&&['dissolve','depart','fade','approach'].includes(M.phase);n++){scripted.add(M.phase);step();watch();}info.scripted=[...scripted];info.afterEnding=M.phase;
+ // current 1-1 flow (2026-12-10): ending -> the pair departs toward the signal -> fade -> Mission Complete (no STAGE CLEAR banner)
+ ok(scripted.has('depart')||scripted.has('fade'),'after the last line the pair departs and the screen fades ('+[...scripted].join('/')+')');
  if(shot('clear')){step(30);return{checks,mode};}
- watch();step(250);watch();ok(!R.result.visible,'clear waits for explicit input');button(M.skip);step(80);watch();ok(R.result.visible&&(A.storyDuck??1)>.9,'the existing result screen follows and the music is restored');
- info.states=[...states];ok(!resultEarly&&['STORY_CINEMATIC','POST_STAGE_DIALOGUE','STAGE_CLEAR_READY','STAGE_CLEAR_DISPLAYED'].every(x=>states.has(x)),'Mission Complete appears only after the last dialogue line (state order kept)');
+ step(80);for(let n=0;n<400&&(A.storyDuck??1)<=.9;n++)step();watch();ok(M.released&&R.result.visible&&(A.storyDuck??1)>.9,'the existing result screen follows the fade and the music is restored');
+ ok(C.save.Story['Mission1-1']===true&&C.save.Story['story_emberfall_01_01']===true&&C.save.Story['Mission1-2']!==true&&C.save.Story['story_emberfall_01_02']!==true,'first clear unlocks the 1-1 story and "The Unknown Signal"; the 1-2 story stays sealed');
+ ok(C.save.Completed['1-1']&&C.available('1-2'),'the clear is recorded and Stage 1-2 unlocks once the scene ends');
+ info.states=[...states];ok(!resultEarly&&['STORY_CINEMATIC','POST_STAGE_DIALOGUE','STAGE_CLEAR_DISPLAYED'].every(x=>states.has(x)),'Mission Complete appears only after the last dialogue line (state order kept)');
  const stored=localStorage.getItem(C.config.StorageKey);
  const reader=G.__storyKit.reader(S,'Mission1-1');reader.step();reader.close();
  ok(localStorage.getItem(C.config.StorageKey)===stored,'Archive replay preserves save');

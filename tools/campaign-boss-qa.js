@@ -21,12 +21,20 @@
   R.pendingWave=true;step(2);S.__waveManager.elapsed=V.get('SpawnInterval').getAsNumber();step();const B=R.boss;
   ok(!!B&&B.enemy.getVariables().get('CampaignBoss').getAsBoolean()&&B.enemy.getBehavior('Health').MaxHealth()===B.config.HP,'boss is actual configured native enemy: '+R.level.Id);ok(R.bossUI.visible&&R.bossName.text.includes(B.config.Name.toUpperCase()),'boss has dedicated name/health display: '+chapter);
   if(!balance){
-   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);index.select('VoidGolem');step(3);
+   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);if(B.enemy.__jackState){index.select('Jack');step(3);ok(index.detail.id==='Jack'&&index.detail.locked,'Index keeps the Jack archive sealed until his first defeat: '+chapter);}else{index.select('VoidGolem');step(3);
    const actual=B.enemy.getVariables().get('GoldReward').getAsNumber();
    ok(!index.detail.locked&&index.objects.statValue3.getString()===R.rewardFor('VoidGolem')+' Gold'&&index.objects.bossReward.getString()===B.config.Name+'  /  '+actual+' Gold per boss defeat','Index separates standard elite and named boss reward: '+chapter);
+   }
    V.get('IndexOpen').setBoolean(false);step(2);
   }
   if(balance){let elapsed=0;for(;elapsed<320&&!R.bossKilled&&!R.bossEscaped;elapsed+=.05){step(1,50);if(Math.round(elapsed*20)%400===0)await wait(1);}results.push({level:R.level.Id,bossHP:B.config.HP,remainingHP:B.enemy.getBehavior('Health').Health(),killed:R.bossKilled,escaped:R.bossEscaped,simulatedSeconds:elapsed,towers:S.getObjects('StarCannonTower').length,lives:V.get('Lives').getAsNumber(),goldLeft:V.get('Money').getAsNumber()});}
+  else if(B.enemy.__jackState){
+   // Chapter 1 boss Jack, the Vanguard (full coverage: tools/jack-boss-qa.js): Spawn Troop instead of Void Fortification.
+   const e=B.enemy,h=e.getBehavior('Health'),st=e.__jackState,J=S.__jack;for(let n=0;n<90&&J.now<st.introUntil;n++)step(1,50);ok(!J.intro,'boss intro completes: '+chapter);
+   st.nextSummon=J.now;step(2);ok(st.phase==='prep'&&st.casting,'telegraphed stationary summon begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(40,50);
+   ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position&&st.spawned>=J.config.Summon.CountMin,'boss holds still while '+st.spawned+' troops emerge: '+chapter);ok(h.PercentDamageReduction()===0,'no shield while summoning: '+chapter);
+   const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()-money<=J.config.Summon.TroopReward*0,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'Jack',summons:J.stats.summons,troops:J.stats.troops});
+  }
   else{
    const e=B.enemy,h=e.getBehavior('Health'),state=e.__golemState;state.nextCast=S.__voidGolem.frameTime+.03;step(4);ok(state.casting,'telegraphed stationary cast begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(12);ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position,'boss cannot drift during casting: '+chapter);step(38);ok(state.releaseCount===1&&!state.casting,'one cast releases fortification once: '+chapter);ok(S.__voidGolem.fort.members.get(e.getUniqueId()).active,'native Fortification buff applies to boss: '+chapter);ok(h.PercentDamageReduction()===(B.config.ShieldSeconds?B.config.ShieldPercent/100:0),'chapter shield uses existing Health reduction once: '+chapter);
    const queue=S.__waveManager.queue.length;h.SetHealth(h.MaxHealth()*.49);step(2);ok(S.__waveManager.queue.length===queue+B.config.Reserves.length,'half-health reserves match one configured group: '+chapter);const after=S.__waveManager.queue.length;step(5);ok(S.__waveManager.queue.length===after,'reserves cannot repeat every frame: '+chapter);step(270);ok(h.PercentDamageReduction()===0,'temporary shield expires cleanly: '+chapter);

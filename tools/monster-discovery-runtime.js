@@ -18,9 +18,20 @@ if(!d){
  d.ready=true;
  d.has=id=>d.found.has(id);
  d.resetForNewGame=session.resetForNewGame;
+ // Jack's own troop (EnemyTypes[id].DiscoverOn 'Summon') is recorded the first time Jack summons one (tools/jack-runtime.js).
+ d.onSummon=(enemy,id)=>{
+  if(d.disposed||!ids.includes(id)||d.has(id)||types[id]?.DiscoverOn!=='Summon'||enemy.getVariables().get('EnemyType').getAsString()!==id)return false;
+  d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
+ };
  d.onWaveSpawn=(enemy,id)=>{
   const wave=scene.__waveManager;
+  if(types[id]?.DiscoverOn==='Defeat'||types[id]?.DiscoverOn==='Summon')return false; // bosses (Jack) are recorded on their first defeat instead
   if(d.disposed||!ids.includes(id)||d.has(id)||!sv.get('WaveActive').getAsBoolean()||sv.get('GameOver').getAsBoolean()||!wave||wave.queue[wave.index-1]!==id||!scene.getObjects('Enemy').includes(enemy)||enemy.getVariables().get('EnemyType').getAsString()!==id||enemy.getBehavior('Health').IsDead())return false;
+  d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
+ };
+ // A boss archive entry (EnemyTypes[id].DiscoverOn 'Defeat') unlocks the first time the boss is defeated (campaign r.defeated).
+ d.onDefeat=(enemy,id)=>{
+  if(d.disposed||!ids.includes(id)||d.has(id)||types[id]?.DiscoverOn!=='Defeat'||enemy.getVariables().get('EnemyType').getAsString()!==id)return false;
   d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
  };
  d.texture=id=>{

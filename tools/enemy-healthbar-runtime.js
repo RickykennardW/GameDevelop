@@ -88,3 +88,50 @@ for(const enemy of scene.getObjects('Enemy')){
 }
 // Also recover from unusual external deletions without accumulating orphan owners.
 for(const [id,pair]of bars)if(!living.has(id))dispose(pair);
+// HIT NUMBERS (user, 2026-12-10): small damage numbers drawn on the mob being hit.
+// 'single' (Star Cannon shells): one number per hit, popping on the mob and drifting up a little.
+// 'stack' (Nebula Bloom mortar, Solar Prism beam, poison ticks, fusions): one number per mob and source that keeps
+// adding up while the damage continues, then fades shortly after the last tick. Fed by star.deal and sp.deal.
+if(!scene.__hitNumbers){
+ const root=scene.getLayer('').getRenderer().getRendererObject();root.sortableChildren=true;
+ const box=new PIXI.Container();box.zIndex=29700;root.addChild(box);
+ const COL={single:0xfff1c9,beam:0xffc35a,bloom:0xe39bff,poison:0x9ff07a,fusion:0x8fe3ff};
+ const hn=scene.__hitNumbers={enabled:true,box,live:[],stacks:new Map(),pool:[],stats:{single:0,stack:0,shown:0},max:90};
+ const make=()=>hn.pool.pop()||new PIXI.Text('',{fontFamily:'Arial',fontSize:12,fontWeight:'bold',fill:0xffffff,stroke:0x120a18,strokeThickness:3,lineJoin:'round'});
+ const take=(value,color,boss)=>{const t=make();t.resolution=3;t.anchor.set(.5);t.text=value;t.style.fill=color;t.alpha=1;t.visible=true;box.addChild(t);return t;};
+ const drop=n=>{n.t.parent?.removeChild(n.t);n.t.visible=false;if(hn.pool.length<120)hn.pool.push(n.t);else n.t.destroy();if(n.key&&hn.stacks.get(n.key)===n)hn.stacks.delete(n.key);};
+ const fmt=v=>v>=10||v<=0?String(Math.round(v)):v>=1?String(Math.round(v)):v.toFixed(1);
+ hn.kind=(owner,tick)=>{if(tick)return'poison';const n=owner?.getName?.()||'';const f=scene.__fusionEvolution?.type?.(owner);if(f)return'fusion';return n==='SolarPrismTower'?'beam':n==='NebulaBloomTower'?'bloom':'fusion';};
+ hn.add=(enemy,amount,owner,style='stack',tick=false)=>{
+  if(!hn.enabled||!enemy||!(amount>0))return;const id=enemy.getUniqueId(),boss=enemy.getVariables().get('CampaignBoss')?.getAsBoolean?.()||!!enemy.__jackState||!!enemy.__golemState;
+  if(style==='single'){
+   if(hn.live.length>=hn.max)drop(hn.live.shift());
+   const n={kind:'single',enemy,id,age:0,life:.62,dx:(Math.random()-.5)*12,dy:-4-Math.random()*6,t:take(fmt(amount),COL.single,boss),boss};hn.live.push(n);hn.stats.single++;hn.stats.shown++;return;
+  }
+  const kind=hn.kind(owner,tick),key=id+':'+kind;let n=hn.stacks.get(key);
+  if(!n||n.enemy.getUniqueId()!==id){if(hn.live.length>=hn.max)drop(hn.live.shift());
+   const slot={beam:-1,bloom:1,poison:0,fusion:0}[kind];n={kind,key,enemy,id,total:0,age:0,idle:0,pulse:0,dx:slot*10,dy:kind==='poison'?6:-2,t:take('',COL[kind],boss),boss};hn.stacks.set(key,n);hn.live.push(n);hn.stats.shown++;}
+  n.total+=amount;n.idle=0;n.pulse=1;n.t.text=fmt(n.total);hn.stats.stack++;
+ };
+ // Sized in screen pixels (about 11 px, 13 px on a boss) whatever the camera zoom, so they stay small but readable.
+ hn.tick=dt=>{
+  const live=new Set(scene.getObjects('Enemy')),z=Math.max(.2,scene.getLayer('').getCameraZoom()),u=1/z;
+  hn.live=hn.live.filter(n=>{
+   const here=n.enemy.getUniqueId()===n.id&&live.has(n.enemy)&&!n.enemy.isHidden();
+   if(here){n.x=n.enemy.getCenterXInScene();n.y=n.enemy.getCenterYInScene()-(n.boss?30:6);}
+   if(n.x===undefined){drop(n);return false;}
+   const sc=(n.boss?13:11)/12*u;
+   if(n.kind==='single'){
+    n.age+=dt;const q=n.age/n.life;if(q>=1){drop(n);return false;}
+    const pop=q<.14?1.55-3.9*q:1;n.t.scale.set(pop*sc);n.t.position.set(n.x+(n.dx-0)*u*.8,n.y+(n.dy-22*q)*u);n.t.alpha=q<.55?1:1-(q-.55)/.45;return true;
+   }
+   n.idle+=dt;if(!here&&hn.stacks.get(n.key)===n)hn.stacks.delete(n.key); // a dead mob's total drifts off and fades
+   const hold=.55,fade=.4;if(n.idle>=hold+fade){drop(n);return false;}
+   n.pulse=Math.max(0,n.pulse-dt*7);const out=Math.max(0,(n.idle-hold)/fade);
+   n.t.scale.set((1+.28*n.pulse)*sc);n.t.position.set(n.x+n.dx*u,n.y+(n.dy-14*out)*u);n.t.alpha=1-out;return true;
+  });
+ };
+ hn.dispose=()=>{for(const n of hn.live)n.t.destroy();for(const t of hn.pool)t.destroy();hn.live=[];hn.pool=[];hn.stacks.clear();if(!box.destroyed)box.destroy();};
+ if(!gdjs.__celestialHitNumberCallback){gdjs.__celestialHitNumberCallback=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>s.__hitNumbers?.dispose());}
+}
+{const tm=scene.getTimeManager(),paused=scene.getVariables().has('PauseActive')&&scene.getVariables().get('PauseActive').getAsBoolean();scene.__hitNumbers.tick(paused?0:Math.min(.1,tm.getElapsedTime()/1000));}

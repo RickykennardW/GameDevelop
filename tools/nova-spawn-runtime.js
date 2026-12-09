@@ -10,8 +10,8 @@ if (state && sv.get("WaveActive").getAsBoolean() && !sv.get("GameOver").getAsBoo
     enemy.setWidth(48);enemy.setHeight(48);enemy.setAngle(0);enemy.flipX(false);enemy.setColor("255;255;255");
     const prefix=stats.AnimationPrefix||(type==="VoidHound"?"Hound":"Nova");vars.get("EnemyName").setString(stats.Name);vars.get("Armor").setNumber(stats.Armor);vars.get("Facing").setString("Right");vars.get("MovementAnimation").setString(prefix+"Move_Right");vars.get("IdleAnimation").setString(prefix+"Idle_Right");vars.get("AnimationReferenceSpeed").setNumber(stats.Speed);
     const point=sv.get("MonsterPathPoints").getChild(0);
-    enemy.setAnimationName(vars.get("MovementAnimation").getAsString());
-    const size=type==='VoidGolem'?runtimeScene.__voidGolem.config.LogicalSize:48;
+    enemy.setAnimationName(vars.get("MovementAnimation").getAsString()+(runtimeScene.__enemyVariant?.suffix(type)||""));
+    const size=type==='VoidGolem'?runtimeScene.__voidGolem.config.LogicalSize:type==='Jack'&&runtimeScene.__jack?runtimeScene.__jack.config.LogicalSize:48;
     enemy.setWidth(size);enemy.setHeight(size);
     enemy.setPosition(point.getChild("X").getAsNumber()-size/2,point.getChild("Y").getAsNumber()-size/2);
     enemy.getBehavior("Health").SetMaxHealth(stats.HP);enemy.getBehavior("Health").SetHealth(stats.HP);enemy.getBehavior("Health").SetFlatDamageReduction(stats.Armor);enemy.getBehavior("Health").SetPercentDamageReduction(0);

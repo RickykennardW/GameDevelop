@@ -309,7 +309,7 @@
                     {
                       "name": "Name",
                       "type": "string",
-                      "value": "The Rift Devourer"
+                      "value": "Jack, the Vanguard"
                     },
                     {
                       "name": "HP",
@@ -369,7 +369,12 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Rift pulse: a telegraphed pause before fortification. Keep firing."
+                      "value": "Spawn Troop: Jack stops, raises his glaive and opens a crimson portal that sends 2-3 Emberfall troops onto the road (18-22 s cooldown, at most 6 at once). He is not shielded while summoning: keep firing."
+                    },
+                    {
+                      "name": "Type",
+                      "type": "string",
+                      "value": "Jack"
                     }
                   ]
                 },

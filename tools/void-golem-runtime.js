@@ -77,8 +77,11 @@ if(!g){
    const size=24+(config.Skill.Radius*2-24)*Math.max(0,t);p.object.setWidth(size);p.object.setHeight(size);p.object.setPosition(p.x-size/2,p.y-size/2);p.object.setOpacity(Math.round(190*(1-t)));
   }
  };
- g.has=e=>e.getVariables().get('EnemyType').getAsString()==='VoidGolem';
+ // The Chapter 1 boss Jack (tools/jack-runtime.js) is claimed here too, so every existing golem hook (spawn size, movement
+ // pause, animation, death, render) reaches his owner without a second dispatch path.
+ g.has=e=>e.getVariables().get('EnemyType').getAsString()==='VoidGolem'||!!scene.__jack?.claims(e);
  g.ensure=e=>{
+  if(scene.__jack?.claims(e))return scene.__jack.ensure(e);
   if(e.__golemUid===e.getUniqueId())return e.__golemState;
   const id=e.getUniqueId(),v=e.getVariables(),health=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
   e.setAnimationName('VoidGolemIdle_'+(v.get('Facing').getAsString()||'Right'));e.setWidth(config.LogicalSize);e.setHeight(config.LogicalSize);e.setPosition(cx-config.LogicalSize/2,cy-config.LogicalSize/2);e.setAngle(0);e.flipX(false);e.setOpacity(0);
@@ -89,12 +92,14 @@ if(!g){
   const cleanup=()=>{f.remove(e);g.actors.delete(id);e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);f.ensure(e);return state;
  };
  g.setAnimation=(e,requested)=>{
+  if(scene.__jack?.claims(e))return scene.__jack.setAnimation(e,requested);
   const state=g.ensure(e),v=e.getVariables(),dir=state.casting?state.facing:v.get('Facing').getAsString()||'Right';
   const mode=state.dying?'Death':state.casting?'Skill':g.frameTime<state.hitUntil?'Hit':requested.includes('Move')?'Move':'Idle',name='VoidGolem'+mode+'_'+dir;
   if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene();e.setAnimationName(name);e.setWidth(config.LogicalSize);e.setHeight(config.LogicalSize);e.setPosition(cx-config.LogicalSize/2,cy-config.LogicalSize/2);e.setAnimationFrame(0);e.setAnimationElapsedTime(0);e.setAnimationSpeedScale(1);e.playAnimation();state.modeStart=g.frameTime;}
   state.mode=mode;state.direction=dir;
  };
  g.beforeMove=e=>{
+  if(scene.__jack?.claims(e))return scene.__jack.beforeMove(e);
   const state=g.ensure(e),v=e.getVariables();
   if(v.get('PathFinished').getAsBoolean()||v.get('Waypoint').getAsNumber()>=sv.get('MonsterPathPointCount').getAsNumber()){
    state.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('ReachedBase');v.get('PathFinished').setBoolean(true);f.remove(e);return false;
@@ -111,6 +116,7 @@ if(!g){
   v.get('EnemyState').setString('Moving');return true;
  };
  g.beginDeath=e=>{
+  if(scene.__jack?.claims(e))return scene.__jack.beginDeath(e);
   const state=g.ensure(e);if(state.dying)return;state.dying=true;state.deathStart=g.frameTime;state.casting=false;state.hitUntil=0;
   const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Dying');v.get('IsMoving').setBoolean(false);f.remove(e);g.setAnimation(e,'Death');
  };
@@ -124,11 +130,13 @@ if(!g){
    if(!state.applied&&elapsed+1e-8>=config.Skill.ReleaseTime){state.applied=true;state.releaseTargets=f.apply(e);state.releaseCount++;v.get('SkillAppliedThisCast').setBoolean(true);}
    if(elapsed+1e-8>=config.Skill.CastDuration){state.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');g.setAnimation(e,'Idle');}
   }
-  g.time=g.frameTime;
+  g.time=g.frameTime;scene.__jack?.postCombat();
  };
  g.texture=(dir,mode,frame)=>{
-  const key=dir+':'+mode+':'+frame;if(g.textures.has(key))return g.textures.get(key);
-  const row=['Idle','Move','Hit','Death','Skill'].indexOf(mode),view=config.Views[dir],region=view.Frames[row*4+frame],base=scene.getGame().getImageManager().getPIXITexture(view.Image);
+  // chapter material variant atlas (tools/enemy-variant-runtime.js); same cells, anchors and frames as the original
+  const view=config.Views[dir],image=scene.__enemyVariant?.atlas('VoidGolem',dir,view.Image)||view.Image;
+  const key=image+':'+mode+':'+frame;if(g.textures.has(key))return g.textures.get(key);
+  const row=['Idle','Move','Hit','Death','Skill'].indexOf(mode),region=view.Frames[row*4+frame],base=scene.getGame().getImageManager().getPIXITexture(image);
   const texture=new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(...region),new PIXI.Rectangle(0,0,view.CellWidth,view.CellHeight),new PIXI.Rectangle(0,0,region[2],region[3]));g.textures.set(key,texture);return texture;
  };
  g.rig=e=>{
@@ -152,7 +160,7 @@ if(!g){
    const age=mode==='Skill'?g.frameTime-state.castStart:mode==='Death'?g.frameTime-state.deathStart:g.frameTime-state.modeStart;
    const frame=Math.min(3,Math.floor((['Idle','Move'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(frame);e.setOpacity(0);e.updatePreRender(scene);
    const rig=g.rig(e),view=config.Views[state.direction],row=['Idle','Move','Hit','Death','Skill'].indexOf(mode),anchor=view.Anchors[row*4+frame];rig.body.texture=g.texture(state.direction,mode,frame);rig.body.anchor.set(anchor[0],anchor[1]*view.Frames[row*4+frame][3]/view.CellHeight);rig.body.scale.set(config.RenderSize/view.CellWidth);rig.body.rotation=0;
-   rig.body.position.set(0,0);rig.body.tint=g.frameTime<state.hitUntil?0xeee3ff:0xffffff;rig.body.alpha=state.dying?Math.max(0,1-(g.frameTime-state.deathStart)/config.DeathDuration):1;
+   rig.body.position.set(0,0);rig.body.tint=g.frameTime<state.hitUntil?(scene.__enemyVariant?.hitTint('VoidGolem')??0xeee3ff):0xffffff;rig.body.alpha=state.dying?Math.max(0,1-(g.frameTime-state.deathStart)/config.DeathDuration):1;
   }
   for(const o of scene.getObjects('IndexMonsterImage')){
    if(o.__archivePortraitOwned){if(o.__golemPortraitRig)o.__golemPortraitRig.visible=false;continue;}
@@ -162,7 +170,7 @@ if(!g){
    const parent=scene.getLayer(o.getLayer()).getRenderer().getRendererObject();if(rig.parent!==parent)parent.addChild(rig);
    const layout=o.__golemPortrait;if(!layout){rig.visible=false;continue;}rig.visible=true;rig.zIndex=o.getZOrder()+.25;rig.anchor.set(.5,.5);rig.position.set(layout.x,layout.y);rig.scale.set(layout.size/rig.texture.height);o.setOpacity(0);
   }
-  f.render();
+  f.render();scene.__jack?.render();
  };
 }
 g.frameTime=g.time+gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene);

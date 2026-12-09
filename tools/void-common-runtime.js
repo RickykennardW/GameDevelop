@@ -19,7 +19,7 @@ if(!common){
  };
  common.setAnimation=(e,requested)=>{
   const state=common.ensure(e),v=e.getVariables(),direction=v.get('Facing').getAsString()||'Right';
-  const mode=state.dying?'Death':state.hit>0?'Hit':requested.includes('Move_')?'Move':'Idle',name=state.type+mode+'_'+direction;
+  const mode=state.dying?'Death':state.hit>0?'Hit':requested.includes('Move_')?'Move':'Idle',name=state.type+mode+'_'+direction+(scene.__enemyVariant?.suffix(state.type)||'');
   if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene();e.setAnimationName(name);e.setWidth(48);e.setHeight(48);e.setPosition(cx-24,cy-24);e.setAnimationFrame(0);e.playAnimation();}
   state.mode=mode;state.direction=direction;
  };
@@ -35,7 +35,7 @@ if(!common){
    state.hit=Math.max(0,state.hit-dt);
    if(state.dying){state.deathAge+=dt;if(state.deathAge>=state.cfg.DeathDuration){e.deleteFromScene();continue;}}
    common.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move_':'Idle_');
-   const color=state.hit>0?'238;212;255':'255;255;255';if(e.getColor()!==color)e.setColor(color);
+   const color=state.hit>0?(scene.__enemyVariant?.hitColor(state.type)||'238;212;255'):'255;255;255';if(e.getColor()!==color)e.setColor(color);
    if(state.dying)e.setOpacity(Math.round(255*Math.max(0,1-state.deathAge/state.cfg.DeathDuration)));
    state.frame=e.getAnimationFrame();
   }

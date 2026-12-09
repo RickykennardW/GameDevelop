@@ -45,7 +45,7 @@ if(!scene.__solarPrism){
   const h=enemy.getBehavior('Health');if(h.IsDead()||!(raw>0))return 0;
   const armor=Math.max(0,h.FlatDamageReduction())*(1-sear),amount=Math.max(config.MinimumDPS*config.TickSeconds,raw-armor*config.ArmorPerSecond*config.TickSeconds);
   const before=Math.max(0,h.Health());h.Hit(amount,false,false);const actual=Math.max(0,before-Math.max(0,h.Health()));
-  if(get('SolarPrismTower').includes(tower))tower.getVariables().get('DamageDealt').add(actual);sp.metrics.damage+=actual;return actual;
+  if(get('SolarPrismTower').includes(tower))tower.getVariables().get('DamageDealt').add(actual);sp.metrics.damage+=actual;scene.__hitNumbers?.add(enemy,actual,tower,'stack');return actual;
  };
  sp.endBeam=(t,s,reason)=>{
   if(s.phase==='Firing'){sp.metrics.beamStops++;sp.play('SolarPrismBeamStop');s.fade={age:0,beam:s.beam,reason};}

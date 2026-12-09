@@ -167,10 +167,10 @@ if(!star){
   const s=enemy.getVariables().get('StatusEffects').getChild('ArmorFracture');s.getChild('Active').setBoolean(true);s.getChild('ExpiresAt').setNumber(rec.expires);s.getChild('ArmorReduction').setNumber(rec.baseArmor*config.Fracture.BaseArmorReduction);
   star.refreshArmor(enemy);return rec;
  };
- star.deal=(owner,enemy,damage)=>{
+ star.deal=(owner,enemy,damage,tick=false,style='stack')=>{
   const health=enemy.getBehavior('Health');if(health.IsDead()||!Number.isFinite(damage)||damage<=0)return 0;
   const before=Math.max(0,health.Health()),armor=Math.max(0,health.FlatDamageReduction());health.Hit(Math.max(damage,armor+config.MinimumDamage),false,armor>0);
-  const actual=Math.max(0,before-Math.max(0,health.Health()));if(owner)owner.getVariables().get('DamageDealt').add(actual);return actual;
+  const actual=Math.max(0,before-Math.max(0,health.Health()));if(owner)owner.getVariables().get('DamageDealt').add(actual);scene.__hitNumbers?.add(enemy,actual,owner,style,tick);return actual;
  };
  star.targetValid=(tower,target,liveSet)=>{
   if(!target||!(liveSet?liveSet.has(target):get('Enemy').includes(target))||target.getBehavior('Health').IsDead())return false;
@@ -195,7 +195,7 @@ if(!star){
    const id=enemy.getUniqueId();
    if(enemy===primary||enemy.getBehavior('Health').IsDead()||p.__starLance&&(p.__starHitTargets.has(id)||p.__starAoETargets.has(id))||Math.hypot(enemy.getCenterXInScene()-x,enemy.getCenterYInScene()-y)>radius)continue;
    if(p.__starLance)p.__starAoETargets.add(id);
-   if(p.__starFracture)star.fracture(enemy);star.deal(owner,enemy,damage);
+   if(p.__starFracture)star.fracture(enemy);star.deal(owner,enemy,damage,false,'single');
   }
   star.effect('Explosion',x,y,radius*2);
  };
@@ -284,7 +284,7 @@ for(const p of get('StarCannonProjectile').slice()){
    if(p.__starHitTargets.size>=star.config.Lance.MaxTargets)break;
    // Earlier explosions may kill a later candidate in this same sweep.
    if(enemy.getBehavior('Health').IsDead())continue;
-   p.__starHitTargets.add(enemy.getUniqueId());if(p.__starFracture)star.fracture(enemy);star.deal(owner,enemy,damage);star.explode(p,owner,enemy,enemies);
+   p.__starHitTargets.add(enemy.getUniqueId());if(p.__starFracture)star.fracture(enemy);star.deal(owner,enemy,damage,false,'single');star.explode(p,owner,enemy,enemies);
    if(p.__starHitTargets.size>=star.config.Lance.MaxTargets){advance=Math.min(step,Math.max(0,along));break;}
   }
   p.__starTravel+=advance;p.setPosition(p.getX()+ux*advance,p.getY()+uy*advance);
@@ -297,7 +297,7 @@ for(const p of get('StarCannonProjectile').slice()){
  if(!p.__starContactHit)p.setAngle(Math.atan2(dy,dx)*180/Math.PI);
  if(!p.__starContactHit&&distance>travel+star.config.ProjectileContactRadius){p.setPosition(p.getX()+dx/distance*travel,p.getY()+dy/distance*travel);continue;}
  if(p.__starHit)continue;p.__starHit=true;
- if(p.__starFracture)star.fracture(target);star.deal(owner,target,damage);
+ if(p.__starFracture)star.fracture(target);star.deal(owner,target,damage,false,'single');
  if(v.get('SplashRatio').getAsNumber()>0)star.explode(p,owner,target,enemies);
  else star.effect(p.__starFracture?'Fracture':'Base',tx,ty,30);
  p.deleteFromScene();

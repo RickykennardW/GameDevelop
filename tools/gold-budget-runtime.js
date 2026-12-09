@@ -14,7 +14,7 @@ if(!scene.__goldBudget){
   const rng=budget.rng(wave),limit=budget.value(wave),milestone=wave%config.MilestoneEvery===0;
   // GDevelop structures may serialize children in another order. Stable names
   // keep seeded plans identical in the editor, native preview and config audit.
-  const eligible=Object.keys(types).sort().filter(t=>wave>=(types[t].MinimumWave??(t==='Basic'?1:4))&&types[t].Reward>0);
+  const eligible=Object.keys(types).sort().filter(t=>wave>=(types[t].MinimumWave??(t==='Basic'?1:4))&&types[t].Reward>0&&types[t].Classification!=='Boss');
   const common=eligible.filter(t=>types[t].Classification!=='Elite'),elites=eligible.filter(t=>types[t].Classification==='Elite'&&wave>=config.EliteUnlockAfterWave+1);
   const cost=t=>types[t].Reward,queue=[],counts=Object.fromEntries(Object.keys(types).map(t=>[t,0]));let remaining=limit;
   const weighted=pool=>{let weight=pool.reduce((s,t)=>s+(config.CommonWeights[t]||1)*(milestone&&types[t].Armor>0?config.MilestoneArmorWeight:1),0),roll=rng()*weight;for(const t of pool){roll-=(config.CommonWeights[t]||1)*(milestone&&types[t].Armor>0?config.MilestoneArmorWeight:1);if(roll<=0)return t;}return pool[pool.length-1];};

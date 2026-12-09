@@ -16,6 +16,9 @@
  const level=mode==='midwave'?'1-4':mode==='clear'?'1-2':'1-3';
  const U=S.__levelsUI;U.chooseChapter(1);U.chooseLevel(level);step(3);click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2,'CampaignUI');
  await enter('Game Scene');await wait(200);step(4);
+ {const ms=S.__missionStory,run=S.__campaignRun,ui=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2,'CampaignUI');   // 1-2 opens with its arrival scene on every launch: pass it as a player does
+  for(let n=0;n<3000&&ms&&!ms.none&&(ms.modal()||run.level.Id==='1-2'&&ms.junction&&!ms.junction.ready);n++){if(ms.skip.visible)ui(ms.skip);else if(ms.d.root.visible&&ms.d.next?.rect)ui(ms.d.next);else step();}
+  if(run.level.Id==='1-2')step(300);}   // the camera eases back from the arrival walk to the map view (about 5 s)
  const V=S.getVariables(),num=k=>V.get(k).getAsNumber(),get=n=>S.getObjects(n),P=S.__freePlacement,R=S.__refinery,A=S.__audio,ui=S.__obstaclePanel,cfg=S.__chapterMap.config.Refinery;
  ok(!!R&&cfg.Asset==='C01_ENV_ASTRAL_REFINERY_001','Chapter 1 map carries Emberfall refinery data');
  const sites=R.objects();ok(sites.length===1,'Exactly one refinery site on '+level+' ('+sites.length+')');

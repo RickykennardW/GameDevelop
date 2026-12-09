@@ -1,0 +1,34 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 1-5 boss block selects Jack, the Vanguard",
+      "Monster Index lists Jack as a locked silhouette with a cryptic hint",
+      "boss wave queue opens with Jack",
+      "Jack is the native boss enemy with the configured HP",
+      "Jack keeps an invisible logical hitbox of 72 px",
+      "boss bar shows JACK, THE VANGUARD",
+      "boss intro starts with Jack",
+      "intro darkens the field, Jack rises as a silhouette, title JACK / THE VANGUARD / CHAPTER 1 \u2014 EMBERFALL shows",
+      "intro ends cleanly; Jack held his place during it",
+      "Jack marches along the route with his Move animation from the Jack atlas",
+      "boss bar shows the summon countdown (NEXT SUMMON IN 5 S)",
+      "Spawn Troop begins after the configured first delay (7.0 s after the intro)",
+      "first summon timing matches FirstDelay",
+      "preparation: summoning circle drawn and boss bar warns SUMMONING TROOPS",
+      "Jack is not invulnerable while summoning",
+      "preparation plays the raise-weapon frames (4 distinct)",
+      "summoning portal opens after preparation"
+    ],
+    "mode": "shot-summon",
+    "info": {
+      "lockedDesc": "CRYPTIC HINT\nA crowned silhouette waits where the Emberfall road ends. It never marches al",
+      "walkModes": [
+        "Move"
+      ],
+      "hint": "NEXT SUMMON IN 5 S"
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}
