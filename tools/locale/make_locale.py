@@ -212,7 +212,7 @@ SECTIONS = [
  ]),
  ('story', [
   ('NEXT', 'LANJUT'), ('SKIP', 'LEWATI'), ('CLICK  /  SPACE', 'KLIK  /  SPASI'), ('STORY RECORD', 'CATATAN CERITA'),
-  ('UNKNOWN VOICE', 'SUARA TAK DIKENAL'), ('FIELD LOG', 'LOG LAPANGAN'), ('ASTRA  -  COMMS', 'ASTRA  -  KOMUNIKASI'), ('WARDEN  -  COMMS', 'WARDEN  -  KOMUNIKASI'), ('UNKNOWN VOICE  -  COMMS', 'SUARA TAK DIKENAL  -  KOMUNIKASI'), ('CORRUPTED RECORDING', 'REKAMAN RUSAK'),
+  ('UNKNOWN VOICE', 'SUARA TAK DIKENAL'), ('UNKNOWN VOICE — ???', 'SUARA TAK DIKENAL — ???', 'story.unknown_signal'), ('FIELD LOG', 'LOG LAPANGAN'), ('ASTRA  -  COMMS', 'ASTRA  -  KOMUNIKASI'), ('WARDEN  -  COMMS', 'WARDEN  -  KOMUNIKASI'), ('UNKNOWN VOICE  -  COMMS', 'SUARA TAK DIKENAL  -  KOMUNIKASI'), ('CORRUPTED RECORDING', 'REKAMAN RUSAK'),
   ('MISSION START', 'MISI DIMULAI'), ('RESONANCE SIGNATURE DETECTED', 'JEJAK RESONANSI TERDETEKSI'), ('MATCH CONFIRMED', 'KECOCOKAN TERKONFIRMASI'), ('IDENTITY: UNKNOWN', 'IDENTITAS: TIDAK DIKENAL'),
   ('MISSION {c}-{m}   /   EMBERFALL CHRONICLES', 'MISI {c}-{m}   /   KRONIK EMBERFALL'),
   ('{n} / {n}   -   PROLOGUE', '{n} / {n}   -   PROLOG'),
@@ -362,7 +362,7 @@ SECTIONS = [
 STORY_ID = {
  'story.category.emberfall_chronicles': 'Kronik Emberfall', 'story.category.field_notes': 'Catatan Lapangan', 'story.category.prologue': 'Prolog',
  'story.speaker.astra.title': 'Peneliti Selestial', 'story.speaker.warden.title': 'Penjaga Emberfall',
- 'story.speaker.unknown.title': 'Sinyal terdistorsi', 'story.speaker.fieldlog.title': 'Komando Pertahanan Selestial',
+ 'story.speaker.unknown.title': 'Sinyal terdistorsi', 'story.speaker.unknownsignal.title': 'Sinyal terdistorsi', 'story.speaker.fieldlog.title': 'Komando Pertahanan Selestial',
  # Prologue I
  'story.prologue_opening.title': 'AWAL YANG HANGAT', 'story.prologue_opening.subtitle': 'Emberfall Expanse  -  Pagi',
  'story.prologue_opening.recordTitle': 'Prolog I  -  Pagi di Emberfall',
@@ -432,7 +432,7 @@ STORY_ID = {
  'story.emberfall_01_01.cinematic_03': '...Ketemu...',
  'story.emberfall_01_01.cinematic_04': '...Akhirnya aku menemukanmu.',
  'story.emberfall_01_01.cinematic_05': '...Siapa kamu?',
- 'story.emberfall_01_01.cinematic_06': 'Jadi... kamu masih hidup.',
+ 'story.emberfall_01_01.cinematic_06': 'Jadi... kau masih hidup.',
  'story.emberfall_01_01.cinematic_07': 'Astra! Mundur!',
  'story.emberfall_01_01.cinematic_08': 'Aku tidak apa-apa... Tapi apa itu tadi?',
  'story.emberfall_01_01.ending_01': 'Apa pun itu, ia tahu sesuatu tentang dirimu.',

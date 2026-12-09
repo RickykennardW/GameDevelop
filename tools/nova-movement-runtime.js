@@ -29,6 +29,7 @@ while (waypoint < count && budget > 0.000001) {
 }
 vars.get("Waypoint").setNumber(waypoint);
 vars.get("PathFinished").setBoolean(waypoint >= count);
+if(waypoint>=count)runtimeScene.__missionStory?.keepFinalWisp?.(enemy);
 vars.get("IsMoving").setBoolean(moved);
 vars.get('Facing').setString(facing);enemy.flipX(false);enemy.setAngle(0);
 const type=vars.get('EnemyType').getAsString(),prefix=type==='VoidGolem'?'VoidGolem':runtimeScene.__voidCommon?.has(type)?type:type==='VoidHound'?'Hound':'Nova';

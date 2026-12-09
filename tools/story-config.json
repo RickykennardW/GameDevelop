@@ -44,6 +44,14 @@
       "Title": "Ancient transmission",
       "Color": "#9fd8ff",
       "Portraits": {}
+    },
+    "UnknownSignal": {
+      "Name": "UNKNOWN VOICE — ???",
+      "Title": "Distorted signal",
+      "Color": "#ff8fb0",
+      "Portraits": {
+        "neutral": "assets/prologue/portraits/unknown_signal.png"
+      }
     }
   },
   "Scenes": {
@@ -490,14 +498,14 @@
           "Key": "story.emberfall_01_01.cinematic_02"
         },
         {
-          "Speaker": "Unknown",
+          "Speaker": "UnknownSignal",
           "Expression": "",
           "Text": "...Found...",
           "Beat": "voice",
           "Key": "story.emberfall_01_01.cinematic_03"
         },
         {
-          "Speaker": "Unknown",
+          "Speaker": "UnknownSignal",
           "Expression": "",
           "Text": "...I've finally found you.",
           "Beat": "voice",
@@ -511,7 +519,7 @@
           "Key": "story.emberfall_01_01.cinematic_05"
         },
         {
-          "Speaker": "Unknown",
+          "Speaker": "UnknownSignal",
           "Expression": "",
           "Text": "So... you're still alive.",
           "Beat": "gaze",

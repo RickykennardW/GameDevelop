@@ -83,7 +83,7 @@
   enemy.registerDestroyCallback(release);
  };
  const verifyIndex=()=>{
-  ok(rewardTypes.size>=2&&[...rewardTypes.keys()].every(id=>scene.__monsterDiscovery.found.has(id)),'Real wave spawns discover every type the mission introduced ('+[...rewardTypes.keys()].join(', ')+')');
+  ok(rewardTypes.size===1&&rewardTypes.has('Basic')&&[...rewardTypes.keys()].every(id=>scene.__monsterDiscovery.found.has(id)),'Real wave spawns discover every type the mission introduced ('+[...rewardTypes.keys()].join(', ')+')');
   v.get('IndexOpen').setBoolean(true);const index=scene.__unitIndex;index.category='Monsters';step(3);
   for(const [id,reward] of rewardTypes){
    index.select(id);step(3);

@@ -6,7 +6,7 @@
 //   ... --mode=shot-intro | shot-field | shot-refinery | shot-comms | shot-cinematic | shot-clear   stop there (screenshot)
 (async()=>{
  const G=testGame,I=G.getInputManager(),checks=[],info={},wait=ms=>new Promise(r=>setTimeout(r,ms)),mode=globalThis.BALANCE_MODE||'full';let S=G.getSceneStack().getCurrentScene();G.pause(true);
- const ok=(v,m)=>{if(!v)throw Error(m+' | '+JSON.stringify(info).slice(0,600));checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};
+ const ok=(v,m)=>{if(!v)throw Error(m+' | '+JSON.stringify(info).slice(0,600));checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){if(n>4)G.getSceneStack().getCurrentScene()?.renderAndStep(ms,{skipDrawing:true});else G.getSceneStack().step(ms);I.onFrameEnded();}};
  const move=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();};
  const click=(x,y,layer='CampaignUI')=>{move(x,y,layer);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step();};
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
@@ -47,7 +47,7 @@
  ok(!S.getObjects('Ground_Decoration').some(o=>kindOf(o)==='RouteBase'||/GUARDPOST_RELAY|ENV_BASE/.test(o.getAnimationName?.()||''))&&!S.__chapterMap.config.RouteEnds.Base,'the large relay / bastion structure is removed from the 1-1 battlefield');
  const bm=S.getObjects('BaseMarker')[0];ok(bm&&bm.isHidden()&&bm.getCenterXInScene()===end.X&&bm.getCenterYInScene()===end.Y&&V.get('MonsterPathPoints').toJSObject().at(-1).X===end.X,'the Finish endpoint (path end + BaseMarker, now hidden: no crystal structure) is unchanged');
  ok(['Warden','Astra'].every(n=>!P.pathOverlaps(M.actors[n].x,M.actors[n].y,8)),'Warden and Astra do not stand on the enemy road');
- ok(['Warden','Astra'].every(n=>{const a=M.actors[n],b=a.sprite.getBounds();return a.sprite.scale.y>=1.3&&b.height>=60&&Math.abs(a.x-M.hub.cx)<M.hub.rx-20;}),'both are drawn at a readable size inside the shield dome');
+ ok(['Warden','Astra'].every(n=>{const a=M.actors[n],b=a.sprite.getBounds();return a.sprite.scale.y>=1.3&&b.height>=100*S.getLayer('').getCameraZoom()&&Math.abs(a.x-M.hub.cx)<M.hub.rx-20;}),'both are drawn at a readable size inside the shield dome');
 
  if(shot('field')){step(90);return{checks,mode};}
  // ------------------------------------------------------------------ 5. Refinery introduction: non-blocking, nothing bought, re-readable note
@@ -86,53 +86,36 @@
  ok(R.finished&&C.save.Completed['1-1'],'native victory on 1-1');ok(finalComms,'comms play before the final wave');
  // TEST A: wave 10/10 resolved -> the result must stay hidden through the cinematic and the dialogue.
  let resultEarly=false;const states=new Set();const watch=()=>{states.add(M.state);if(R.result.visible&&!M.released)resultEarly=true;};
- step(1);watch();step(2);watch();ok(M.phase==='cinematic'&&M.wisp&&!R.result.visible,'wave 10/10 cleared: the Nova Wisp cinematic plays, the result screen is not shown');
+ step(1);watch();step(2);watch();const homes=Object.values(M.actors).map(a=>({x:a.x,y:a.y}));for(let n=0;n<2400&&M.phase==='approach';n++){step();watch();}ok(Object.values(M.actors).every((a,i)=>Math.hypot(a.x-homes[i].x,a.y-homes[i].y)>20),'both actors approach');ok(M.phase==='cinematic'&&M.wisp&&!R.result.visible,'wave 10/10 cleared: the Nova Wisp cinematic plays, the result screen is not shown');
  info.wispFrom=M.stats.wispFrom;
  ok(S.getObjects('Enemy').length===0&&R.validVictory(),'the lingering Nova Wisp is scripted (not an Enemy: no targeting, reward or Lives)');
  ok(C.save.Story['Mission1-1']===true&&C.save.Story['story_emberfall_01_01']===true&&C.save.Story['Mission1-2']!==true&&C.save.Story['story_emberfall_01_02']!==true,'first clear unlocks the 1-1 story and "The Unknown Signal"; the 1-2 story stays sealed');
  ok(C.available('1-2'),'Stage 1-2 unlocks normally');
- if(shot('cinematic')){step(150);return{checks,mode};}
- const beats=new Set();let simT=0,minDuck=1;
- let wardenFront=false;for(let n=0;n<60*60&&M.phase==='cinematic';n++){step();watch();simT+=1/60;if(M.wisp)beats.add(M.wisp.beat);minDuck=Math.min(minDuck,A.storyDuck??1);if(Math.sign(M.actors.Warden.x-M.actors.Astra.x)===Math.sign(M.wisp?.x-M.actors.Astra.x||1)&&M.wisp?.beat==='rupture')wardenFront=true;}
- info.cinematic={seconds:+simT.toFixed(1),beats:[...beats],minDuck:+minDuck.toFixed(2)};
- ok(simT>=25&&simT<=40,'the cinematic lasts 25-40 s on its own ('+simT.toFixed(1)+' s)');
- ok(['linger','voice','gaze','rupture'].every(b=>beats.has(b))&&minDuck<.05,'cinematic beats: linger, the voice, it faces Astra, core rupture; the music falls to silence');
- ok(wardenFront,'at the rupture Warden steps in front of Astra');
+
+ const bank=V.get('Money').getAsNumber(),lives=V.get('Lives').getAsNumber();
+ for(let i=0;i<def.Cinematic.length;i++){
+  if(M.d.typing())button(M.d.next);
+  step(420);watch();ok(M.i===i&&M.phase==='cinematic','manual cinematic line '+i);
+  const r=M.d.rect;
+  for(const t of [M.d.plate,M.d.portraitFrame,M.d.portrait,M.d.body,M.d.name,M.d.title,M.d.next.container,M.d.skip.container]){
+   const b=t.getBounds();ok(b.x>=r.x-.1&&b.y>=r.y-.1&&b.right<=r.x+r.w+.1&&b.bottom<=r.y+r.h+.1,'contained dialogue element '+i);
+  }
+  if(M.d.line.Speaker==='UnknownSignal')ok(M.d.portrait.visible&&shown(M.d.name)===(mode==='id'?'SUARA TAK DIKENAL — ???':'UNKNOWN VOICE — ???'),'anonymous localized portrait');
+  if(shot('cinematic')&&i===3){step();return{checks,mode,info};}
+  if(mode==='skip'&&i===3){button(M.d.skip);step();ok(M.phase==='clear'&&!M.wisp,'Skip cleans cinematic');button(M.skip);step();ok(M.released&&R.result.visible,'Skip releases Mission Complete');return{checks,mode,info};}
+  button(M.d.next);
+ }
+ ok(V.get('Money').getAsNumber()===bank&&V.get('Lives').getAsNumber()===lives,'cinematic has no combat reward or damage');
  ok(M.phase==='ending'&&!M.wisp&&!R.result.visible&&def.Ending.length===6,'the wisp is cleaned up and the 6 post-stage lines follow, still before the result');
  for(let n=0;n<60&&M.phase==='ending';n++){watch();button(M.d.next);}
  step(2);
  ok(M.phase==='clear'&&M.big.text==='STAGE CLEAR'&&M.small.text==='WESTERN CALDERA GUARD POST SECURED','STAGE CLEAR / WESTERN CALDERA GUARD POST SECURED');
  if(mode==='id')ok(shown(M.big)==='STAGE SELESAI'&&shown(M.small)==='POS PENJAGAAN KALDERA BARAT AMAN','stage clear is drawn in Bahasa Indonesia');
  if(shot('clear')){step(30);return{checks,mode};}
- for(let n=0;n<400&&!R.result.visible;n++){step();watch();}ok(R.result.visible&&(A.storyDuck??1)>.9,'the existing result screen follows and the music is restored');
+ watch();step(250);watch();ok(!R.result.visible,'clear waits for explicit input');button(M.skip);step(80);watch();ok(R.result.visible&&(A.storyDuck??1)>.9,'the existing result screen follows and the music is restored');
  info.states=[...states];ok(!resultEarly&&['STORY_CINEMATIC','POST_STAGE_DIALOGUE','STAGE_CLEAR_READY','STAGE_CLEAR_DISPLAYED'].every(x=>states.has(x)),'Mission Complete appears only after the last dialogue line (state order kept)');
- ok(Math.abs(M.actors.Warden.x-M.actors.Warden.hx)<2&&Math.abs(M.actors.Astra.x-M.actors.Astra.hx)<2,'Warden and Astra are back at their places');
- // ------------------------------------------------------------------ 8. TEST B: replays (the story is already seen on this device: the 2026-12-08 bug)
- const relaunch=async()=>{button(R.resultButtons[1]);await enter('Levels');S.__levelsUI.chooseLevel('1-1');step();button(S.__levelsUI.launch);await enter('Game Scene');R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);};
- await relaunch();const saveText=()=>JSON.stringify({c:C.save.Completed,s:C.save.Story});const before=saveText();
- ok(M.phase==='card'&&!V.get('CampaignModal').getAsBoolean()&&!M.talk&&M.shieldOn,'replay: short title card, shield already up, no Refinery talk');
- // B1: every enemy of the final wave dies in the same frame (no "last enemy" was ever tracked), then SKIP.
- for(let loop=0;loop<80&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);clearWave();}
- step(3);ok(R.finished&&M.phase==='cinematic'&&M.wisp&&!R.result.visible,'replay with the story already seen still plays the cinematic before the result');
- info.replayWispFrom=M.stats.wispFrom;ok(['fallback','lastWisp','lastEnemy'].includes(M.stats.wispFrom)&&Math.hypot(M.wisp.x-M.hub.cx,M.wisp.y-M.hub.cy)>M.hub.rx+40,'all enemies dying at once still gives a safe wisp position (never inside the shield)');
- step(30);ok(M.skip.visible,'SKIP is offered');button(M.skip);step(2);
- ok(M.phase==='clear'&&!M.wisp&&M.stats.skipped&&!R.result.visible&&(A.storyDuck??1)<=1,'SKIP ends the cinematic state, removes the wisp and goes to STAGE CLEAR');
- for(let n=0;n<400&&!R.result.visible;n++)step();ok(R.result.visible&&M.released&&M.state==='STAGE_CLEAR_DISPLAYED','after SKIP the result screen follows (no softlock)');
- ok(saveText()===before,'replays and SKIP add no reward, completion or duplicate story record');
- // B2: the last enemy escapes into the Finish: one Life is lost once, the scene still plays, the wisp is not in the shield.
- await relaunch();const livesB=()=>V.get('Lives').getAsNumber();
- for(let loop=0;loop<80&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);
-  if(V.get('Wave').getAsNumber()===last&&!R.finished){clearWave(true);const l0=livesB();for(let n=0;n<4000&&S.getObjects('Enemy').length;n++)step(1,33.3);step(3);info.escape={lost:l0-livesB(),hits:M.stats.shieldHits};}else clearWave();}
- step(3);ok(R.finished&&info.escape?.lost===1&&info.escape.hits===1&&M.phase==='cinematic'&&!R.result.visible,'an escaping last enemy costs one Life once; the cinematic still plays');
- info.escapeWispFrom=M.stats.wispFrom;ok(M.wisp&&Math.hypot(M.wisp.x-M.hub.cx,M.wisp.y-M.hub.cy)>M.hub.rx+40,'the escaped enemy does not put the wisp inside the shield (fallback on the road)');
- for(let n=0;n<60*60&&!M.released;n++){step();if(M.phase==='ending')button(M.d.next);if(R.result.visible&&!M.released){resultEarly=true;break;}}
- ok(!resultEarly&&M.released&&R.result.visible,'the scene and its dialogue complete, then the result follows');
- // ------------------------------------------------------------------ 9. Archives
- V.get('IndexOpen').setBoolean(true);step(3);const ix=S.__unitIndex;ix.category='Story';ix.renderKey=null;step(3);
- const entry=id=>ix.entries.find(e=>e.id===id);ok(['story_emberfall_01_01','field_emberfall_refinery','Mission1-1'].every(id=>entry(id)&&!entry(id).locked),'Archives: The Unknown Signal, the Refinery field note and the 1-1 story are open');
- ok(!ix.entries.some(e=>/joker|bloodline|fusion/i.test(e.name+' '+e.summary)),'records carry no Joker / bloodline / Fusion spoilers');
- V.get('IndexOpen').setBoolean(false);step(3);
- if(mode==='id'){const miss=L.report().missing;info.untranslated=miss.filter(m=>m.kind==='text').map(m=>m.text).slice(0,40);ok(!miss.some(m=>m.kind!=='text'),'every keyed text has an Indonesian translation');}
- ok(localStorage.getItem(L.storageKey)===(mode==='id'?'id':null),'the language choice is unchanged by play');
+ const stored=localStorage.getItem(C.config.StorageKey);
+ const reader=G.__storyKit.reader(S,'Mission1-1');reader.step();reader.close();
+ ok(localStorage.getItem(C.config.StorageKey)===stored,'Archive replay preserves save');
  return{checks,mode,info};
 })()

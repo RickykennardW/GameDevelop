@@ -176,8 +176,8 @@
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 72,
-          "CompletionGold": 35
+          "ExpectedGold": 84,
+          "CompletionGold": 30
         },
         {
           "Number": 2,
@@ -189,8 +189,8 @@
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 48,
-          "CompletionGold": 40
+          "ExpectedGold": 56,
+          "CompletionGold": 35
         },
         {
           "Number": 3,
@@ -202,8 +202,8 @@
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 36,
-          "CompletionGold": 50
+          "ExpectedGold": 42,
+          "CompletionGold": 45
         },
         {
           "Number": 4,
@@ -215,8 +215,8 @@
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 72,
-          "CompletionGold": 55
+          "ExpectedGold": 84,
+          "CompletionGold": 50
         },
         {
           "Number": 5,
@@ -228,92 +228,87 @@
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 120,
-          "CompletionGold": 60
+          "ExpectedGold": 140,
+          "CompletionGold": 55
         },
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 2
+            "Basic": 9
           },
-          "SpawnInterval": 1.233,
+          "SpawnInterval": 1.37,
           "HealthScale": 1.094,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 130,
-          "CompletionGold": 65
+          "ExpectedGold": 126,
+          "CompletionGold": 60
         },
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 2
+            "Basic": 7
           },
-          "SpawnInterval": 1.625,
+          "SpawnInterval": 1.857,
           "HealthScale": 1.229,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 106,
-          "CompletionGold": 75
+          "ExpectedGold": 98,
+          "CompletionGold": 65
         },
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 3
+            "Basic": 17
           },
           "SpawnInterval": 0.804,
           "HealthScale": 1.172,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 219,
-          "CompletionGold": 80
+          "ExpectedGold": 238,
+          "CompletionGold": 70
         },
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 16,
-            "VoidHound": 4
+            "Basic": 19
           },
-          "SpawnInterval": 0.717,
+          "SpawnInterval": 0.754,
           "HealthScale": 1.211,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 260,
-          "CompletionGold": 85
+          "ExpectedGold": 266,
+          "CompletionGold": 75
         },
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 18,
-            "VoidHound": 5
+            "Basic": 22
           },
-          "SpawnInterval": 0.652,
+          "SpawnInterval": 0.682,
           "HealthScale": 1.25,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 301,
-          "CompletionGold": 90
+          "ExpectedGold": 308,
+          "CompletionGold": 80
         }
       ],
-      "ExpectedKillGold": 1364,
+      "ExpectedKillGold": 1442,
       "EnemyRewards": {
-        "Basic": 12,
-        "VoidHound": 17,
-        "VoidSentinel": 15,
-        "VoidGuard": 20,
-        "VoidBrute": 25,
-        "VoidGolem": 49
+        "Basic": 14,
+        "VoidHound": 19,
+        "VoidSentinel": 16,
+        "VoidGuard": 22,
+        "VoidBrute": 27,
+        "VoidGolem": 54
       },
       "MapId": "1-1",
       "MapName": "Western Caldera Guard Post",
-      "Identity": "Tutorial: lone wisps, then the first runners."
+      "Identity": "Tutorial: Nova Wisps gather in increasingly dense waves."
     },
     {
       "Id": "1-2",
@@ -8509,6 +8504,14 @@
         "Title": "Ancient transmission",
         "Color": "#9fd8ff",
         "Portraits": {}
+      },
+      "UnknownSignal": {
+        "Name": "UNKNOWN VOICE — ???",
+        "Title": "Distorted signal",
+        "Color": "#ff8fb0",
+        "Portraits": {
+          "neutral": "assets/prologue/portraits/unknown_signal.png"
+        }
       }
     },
     "Scenes": {
@@ -8955,14 +8958,14 @@
             "Key": "story.emberfall_01_01.cinematic_02"
           },
           {
-            "Speaker": "Unknown",
+            "Speaker": "UnknownSignal",
             "Expression": "",
             "Text": "...Found...",
             "Beat": "voice",
             "Key": "story.emberfall_01_01.cinematic_03"
           },
           {
-            "Speaker": "Unknown",
+            "Speaker": "UnknownSignal",
             "Expression": "",
             "Text": "...I've finally found you.",
             "Beat": "voice",
@@ -8976,7 +8979,7 @@
             "Key": "story.emberfall_01_01.cinematic_05"
           },
           {
-            "Speaker": "Unknown",
+            "Speaker": "UnknownSignal",
             "Expression": "",
             "Text": "So... you're still alive.",
             "Beat": "gaze",

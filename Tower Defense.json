@@ -11820,6 +11820,14 @@
         "preloadAsSound": true,
         "preloadAsMusic": false,
         "preloadInCache": false
+      },
+      {
+        "file": "assets/prologue/portraits/unknown_signal.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/prologue/portraits/unknown_signal.png",
+        "userAdded": true,
+        "smoothed": false
       }
     ]
   },
@@ -19613,7 +19621,7 @@
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Jadi... kamu masih hidup."
+                  "value": "Jadi... kau masih hidup."
                 }
               ]
             },
@@ -24412,6 +24420,27 @@
                 {
                   "name": "K",
                   "type": "string",
+                  "value": "story.speaker.unknownsignal.title"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "Distorted signal"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "Sinyal terdistorsi"
+                }
+              ]
+            },
+            {
+              "name": "598",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
                   "value": "story.speaker.warden.title"
                 },
                 {
@@ -24427,7 +24456,7 @@
               ]
             },
             {
-              "name": "598",
+              "name": "599",
               "type": "structure",
               "children": [
                 {
@@ -24448,7 +24477,7 @@
               ]
             },
             {
-              "name": "599",
+              "name": "600",
               "type": "structure",
               "children": [
                 {
@@ -24469,7 +24498,7 @@
               ]
             },
             {
-              "name": "600",
+              "name": "601",
               "type": "structure",
               "children": [
                 {
@@ -24490,7 +24519,7 @@
               ]
             },
             {
-              "name": "601",
+              "name": "602",
               "type": "structure",
               "children": [
                 {
@@ -24511,7 +24540,7 @@
               ]
             },
             {
-              "name": "602",
+              "name": "603",
               "type": "structure",
               "children": [
                 {
@@ -24532,7 +24561,7 @@
               ]
             },
             {
-              "name": "603",
+              "name": "604",
               "type": "structure",
               "children": [
                 {
@@ -24553,7 +24582,7 @@
               ]
             },
             {
-              "name": "604",
+              "name": "605",
               "type": "structure",
               "children": [
                 {
@@ -24574,7 +24603,7 @@
               ]
             },
             {
-              "name": "605",
+              "name": "606",
               "type": "structure",
               "children": [
                 {
@@ -24595,7 +24624,7 @@
               ]
             },
             {
-              "name": "606",
+              "name": "607",
               "type": "structure",
               "children": [
                 {
@@ -24616,7 +24645,7 @@
               ]
             },
             {
-              "name": "607",
+              "name": "608",
               "type": "structure",
               "children": [
                 {
@@ -24637,7 +24666,7 @@
               ]
             },
             {
-              "name": "608",
+              "name": "609",
               "type": "structure",
               "children": [
                 {
@@ -24658,7 +24687,7 @@
               ]
             },
             {
-              "name": "609",
+              "name": "610",
               "type": "structure",
               "children": [
                 {
@@ -24679,7 +24708,7 @@
               ]
             },
             {
-              "name": "610",
+              "name": "611",
               "type": "structure",
               "children": [
                 {
@@ -24700,7 +24729,7 @@
               ]
             },
             {
-              "name": "611",
+              "name": "612",
               "type": "structure",
               "children": [
                 {
@@ -24721,7 +24750,7 @@
               ]
             },
             {
-              "name": "612",
+              "name": "613",
               "type": "structure",
               "children": [
                 {
@@ -24742,7 +24771,7 @@
               ]
             },
             {
-              "name": "613",
+              "name": "614",
               "type": "structure",
               "children": [
                 {
@@ -24763,7 +24792,7 @@
               ]
             },
             {
-              "name": "614",
+              "name": "615",
               "type": "structure",
               "children": [
                 {
@@ -24784,7 +24813,7 @@
               ]
             },
             {
-              "name": "615",
+              "name": "616",
               "type": "structure",
               "children": [
                 {
@@ -24805,7 +24834,28 @@
               ]
             },
             {
-              "name": "616",
+              "name": "617",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.unknown_signal"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "UNKNOWN VOICE — ???"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "SUARA TAK DIKENAL — ???"
+                }
+              ]
+            },
+            {
+              "name": "618",
               "type": "structure",
               "children": [
                 {
@@ -24826,7 +24876,7 @@
               ]
             },
             {
-              "name": "617",
+              "name": "619",
               "type": "structure",
               "children": [
                 {
@@ -24847,7 +24897,7 @@
               ]
             },
             {
-              "name": "618",
+              "name": "620",
               "type": "structure",
               "children": [
                 {
@@ -24868,7 +24918,7 @@
               ]
             },
             {
-              "name": "619",
+              "name": "621",
               "type": "structure",
               "children": [
                 {
@@ -24889,7 +24939,7 @@
               ]
             },
             {
-              "name": "620",
+              "name": "622",
               "type": "structure",
               "children": [
                 {
@@ -24910,7 +24960,7 @@
               ]
             },
             {
-              "name": "621",
+              "name": "623",
               "type": "structure",
               "children": [
                 {
@@ -24931,7 +24981,7 @@
               ]
             },
             {
-              "name": "622",
+              "name": "624",
               "type": "structure",
               "children": [
                 {
@@ -24952,7 +25002,7 @@
               ]
             },
             {
-              "name": "623",
+              "name": "625",
               "type": "structure",
               "children": [
                 {
@@ -24973,7 +25023,7 @@
               ]
             },
             {
-              "name": "624",
+              "name": "626",
               "type": "structure",
               "children": [
                 {
@@ -24994,7 +25044,7 @@
               ]
             },
             {
-              "name": "625",
+              "name": "627",
               "type": "structure",
               "children": [
                 {
@@ -25015,7 +25065,7 @@
               ]
             },
             {
-              "name": "626",
+              "name": "628",
               "type": "structure",
               "children": [
                 {
@@ -25036,7 +25086,7 @@
               ]
             },
             {
-              "name": "627",
+              "name": "629",
               "type": "structure",
               "children": [
                 {
@@ -25057,7 +25107,7 @@
               ]
             },
             {
-              "name": "628",
+              "name": "630",
               "type": "structure",
               "children": [
                 {
@@ -25078,7 +25128,7 @@
               ]
             },
             {
-              "name": "629",
+              "name": "631",
               "type": "structure",
               "children": [
                 {
@@ -25099,7 +25149,7 @@
               ]
             },
             {
-              "name": "630",
+              "name": "632",
               "type": "structure",
               "children": [
                 {
@@ -25120,7 +25170,7 @@
               ]
             },
             {
-              "name": "631",
+              "name": "633",
               "type": "structure",
               "children": [
                 {
@@ -25141,7 +25191,7 @@
               ]
             },
             {
-              "name": "632",
+              "name": "634",
               "type": "structure",
               "children": [
                 {
@@ -25162,7 +25212,7 @@
               ]
             },
             {
-              "name": "633",
+              "name": "635",
               "type": "structure",
               "children": [
                 {
@@ -25183,7 +25233,7 @@
               ]
             },
             {
-              "name": "634",
+              "name": "636",
               "type": "structure",
               "children": [
                 {
@@ -25204,7 +25254,7 @@
               ]
             },
             {
-              "name": "635",
+              "name": "637",
               "type": "structure",
               "children": [
                 {
@@ -25225,7 +25275,7 @@
               ]
             },
             {
-              "name": "636",
+              "name": "638",
               "type": "structure",
               "children": [
                 {
@@ -25246,7 +25296,7 @@
               ]
             },
             {
-              "name": "637",
+              "name": "639",
               "type": "structure",
               "children": [
                 {
@@ -25267,7 +25317,7 @@
               ]
             },
             {
-              "name": "638",
+              "name": "640",
               "type": "structure",
               "children": [
                 {
@@ -25288,7 +25338,7 @@
               ]
             },
             {
-              "name": "639",
+              "name": "641",
               "type": "structure",
               "children": [
                 {
@@ -25309,7 +25359,7 @@
               ]
             },
             {
-              "name": "640",
+              "name": "642",
               "type": "structure",
               "children": [
                 {
@@ -25330,7 +25380,7 @@
               ]
             },
             {
-              "name": "641",
+              "name": "643",
               "type": "structure",
               "children": [
                 {
@@ -25351,7 +25401,7 @@
               ]
             },
             {
-              "name": "642",
+              "name": "644",
               "type": "structure",
               "children": [
                 {
@@ -25372,7 +25422,7 @@
               ]
             },
             {
-              "name": "643",
+              "name": "645",
               "type": "structure",
               "children": [
                 {
@@ -25393,7 +25443,7 @@
               ]
             },
             {
-              "name": "644",
+              "name": "646",
               "type": "structure",
               "children": [
                 {
@@ -25414,7 +25464,7 @@
               ]
             },
             {
-              "name": "645",
+              "name": "647",
               "type": "structure",
               "children": [
                 {
@@ -25435,7 +25485,7 @@
               ]
             },
             {
-              "name": "646",
+              "name": "648",
               "type": "structure",
               "children": [
                 {
@@ -25456,7 +25506,7 @@
               ]
             },
             {
-              "name": "647",
+              "name": "649",
               "type": "structure",
               "children": [
                 {
@@ -25477,7 +25527,7 @@
               ]
             },
             {
-              "name": "648",
+              "name": "650",
               "type": "structure",
               "children": [
                 {
@@ -25498,7 +25548,7 @@
               ]
             },
             {
-              "name": "649",
+              "name": "651",
               "type": "structure",
               "children": [
                 {
@@ -25519,7 +25569,7 @@
               ]
             },
             {
-              "name": "650",
+              "name": "652",
               "type": "structure",
               "children": [
                 {
@@ -25540,7 +25590,7 @@
               ]
             },
             {
-              "name": "651",
+              "name": "653",
               "type": "structure",
               "children": [
                 {
@@ -25561,7 +25611,7 @@
               ]
             },
             {
-              "name": "652",
+              "name": "654",
               "type": "structure",
               "children": [
                 {
@@ -25582,7 +25632,7 @@
               ]
             },
             {
-              "name": "653",
+              "name": "655",
               "type": "structure",
               "children": [
                 {
@@ -25603,7 +25653,7 @@
               ]
             },
             {
-              "name": "654",
+              "name": "656",
               "type": "structure",
               "children": [
                 {
@@ -25624,7 +25674,7 @@
               ]
             },
             {
-              "name": "655",
+              "name": "657",
               "type": "structure",
               "children": [
                 {
@@ -25645,7 +25695,7 @@
               ]
             },
             {
-              "name": "656",
+              "name": "658",
               "type": "structure",
               "children": [
                 {
@@ -25666,7 +25716,7 @@
               ]
             },
             {
-              "name": "657",
+              "name": "659",
               "type": "structure",
               "children": [
                 {
@@ -25687,7 +25737,7 @@
               ]
             },
             {
-              "name": "658",
+              "name": "660",
               "type": "structure",
               "children": [
                 {
@@ -25708,7 +25758,7 @@
               ]
             },
             {
-              "name": "659",
+              "name": "661",
               "type": "structure",
               "children": [
                 {
@@ -25729,7 +25779,7 @@
               ]
             },
             {
-              "name": "660",
+              "name": "662",
               "type": "structure",
               "children": [
                 {
@@ -25750,7 +25800,7 @@
               ]
             },
             {
-              "name": "661",
+              "name": "663",
               "type": "structure",
               "children": [
                 {
@@ -25771,7 +25821,7 @@
               ]
             },
             {
-              "name": "662",
+              "name": "664",
               "type": "structure",
               "children": [
                 {
@@ -25792,7 +25842,7 @@
               ]
             },
             {
-              "name": "663",
+              "name": "665",
               "type": "structure",
               "children": [
                 {
@@ -25813,7 +25863,7 @@
               ]
             },
             {
-              "name": "664",
+              "name": "666",
               "type": "structure",
               "children": [
                 {
@@ -25834,7 +25884,7 @@
               ]
             },
             {
-              "name": "665",
+              "name": "667",
               "type": "structure",
               "children": [
                 {
@@ -25855,7 +25905,7 @@
               ]
             },
             {
-              "name": "666",
+              "name": "668",
               "type": "structure",
               "children": [
                 {
@@ -25876,7 +25926,7 @@
               ]
             },
             {
-              "name": "667",
+              "name": "669",
               "type": "structure",
               "children": [
                 {
@@ -25897,7 +25947,7 @@
               ]
             },
             {
-              "name": "668",
+              "name": "670",
               "type": "structure",
               "children": [
                 {
@@ -25918,7 +25968,7 @@
               ]
             },
             {
-              "name": "669",
+              "name": "671",
               "type": "structure",
               "children": [
                 {
@@ -25939,7 +25989,7 @@
               ]
             },
             {
-              "name": "670",
+              "name": "672",
               "type": "structure",
               "children": [
                 {
@@ -25960,7 +26010,7 @@
               ]
             },
             {
-              "name": "671",
+              "name": "673",
               "type": "structure",
               "children": [
                 {
@@ -25981,7 +26031,7 @@
               ]
             },
             {
-              "name": "672",
+              "name": "674",
               "type": "structure",
               "children": [
                 {
@@ -26002,7 +26052,7 @@
               ]
             },
             {
-              "name": "673",
+              "name": "675",
               "type": "structure",
               "children": [
                 {
@@ -26023,7 +26073,7 @@
               ]
             },
             {
-              "name": "674",
+              "name": "676",
               "type": "structure",
               "children": [
                 {
@@ -26044,7 +26094,7 @@
               ]
             },
             {
-              "name": "675",
+              "name": "677",
               "type": "structure",
               "children": [
                 {
@@ -26065,7 +26115,7 @@
               ]
             },
             {
-              "name": "676",
+              "name": "678",
               "type": "structure",
               "children": [
                 {
@@ -26086,7 +26136,7 @@
               ]
             },
             {
-              "name": "677",
+              "name": "679",
               "type": "structure",
               "children": [
                 {
@@ -26107,7 +26157,7 @@
               ]
             },
             {
-              "name": "678",
+              "name": "680",
               "type": "structure",
               "children": [
                 {
@@ -26128,7 +26178,7 @@
               ]
             },
             {
-              "name": "679",
+              "name": "681",
               "type": "structure",
               "children": [
                 {
@@ -26149,7 +26199,7 @@
               ]
             },
             {
-              "name": "680",
+              "name": "682",
               "type": "structure",
               "children": [
                 {
@@ -26170,7 +26220,7 @@
               ]
             },
             {
-              "name": "681",
+              "name": "683",
               "type": "structure",
               "children": [
                 {
@@ -26191,7 +26241,7 @@
               ]
             },
             {
-              "name": "682",
+              "name": "684",
               "type": "structure",
               "children": [
                 {
@@ -26212,7 +26262,7 @@
               ]
             },
             {
-              "name": "683",
+              "name": "685",
               "type": "structure",
               "children": [
                 {
@@ -26233,7 +26283,7 @@
               ]
             },
             {
-              "name": "684",
+              "name": "686",
               "type": "structure",
               "children": [
                 {
@@ -26254,7 +26304,7 @@
               ]
             },
             {
-              "name": "685",
+              "name": "687",
               "type": "structure",
               "children": [
                 {
@@ -26275,7 +26325,7 @@
               ]
             },
             {
-              "name": "686",
+              "name": "688",
               "type": "structure",
               "children": [
                 {
@@ -26296,7 +26346,7 @@
               ]
             },
             {
-              "name": "687",
+              "name": "689",
               "type": "structure",
               "children": [
                 {
@@ -26317,7 +26367,7 @@
               ]
             },
             {
-              "name": "688",
+              "name": "690",
               "type": "structure",
               "children": [
                 {
@@ -26338,7 +26388,7 @@
               ]
             },
             {
-              "name": "689",
+              "name": "691",
               "type": "structure",
               "children": [
                 {
@@ -26359,7 +26409,7 @@
               ]
             },
             {
-              "name": "690",
+              "name": "692",
               "type": "structure",
               "children": [
                 {
@@ -26380,7 +26430,7 @@
               ]
             },
             {
-              "name": "691",
+              "name": "693",
               "type": "structure",
               "children": [
                 {
@@ -26401,7 +26451,7 @@
               ]
             },
             {
-              "name": "692",
+              "name": "694",
               "type": "structure",
               "children": [
                 {
@@ -26422,7 +26472,7 @@
               ]
             },
             {
-              "name": "693",
+              "name": "695",
               "type": "structure",
               "children": [
                 {
@@ -26443,7 +26493,7 @@
               ]
             },
             {
-              "name": "694",
+              "name": "696",
               "type": "structure",
               "children": [
                 {
@@ -26464,7 +26514,7 @@
               ]
             },
             {
-              "name": "695",
+              "name": "697",
               "type": "structure",
               "children": [
                 {
@@ -26485,7 +26535,7 @@
               ]
             },
             {
-              "name": "696",
+              "name": "698",
               "type": "structure",
               "children": [
                 {
@@ -26506,7 +26556,7 @@
               ]
             },
             {
-              "name": "697",
+              "name": "699",
               "type": "structure",
               "children": [
                 {
@@ -26527,7 +26577,7 @@
               ]
             },
             {
-              "name": "698",
+              "name": "700",
               "type": "structure",
               "children": [
                 {
@@ -26548,7 +26598,7 @@
               ]
             },
             {
-              "name": "699",
+              "name": "701",
               "type": "structure",
               "children": [
                 {
@@ -26569,7 +26619,7 @@
               ]
             },
             {
-              "name": "700",
+              "name": "702",
               "type": "structure",
               "children": [
                 {
@@ -26590,7 +26640,7 @@
               ]
             },
             {
-              "name": "701",
+              "name": "703",
               "type": "structure",
               "children": [
                 {
@@ -26611,7 +26661,7 @@
               ]
             },
             {
-              "name": "702",
+              "name": "704",
               "type": "structure",
               "children": [
                 {
@@ -26632,7 +26682,7 @@
               ]
             },
             {
-              "name": "703",
+              "name": "705",
               "type": "structure",
               "children": [
                 {
@@ -26653,7 +26703,7 @@
               ]
             },
             {
-              "name": "704",
+              "name": "706",
               "type": "structure",
               "children": [
                 {
@@ -26674,7 +26724,7 @@
               ]
             },
             {
-              "name": "705",
+              "name": "707",
               "type": "structure",
               "children": [
                 {
@@ -26695,7 +26745,7 @@
               ]
             },
             {
-              "name": "706",
+              "name": "708",
               "type": "structure",
               "children": [
                 {
@@ -26716,7 +26766,7 @@
               ]
             },
             {
-              "name": "707",
+              "name": "709",
               "type": "structure",
               "children": [
                 {
@@ -26737,7 +26787,7 @@
               ]
             },
             {
-              "name": "708",
+              "name": "710",
               "type": "structure",
               "children": [
                 {
@@ -26758,7 +26808,7 @@
               ]
             },
             {
-              "name": "709",
+              "name": "711",
               "type": "structure",
               "children": [
                 {
@@ -26779,7 +26829,7 @@
               ]
             },
             {
-              "name": "710",
+              "name": "712",
               "type": "structure",
               "children": [
                 {
@@ -26800,7 +26850,7 @@
               ]
             },
             {
-              "name": "711",
+              "name": "713",
               "type": "structure",
               "children": [
                 {
@@ -26821,7 +26871,7 @@
               ]
             },
             {
-              "name": "712",
+              "name": "714",
               "type": "structure",
               "children": [
                 {
@@ -26842,7 +26892,7 @@
               ]
             },
             {
-              "name": "713",
+              "name": "715",
               "type": "structure",
               "children": [
                 {
@@ -26863,7 +26913,7 @@
               ]
             },
             {
-              "name": "714",
+              "name": "716",
               "type": "structure",
               "children": [
                 {
@@ -26884,7 +26934,7 @@
               ]
             },
             {
-              "name": "715",
+              "name": "717",
               "type": "structure",
               "children": [
                 {
@@ -26905,7 +26955,7 @@
               ]
             },
             {
-              "name": "716",
+              "name": "718",
               "type": "structure",
               "children": [
                 {
@@ -26926,7 +26976,7 @@
               ]
             },
             {
-              "name": "717",
+              "name": "719",
               "type": "structure",
               "children": [
                 {
@@ -26947,7 +26997,7 @@
               ]
             },
             {
-              "name": "718",
+              "name": "720",
               "type": "structure",
               "children": [
                 {
@@ -26968,7 +27018,7 @@
               ]
             },
             {
-              "name": "719",
+              "name": "721",
               "type": "structure",
               "children": [
                 {
@@ -26989,7 +27039,7 @@
               ]
             },
             {
-              "name": "720",
+              "name": "722",
               "type": "structure",
               "children": [
                 {
@@ -27010,7 +27060,7 @@
               ]
             },
             {
-              "name": "721",
+              "name": "723",
               "type": "structure",
               "children": [
                 {
@@ -27031,7 +27081,7 @@
               ]
             },
             {
-              "name": "722",
+              "name": "724",
               "type": "structure",
               "children": [
                 {
@@ -27052,7 +27102,7 @@
               ]
             },
             {
-              "name": "723",
+              "name": "725",
               "type": "structure",
               "children": [
                 {
@@ -27073,7 +27123,7 @@
               ]
             },
             {
-              "name": "724",
+              "name": "726",
               "type": "structure",
               "children": [
                 {
@@ -27094,7 +27144,7 @@
               ]
             },
             {
-              "name": "725",
+              "name": "727",
               "type": "structure",
               "children": [
                 {
@@ -27115,7 +27165,7 @@
               ]
             },
             {
-              "name": "726",
+              "name": "728",
               "type": "structure",
               "children": [
                 {
@@ -27136,7 +27186,7 @@
               ]
             },
             {
-              "name": "727",
+              "name": "729",
               "type": "structure",
               "children": [
                 {
@@ -27157,7 +27207,7 @@
               ]
             },
             {
-              "name": "728",
+              "name": "730",
               "type": "structure",
               "children": [
                 {
@@ -27178,7 +27228,7 @@
               ]
             },
             {
-              "name": "729",
+              "name": "731",
               "type": "structure",
               "children": [
                 {
@@ -27199,7 +27249,7 @@
               ]
             },
             {
-              "name": "730",
+              "name": "732",
               "type": "structure",
               "children": [
                 {
@@ -27220,7 +27270,7 @@
               ]
             },
             {
-              "name": "731",
+              "name": "733",
               "type": "structure",
               "children": [
                 {
@@ -27241,7 +27291,7 @@
               ]
             },
             {
-              "name": "732",
+              "name": "734",
               "type": "structure",
               "children": [
                 {
@@ -27262,7 +27312,7 @@
               ]
             },
             {
-              "name": "733",
+              "name": "735",
               "type": "structure",
               "children": [
                 {
@@ -27283,7 +27333,7 @@
               ]
             },
             {
-              "name": "734",
+              "name": "736",
               "type": "structure",
               "children": [
                 {
@@ -27304,7 +27354,7 @@
               ]
             },
             {
-              "name": "735",
+              "name": "737",
               "type": "structure",
               "children": [
                 {
@@ -27325,7 +27375,7 @@
               ]
             },
             {
-              "name": "736",
+              "name": "738",
               "type": "structure",
               "children": [
                 {
@@ -27346,7 +27396,7 @@
               ]
             },
             {
-              "name": "737",
+              "name": "739",
               "type": "structure",
               "children": [
                 {
@@ -27367,7 +27417,7 @@
               ]
             },
             {
-              "name": "738",
+              "name": "740",
               "type": "structure",
               "children": [
                 {
@@ -27388,7 +27438,7 @@
               ]
             },
             {
-              "name": "739",
+              "name": "741",
               "type": "structure",
               "children": [
                 {
@@ -27409,7 +27459,7 @@
               ]
             },
             {
-              "name": "740",
+              "name": "742",
               "type": "structure",
               "children": [
                 {
@@ -27430,7 +27480,7 @@
               ]
             },
             {
-              "name": "741",
+              "name": "743",
               "type": "structure",
               "children": [
                 {
