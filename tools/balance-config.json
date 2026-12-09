@@ -66,7 +66,7 @@
   },
   "Levels": {
     "Note": "Identity: Roster weights per archetype, the rhythm Pattern (cycled; the last waves are always a crescendo then the boss) and an optional unlock wave per type (Unlock). Wave counts are per map (Chapters.Waves): waves are sequential and a wave lasts about as long as its road takes to clear, so short roads get more, quicker waves to reach the chapter duration target.",
-    "1-1": {"Identity": "Tutorial: Nova Wisps gather in increasingly dense waves.", "Roster": {"Basic": 1}, "Pattern": "bbrbpbrbpbbp", "Tutorial": true},
+    "1-1": {"Identity": "Tutorial: lone wisps, then the first runners.", "Roster": {"Basic": 8, "VoidHound": 2}, "Unlock": {"VoidHound": 6}, "Pattern": "bbrbpbrbpbbp", "Tutorial": true},
     "1-2": {"Identity": "Magma Bend: runner packs around a long bend.", "Roster": {"Basic": 5, "VoidHound": 3}, "Pattern": "bbfrbpfr"},
     "1-3": {"Identity": "Lava Crossing: steady sentinel streams on a short road.", "Roster": {"Basic": 4, "VoidHound": 1, "VoidSentinel": 3}, "Unlock": {"VoidSentinel": 3}, "Pattern": "bbsrbpbr"},
     "1-4": {"Identity": "Furnace Trail: the first armor. Guards punish bare cannons.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGuard": 4}, "Pattern": "bbarbpfr"},

@@ -14,7 +14,7 @@ A = runpy.run_path(str(ROOT / 'tools/map-art.py'))
 OUT = 'assets/map/campaign'
 KINDS = ['GoldSmall', 'GoldLarge', 'Aether', 'Debris', 'Boulder', 'Landmark']
 REMOVABLE = {'GoldSmall', 'GoldLarge', 'Aether', 'Debris'}
-MAX_PROPS = 26  # Game Scene authors 28 Ground_Decoration instances
+MAX_PROPS = 32  # Game Scene authors 34 Ground_Decoration instances (28 until Stage 1-3, 2026-12-09)
 
 
 def var(name, value):
@@ -136,9 +136,9 @@ def route_end_structures(m, points, placed):
     route end. Both are 12.8 m (structure1024) renders. Returns ([(kind, x, y, size, reach)], {kind: hull})."""
     E = read('tools/chapter-maps.json')['RouteEnds']; ch = m['Chapter']; out, shapes = [], {}
     (sx, sy), (nx, ny) = points[0], points[min(3, len(points) - 1)]
-    spawn, base = f'C0{ch}_ENV_SPAWN_001', m.get('RouteBase') or f'C0{ch}_ENV_BASE_001'   # a map may name its own finish
+    spawn, base = m.get('RouteSpawn') or f'C0{ch}_ENV_SPAWN_001', m.get('RouteBase') or f'C0{ch}_ENV_BASE_001'   # a map may name its own start (1-3: the canyon gate) and finish
     if spawn in blender_states() and nx - sx > abs(ny - sy):
-        size = E['SpawnSize']; out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
+        size = m.get('RouteSpawnSize', E['SpawnSize']); out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
     if m.get('RouteBase') == 'none':   # 1-1 (2026-12-08): no finish structure; Warden and Astra in the Celestial Defense Shield mark the finish (campaign-story-runtime)
         base = None
     if base and base in blender_states():
@@ -297,17 +297,35 @@ def image_rect(surface):
                 w=surface['right'] - surface['left'] + m['left'] + m['right'], h=surface['bottom'] - surface['top'] + m['top'] + m['bottom'])
 
 
+def generator_bytes():
+    """The level generator as hashed for re-render decisions. Map-specific terrain kits (the block between the
+    '>>> map-specific kits' / '<<< map-specific kits' markers) are left out, so adding one for a single map never
+    re-renders the other levels; that map's own kit source is hashed into its own job (kit_bytes)."""
+    import re
+    data = (ROOT / LEVEL_GEN).read_bytes()
+    return re.sub(rb'\r?\n[ \t]*# >>> map-specific kits.*?# <<< map-specific kits[^\r\n]*', b'', data, flags=re.S)
+
+
+def kit_bytes(kit):
+    """The source of one map-specific terrain kit (empty for shared kits): a change to it re-renders only its map."""
+    import re
+    data = (ROOT / LEVEL_GEN).read_bytes()
+    block = re.search(rb'# >>> map-specific kits(.*?)# <<< map-specific kits', data, flags=re.S)
+    src = block and re.search(rb"\n    '" + re.escape(kit.encode()) + rb"': dict\(.*?\n    \),", block.group(1), flags=re.S)
+    return src.group(0) if src else b''
+
+
 def render_levels(jobs, only=None, scale=1.0, samples=96):
     """Render level islands in Blender; skip jobs whose inputs and generator are unchanged."""
     import subprocess, tempfile
     blender = json.loads((ROOT / 'ArtSource/Tools/BlenderPipeline/pipeline_config.json').read_text(encoding='utf-8'))['blenderExecutable']
-    gen = (ROOT / LEVEL_GEN).read_bytes()
+    gen = generator_bytes()
     mpath = ROOT / 'tools/map-art-manifest.json'
     man = json.loads(mpath.read_text(encoding='utf-8')) if mpath.exists() else {}
     todo = []
     for job in jobs:
         rel = job['out']
-        digest = hashlib.sha256(gen + json.dumps(job, sort_keys=True).encode() + f'{scale}/{samples}'.encode()).hexdigest()
+        digest = hashlib.sha256(gen + kit_bytes(job.get('kit', '')) + json.dumps(job, sort_keys=True).encode() + f'{scale}/{samples}'.encode()).hexdigest()
         if only and job['id'] not in only: continue
         if not only and man.get(rel) == digest and (ROOT / rel).exists() and (ROOT / job['glow']).exists(): continue
         todo.append((job, digest))
@@ -350,7 +368,8 @@ def compile_maps():
                             **{s[0]: f'{s[1]}_default' for s in m.get('Structures', []) + m.get('Landmarks', [])},
                             **{scenery_kind(a): f'{a}_default' for a, _ in cfg.get('Scenery', {}).get('Sets', {}).get(m['Kit'], []) if scenery_kind(a) in shapes},
                             **{k: f'C0{m["Chapter"]}_ENV_{k[5:].upper()}_001_default' for k in ('RouteSpawn', 'RouteBase') if k in shapes},
-                            **({'RouteBase': m['RouteBase'] + '_default'} if m.get('RouteBase') and 'RouteBase' in shapes else {})},
+                            **({'RouteBase': m['RouteBase'] + '_default'} if m.get('RouteBase') and 'RouteBase' in shapes else {}),
+                            **({'RouteSpawn': m['RouteSpawn'] + '_default'} if m.get('RouteSpawn') and 'RouteSpawn' in shapes else {})},
             RouteEnds={'Spawn': 'RouteSpawn' in shapes, 'Base': 'RouteBase' in shapes},
             PropStates={k: blender_states()[cfg['BlenderProps'][m['Kit']][k]] for k in KINDS if blender_prop(m['Kit'], k, 'intact')},
             BackdropAnimation='Backdrop_' + m['Kit'],
@@ -358,7 +377,7 @@ def compile_maps():
             Description=kit['Description'], Challenge=kit['Challenge'], ChapterName=kit['Name'])
         maps.append(compiled)
         r = image_rect(surface)
-        jobs.append(dict(id=m['Id'], kit=m['Kit'], seed=m['Props']['Seed'], surface=list(sf), rect=[r['x'], r['y'], r['w'], r['h']], width=width,
+        jobs.append(dict(id=m['Id'], kit=m.get('TerrainKit', m['Kit']), seed=m['Props']['Seed'], surface=list(sf), rect=[r['x'], r['y'], r['w'], r['h']], width=width,
                          points=[[round(x, 2), round(y, 2)] for x, y in points], pads=[[k, round(x, 1), round(y, 1), round(rad, 1)] for k, x, y, size, rad in placed],
                          out=f'{base}/level_{m["Id"]}.png', glow=f'{base}/glow_{m["Id"]}.png'))
     for kid in kits:
@@ -403,6 +422,9 @@ LIFE_MASKS = {
 }
 
 
+CHAPTER_KIT = {'emberwood': 'emberfall'}   # map-specific terrain kits (TerrainKit) -> their chapter kit
+
+
 def life_meta(m, job):
     """Spots the runtime animates: Hot (glowing cracks/veins), Pool (water/ice), Open (meadow ground for creatures).
     Deterministic, read from the baked level picture; never on the road, plazas, spawn or base. Visual only."""
@@ -421,7 +443,8 @@ def life_meta(m, job):
     ok = d > job['width'] / 2 + 14
     for _, px, py, prad in job['pads']: ok &= np.hypot(gx - px, gy - py) > prad + 18
     for ex, ey in (pts[0], pts[-1]): ok &= np.hypot(gx - ex, gy - ey) > 120
-    kind, mask = LIFE_MASKS.get(job['kit'], ('Open', None))
+    kit = CHAPTER_KIT.get(job['kit'], job['kit'])   # a map-specific terrain kit lives like its chapter kit
+    kind, mask = LIFE_MASKS.get(kit, ('Open', None))
     def pick(score, n, spacing, minimum):
         order = np.argsort(-score.ravel()); out = []
         for k in order:
@@ -443,7 +466,7 @@ def life_meta(m, job):
     open_score = np.where(ok, np.minimum(d, 260) + rng.uniform(0, 60, d.shape), 0)
     opens = pick(open_score, 18, 120, job['width'] / 2 + 40)
     r1 = lambda v: round(float(v), 1)
-    return dict(Kind=kind, Kit=job['kit'], Spots=[[r1(x), r1(y), round(w, 3)] for x, y, w in spots], Open=[[r1(x), r1(y)] for x, y, _ in opens])
+    return dict(Kind=kind, Kit=kit, Spots=[[r1(x), r1(y), round(w, 3)] for x, y, w in spots], Open=[[r1(x), r1(y)] for x, y, _ in opens])
 
 
 def refinery_hull():

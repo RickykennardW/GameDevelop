@@ -39,7 +39,9 @@ for ch in campaign['Chapters']:
                *sum((['**' + t + '**', '', *lines(m[k]), ''] for k, t in (('Shield', 'Celestial Defense Shield'), ('Refinery', 'Refinery guide')) if m.get(k)), []),
                '**In-game comms**', '', *lines(m['Comms'], True), '',
                *sum((['**' + t + '**', '', *lines(m[k]), ''] for k, t in (('Cinematic', 'Victory cinematic (first clear only)'), ('Ending', 'Ending'), ('Victory', 'Victory')) if m.get(k)), [])]
-        if m.get('Finale'):
+        if m.get('Finale') == 'device':
+            md += [f"**Finale:** the ancient device (`{m.get('Device')}`) powers up during the victory cinematic: a corrupted recording plays and cuts out before its sender is named, then a map hologram marks the coordinates of the next site (the Ashen Divide transmission station).", '']
+        elif isinstance(m.get('Finale'), dict):
             md += ['**Finale:** the beacons light in sequence during the victory lines: ' + ', '.join(b.title() for b in m['Finale']['Beacons']) + '. The Heart of the Constellation then fills with light.', '']
 e = S.get('Epilogue')
 if e: md += ['## Epilogue: ' + e['Title'].title(), '', f"*{e['Subtitle']}*. Plays after the 5-5 victory on the first win: the framed house sketch, the house it became (big round window, greenhouse, garden), two cups on the porch table, one put away. Then:", '',

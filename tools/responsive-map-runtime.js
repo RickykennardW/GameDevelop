@@ -138,7 +138,7 @@ if (!ui.level) {
     }
     const props=get('Ground_Decoration').slice();
     props.forEach((object,i)=>{const spec=layout.Decorations[i];if(!spec){object.deleteFromScene();return;}
-      const [kind,x,y,scale]=spec;object.setPosition(x-32,y-32);object.getVariables().get('Kind').setString(kind);object.getVariables().get('LocalScale').setNumber(scale);object.getVariables().get('Blocking').setBoolean(kind!=='Shrub'&&kind!=='Decor');
+      const [kind,x,y,scale]=spec;object.setPosition(x-32,y-32);object.getVariables().get('Kind').setString(kind);object.getVariables().get('LocalScale').setNumber(scale);object.getVariables().get('Blocking').setBoolean(kind!=='Shrub'&&!kind.startsWith('Decor'));   // Decor* (e.g. 1-2's ground-level ceremonial platform) never blocks building
     });
   }
   const surface=layout.Surface, unit=style.cliffUnit;
@@ -154,9 +154,15 @@ const bounds = {...ui.mapBounds};
 // Fixed gameplay framing depends only on static map geometry, never on towers/ghosts.
 ui.fittedBounds=bounds;
 const zoom = Math.max(0.001,Math.min((mapFrame.right-mapFrame.left)/(bounds.right-bounds.left),(mapFrame.bottom-mapFrame.top)/(bounds.bottom-bounds.top)));
-map.setCameraZoom(zoom,0);
-map.setCameraX((bounds.left+bounds.right)/2-((mapFrame.left+mapFrame.right)/2-width/2)/zoom,0);
-map.setCameraY((bounds.top+bounds.bottom)/2-((mapFrame.top+mapFrame.bottom)/2-height/2)/zoom,0);
+{
+ // Story camera focus (campaign-story-runtime, Stage 1-3): scene.__cameraFocus={x,y,zoom,k} eases the fixed framing
+ // toward a world point (k 0..1). Absent or k 0 leaves the framing exactly as before.
+ const cf=scene.__cameraFocus,k=cf&&cf.k>0?Math.min(1,cf.k):0,z=zoom*(1+((cf?.zoom||1)-1)*k);
+ const fx=(bounds.left+bounds.right)/2-((mapFrame.left+mapFrame.right)/2-width/2)/zoom,fy=(bounds.top+bounds.bottom)/2-((mapFrame.top+mapFrame.bottom)/2-height/2)/zoom;
+ // the focus point lands in the middle of the map frame
+ const tx=k?cf.x-((mapFrame.left+mapFrame.right)/2-width/2)/z:fx,ty=k?cf.y-((mapFrame.top+mapFrame.bottom)/2-height/2)/z:fy;
+ map.setCameraZoom(z,0);map.setCameraX(k?fx+(tx-fx)*k:fx,0);map.setCameraY(k?fy+(ty-fy)*k:fy,0);
+}
 // The original grass texture tiles naturally across ALL visible gameplay pixels.
 const ground = first("Ground_Map");
 const min = map.convertCoords(0,0,0,[0,0]), max=map.convertCoords(gameAreaRight,height,0,[0,0]);

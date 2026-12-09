@@ -9,7 +9,7 @@ get("Ground_Decoration").forEach((o,i)=>{
   const asset=resource&&environment.Assets.find(a=>a.Resource===resource);
   const animation=asset?.Animation||scene.__chapterMap?.config.PropAnimations[kind]||kind;if(o.getAnimationName()!==animation)o.setAnimationName(animation);
   o.getVariables().get('EnvironmentAsset').setString(resource||'');
-  o.setWidth(64);o.setHeight(64);o.getVariables().get("Blocking").setBoolean(kind!=="Shrub");o.getVariables().get("Kind").setString(kind);
+  o.setWidth(64);o.setHeight(64);o.getVariables().get("Blocking").setBoolean(kind!=="Shrub"&&!kind.startsWith("Decor"));   // same rule as responsive-map-runtime: Decor* never blocks buildingo.getVariables().get("Kind").setString(kind);
   if(scene.__chapterMap)o.setColor(environment||scene.__chapterMap.config.PropAnimations[kind]?'255;255;255':scene.__chapterMap.config.Palette.Prop);
 });
 let backdrop=scene.__voidBackdrop;

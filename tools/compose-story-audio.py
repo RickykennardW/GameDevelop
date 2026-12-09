@@ -1,7 +1,8 @@
-"""Original story soundtrack and story SFX for THE LAST STARLIGHT (Prologue + Stage 1-1). Final OGG Opus only.
+"""Original story soundtrack and story SFX for THE LAST STARLIGHT (Prologue, Stages 1-1 and 1-3). Final OGG Opus only.
 
     $env:GD_BROWSER='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
     python tools/compose-story-audio.py
+    python tools/compose-story-audio.py --sfx=energy_pulse,station_shutdown   # only these SFX, no music re-encode
 
 Note-level score rendered with numpy additive / modal synthesis (harp, celesta, flute, bowed strings, horn, choir,
 pads, bells, drums), a circular convolution reverb (so every tail wraps over the loop point) and the local
@@ -14,6 +15,8 @@ Both carry the same Starlight motif (5th up to the tonic, then a falling line): 
 minor with a raised 7th at the caldera, and once, in the caldera's quiet middle, in its original major form.
 SFX (mono) in assets/audio/story/: shield_activate, shield_impact, signal_corruption, signal_transmission,
 core_instability, core_rupture, energy_dissipate; caldera_ambience (16 s loop: magma + Celestial Defense Relay hum).
+Stage 1-3: machinery_activation, antenna_rotation, electrical_interference, energy_pulse, station_shutdown,
+scanner_detection; canyon_ambience (16 s loop: canyon wind, distant magma, a weak station hum).
 Registration (resources, AudioConfig.Music / LevelMusic / SFX) is done by tools/build-prologue.py.
 """
 import asyncio, hashlib, importlib.util, json
@@ -251,29 +254,81 @@ def sfx(name):
         for k in range(30):
             s = tt(.04); add(mono, smooth_noise(len(s), 2) * np.exp(-s * 200), RNG.uniform(0, d), RNG.uniform(.04, .1))
         return x + mono[:, 0] * 1.4
+    # ---- Stage 1-3 The Broken Frequency (2026-12-09): the transmission station of Ashen Divide
+    if name == 'machinery_activation':   # heavy relay clunk, a motor spinning up, a rising electrical whine
+        t = tt(2.4); x = 1.0 * np.sin(2 * np.pi * (48 * t + 50 * (1 - np.exp(-t * 25)) / 25)) * np.exp(-t * 9) + .5 * band(len(t), 200, 2500) * np.exp(-t * 30)
+        f = 40 + 160 * np.clip((t - .25) / 1.8, 0, 1) ** 1.4; spin = np.sin(2 * np.pi * np.cumsum(f) / SR) + .35 * np.sin(2 * np.pi * np.cumsum(f * 3.01) / SR)
+        x += .55 * spin * env(t, 2.1, .3, .3) * (t > .25)
+        whine = np.sin(2 * np.pi * np.cumsum(600 + 900 * np.clip((t - .5) / 1.6, 0, 1)) / SR) * env(t, 2.2, .8, .4) * (t > .5)
+        return x + .18 * whine + .08 * band(len(t), 3000, 8000) * env(t, 2.2, .5, .5)
+    if name == 'antenna_rotation':      # an old bearing grinding through a few degrees, metal groan and a seat clank
+        t = tt(2.0); grind = band(len(t), 300, 2200) * (.6 + .4 * np.sin(2 * np.pi * 11 * t)) * env(t, 1.5, .15, .3)
+        groan = np.sin(2 * np.pi * np.cumsum(90 + 30 * np.sin(2 * np.pi * .9 * t)) / SR) * env(t, 1.6, .2, .4)
+        s = np.maximum(t - 1.55, 0); clank = (t > 1.55) * (np.sin(2 * np.pi * 520 * s) + .6 * np.sin(2 * np.pi * 1310 * s)) * np.exp(-s * 18)
+        return .5 * grind + .45 * groan + .5 * clank
+    if name == 'electrical_interference':  # buzzing mains hum chopped by crackles and dropouts
+        t = tt(2.2); hum = sum(np.sin(2 * np.pi * 60 * k * t) / k for k in (1, 2, 3, 5)) * .4
+        crack = band(len(t), 1500, 9000) * (np.sin(2 * np.pi * (5 + 30 * t) * t) > .3)
+        gate = (smooth_noise(len(t), 400) > -.4).astype(np.float32)
+        return (hum * gate + .5 * crack) * env(t, 2.0, .05, .3)
+    if name == 'energy_pulse':          # one deep resonant throb that sinks away, as if travelling down into rock
+        t = tt(2.4); f = 70 * np.exp(-t * .6); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.6) * np.minimum(1, t / .05)
+        x += .35 * np.sin(2 * np.pi * np.cumsum(f * 2.5) / SR) * np.exp(-t * 3.0) * np.minimum(1, t / .05)
+        return x + .1 * band(len(t), 60, 400) * np.exp(-t * 1.2)
+    if name == 'station_shutdown':      # power-down: a falling whine, relays dropping out, the hum dying
+        t = tt(3.0); f = 900 * np.exp(-t * 1.4) + 40; x = .4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(t, 2.6, .02, .4)
+        x += .5 * np.sin(2 * np.pi * 55 * t) * np.clip(1 - t / 2.6, 0, 1) ** 2
+        for d in (.35, .9, 1.6):
+            s = np.maximum(t - d, 0); x += (t > d) * .45 * np.sin(2 * np.pi * (60 * s + 30 * (1 - np.exp(-s * 30)) / 30)) * np.exp(-s * 14)
+        return x
+    if name == 'scanner_detection':     # Astra's scanner: two soft pings and a short rising data chirp
+        t = tt(1.2); x = np.zeros(len(t))
+        for d, nn in ((0, 88), (.22, 93)):
+            s = np.maximum(t - d, 0); x += (t > d) * np.sin(2 * np.pi * hz(nn) * s) * np.exp(-s * 9) * .5
+        s = np.maximum(t - .48, 0); chirp = np.sin(2 * np.pi * np.cumsum(1200 + 2600 * np.clip(s / .3, 0, 1)) / SR) * (t > .48) * (s < .32) * (((s * 40) % 1) < .6)
+        return x + .25 * chirp
+    if name == 'canyon_ambience':       # 16 s seamless: deep canyon wind, distant magma, a weak electrical hum with dropouts
+        d = 16.0; n = round(d * SR); t = np.arange(n) / SR
+        x = .5 * band(n, 30, 260) * (.75 + .25 * np.sin(2 * np.pi * 3 * t / d)) + .18 * band(n, 300, 1400) * (.5 + .5 * np.sin(2 * np.pi * 2 * t / d + 1.3)) ** 2
+        hum = round(60 * d) / d; x += .07 * np.sin(2 * np.pi * hum * t) * (.6 + .4 * np.sin(2 * np.pi * 5 * t / d))
+        mono = np.zeros((n, 2), np.float32)
+        for k in range(16):
+            s = tt(.1); f0 = RNG.uniform(80, 180); b = np.sin(2 * np.pi * f0 * (1 + 1.2 * s) * s) * np.exp(-s * 28); add(mono, b, RNG.uniform(0, d), RNG.uniform(.08, .2))
+        for k in range(10):
+            s = tt(.03); add(mono, smooth_noise(len(s), 2) * np.exp(-s * 160), RNG.uniform(0, d), RNG.uniform(.03, .07))
+        return x + mono[:, 0] * 1.3
     raise ValueError(name)
 
 
-SFX = ['shield_activate', 'shield_impact', 'signal_corruption', 'signal_transmission', 'core_instability', 'core_rupture', 'energy_dissipate', 'caldera_ambience']
-GAIN = {'caldera_ambience': .5}
+SFX = ['shield_activate', 'shield_impact', 'signal_corruption', 'signal_transmission', 'core_instability', 'core_rupture', 'energy_dissipate', 'caldera_ambience',
+       'machinery_activation', 'antenna_rotation', 'electrical_interference', 'energy_pulse', 'station_shutdown', 'scanner_detection', 'canyon_ambience']
+GAIN = {'caldera_ambience': .5, 'canyon_ambience': .5}
+LOOPS = ('caldera_ambience', 'canyon_ambience')
 
 
-async def main():
+async def main(only=None):
+    """only: render just these SFX names (no music); the manifest keeps every other entry as it was."""
     out = []
     async with codec.Codec() as c:
-        for key, file, fn in (('WarmBeginning', 'a_warm_beginning.ogg', warm_beginning), ('CalderaSignal', 'the_caldera_signal.ogg', caldera_signal)):
+        for key, file, fn in [] if only else (('WarmBeginning', 'a_warm_beginning.ogg', warm_beginning), ('CalderaSignal', 'the_caldera_signal.ogg', caldera_signal)):
             print('COMPOSING', key, flush=True); pcm, score = fn(); data, m = await c.encode(pcm, 112000)
             assert m['peak'] < .8 and m['rms'] > .025 and m['edgeRMS'] > .01 and m['loopJump'] < .05, m
             target = ROOT / 'assets/audio/music' / file; target.write_bytes(data)
             out.append({'id': key, 'file': target.relative_to(ROOT).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'score': score, 'decoded': m}); print(key, len(data), m, flush=True)
         folder = ROOT / 'assets/audio/story'; folder.mkdir(parents=True, exist_ok=True)
-        for name in SFX:
+        for name in (only or SFX):
             x = np.asarray(sfx(name), np.float64); x -= x.mean(); x = x / (np.abs(x).max() + 1e-9) * GAIN.get(name, .7)
-            if name != 'caldera_ambience': x[-300:] *= np.linspace(1, 0, 300); x[:48] *= np.linspace(0, 1, 48)
+            if name not in LOOPS: x[-300:] *= np.linspace(1, 0, 300); x[:48] *= np.linspace(0, 1, 48)
             data, m = await c.encode(x.astype(np.float32), 64000); target = folder / f'{name}.ogg'; target.write_bytes(data)
             assert m['peak'] < .8 and m['rms'] > .01, (name, m)
             out.append({'id': name, 'file': target.relative_to(ROOT).as_posix(), 'bytes': len(data), 'decoded': m}); print('SFX', name, len(data), flush=True)
-    (ROOT / 'ArtSource/Audio').mkdir(parents=True, exist_ok=True); (ROOT / 'ArtSource/Audio/story-audio-manifest.json').write_text(json.dumps({'method': 'Original note-level score, numpy additive/modal synthesis, circular convolution reverb, local Chromium WebCodecs Opus (112k stereo music, 64k mono SFX); no samples or downloads', 'sampleRate': SR, 'assets': out}, indent=2), encoding='utf-8')
+    (ROOT / 'ArtSource/Audio').mkdir(parents=True, exist_ok=True); path = ROOT / 'ArtSource/Audio/story-audio-manifest.json'
+    if only and path.is_file():   # keep the entries that were not re-rendered
+        keep = [a for a in json.loads(path.read_text(encoding='utf-8'))['assets'] if a['id'] not in only]; out = keep + out
+    path.write_text(json.dumps({'method': 'Original note-level score, numpy additive/modal synthesis, circular convolution reverb, local Chromium WebCodecs Opus (112k stereo music, 64k mono SFX); no samples or downloads', 'sampleRate': SR, 'assets': out}, indent=2), encoding='utf-8')
 
 
-if __name__ == '__main__': asyncio.run(main())
+if __name__ == '__main__':
+    import sys
+    picked = [a.split('=', 1)[1].split(',') for a in sys.argv[1:] if a.startswith('--sfx=')]
+    asyncio.run(main(picked[0] if picked else None))

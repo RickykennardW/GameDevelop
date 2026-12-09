@@ -298,124 +298,519 @@
       "Chapter": 1,
       "Level": 2,
       "Kit": "emberfall",
-      "Name": "Magma Bend",
+      "TerrainKit": "emberwood",
+      "Name": "The Whispering Ruins",
       "Radius": 64,
       "Crossings": 0,
       "Corners": [
         [
           132,
-          170
+          180
         ],
         [
-          1660,
-          170
+          1300,
+          180
         ],
         [
-          1660,
-          980
+          1300,
+          410
         ],
         [
-          190,
-          980
+          300,
+          410
         ],
         [
-          190,
-          375
+          300,
+          680
         ],
         [
-          1450,
-          375
+          760,
+          680
         ],
         [
-          1450,
-          775
+          760,
+          960
         ],
         [
-          400,
-          775
+          1120,
+          960
         ],
         [
-          400,
-          578
+          1120,
+          640
         ],
         [
-          1180,
-          578
+          1420,
+          640
+        ],
+        [
+          1420,
+          960
+        ],
+        [
+          1640,
+          960
+        ],
+        [
+          1640,
+          560
         ]
       ],
       "Props": {
         "Seed": 102
-      }
+      },
+      "Note": "2026-12-08 (user, THE LAST STARLIGHT Stage 1-2): replaced the 'Magma Bend' spiral with The Whispering Ruins, an abandoned forest settlement on the caldera's edge. Zone A Forest Entrance (start, north-west), Zone B Forgotten Settlement (centre and south-west), Zone C Ancient Observatory (north-east, the finish). The road climbs north into the observatory, where Warden and Astra stand in the shield beside the communication device (campaign-story-runtime). Every landmark is its own model; Decor* kinds (the ceremonial platform, the undergrowth, the mushroom ring: ground-level pieces) do not block building.",
+      "RouteBase": "none",
+      "SceneryCount": 0,
+      "Landmarks": [
+        [
+          "RuinsAncientTree",
+          "C01_ENV_RUINS_ANCIENTTREE_001",
+          170,
+          600,
+          300
+        ],
+        [
+          "RuinsTreeLeaning",
+          "C01_ENV_RUINS_TREE_004",
+          470,
+          340,
+          230
+        ],
+        [
+          "RuinsArch",
+          "C01_ENV_RUINS_ARCH_001",
+          760,
+          328,
+          170
+        ],
+        [
+          "RuinsPillars",
+          "C01_ENV_RUINS_PILLARS_001",
+          1080,
+          345,
+          170
+        ],
+        [
+          "RuinsWall",
+          "C01_ENV_RUINS_WALL_001",
+          720,
+          110,
+          170
+        ],
+        [
+          "RuinsRootTree",
+          "C01_ENV_RUINS_ANCIENTTREE_002",
+          170,
+          950,
+          290
+        ],
+        [
+          "RuinsTwinTree",
+          "C01_ENV_RUINS_TREE_005",
+          680,
+          1010,
+          220
+        ],
+        [
+          "RuinsFallenTree",
+          "C01_ENV_RUINS_FALLENTREE_001",
+          1250,
+          1022,
+          220
+        ],
+        [
+          "RuinsTemple",
+          "C01_ENV_RUINS_TEMPLE_001",
+          470,
+          900,
+          320
+        ],
+        [
+          "RuinsHouse",
+          "C01_ENV_RUINS_HOUSE_001",
+          520,
+          575,
+          170
+        ],
+        [
+          "RuinsStatue",
+          "C01_ENV_RUINS_STATUE_001",
+          860,
+          575,
+          150
+        ],
+        [
+          "RuinsColumns",
+          "C01_ENV_RUINS_COLUMNS_001",
+          1200,
+          565,
+          160
+        ],
+        [
+          "DecorRuinsPlatform",
+          "C01_ENV_RUINS_PLATFORM_001",
+          940,
+          840,
+          170
+        ],
+        [
+          "RuinsCrystals",
+          "C01_ENV_RUINS_CRYSTALS_001",
+          395,
+          575,
+          140
+        ],
+        [
+          "RuinsObservatory",
+          "C01_ENV_RUINS_OBSERVATORY_001",
+          1545,
+          330,
+          400
+        ],
+        [
+          "RuinsSeedTree",
+          "C01_ENV_RUINS_ANCIENTTREE_003",
+          1405,
+          200,
+          290
+        ],
+        [
+          "RuinsMachinery",
+          "C01_ENV_RUINS_MACHINERY_001",
+          1520,
+          810,
+          150
+        ],
+        [
+          "RuinsConduits",
+          "C01_ENV_RUINS_CONDUIT_001",
+          1720,
+          830,
+          150
+        ],
+        [
+          "RuinsCommDevice",
+          "C01_ENV_RUINS_COMMDEVICE_001",
+          1712,
+          505,
+          170
+        ],
+        [
+          "DecorRuinsUndergrowth",
+          "C01_ENV_RUINS_UNDERGROWTH_001",
+          230,
+          300,
+          180
+        ],
+        [
+          "RuinsBoulders",
+          "C01_ENV_RUINS_BOULDERS_001",
+          175,
+          770,
+          180
+        ],
+        [
+          "RuinsStump",
+          "C01_ENV_RUINS_STUMP_001",
+          1040,
+          760,
+          150
+        ],
+        [
+          "DecorRuinsMushrooms",
+          "C01_ENV_RUINS_MUSHROOMS_001",
+          650,
+          560,
+          150
+        ]
+      ]
     },
     {
       "Id": "1-3",
       "Chapter": 1,
       "Level": 3,
       "Kit": "emberfall",
-      "Name": "Lava Crossing",
-      "Radius": 44,
+      "TerrainKit": "ashen",
+      "Name": "The Broken Frequency",
+      "Radius": 64,
       "Crossings": 0,
       "Corners": [
         [
           132,
+          200
+        ],
+        [
+          480,
+          200
+        ],
+        [
+          480,
+          470
+        ],
+        [
+          250,
+          470
+        ],
+        [
+          250,
           960
         ],
         [
-          220,
+          640,
           960
         ],
         [
-          345,
+          640,
+          600
+        ],
+        [
+          860,
+          600
+        ],
+        [
+          860,
           170
         ],
         [
-          470,
+          1060,
           170
         ],
         [
-          595,
+          1060,
           960
         ],
         [
-          720,
+          1260,
           960
         ],
         [
-          845,
-          170
+          1260,
+          640
         ],
         [
-          970,
-          170
+          1400,
+          640
         ],
         [
-          1095,
+          1400,
           960
         ],
         [
-          1220,
+          1700,
           960
         ],
         [
-          1345,
-          170
+          1700,
+          660
         ],
         [
-          1470,
-          170
+          1560,
+          660
         ],
         [
-          1595,
-          960
-        ],
-        [
-          1716,
-          960
+          1560,
+          500
         ]
       ],
       "Props": {
         "Seed": 103
-      }
+      },
+      "Note": "2026-12-09 (user, THE LAST STARLIGHT Stage 1-3 THE BROKEN FREQUENCY): replaced 'Lava Crossing' with Ashen Divide, a volcanic canyon holding an abandoned celestial transmission station. Zone A Canyon Entrance (west: the road leaves the damaged gate, C01_ENV_CANYON_GATE_001 as this map's RouteSpawn), Zone B Abandoned Transmission Complex (centre), Zone C Primary Relay Station (north-east, the finish: the road climbs north to Warden and Astra in the shield below the station, the console beside them). Every landmark is its own model; Decor* kinds are ground-level pieces that never block building.",
+      "RouteBase": "none",
+      "RouteSpawn": "C01_ENV_CANYON_GATE_001",
+      "SceneryCount": 0,
+      "Landmarks": [
+        [
+          "CanyonCliff",
+          "C01_ENV_CANYON_CLIFF_001",
+          125,
+          760,
+          170
+        ],
+        [
+          "CanyonObsidian",
+          "C01_ENV_CANYON_OBSIDIAN_001",
+          120,
+          1000,
+          140
+        ],
+        [
+          "CanyonPylon",
+          "C01_ENV_CANYON_PYLON_001",
+          330,
+          340,
+          170
+        ],
+        [
+          "DecorCanyonAsh",
+          "C01_ENV_CANYON_ASH_001",
+          360,
+          600,
+          140
+        ],
+        [
+          "CanyonVent",
+          "C01_ENV_CANYON_VENT_001",
+          330,
+          860,
+          120
+        ],
+        [
+          "DecorCanyonWalkway",
+          "C01_ENV_CANYON_WALKWAY_001",
+          480,
+          800,
+          160
+        ],
+        [
+          "CanyonMachinery",
+          "C01_ENV_CANYON_MACHINERY_001",
+          530,
+          620,
+          140
+        ],
+        [
+          "CanyonShelf",
+          "C01_ENV_CANYON_SHELF_001",
+          125,
+          560,
+          140
+        ],
+        [
+          "CanyonCore",
+          "C01_ENV_CANYON_CORE_001",
+          690,
+          120,
+          160
+        ],
+        [
+          "CanyonAntenna",
+          "C01_ENV_CANYON_ANTENNA_001",
+          620,
+          390,
+          190
+        ],
+        [
+          "CanyonCrystals",
+          "C01_ENV_CANYON_CRYSTALS_001",
+          760,
+          500,
+          120
+        ],
+        [
+          "DecorCanyonPlates",
+          "C01_ENV_CANYON_PLATES_001",
+          720,
+          280,
+          140
+        ],
+        [
+          "DecorCanyonRocks",
+          "C01_ENV_CANYON_ROCKS_001",
+          1180,
+          110,
+          110
+        ],
+        [
+          "CanyonTower",
+          "C01_ENV_CANYON_TOWER_001",
+          1190,
+          380,
+          220
+        ],
+        [
+          "CanyonDish",
+          "C01_ENV_CANYON_DISH_001",
+          920,
+          780,
+          180
+        ],
+        [
+          "CanyonTowerBroken",
+          "C01_ENV_CANYON_TOWER_002",
+          1160,
+          780,
+          140
+        ],
+        [
+          "CanyonGenerator",
+          "C01_ENV_CANYON_GENERATOR_001",
+          740,
+          760,
+          120
+        ],
+        [
+          "DecorCanyonConduit",
+          "C01_ENV_CANYON_CONDUIT_001",
+          960,
+          390,
+          130
+        ],
+        [
+          "CanyonWall",
+          "C01_ENV_CANYON_CLIFF_002",
+          860,
+          1010,
+          170
+        ],
+        [
+          "CanyonReceiver",
+          "C01_ENV_CANYON_RECEIVER_001",
+          1300,
+          540,
+          100
+        ],
+        [
+          "DecorCanyonPlatform",
+          "C01_ENV_CANYON_PLATFORM_001",
+          1520,
+          810,
+          150
+        ],
+        [
+          "DecorCanyonDebris",
+          "C01_ENV_CANYON_DEBRIS_001",
+          1330,
+          1030,
+          90
+        ],
+        [
+          "CanyonBoulders",
+          "C01_ENV_CANYON_BOULDERS_001",
+          300,
+          100,
+          110
+        ],
+        [
+          "CanyonStation",
+          "C01_ENV_CANYON_STATION_001",
+          1525,
+          280,
+          400
+        ],
+        [
+          "CanyonConsole",
+          "C01_ENV_CANYON_CONSOLE_001",
+          1660,
+          470,
+          120
+        ],
+        [
+          "DecorCanyonFissure",
+          "C01_ENV_CANYON_FISSURE_001",
+          1440,
+          545,
+          130
+        ],
+        [
+          "DecorCanyonMarkers",
+          "C01_ENV_CANYON_MARKERS_001",
+          1625,
+          760,
+          80
+        ]
+      ]
     },
     {
       "Id": "1-4",

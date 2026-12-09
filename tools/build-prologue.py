@@ -37,7 +37,11 @@ STORY_SFX = {   # key: (file, group, gain, duration, cooldown), Stage 1-1 field 
     'ShieldActivate': ('shield_activate', 'medium', .55, 1.5, .5), 'ShieldImpact': ('shield_impact', 'medium', .5, .7, .25),
     'SignalCorruption': ('signal_corruption', 'medium', .5, 2.0, 1.0), 'SignalTransmission': ('signal_transmission', 'medium', .45, 2.6, 1.0),
     'CoreInstability': ('core_instability', 'medium', .55, 2.2, 1.0), 'CoreRupture': ('core_rupture', 'high', .7, 2.2, 1.0),
-    'EnergyDissipate': ('energy_dissipate', 'medium', .45, 2.6, 1.0)}
+    'EnergyDissipate': ('energy_dissipate', 'medium', .45, 2.6, 1.0),
+    # Stage 1-3 The Broken Frequency: the transmission station
+    'MachineryActivation': ('machinery_activation', 'medium', .5, 2.4, 1.0), 'AntennaRotation': ('antenna_rotation', 'medium', .45, 2.0, 1.0),
+    'ElectricalInterference': ('electrical_interference', 'medium', .35, 2.2, 1.0), 'EnergyPulse': ('energy_pulse', 'medium', .55, 2.4, .8),
+    'StationShutdown': ('station_shutdown', 'medium', .5, 3.0, 1.0), 'ScannerDetection': ('scanner_detection', 'ui', .45, 1.2, .5)}
 MUSIC = {'WarmBeginning': 'a_warm_beginning', 'CalderaSignal': 'the_caldera_signal'}
 LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal'}
 
@@ -75,6 +79,7 @@ for f in MUSIC.values():
         resources.append({'file': path, 'kind': 'audio', 'metadata': '', 'name': path, 'preloadAsMusic': False, 'preloadAsSound': False, 'preloadInCache': False, 'userAdded': True})
 for f, *_ in STORY_SFX.values(): register(f'assets/audio/story/{f}.ogg', 'audio')
 register('assets/audio/story/caldera_ambience.ogg', 'audio')
+register('assets/audio/story/canyon_ambience.ogg', 'audio')   # Stage 1-3 (Mission1-3.Ambience)
 save('Tower Defense.json', project)
 
 # ---------------------------------------------------------------- Game Scene

@@ -63,6 +63,37 @@ KITS = {
         cliff=dict(a=(.03, .022, .014), b=(.11, .085, .055), emit=(.5, 1.0, .4), emit_strength=0.0, rough=.9, top=(.03, .08, .012)),
         scatter=dict(rocks=.6, rock=((.04, .045, .03), (.12, .12, .09)), moss=.7, shards=.2, shard=(.4, .2, .7), shard_emit=(.6, .3, 1.0)),
     ),
+    # >>> map-specific kits (tools/build-chapter-maps.py leaves this block out of the re-render hash of the other levels)
+    # Stage 1-2 The Whispering Ruins (2026-12-08): the forested edge of the Emberfall caldera. Dark loam and leaf litter,
+    # sparse dry undergrowth, faint violet spore-light; an ancient pale-stone walkway with moss in the seams; the island
+    # cliffs stay Emberfall basalt (faint ember) under a mossy lip, so the chapter identity holds.
+    'emberwood': dict(
+        world=(.035, .035, .04), sun=(1.0, .9, .78), sun_strength=3.4,
+        grass=dict(density=1500, length=10.0, a=(.03, .055, .012), b=(.09, .13, .03), dry=(.13, .1, .045)),
+        relief=(11, 5), ground=((.012, .014, .007), (.055, .062, .03)), patch=(.028, .05, .014), patch_amt=.55,
+        grain=(.09, .085, .055), rough=.92,
+        specks=dict(scale=7.0, size=.018, color=(.62, .32, 1.0), strength=.9, cover=.4),
+        road=dict(kind='flag', scale=2.9, a=(.11, .1, .085), b=(.24, .22, .18), seam=(.025, .045, .015), seam_w=.05,
+                  seam_emit=(.6, .3, 1.0), seam_strength=.0, seam_cover=0, rough=.82, curb=(.07, .065, .055), moss=.45),
+        cliff=dict(a=(.014, .012, .012), b=(.085, .07, .064), emit=(1.0, .25, .03), emit_strength=1.4, rough=.8, columns=5.5, top=(.025, .045, .012)),
+        scatter=dict(rocks=.55, rock=((.04, .038, .032), (.13, .12, .1)), moss=.65, shards=.16, shard=(.35, .18, .65), shard_emit=(.6, .3, 1.0)),
+    ),
+    # Stage 1-3 The Broken Frequency (2026-12-09): Ashen Divide, a volcanic canyon floor under a fall of fine grey ash.
+    # Ash-dusted basalt ground with a few thin amber magma fissures and embers; the road is the old transport way of the
+    # transmission station: dark basalt-and-iron plates with weathered seams and small amber energy markings, so it
+    # reads clearly against the pale ash; obsidian-black columnar cliffs with a faint amber glow below.
+    'ashen': dict(
+        world=(.04, .03, .04), sun=(1.0, .88, .76), sun_strength=3.2,
+        relief=(12, 5), ground=((.03, .028, .029), (.1, .092, .09)), patch=(.075, .068, .066), patch_amt=.3,
+        grain=(.1, .094, .092), rough=.95,
+        crack=dict(scale=.45, width=.006, color=(1.0, .3, .04), strength=3.4, cover=.38),
+        specks=dict(scale=7.0, size=.022, color=(1.0, .45, .1), strength=1.6, cover=.22),
+        road=dict(kind='tile', scale=1.7, a=(.022, .02, .022), b=(.07, .065, .068), seam=(.35, .22, .1), seam_w=.012,
+                  seam_emit=(1.0, .5, .12), seam_strength=.45, seam_cover=.14, rough=.48, curb=(.1, .09, .085)),
+        cliff=dict(a=(.008, .007, .008), b=(.06, .05, .05), emit=(1.0, .3, .04), emit_strength=2.4, rough=.6, columns=5.5, top=(.13, .125, .12)),
+        scatter=dict(rocks=.55, rock=((.025, .022, .022), (.09, .08, .078)), shards=.05, shard=(.006, .005, .008), shard_emit=(1.0, .35, .05), relics=.35),
+    ),
+    # <<< map-specific kits
     'frostvoid': dict(
         world=(.06, .075, .12), sun=(.95, .97, 1.0), sun_strength=3.0,
         relief=(12, 4), ground=((.3, .35, .45), (.62, .67, .76)), patch=(.05, .06, .08), patch_amt=.35,

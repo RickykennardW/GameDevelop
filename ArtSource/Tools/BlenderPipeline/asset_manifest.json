@@ -197,6 +197,1574 @@
       "exportedAt": "2026-12-07T01:46:54",
       "staleFiles": []
     },
+    "C01_ENV_CANYON_ANTENNA_001": {
+      "assetId": "C01_ENV_CANYON_ANTENNA_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: broken antenna mast, leaning, prongs bent, cables hanging",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_ANTENNA_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_ANTENNA_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_ANTENNA_001/C01_ENV_CANYON_ANTENNA_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                168,
+                188,
+                432,
+                410
+              ],
+              "opaqueFraction": 0.0489,
+              "sha256": "833eb82f2fedb8735b1f7b62d335f14a76fb5d64240257f325ce2f3314eb4026"
+            }
+          ]
+        }
+      },
+      "sourceHash": "2d5130c251ddf374121a8f9ba421f1fe33f785bb2f7218ceefdbc2fb3a3529c0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:19:13",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_ASH_001": {
+      "assetId": "C01_ENV_CANYON_ASH_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ash deposits and drifts over half-buried stone and scattered crystals (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_ASH_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_ASH_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_ASH_001/C01_ENV_CANYON_ASH_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                159,
+                251,
+                407,
+                392
+              ],
+              "opaqueFraction": 0.068,
+              "sha256": "093169ec586b2abc062cf687fb0c1bd8e610831f0e1e44eccfb4109a586d249a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "501fd56110c9a0e5671002444dda047197b5a4b7c574374ca9e918010692c71c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:19:26",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_BOULDERS_001": {
+      "assetId": "C01_ENV_CANYON_BOULDERS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: fractured volcanic boulders split by a cooling magma seam",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_BOULDERS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_BOULDERS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_BOULDERS_001/C01_ENV_CANYON_BOULDERS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                130,
+                232,
+                374,
+                413
+              ],
+              "opaqueFraction": 0.1104,
+              "sha256": "cdb33d88549b93ef7f5c799fd0981c0f41d40af9391b99916954bcf7783f49bd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "8af36fd8f46d0a3ddcbbe4890de37c61b9f1a1481aa6ed464f27599115a3cac3",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:19:43",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CLIFF_001": {
+      "assetId": "C01_ENV_CANYON_CLIFF_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: enormous basalt cliff formation, columnar basalt over layered strata, ash on the ledges",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CLIFF_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CLIFF_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CLIFF_001/C01_ENV_CANYON_CLIFF_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                97,
+                184,
+                396,
+                424
+              ],
+              "opaqueFraction": 0.1817,
+              "sha256": "f1f6854fb37f2185215c97f307a7e99a7f4df82909151cd7701cccb9ea9ae229"
+            }
+          ]
+        }
+      },
+      "sourceHash": "10ddf780c5cf3ba9c0ffdb5087fd1c9b58a44fa86cd4cdc9269ced0853913495",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:20:03",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CLIFF_002": {
+      "assetId": "C01_ENV_CANYON_CLIFF_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: layered canyon wall segment, banded strata stepping back, a collapsed shelf at its foot",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CLIFF_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CLIFF_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CLIFF_002/C01_ENV_CANYON_CLIFF_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                131,
+                156,
+                448,
+                428
+              ],
+              "opaqueFraction": 0.1825,
+              "sha256": "8f8193222bc878dade87df630e261fbccb4e1c127c8a3d6f62d4b0b4c2d1b4ab"
+            }
+          ]
+        }
+      },
+      "sourceHash": "679a50ef29f04c80a4dd8377cb629481ce3acdaa083ab117cfcfa442fcb63513",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:20:23",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CONDUIT_001": {
+      "assetId": "C01_ENV_CANYON_CONDUIT_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ancient energy conduit segments in a stone channel (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CONDUIT_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CONDUIT_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CONDUIT_001/C01_ENV_CANYON_CONDUIT_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                59,
+                232,
+                432,
+                386
+              ],
+              "opaqueFraction": 0.0673,
+              "sha256": "612669004f823003dfc9657d050bd7cecc820afd79890849c602c94fb8d19f92"
+            }
+          ]
+        }
+      },
+      "sourceHash": "69eb9c20fda317960b659c8924dea86fb56decbcd7a15340f4a6c1416ea93802",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:20:36",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CONSOLE_001": {
+      "assetId": "C01_ENV_CANYON_CONSOLE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ancient communication console, the station scanner interface (lit by the runtime)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CONSOLE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CONSOLE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CONSOLE_001/C01_ENV_CANYON_CONSOLE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                139,
+                194,
+                386,
+                431
+              ],
+              "opaqueFraction": 0.1034,
+              "sha256": "1ae185c1f229288cc3af292d5fff54118829abea9838d572658aafc7c81a45ad"
+            }
+          ]
+        }
+      },
+      "sourceHash": "2b38efb82914e99e4d9df05d22e75b82dc2ddd0df15565a6e6a49409a0800c18",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:20:49",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CORE_001": {
+      "assetId": "C01_ENV_CANYON_CORE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ancient power core, a caged dark sphere on a stone socket",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CORE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CORE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CORE_001/C01_ENV_CANYON_CORE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                97,
+                220,
+                366,
+                454
+              ],
+              "opaqueFraction": 0.1021,
+              "sha256": "ad680c44990867f80329e7977ee9e90d65e0c6bcb297d4b0421c0f1b15771ca9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "7283f6206cda211ee195b27a88896468ab86fb9fd25bec01193f428b70193ea0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:21:04",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_CRYSTALS_001": {
+      "assetId": "C01_ENV_CANYON_CRYSTALS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: dark celestial crystal formation growing from basalt",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_CRYSTALS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_CRYSTALS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_CRYSTALS_001/C01_ENV_CANYON_CRYSTALS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                170,
+                245,
+                367,
+                413
+              ],
+              "opaqueFraction": 0.0644,
+              "sha256": "7e47951b40f438630c369ed940511f8727ff87fce68490c0dc52dfd71b48d13f"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9545ef61f7bcadd7b626930f8c788ccf79b31ef71c1ca32790d456865009cd13",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:21:19",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_DEBRIS_001": {
+      "assetId": "C01_ENV_CANYON_DEBRIS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: metallic fragments, broken antenna components and damaged cable segments (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_DEBRIS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_DEBRIS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_DEBRIS_001/C01_ENV_CANYON_DEBRIS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                139,
+                260,
+                411,
+                371
+              ],
+              "opaqueFraction": 0.0255,
+              "sha256": "64e6b10078ebb7b6e8671fc9a899b16bc0fecbd0423e593ca652e6536e678edb"
+            }
+          ]
+        }
+      },
+      "sourceHash": "bdd63f425df69c8335d3e686d2da4b9aa1da1bab5adb98042970d52ef67f5da6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:21:24",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_DISH_001": {
+      "assetId": "C01_ENV_CANYON_DISH_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ancient circular communication dish on a stone yoke, cracked rim",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_DISH_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_DISH_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_DISH_001/C01_ENV_CANYON_DISH_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                140,
+                186,
+                436,
+                461
+              ],
+              "opaqueFraction": 0.1517,
+              "sha256": "94323f1a03a229a7514018611243d927624e062b76ccdf410b1b838a4176b60a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "630859b2d695176268f784049951415cd4a37ce0d01eecb921b2b247b980cf16",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:21:38",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_FISSURE_001": {
+      "assetId": "C01_ENV_CANYON_FISSURE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: glowing magma fissure in the ash floor (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_FISSURE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_FISSURE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_FISSURE_001/C01_ENV_CANYON_FISSURE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                91,
+                246,
+                401,
+                387
+              ],
+              "opaqueFraction": 0.0627,
+              "sha256": "573baaf47447ea8ea610e4b70f1f89503a8353257321d706d09b1739d2269559"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5ade792e6d4faf1bb63316eeb12e4c14ccb85b996759b12fda8cf6cb57c9c9bf",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:21:55",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_GATE_001": {
+      "assetId": "C01_ENV_CANYON_GATE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: damaged canyon entrance gate; the road leaves it heading east",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_GATE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_GATE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_GATE_001/C01_ENV_CANYON_GATE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                56,
+                317,
+                781,
+                950
+              ],
+              "opaqueFraction": 0.2799,
+              "sha256": "f048557d25d1916fb49bff5a2496d1f5344518e9aef3c8683852a8e3d2945edf"
+            }
+          ]
+        }
+      },
+      "sourceHash": "3116d1b1e6f289ca3b8a901312c5fa39ffca732f4accb162086440b75e4f3b56",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:22:10",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_GENERATOR_001": {
+      "assetId": "C01_ENV_CANYON_GENERATOR_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: damaged relay generator, finned housing split open on dim coils",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_GENERATOR_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_GENERATOR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_GENERATOR_001/C01_ENV_CANYON_GENERATOR_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                124,
+                196,
+                400,
+                424
+              ],
+              "opaqueFraction": 0.1462,
+              "sha256": "c7bd16e102100043e314769050b14ec5b9e5e60b1204577fc4ea19e2a5380f84"
+            }
+          ]
+        }
+      },
+      "sourceHash": "eaead9c59762d5a38d7d50fa5d9e084f57eb6c5de029787ce210484134636ab2",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:22:23",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_MACHINERY_001": {
+      "assetId": "C01_ENV_CANYON_MACHINERY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: half-buried ancient machinery, a geared ring and its housing sunk in ash",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_MACHINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_MACHINERY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_MACHINERY_001/C01_ENV_CANYON_MACHINERY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                116,
+                212,
+                416,
+                453
+              ],
+              "opaqueFraction": 0.1686,
+              "sha256": "510507434232f8a1f72437a3056691eb5cfce3c1d4bedaa6928e4d64700d7d9a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "b03e3cf978eed457ea14581c791ac3ed5f758eb1bf8ce1b305d6b513f778cc4e",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:22:30",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_MARKERS_001": {
+      "assetId": "C01_ENV_CANYON_MARKERS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: small glowing signal markers and small energy vents (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_MARKERS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_MARKERS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_MARKERS_001/C01_ENV_CANYON_MARKERS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                134,
+                259,
+                405,
+                422
+              ],
+              "opaqueFraction": 0.024,
+              "sha256": "ae3be4aefcc73772f17cfd6623da86303ab2f1ccc1606cbccbc20623fc08ea2b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6758869bc6e5c4951b4a057f0d33a801dd21e0e45db6b032d414ffe14ff5e0ec",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:22:43",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_OBSIDIAN_001": {
+      "assetId": "C01_ENV_CANYON_OBSIDIAN_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: jagged obsidian spires with amber hearts",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_OBSIDIAN_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_OBSIDIAN_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_OBSIDIAN_001/C01_ENV_CANYON_OBSIDIAN_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                171,
+                208,
+                401,
+                427
+              ],
+              "opaqueFraction": 0.0964,
+              "sha256": "ce57b62994cc230bd2eb18243f5f6e3147cac64ccd6b0f0870339709f17677fc"
+            }
+          ]
+        }
+      },
+      "sourceHash": "94657ddd46afefd76bf39b5076eaed99e06df532e639f1c1ae62f8296bc40bff",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:00",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_PLATES_001": {
+      "assetId": "C01_ENV_CANYON_PLATES_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: cracked stone plates and ancient engraved plates (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_PLATES_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_PLATES_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_PLATES_001/C01_ENV_CANYON_PLATES_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                94,
+                253,
+                407,
+                400
+              ],
+              "opaqueFraction": 0.1214,
+              "sha256": "fea88b6cd51e172ce118930c4210b78cbaac4a73be9ce0a75259a9150d88b44e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "8a40127dac77ea77073f9d18353473223479b605f82fed53866cc3090a82879d",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:06",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_PLATFORM_001": {
+      "assetId": "C01_ENV_CANYON_PLATFORM_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ruined control platform floor with engraved rings (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_PLATFORM_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_PLATFORM_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_PLATFORM_001/C01_ENV_CANYON_PLATFORM_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                120,
+                205,
+                397,
+                451
+              ],
+              "opaqueFraction": 0.1969,
+              "sha256": "16fd47aaeff05b61a37cb89aa3bfbc2aec05c0b7173ac9c5d8abc571cf41e07d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "72038ee4ae0f3708551fad13b06916660daf47e58955c44a523ddd4cd3caf078",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:19",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_PYLON_001": {
+      "assetId": "C01_ENV_CANYON_PYLON_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: fallen metallic pylon with bent ribs and a snapped cable",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_PYLON_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_PYLON_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_PYLON_001/C01_ENV_CANYON_PYLON_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                77,
+                220,
+                460,
+                414
+              ],
+              "opaqueFraction": 0.0724,
+              "sha256": "eed144bb80ab7ff4751bbaeb2f9464ca2cb401ee903a17a66818ae343bbde414"
+            }
+          ]
+        }
+      },
+      "sourceHash": "94f6d4a2ff3a53010ea4d879c9edce0ea8702cf332b2d066ebcc57ae2a513230",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:25",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_RECEIVER_001": {
+      "assetId": "C01_ENV_CANYON_RECEIVER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: signal receiver, tripod with a receiver ring and gold prongs",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_RECEIVER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_RECEIVER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_RECEIVER_001/C01_ENV_CANYON_RECEIVER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                199,
+                212,
+                374,
+                422
+              ],
+              "opaqueFraction": 0.0535,
+              "sha256": "7a56f19a5590e7a94121e8779d40d2de6d108605c3bdc6625aa0fd7c47e56e0c"
+            }
+          ]
+        }
+      },
+      "sourceHash": "af6a2fd2f0b9cef4ab415a60e8e2819798af132d619d2f369bb4bf3b154dc267",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:38",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_ROCKS_001": {
+      "assetId": "C01_ENV_CANYON_ROCKS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: small basalt rocks (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_ROCKS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_ROCKS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_ROCKS_001/C01_ENV_CANYON_ROCKS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                132,
+                241,
+                389,
+                407
+              ],
+              "opaqueFraction": 0.0353,
+              "sha256": "5f1e9eab4b8475a3f49412958d55a43d365f165a2ca5202dc313cf048c816c07"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9d3395c3217af9348119fd1059505e95f6c01ec139f00aed08e648fe2bc1c5ac",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:23:54",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_SHELF_001": {
+      "assetId": "C01_ENV_CANYON_SHELF_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: collapsed canyon shelf, tilted strata slabs over scree",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_SHELF_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_SHELF_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_SHELF_001/C01_ENV_CANYON_SHELF_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                107,
+                198,
+                406,
+                441
+              ],
+              "opaqueFraction": 0.1556,
+              "sha256": "2ab3868aee8af103fadc7c8934c307f903f4f483fdb82ecdca10bf6c392340b9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "985a9d9e503dbd14301774365811315a8365436dab31eb4e888c10cb2c7f224f",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:24:01",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_STATION_001": {
+      "assetId": "C01_ENV_CANYON_STATION_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: the Primary Relay Station, broken antenna ring, floating signal core, damaged control platform",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_STATION_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_STATION_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_STATION_001/C01_ENV_CANYON_STATION_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                36,
+                112,
+                499,
+                501
+              ],
+              "opaqueFraction": 0.3886,
+              "sha256": "525c92a7bea033ec42e95fd0991417fe921fdd9b7aac3bf43638de948a48a630"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0dcd5f9e35ca38237d6ffc74e78bd3d935cc4579b8eca6fb2ba22ddd84c837d6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:24:17",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_TOWER_001": {
+      "assetId": "C01_ENV_CANYON_TOWER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ancient transmission spire, bronze ribs on an astral-stone core, bent emitter crown",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_TOWER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_TOWER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_TOWER_001/C01_ENV_CANYON_TOWER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                135,
+                161,
+                425,
+                460
+              ],
+              "opaqueFraction": 0.0705,
+              "sha256": "c9b628861f2f06eeea46dd4559564098e6605d6c4df9e98257db9020a39c91cf"
+            }
+          ]
+        }
+      },
+      "sourceHash": "de89ee5db80d19f4a22911ab4b1d72420c921bdb1b019c3060ae38f7a530fbcb",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:24:30",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_TOWER_002": {
+      "assetId": "C01_ENV_CANYON_TOWER_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: transmission spire snapped at mid height, its upper half fallen across the ash",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_TOWER_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_TOWER_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_TOWER_002/C01_ENV_CANYON_TOWER_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                164,
+                260,
+                456,
+                422
+              ],
+              "opaqueFraction": 0.0577,
+              "sha256": "cc1bc49461022e52c512e4d1f4457c188c6fb05f6c90abdc07981d1ad082f35d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5d4fe7e285ce5953871be7c30b4cc3aa818720e439260adf6a3798c0bdd36978",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:24:43",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_VENT_001": {
+      "assetId": "C01_ENV_CANYON_VENT_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: geothermal vent, crusted cone with an amber throat",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_VENT_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_VENT_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_VENT_001/C01_ENV_CANYON_VENT_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                123,
+                242,
+                391,
+                434
+              ],
+              "opaqueFraction": 0.0983,
+              "sha256": "146def8e85ffe6ada519b3397d6154ae272585e872d4d24d3a8e0075c5748039"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5f47de2f320c646c35d6f724c62a12ae757e6b4312169b0de2d8b31ee5b2b70b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:25:01",
+      "staleFiles": []
+    },
+    "C01_ENV_CANYON_WALKWAY_001": {
+      "assetId": "C01_ENV_CANYON_WALKWAY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: broken metallic walkway on low stone supports (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_CANYON_001.blend",
+      "sourceCollection": "C01_ENV_CANYON_WALKWAY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_CANYON_WALKWAY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_CANYON_WALKWAY_001/C01_ENV_CANYON_WALKWAY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                48,
+                192,
+                453,
+                446
+              ],
+              "opaqueFraction": 0.1283,
+              "sha256": "4ae5727ecb624acba9400580fb44921a0bc11841fbc40b8922204317bb1d2140"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c2035cc0ffc1e2a2dd1cd672442acc5851df94ab0b0690aaaf18835aae4e6003",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T01:25:07",
+      "staleFiles": []
+    },
     "C01_ENV_DESTRUCTIBLE_ORE_001": {
       "assetId": "C01_ENV_DESTRUCTIBLE_ORE_001",
       "chapterId": "C01",
@@ -2085,6 +3653,1294 @@
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
       "exportedAt": "2026-12-07T00:56:49",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_ANCIENTTREE_001": {
+      "assetId": "C01_ENV_RUINS_ANCIENTTREE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: great ancient tree with buttress roots, layered canopy and hanging moss",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_ANCIENTTREE_001/C01_ENV_RUINS_ANCIENTTREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                125,
+                120,
+                455,
+                484
+              ],
+              "opaqueFraction": 0.2692,
+              "sha256": "24db0e10759ebadb9c35c7cc594a3724dc6ff5f9280d19f95c7fbd22dcccaabf"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4159e3f7a32b3bf1f532f3d693cc46a5a1880ffeea85d4126dcda203c909748f",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:02:31",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_ANCIENTTREE_002": {
+      "assetId": "C01_ENV_RUINS_ANCIENTTREE_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: ancient tree whose roots have swallowed a broken column",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_ANCIENTTREE_002/C01_ENV_RUINS_ANCIENTTREE_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                139,
+                161,
+                466,
+                477
+              ],
+              "opaqueFraction": 0.205,
+              "sha256": "ac4be3e5b15c81fa644d59030962194ecafe14ec31799957e0331e53f85044f6"
+            }
+          ]
+        }
+      },
+      "sourceHash": "7159939a58b5d5cf46a581b25dbb587f790fb152d59d524c85e7464d09130865",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:02:40",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_ANCIENTTREE_003": {
+      "assetId": "C01_ENV_RUINS_ANCIENTTREE_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: tall ancient tree with violet seed-lights, leaning over the observatory",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_ANCIENTTREE_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_ANCIENTTREE_003/C01_ENV_RUINS_ANCIENTTREE_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                161,
+                122,
+                461,
+                460
+              ],
+              "opaqueFraction": 0.2165,
+              "sha256": "115d2f4df3bfb42ad876d2875bfc2339ce25e1aaa9ca734abc33428fb8343354"
+            }
+          ]
+        }
+      },
+      "sourceHash": "f3c052ae3b6dd32677b39d7f42e596f7babf27d1d90af550f78c025d3fb24bb4",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:02:58",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_ARCH_001": {
+      "assetId": "C01_ENV_RUINS_ARCH_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: ancient stone archway, overgrown, one voussoir fallen",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_ARCH_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_ARCH_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_ARCH_001/C01_ENV_RUINS_ARCH_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                107,
+                154,
+                477,
+                467
+              ],
+              "opaqueFraction": 0.2129,
+              "sha256": "6aa708f34162955ddad64f23dad9ca24094d7de75c6bfba411f3090028c2193d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "31b31dd7dcf7ad9f0e039f9609bd8be6591baddfbd55a041a02b0be1161483c2",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:03:07",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_BOULDERS_001": {
+      "assetId": "C01_ENV_RUINS_BOULDERS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: moss-covered basalt boulders with ferns",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_BOULDERS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_BOULDERS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_BOULDERS_001/C01_ENV_RUINS_BOULDERS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                94,
+                223,
+                391,
+                409
+              ],
+              "opaqueFraction": 0.1165,
+              "sha256": "596eba4a2101bbbafc2a71e876d667ecb7f583f20ff2d226387dc5c34d7b132a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6e77971ebe7fc5954d92ee26fd1ef6ecd981464cf22de3d9a20b4ac5d9c0b2fd",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:19:26",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_COLUMNS_001": {
+      "assetId": "C01_ENV_RUINS_COLUMNS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: fallen colonnade, drums and capitals in the leaf litter",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_COLUMNS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_COLUMNS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_COLUMNS_001/C01_ENV_RUINS_COLUMNS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                70,
+                206,
+                430,
+                466
+              ],
+              "opaqueFraction": 0.1295,
+              "sha256": "f5ebea86bf89360444030f287bcef40c1d69b3adcae37a26e3f07b33676eb2a1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "79e7ed6bf4534aeb2fedac152ac3555c16089e235cc4bdeabc7edc115612391c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:03:24",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_COMMDEVICE_001": {
+      "assetId": "C01_ENV_RUINS_COMMDEVICE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: inactive celestial communication device (lit by the finale)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_COMMDEVICE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_COMMDEVICE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_COMMDEVICE_001/C01_ENV_RUINS_COMMDEVICE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                131,
+                209,
+                395,
+                427
+              ],
+              "opaqueFraction": 0.0975,
+              "sha256": "46acae8beddf61f38532074c82384cfd6574404c974e148bd46ac924e4fecbaa"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ca3d9d3da005b1d9c9f43ab05d445f63da713ceffa13ed7b68517700e4f6d414",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:08:57",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_CONDUIT_001": {
+      "assetId": "C01_ENV_RUINS_CONDUIT_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: ancient energy conduit pylons with faint violet channels",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_CONDUIT_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_CONDUIT_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_CONDUIT_001/C01_ENV_RUINS_CONDUIT_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                135,
+                159,
+                454,
+                443
+              ],
+              "opaqueFraction": 0.0929,
+              "sha256": "76e1f98250c99cd4a07016a0e9f0256d482c387511827ebdf306c2a7efa496af"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c9b902dacfcad5946e5c0eb1a036b143158b14b6d93220c9ca9f5a4dd82d0681",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:03:55",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_CRYSTALS_001": {
+      "assetId": "C01_ENV_RUINS_CRYSTALS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: purple and blue crystal formation with glowing celestial plants",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_CRYSTALS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_CRYSTALS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_CRYSTALS_001/C01_ENV_RUINS_CRYSTALS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                133,
+                215,
+                365,
+                433
+              ],
+              "opaqueFraction": 0.0956,
+              "sha256": "71df830f8b7d60fe415bb5859c5e116bee7da6bafacfb7f54cccc21f18a0732f"
+            }
+          ]
+        }
+      },
+      "sourceHash": "890e5940b10a23097decec59be008a4bb9c924bc2019b572a1ebede6f5a4f318",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:04:11",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_FALLENTREE_001": {
+      "assetId": "C01_ENV_RUINS_FALLENTREE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: fallen ancient trunk with torn roots, moss and shelf fungi",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_FALLENTREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_FALLENTREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_FALLENTREE_001/C01_ENV_RUINS_FALLENTREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                37,
+                255,
+                432,
+                438
+              ],
+              "opaqueFraction": 0.1113,
+              "sha256": "f3f4666e459dfd4152ba152e8cc97432c8af26d0e4e61ca478a20bb9ef1efeaf"
+            }
+          ]
+        }
+      },
+      "sourceHash": "88bd3f89c0330921be90983640bb15b9f16e37b626b7c4b123bbe7834f4afae9",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:08:32",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_HOUSE_001": {
+      "assetId": "C01_ENV_RUINS_HOUSE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: collapsed dwelling, roots through the floor",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_HOUSE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_HOUSE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_HOUSE_001/C01_ENV_RUINS_HOUSE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                130,
+                413,
+                441
+              ],
+              "opaqueFraction": 0.245,
+              "sha256": "a60abecd46db14b8e8bb0b2810621c7b6f254ed54e6c919a40c0721b1bc804c3"
+            }
+          ]
+        }
+      },
+      "sourceHash": "74a9adc236343df8797fa206ad2fc1859be9fff15bd6a17aaaf58f8648021764",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:04:35",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_MACHINERY_001": {
+      "assetId": "C01_ENV_RUINS_MACHINERY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: partially buried astral machinery, geared ring and broken lens arm",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_MACHINERY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_MACHINERY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_MACHINERY_001/C01_ENV_RUINS_MACHINERY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                104,
+                195,
+                452,
+                421
+              ],
+              "opaqueFraction": 0.1727,
+              "sha256": "ac94824bdc279f584fd6bdb3039c737fdea97f8fcea425be49f75328531f386d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "75493d71f0b9c953d377de6cdf2aec3df99a6c8d31007f7f46be1cdbeebdaa5c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:04:43",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_MUSHROOMS_001": {
+      "assetId": "C01_ENV_RUINS_MUSHROOMS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: ring of faintly glowing mushrooms around a fallen star-stone",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_MUSHROOMS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_MUSHROOMS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_MUSHROOMS_001/C01_ENV_RUINS_MUSHROOMS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                161,
+                254,
+                351,
+                408
+              ],
+              "opaqueFraction": 0.0327,
+              "sha256": "16eaf1a4effaee81f780a34647cb7f633a62ba27688de4603044591ae10988a8"
+            }
+          ]
+        }
+      },
+      "sourceHash": "e6d1947ae46b4b4b2e7e5afb110112f65991cbb0cbe3c682cccac0fd533805c5",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:20:40",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_OBSERVATORY_001": {
+      "assetId": "C01_ENV_RUINS_OBSERVATORY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: the Ancient Observatory, broken dome, armillary ring, celestial engravings and glowing conduit veins",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_OBSERVATORY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_OBSERVATORY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_OBSERVATORY_001/C01_ENV_RUINS_OBSERVATORY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                63,
+                159,
+                460,
+                485
+              ],
+              "opaqueFraction": 0.3464,
+              "sha256": "978756e47e195e07903ca5a066844fe6e18fba54622ec072283a5812f46ebb06"
+            }
+          ]
+        }
+      },
+      "sourceHash": "78381e46a3c139b8483b87f667bdc74141e5193ad8bbedefe97adb30697157ee",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:16:02",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_PILLARS_001": {
+      "assetId": "C01_ENV_RUINS_PILLARS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: broken overgrown pillars with a violet crystal growth",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_PILLARS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_PILLARS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_PILLARS_001/C01_ENV_RUINS_PILLARS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                102,
+                191,
+                483,
+                428
+              ],
+              "opaqueFraction": 0.1424,
+              "sha256": "4d8056903f684efdf1452b1af31e8fec44f8f75279f01d2716613cec04e2a44e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "1b6ad7a4adba7e50127aedcd3096b6042ab19782daee0a54735b3568bcc83e52",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:05:44",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_PLATFORM_001": {
+      "assetId": "C01_ENV_RUINS_PLATFORM_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: cracked ceremonial platform with an engraved star circle",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_PLATFORM_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_PLATFORM_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_PLATFORM_001/C01_ENV_RUINS_PLATFORM_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                83,
+                179,
+                446,
+                472
+              ],
+              "opaqueFraction": 0.2981,
+              "sha256": "f595c21c1ebee80704a0b49e65940519cf5521b20813023b0d6605e9318ba704"
+            }
+          ]
+        }
+      },
+      "sourceHash": "51eef2503a3a8c36fb31ada0a77e1ad25f6b4031d1e0261a921801ac522bdd3a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:05:52",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_STATUE_001": {
+      "assetId": "C01_ENV_RUINS_STATUE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: weathered robed statue holding a star disc",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_STATUE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_STATUE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_STATUE_001/C01_ENV_RUINS_STATUE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                201,
+                220,
+                383,
+                413
+              ],
+              "opaqueFraction": 0.0644,
+              "sha256": "6e34ba7b757178e5ed90dbea8873092bb82b1b4a492df44ad30eeec01b9ac11e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "791424345825ad64241539878555fa8169db57168657b327ddb1fad35db33fec",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:06:08",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_STUMP_001": {
+      "assetId": "C01_ENV_RUINS_STUMP_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: ancient stump with shelf fungi and moss",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_STUMP_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_STUMP_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_STUMP_001/C01_ENV_RUINS_STUMP_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                160,
+                247,
+                338,
+                424
+              ],
+              "opaqueFraction": 0.0511,
+              "sha256": "fc61d00074a7a347bf21b9e25772da94c4eba4cac38a3f549325aaaf26617491"
+            }
+          ]
+        }
+      },
+      "sourceHash": "aed8f6f8c66504575b2018af402e9f3190ea88bcc0c5e131eaa159cd1c2850da",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:19:54",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_TEMPLE_001": {
+      "assetId": "C01_ENV_RUINS_TEMPLE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: abandoned temple, colonnade and half-collapsed roof",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_TEMPLE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_TEMPLE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_TEMPLE_001/C01_ENV_RUINS_TEMPLE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                69,
+                131,
+                457,
+                479
+              ],
+              "opaqueFraction": 0.3162,
+              "sha256": "a44aa092867c5116ccb0cf5c378abedbe1b2f6cdd9deab493a3bedaa678110ac"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6cae328872b641eb39aac265edf5fcfd3fbb8607919a054f7adb63e9e83ca389",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:06:24",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_TREE_004": {
+      "assetId": "C01_ENV_RUINS_TREE_004",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: medium forest tree leaning toward the old road",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_TREE_004",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_TREE_004",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_TREE_004/C01_ENV_RUINS_TREE_004_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                168,
+                209,
+                464,
+                498
+              ],
+              "opaqueFraction": 0.1543,
+              "sha256": "c10c050e6c3e99355a22851da8891b2da2c19768e612665fff0a970ebae28ad6"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5a3f27378c294f3be63ae8b6f610f4f1811223d2c0ab7ae55afa6a2c6099fcb4",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:06:32",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_TREE_005": {
+      "assetId": "C01_ENV_RUINS_TREE_005",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: twin-trunk forest tree",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_TREE_005",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_TREE_005",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_TREE_005/C01_ENV_RUINS_TREE_005_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                150,
+                116,
+                466,
+                457
+              ],
+              "opaqueFraction": 0.2389,
+              "sha256": "8fe03177aa2f38e419887f1891a8e846b2c849a1f8d3be4b63b9654cd3794e7b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "51336b6f0267867b2efc04b471cbfb427d5aea3fe7e32aeb79d8804019b2e923",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:06:42",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_UNDERGROWTH_001": {
+      "assetId": "C01_ENV_RUINS_UNDERGROWTH_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: forest undergrowth, low shrubs and a sapling around an old root",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_UNDERGROWTH_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_UNDERGROWTH_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_UNDERGROWTH_001/C01_ENV_RUINS_UNDERGROWTH_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                124,
+                228,
+                395,
+                424
+              ],
+              "opaqueFraction": 0.1182,
+              "sha256": "ef7e9579bf9385b0f452d0f3bd65a30b0ea19e744d7b9c0b1e736674d2344002"
+            }
+          ]
+        }
+      },
+      "sourceHash": "944ceac8d3093c928640bea4e75e798fe0d5da7f060b4d99fba9e8bfcc175754",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:19:02",
+      "staleFiles": []
+    },
+    "C01_ENV_RUINS_WALL_001": {
+      "assetId": "C01_ENV_RUINS_WALL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-2: overgrown boundary wall with a gap and fallen blocks",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_RUINS_001.blend",
+      "sourceCollection": "C01_ENV_RUINS_WALL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_RUINS_WALL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_RUINS_WALL_001/C01_ENV_RUINS_WALL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                56,
+                243,
+                455,
+                439
+              ],
+              "opaqueFraction": 0.1954,
+              "sha256": "7a8e2d3dc63311e221555e510c86a29f88651fe56171c25fede63c54f0fdbc54"
+            }
+          ]
+        }
+      },
+      "sourceHash": "fee43263880ebdb49d16eaecb9438b0cc75cb9689793565cdf1bd573f6383a9c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-09T00:06:59",
       "staleFiles": []
     },
     "C01_ENV_SPAWN_001": {
@@ -4496,5 +7352,5 @@
       "staleFiles": []
     }
   },
-  "updated": "2026-12-07T23:22:38"
+  "updated": "2026-12-09T01:25:07"
 }
