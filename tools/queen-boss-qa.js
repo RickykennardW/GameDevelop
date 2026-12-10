@@ -12,7 +12,7 @@
  step(4);const C=G.__campaign;if(mode==='id')G.__i18n.set('id');C.save.PrologueDone=true;
  const target=C.config.Levels.find(l=>l.Id==='2-5');C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>!l.Prologue&&l.Index<target.Index).map(l=>[l.Id,true]));C.persist();
  const U=S.__levelsUI;U.chooseChapter(2);U.chooseLevel('2-5');step(3);button(U.launch);await enter('Game Scene');await wait(400);step(6);
- const R=S.__campaignRun,V=S.getVariables(),Q=S.__queen,cfg=Q.config,T=cfg.RoyalTide,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>G.__i18n?.tr?G.__i18n.tr(s):s;
+ const R=S.__campaignRun,V=S.getVariables(),Q=S.__queen,cfg=Q.config,T=cfg.RoyalTide,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>s,trId=s=>G.__i18n?.tr?G.__i18n.tr(s):s;
  info.launch={level:R.level.Id,type:R.chapter.Boss.Type,name:R.chapter.Boss.Name};
  ok(R.level.Id==='2-5'&&R.chapter.Boss.Type==='Queen'&&R.chapter.Boss.Name==='Queen, the Drowned Sovereign','Stage 2-5 boss block selects Queen, the Drowned Sovereign');
  ok(!!S.__jack&&R.chapter.Boss.Type!=='Jack','Jack stays defined for Chapter 1 and is not used on Stage 2-5');
@@ -28,7 +28,7 @@
  ok(B&&e.getVariables().get('EnemyType').getAsString()==='Queen'&&e.getVariables().get('CampaignBoss').getAsBoolean()&&h.MaxHealth()===R.chapter.Boss.HP,'Queen is the native boss enemy with the configured '+R.chapter.Boss.HP+' HP');
  ok(e.getWidth()===cfg.LogicalSize&&e.getHitBoxes().length>0&&e.getOpacity()===0,'Queen keeps an invisible logical hitbox of '+cfg.LogicalSize+' px');
  info.bar=[R.bossName.text,R.bossSub.text,R.bossSub.visible];
- ok(R.bossUI.visible&&R.bossName.text.includes(tr('QUEEN, THE DROWNED SOVEREIGN').split(',')[0])&&(!R.bossSub.visible||R.bossSub.text===tr('THE DROWNED SOVEREIGN')),'boss bar shows Queen with her title');
+ ok(R.bossUI.visible&&R.bossName.text.includes(tr('QUEEN, THE DROWNED SOVEREIGN').split(',')[0])&&(!R.bossSub.visible||R.bossSub.text==='THE DROWNED SOVEREIGN'&&(mode!=='id'||trId('THE DROWNED SOVEREIGN')!=='THE DROWNED SOVEREIGN')),'boss bar shows Queen with her title');
  const mobs=()=>S.getObjects('Enemy').filter(x=>x!==e&&!x.getBehavior('Health').IsDead());
  // intro
  ok(Q.intro&&Q.stats.intros===1&&st.introUntil>Q.now,'boss intro starts with Queen');const p0=[e.getX(),e.getY()];

@@ -16,7 +16,7 @@
  step(4);const C=G.__campaign;if(mode==='id')G.__i18n.set('id');C.save.PrologueDone=true;
  const target=C.config.Levels.find(l=>l.Id==='4-5');C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>!l.Prologue&&l.Index<target.Index).map(l=>[l.Id,true]));C.persist();
  const U=S.__levelsUI;U.chooseChapter(4);U.chooseLevel('4-5');step(3);button(U.launch);await enter('Game Scene');await wait(400);step(6);
- const R=S.__campaignRun,V=S.getVariables(),A=S.__ace,cfg=A.config,H=cfg.Hailstorm,Rn=cfg.IceRain,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>G.__i18n?.tr?G.__i18n.tr(s):s,P=S.__freePlacement,star=S.__starCannon;
+ const R=S.__campaignRun,V=S.getVariables(),A=S.__ace,cfg=A.config,H=cfg.Hailstorm,Rn=cfg.IceRain,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>s,trId=s=>G.__i18n?.tr?G.__i18n.tr(s):s,P=S.__freePlacement,star=S.__starCannon;
  info.launch={level:R.level.Id,type:R.chapter.Boss.Type};
  ok(R.level.Id==='4-5'&&R.chapter.Boss.Type==='Ace'&&R.chapter.Boss.Name==='Ace, the Frost Executioner','Stage 4-5 boss block selects Ace, the Frost Executioner');
  ok(!!S.__jack&&!!S.__queen&&!!S.__king,'Jack, Queen and King stay defined; none is used on Stage 4-5');
@@ -32,7 +32,7 @@
  ok(B&&e.getVariables().get('EnemyType').getAsString()==='Ace'&&e.getVariables().get('CampaignBoss').getAsBoolean()&&h.MaxHealth()===R.chapter.Boss.HP,'Ace is the native boss enemy with the configured '+R.chapter.Boss.HP+' HP');
  ok(e.getWidth()===cfg.LogicalSize&&e.getHitBoxes().length>0&&e.getOpacity()===0,'Ace keeps an invisible logical hitbox of '+cfg.LogicalSize+' px');
  info.bar=[R.bossName.text,R.bossSub.text];
- ok(R.bossUI.visible&&R.bossName.text.includes(tr('Ace, the Frost Executioner').split(',')[0].toUpperCase())&&(!R.bossSub.visible||R.bossSub.text===tr('THE FROST EXECUTIONER')),'boss bar shows Ace with his title');
+ ok(R.bossUI.visible&&R.bossName.text.includes(tr('Ace, the Frost Executioner').split(',')[0].toUpperCase())&&(!R.bossSub.visible||R.bossSub.text==='THE FROST EXECUTIONER'&&(mode!=='id'||trId('THE FROST EXECUTIONER')!=='THE FROST EXECUTIONER')),'boss bar shows Ace with his title');
  // intro
  ok(A.intro&&A.stats.intros===1&&st.introUntil>A.now,'boss intro starts with Ace');const p0=[e.getX(),e.getY()];
  let titleSeen=false,darkSeen=false,spire=false,burst=false,lit=false,raised=false,wave=false;

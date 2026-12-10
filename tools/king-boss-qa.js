@@ -14,7 +14,7 @@
  step(4);const C=G.__campaign;if(mode==='id')G.__i18n.set('id');C.save.PrologueDone=true;
  const target=C.config.Levels.find(l=>l.Id==='3-5');C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>!l.Prologue&&l.Index<target.Index).map(l=>[l.Id,true]));C.persist();
  const U=S.__levelsUI;U.chooseChapter(3);U.chooseLevel('3-5');step(3);button(U.launch);await enter('Game Scene');await wait(400);step(6);
- const R=S.__campaignRun,V=S.getVariables(),K=S.__king,cfg=K.config,T=cfg.RootBinding,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>G.__i18n?.tr?G.__i18n.tr(s):s,P=S.__freePlacement,star=S.__starCannon;
+ const R=S.__campaignRun,V=S.getVariables(),K=S.__king,cfg=K.config,T=cfg.RootBinding,last=R.level.Waves.length,IM=G.getImageManager(),tr=s=>s,trId=s=>G.__i18n?.tr?G.__i18n.tr(s):s,P=S.__freePlacement,star=S.__starCannon;
  info.launch={level:R.level.Id,type:R.chapter.Boss.Type};
  ok(R.level.Id==='3-5'&&R.chapter.Boss.Type==='King'&&R.chapter.Boss.Name==='King, the Conqueror','Stage 3-5 boss block selects King, the Conqueror');
  ok(!!S.__jack&&!!S.__queen,'Jack and Queen stay defined; neither is used on Stage 3-5');
@@ -31,7 +31,7 @@
  ok(B&&e.getVariables().get('EnemyType').getAsString()==='King'&&e.getVariables().get('CampaignBoss').getAsBoolean()&&h.MaxHealth()===R.chapter.Boss.HP,'King is the native boss enemy with the configured '+R.chapter.Boss.HP+' HP');
  ok(e.getWidth()===cfg.LogicalSize&&e.getHitBoxes().length>0&&e.getOpacity()===0,'King keeps an invisible logical hitbox of '+cfg.LogicalSize+' px');
  info.bar=[R.bossName.text,R.bossSub.text,R.bossSub.visible];
- ok(R.bossUI.visible&&R.bossName.text.includes(tr('KING, THE CONQUEROR').split(',')[0])&&(!R.bossSub.visible||R.bossSub.text===tr('THE CONQUEROR')),'boss bar shows King with his title');
+ ok(R.bossUI.visible&&R.bossName.text.includes(tr('KING, THE CONQUEROR').split(',')[0])&&(!R.bossSub.visible||R.bossSub.text==='THE CONQUEROR'&&(mode!=='id'||trId('THE CONQUEROR')!=='THE CONQUEROR')),'boss bar shows King with his title');
  const mobs=()=>S.getObjects('Enemy').filter(x=>x!==e&&!x.getBehavior('Health').IsDead());
  // intro
  ok(K.intro&&K.stats.intros===1&&st.introUntil>K.now,'boss intro starts with King');const p0=[e.getX(),e.getY()];

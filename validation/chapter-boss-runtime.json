@@ -40,7 +40,17 @@
       "boss cannot drift during casting: 4",
       "Ace has no shield of his own: 4",
       "boss death pays native configured reward once: 4",
-      "boss corpse cannot duplicate Gold: 4"
+      "boss corpse cannot duplicate Gold: 4",
+      "native boss scene transition Levels",
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 5-5",
+      "boss has dedicated name/health display: 5",
+      "Index keeps the Joker archive sealed until his first defeat: 5",
+      "a Repertoire card is drawn: 5",
+      "boss cannot drift during casting: 5",
+      "Joker has no shield of his own: 5",
+      "boss death pays native configured reward once: 5",
+      "boss corpse cannot duplicate Gold: 5"
     ],
     "balance": false,
     "results": [
@@ -66,8 +76,9 @@
         "hail": 1
       },
       {
-        "chapter": 5,
-        "skipped": "hidden chapter (cannot be launched from Levels)"
+        "level": "5-5",
+        "boss": "Joker",
+        "selects": 1
       }
     ],
     "fixture": "forced cast/health thresholds / native skill and reward handlers",
