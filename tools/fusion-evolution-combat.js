@@ -369,11 +369,12 @@ function poseAfterFire(state, aligned) {
 
 function tickTower(state, dt, enemies) {
  const {stats:s, tower, id} = state;
- if (scene.__king?.stunned(tower)) enemies = [];  // Root Binding (tools/king-runtime.js): a bound Fusion sees no target, so it cannot aim or fire
- if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt,enemies);  // continuous beam kit (prism-fusion-runtime.js)
- if (scene.__lightFusion?.owns(state)) return scene.__lightFusion?.tick(state,dt,enemies);  // Solar Prism hybrids (light-fusion-runtime.js)
+ if (scene.__king?.stunned(tower) || scene.__ace?.frozen(tower)) enemies = [];  // Root Binding (tools/king-runtime.js) / Ice Rain (tools/ace-runtime.js): a bound or frozen Fusion sees no target, so it cannot aim or fire
+ const rate = scene.__ace ? scene.__ace.rate(tower) : 1;  // Hailstorm: the Fusion's attack clock runs slower
+ if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt*rate,enemies);  // continuous beam kit (prism-fusion-runtime.js)
+ if (scene.__lightFusion?.owns(state)) return scene.__lightFusion?.tick(state,dt*rate,enemies);  // Solar Prism hybrids (light-fusion-runtime.js)
  const target = targetFor(state,enemies);
- state.cooldown = Math.max(0,state.cooldown-dt);
+ state.cooldown = Math.max(0,state.cooldown-dt*rate);
  let aligned = false;
  if (target) {
   const [x,y] = scene.__freePlacement.center(tower), [tx,ty] = point(target);

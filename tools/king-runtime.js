@@ -63,7 +63,8 @@ if(!k&&sv.has('KingConfig')){
    const v=t.getVariables(),worth=(v.has('TotalInvestment')?v.get('TotalInvestment').getAsNumber():0)||(v.has('PurchasePrice')?v.get('PurchasePrice').getAsNumber():0)||100;
    list.push({t,d,score:worth*(k.lastTargets.has(t.getUniqueId())?T.RepeatPenalty:1)-d*.05});
   }
-  return list.sort((a,b)=>b.score-a.score).slice(0,T.MaxTowers).map(o=>o.t);
+  const all=k.towers().filter(k.towerAlive).length;   // never bind every tower on the map
+  return list.sort((a,b)=>b.score-a.score).slice(0,Math.max(0,Math.min(T.MaxTowers,all-1))).map(o=>o.t);
  };
  k.begin=(e,st)=>{
   st.phase='prep';st.phaseStart=k.now;st.casting=true;st.castStart=k.now;st.castCount++;st.hold=null;k.hold(e,st);k.stats.casts++;

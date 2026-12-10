@@ -6,6 +6,7 @@
  const enter=async name=>{const old=S;for(let i=0;i<400;i++){step();if(G.getSceneStack().getCurrentScene()!==old&&G.getSceneStack().getCurrentScene()?.getName()===name)break;await wait(5);}S=G.getSceneStack().getCurrentScene();step(4);ok(S!==old&&S.getName()===name,'native boss scene transition '+name);};
  step(4);const C=G.__campaign,results=[];C.save.PrologueDone=true;
  for(let chapter=startChapter;chapter<=5;chapter++){
+  if(!C.chapterVisible(chapter)){results.push({chapter,skipped:'hidden chapter (cannot be launched from Levels)'});continue;}   // a hidden chapter would silently relaunch the last selected level
   C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>l.Index<chapter*5).map(l=>[l.Id,true]));C.persist();const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-5');step(3);button(U.launch);await enter('Game Scene');await wait(350);
   const R=S.__campaignRun,V=S.getVariables(),last=R.level.Waves.length;V.get('Wave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));
   if(balance){
@@ -21,7 +22,7 @@
   R.pendingWave=true;step(2);S.__waveManager.elapsed=V.get('SpawnInterval').getAsNumber();step();const B=R.boss;
   ok(!!B&&B.enemy.getVariables().get('CampaignBoss').getAsBoolean()&&B.enemy.getBehavior('Health').MaxHealth()===B.config.HP,'boss is actual configured native enemy: '+R.level.Id);ok(R.bossUI.visible&&R.bossName.text.includes(B.config.Name.toUpperCase()),'boss has dedicated name/health display: '+chapter);
   if(!balance){
-   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);if(B.enemy.__jackState){index.select('Jack');step(3);ok(index.detail.id==='Jack'&&index.detail.locked,'Index keeps the Jack archive sealed until his first defeat: '+chapter);}else if(B.enemy.__kingState){index.select('King');step(3);ok(index.detail.id==='King'&&index.detail.locked,'Index keeps the King archive sealed until his first defeat: '+chapter);}else if(B.enemy.__queenState){index.select('Queen');step(3);ok(index.detail.id==='Queen'&&index.detail.locked,'Index keeps the Queen archive sealed until her first defeat: '+chapter);}else{index.select('VoidGolem');step(3);
+   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);if(B.enemy.__jackState){index.select('Jack');step(3);ok(index.detail.id==='Jack'&&index.detail.locked,'Index keeps the Jack archive sealed until his first defeat: '+chapter);}else if(B.enemy.__aceState){index.select('Ace');step(3);ok(index.detail.id==='Ace'&&index.detail.locked,'Index keeps the Ace archive sealed until his first defeat: '+chapter);}else if(B.enemy.__kingState){index.select('King');step(3);ok(index.detail.id==='King'&&index.detail.locked,'Index keeps the King archive sealed until his first defeat: '+chapter);}else if(B.enemy.__queenState){index.select('Queen');step(3);ok(index.detail.id==='Queen'&&index.detail.locked,'Index keeps the Queen archive sealed until her first defeat: '+chapter);}else{index.select('VoidGolem');step(3);
    const actual=B.enemy.getVariables().get('GoldReward').getAsNumber();
    ok(!index.detail.locked&&index.objects.statValue3.getString()===R.rewardFor('VoidGolem')+' Gold'&&index.objects.bossReward.getString()===B.config.Name+'  /  '+actual+' Gold per boss defeat','Index separates standard elite and named boss reward: '+chapter);
    }
@@ -34,6 +35,13 @@
    st.nextSummon=J.now;step(2);ok(st.phase==='prep'&&st.casting,'telegraphed stationary summon begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(40,50);
    ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position&&st.spawned>=J.config.Summon.CountMin,'boss holds still while '+st.spawned+' troops emerge: '+chapter);ok(h.PercentDamageReduction()===0,'no shield while summoning: '+chapter);
    const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()-money<=J.config.Summon.TroopReward*0,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'Jack',summons:J.stats.summons,troops:J.stats.troops});
+  }
+  else if(B.enemy.__aceState){
+   // Ace (Hailstorm / Ice Rain) is covered in depth by tools/ace-boss-qa.js; here: stationary cast, no shield of his own, reward once.
+   const e=B.enemy,h=e.getBehavior('Health'),A=S.__ace,state=e.__aceState;state.introUntil=A.now;state.lastCastEnd=-1e9;state.nextHail=A.now;step(4);ok(state.phase==='prep'&&state.casting&&state.kind==='hail','Hailstorm cast begins: '+chapter);
+   const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(12);ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position,'boss cannot drift during casting: '+chapter);
+   ok(h.PercentDamageReduction()===0,'Ace has no shield of his own: '+chapter);
+   const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()===money,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'Ace',hail:A.stats.hailCasts});
   }
   else if(B.enemy.__kingState){
    // King (Root Binding) is covered in depth by tools/king-boss-qa.js; here: stationary cast, no shield of his own, reward once.
@@ -54,7 +62,7 @@
    const queue=S.__waveManager.queue.length;h.SetHealth(h.MaxHealth()*.49);step(2);ok(S.__waveManager.queue.length===queue+B.config.Reserves.length,'half-health reserves match one configured group: '+chapter);const after=S.__waveManager.queue.length;step(5);ok(S.__waveManager.queue.length===after,'reserves cannot repeat every frame: '+chapter);step(270);ok(h.PercentDamageReduction()===0,'temporary shield expires cleanly: '+chapter);
    const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()===money,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,castCount:state.castCount,releases:state.releaseCount,reserves:B.config.Reserves.length,shield:B.config.ShieldPercent});
   }
-  if(chapter<5){if(S.__gameOverUI.active){const go=S.__gameOverUI;step(160);click(10,10,'GameOverUI');step(60);const b=go.buttons.find(b=>b.id==='Levels');click(b.x,b.y,'GameOverUI');}else R.leave('Levels');await enter('Levels');}
+  if(chapter<5&&C.chapterVisible(chapter+1)){if(S.__gameOverUI.active){const go=S.__gameOverUI;step(160);click(10,10,'GameOverUI');step(60);const b=go.buttons.find(b=>b.id==='Levels');click(b.x,b.y,'GameOverUI');}else R.leave('Levels');await enter('Levels');}
  }
  return{checks,balance,results,fixture:balance?'finite configured pre-boss budget / native towers and full boss wave':'forced cast/health thresholds / native skill and reward handlers',notWholeMissionWinRate:true};
 })()

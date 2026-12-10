@@ -19,7 +19,7 @@ if(!r){
    for(const slot of spec.EliteSpawnSlots)ordinary.splice(slot-1,0,'VoidGolem');
    queue.splice(0,queue.length,...ordinary);
   }
-  // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Vanguard; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror); default is the Void Golem.
+  // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Vanguard; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner); default is the Void Golem.
   if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
@@ -32,11 +32,11 @@ if(!r){
   if(!isBoss)return;
   const boss=chapter.Boss;health.SetMaxHealth(boss.HP);health.SetHealth(boss.HP);health.SetFlatDamageReduction(boss.Armor);v.get('MoveSpeed').setNumber(boss.Speed);v.get('EnemyName').setString(boss.Name);v.get('BaseArmor').setNumber(boss.Armor);v.get('Armor').setNumber(boss.Armor);
   const rec=scene.__voidGolem.fort.members.get(enemy.getUniqueId());if(rec){rec.baseArmor=boss.Armor;scene.__voidGolem.fort.armor(rec);}
-  if(enemy.__jackState)scene.__jack.bossSpawned(enemy,boss);else if(enemy.__queenState)scene.__queen.bossSpawned(enemy,boss);else if(enemy.__kingState)scene.__king.bossSpawned(enemy,boss);else{const state=enemy.__golemState;state.lastHP=boss.HP;state.nextCast=scene.__voidGolem.frameTime+boss.CastCooldown;}
+  if(enemy.__jackState)scene.__jack.bossSpawned(enemy,boss);else if(enemy.__queenState)scene.__queen.bossSpawned(enemy,boss);else if(enemy.__kingState)scene.__king.bossSpawned(enemy,boss);else if(enemy.__aceState)scene.__ace.bossSpawned(enemy,boss);else{const state=enemy.__golemState;state.lastHP=boss.HP;state.nextCast=scene.__voidGolem.frameTime+boss.CastCooldown;}
   r.boss={id:enemy.getUniqueId(),enemy,config:boss,shieldUntil:0,surgeUntil:0,castCount:0,releaseCount:0,reservesQueued:false,age:0};
   const cleanup=()=>{if(!health.IsDead()&&v.get('PathFinished').getAsBoolean()){r.bossEscaped=true;sv.get('Lives').setNumber(0);}enemy.unregisterDestroyCallback(cleanup);};enemy.registerDestroyCallback(cleanup);
   // Existing milestone-wave audio introduces the encounter once.
-  if(!r.bossPortrait){r.bossPortrait=new PIXI.Sprite(enemy.__jackState?scene.__jack.portraitTexture():enemy.__queenState?scene.__queen.portraitTexture():enemy.__kingState?scene.__king.portraitTexture():scene.__voidGolem.texture('Down','Idle',0));r.bossPortrait.anchor.set(.5);r.bossUI.addChild(r.bossPortrait);}
+  if(!r.bossPortrait){r.bossPortrait=new PIXI.Sprite(enemy.__jackState?scene.__jack.portraitTexture():enemy.__queenState?scene.__queen.portraitTexture():enemy.__kingState?scene.__king.portraitTexture():enemy.__aceState?scene.__ace.portraitTexture():scene.__voidGolem.texture('Down','Idle',0));r.bossPortrait.anchor.set(.5);r.bossUI.addChild(r.bossPortrait);}
  };
  r.defeated=enemy=>{r.killCount++;if(enemy.getUniqueId()===r.boss?.id&&enemy.getVariables().get('CampaignBoss').getAsBoolean()){r.bossKilled=true;scene.__monsterDiscovery?.onDefeat?.(enemy,enemy.getVariables().get('EnemyType').getAsString());}};
  r.validVictory=()=>sv.get('GameOver').getAsBoolean()&&sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=level.Waves.length&&sv.get('LastRewardedWave').getAsNumber()>=level.Waves.length&&r.started.size===level.Waves.length&&!scene.getObjects('Enemy').length&&scene.__waveManager?.index>=scene.__waveManager?.queue.length&&(!level.Boss||r.bossKilled)&&!r.bossEscaped;
@@ -52,7 +52,7 @@ if(!r){
   if(story)pro.before();
  };
  r.bossTick=dt=>{
-  const b=r.boss;r.bossRing.clear();if(!b||b.enemy.getUniqueId()!==b.id)return;const e=b.enemy,h=e.getBehavior('Health'),state=e.__golemState||e.__jackState||e.__queenState||e.__kingState,c=b.config,jack=!!e.__jackState||!!e.__queenState||!!e.__kingState;if(h.IsDead()||!scene.getObjects('Enemy').includes(e)){if(h.IsDead())r.bossKilled=true;return;}
+  const b=r.boss;r.bossRing.clear();if(!b||b.enemy.getUniqueId()!==b.id)return;const e=b.enemy,h=e.getBehavior('Health'),state=e.__golemState||e.__jackState||e.__queenState||e.__kingState||e.__aceState,c=b.config,jack=!!e.__jackState||!!e.__queenState||!!e.__kingState||!!e.__aceState;if(h.IsDead()||!scene.getObjects('Enemy').includes(e)){if(h.IsDead())r.bossKilled=true;return;}
   b.age+=dt;if(state.castCount>b.castCount){b.castCount=state.castCount;if(!jack)state.nextCast=state.castStart+c.CastCooldown;}
   if(state.releaseCount>b.releaseCount){b.releaseCount=state.releaseCount;b.shieldUntil=r.now+c.ShieldSeconds;b.surgeUntil=r.now+c.SurgeSeconds;}
   h.SetPercentDamageReduction(r.now<b.shieldUntil?c.ShieldPercent/100:0);e.getVariables().get('MoveSpeed').setNumber(c.Speed*(r.now<b.surgeUntil?c.SurgeMultiplier:1));
@@ -71,18 +71,18 @@ if(!r){
   if(r.bossUI.visible){
    // Boss bar (user, 2026-12-10): framed portrait, thick bar with a lagging damage trail, hit flash and shake,
    // 10% notches, fill-up on arrival, low-HP pulse and a running damage counter beside the bar.
-   const b=r.boss,e=b.enemy,h=e.getBehavior('Health'),F=r.bossFx,jack=!!e.__jackState,queen=!!e.__queenState,king=!!e.__kingState,mw=scene.__towerShopUI?.sidebarX||W,bw=Math.min(360*s,mw*.46),hud=scene.getObjects('HUDPanel')[0],hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(Number.isFinite),y0=Math.max(83*s,hudBottom+28*s,...notices.map(bottom=>bottom+32*s));
+   const b=r.boss,e=b.enemy,h=e.getBehavior('Health'),F=r.bossFx,jack=!!e.__jackState,queen=!!e.__queenState,king=!!e.__kingState,ace=!!e.__aceState,mw=scene.__towerShopUI?.sidebarX||W,bw=Math.min(360*s,mw*.46),hud=scene.getObjects('HUDPanel')[0],hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(Number.isFinite),y0=Math.max(83*s,hudBottom+28*s,...notices.map(bottom=>bottom+32*s));
    const max=h.MaxHealth(),hp=Math.max(0,h.Health()),ratio=Math.max(0,Math.min(1,hp/max)),fresh=F.id!==b.id;
    if(fresh){Object.assign(F,{id:b.id,trail:1,hold:0,flash:0,shake:0,lastHP:hp,burst:0,burstAge:9,shown:0});}
    if(hp<F.lastHP){const lost=F.lastHP-hp;F.flash=1;F.hold=.45;F.burst=(F.burstAge<1.4?F.burst:0)+lost;F.burstAge=0;F.shake=Math.min(1,F.shake+lost/max*25);}
    F.lastHP=hp;F.flash=Math.max(0,F.flash-real*5);F.shake=Math.max(0,F.shake-real*4);F.burstAge+=real;F.shown=Math.min(1,F.shown+real/1.1);
    const shown=Math.min(ratio,F.shown);if(F.hold>0)F.hold-=real;else F.trail=Math.max(shown,F.trail-real*.55);if(F.trail<shown)F.trail=shown;
    const sx=(Math.random()-.5)*7*s*F.shake,sy=(Math.random()-.5)*4*s*F.shake,cx=mw/2+sx+22*s,y=y0+sy,bh=16*s,bx=cx-bw/2,by=y+4*s;
-   const main=king?0x7fcf4a:queen?0x23c6e0:jack?0xd8263f:0x9b74d6,light=king?0xd2f59a:queen?0x9ff4ff:jack?0xff7a5a:0xcdb3f2,deep=king?0x1d3510:queen?0x07324a:jack?0x5a0d1c:0x3a2862,low=ratio<.25,pulse=low?.5+.5*Math.sin(r.realAge*9):0,gold=0xc9a96a;
+   const main=ace?0x6fb6ff:king?0x7fcf4a:queen?0x23c6e0:jack?0xd8263f:0x9b74d6,light=ace?0xe2f3ff:king?0xd2f59a:queen?0x9ff4ff:jack?0xff7a5a:0xcdb3f2,deep=ace?0x0d2148:king?0x1d3510:queen?0x07324a:jack?0x5a0d1c:0x3a2862,low=ratio<.25,pulse=low?.5+.5*Math.sin(r.realAge*9):0,gold=0xc9a96a;
    const P=r.bossPanel.clear(),px=bx-78*s,pw=bw+96*s,py=y-30*s,ph=78*s;
    P.lineStyle(0).beginFill(0x000000,.35).drawRoundedRect(px+3*s,py+4*s,pw,ph,8*s).endFill();
    P.lineStyle(1.5*s,gold,.9).beginFill(0x0b0e22,.94).drawRoundedRect(px,py,pw,ph,8*s).endFill();
-   P.lineStyle(1*s,king?0x3a5a22:queen?0x1a5a70:jack?0x6b1a2a:0x46386e,.8).drawRoundedRect(px+4*s,py+4*s,pw-8*s,ph-8*s,6*s).lineStyle(0);
+   P.lineStyle(1*s,ace?0x2c4a78:king?0x3a5a22:queen?0x1a5a70:jack?0x6b1a2a:0x46386e,.8).drawRoundedRect(px+4*s,py+4*s,pw-8*s,ph-8*s,6*s).lineStyle(0);
    for(const [qx,qy]of[[px,py],[px+pw,py],[px,py+ph],[px+pw,py+ph]])P.beginFill(gold).drawPolygon([qx,qy-6*s,qx+6*s,qy,qx,qy+6*s,qx-6*s,qy]).endFill();
    const ox=bx-40*s,oy=y+2*s,orad=29*s;
    P.beginFill(deep).drawCircle(ox,oy,orad+4*s).endFill().lineStyle(2.5*s,gold,1).drawCircle(ox,oy,orad+3*s).lineStyle(1.5*s,main,.9+.1*pulse).drawCircle(ox,oy,orad).lineStyle(0);
@@ -94,9 +94,9 @@ if(!r){
    for(let k=1;k<10;k++)B.lineStyle(k%5?1*s:1.6*s,0x05060f,k%5?.55:.8).moveTo(bx+bw*k/10,by+(k%5?bh*.45:0)).lineTo(bx+bw*k/10,by+bh).lineStyle(0);
    B.lineStyle(1.2*s,gold,.85).drawRoundedRect(bx-2*s,by-2*s,bw+4*s,bh+4*s,4*s).lineStyle(0);
    r.bossName.text=(scene.__missionStory?.bossTitle||b.config.Name).toUpperCase();r.bossName.style.fontSize=font(16,11);r.bossName.anchor.set(0,.5);r.bossName.position.set(bx,y-16*s);
-   r.bossSub.text=king?'THE CONQUEROR':queen?'THE DROWNED SOVEREIGN':jack?'COMMANDER OF THE EMBER VANGUARD':'CHAPTER '+level.Chapter+' BOSS';r.bossSub.style.fontSize=font(9,7);r.bossSub.style.fill=jack?0xff8f86:0xb6a3e6;r.bossSub.anchor.set(1,.5);r.bossSub.position.set(bx+bw,by+bh+12*s);
+   r.bossSub.text=ace?'THE FROST EXECUTIONER':king?'THE CONQUEROR':queen?'THE DROWNED SOVEREIGN':jack?'COMMANDER OF THE EMBER VANGUARD':'CHAPTER '+level.Chapter+' BOSS';r.bossSub.style.fontSize=font(9,7);r.bossSub.style.fill=jack?0xff8f86:0xb6a3e6;r.bossSub.anchor.set(1,.5);r.bossSub.position.set(bx+bw,by+bh+12*s);
    r.bossHealth.text=Math.ceil(hp)+' / '+max+'   '+Math.ceil(ratio*100)+'%';r.bossHealth.style.fontSize=font(10,8);r.bossHealth.style.fontWeight='bold';r.bossHealth.position.set(bx+bw/2,by+bh/2);
-   r.bossHint.text=e.__jackState?scene.__jack.hint(e):e.__queenState?scene.__queen.hint(e):e.__kingState?scene.__king.hint(e):e.__golemState.casting?'VOID PULSE - CASTING':r.now<b.shieldUntil?'NEBULA SHIELD ACTIVE':r.now<b.surgeUntil&&b.config.SurgeMultiplier>1?'HORIZON SURGE':b.age<3?'BOSS INBOUND - HOLD THE FINISH':r.now<(b.reservesNoticeUntil||0)?'REINFORCEMENTS INBOUND':b.config.Reserves.length&&!b.reservesQueued?'REINFORCEMENTS AT 50% HP':'DESTROY BEFORE IT REACHES THE FINISH';
+   r.bossHint.text=e.__jackState?scene.__jack.hint(e):e.__queenState?scene.__queen.hint(e):e.__kingState?scene.__king.hint(e):e.__aceState?scene.__ace.hint(e):e.__golemState.casting?'VOID PULSE - CASTING':r.now<b.shieldUntil?'NEBULA SHIELD ACTIVE':r.now<b.surgeUntil&&b.config.SurgeMultiplier>1?'HORIZON SURGE':b.age<3?'BOSS INBOUND - HOLD THE FINISH':r.now<(b.reservesNoticeUntil||0)?'REINFORCEMENTS INBOUND':b.config.Reserves.length&&!b.reservesQueued?'REINFORCEMENTS AT 50% HP':'DESTROY BEFORE IT REACHES THE FINISH';
    const urgent=/IMMINENT|SUMMON|CASTING|SHIELD|INBOUND/.test(r.bossHint.text);r.bossHint.style.fontSize=font(10,8);r.bossHint.style.fill=urgent?0xffb08a:0xc0c4dc;r.bossHint.alpha=urgent?.75+.25*Math.sin(r.realAge*8):1;r.bossHint.anchor.set(0,.5);r.bossHint.position.set(bx,by+bh+12*s);
    const ba=F.burstAge<1.2?1:Math.max(0,1-(F.burstAge-1.2)/.4);r.bossBurst.visible=F.burst>0&&ba>0;r.bossBurst.text='-'+Math.round(F.burst);r.bossBurst.style.fontSize=font(14,10);r.bossBurst.anchor.set(1,.5);r.bossBurst.style.fill=jack?0xffb4a0:0xe6d2ff;r.bossBurst.alpha=ba;r.bossBurst.scale.set(1+.35*Math.max(0,1-F.burstAge*6));r.bossBurst.position.set(bx+bw,y-15*s);
    // No text may overlap (user, 2026-12-10). Widths are measured after translation: the name shrinks to leave room for the

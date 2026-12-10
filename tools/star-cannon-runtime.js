@@ -243,7 +243,7 @@ for(const tower of get('StarCannonTower')){
   if(v.get('TotalInvestment').getAsNumber()<=0)v.get('TotalInvestment').setNumber(v.get('PurchasePrice').getAsNumber()||300);
   star.apply(tower);tower.__starFacing=star.visual(tower).meta.RestFacing;
  }
- star.visual(tower);tower.__starCooldown=Math.max(0,tower.__starCooldown-dt);
+ star.visual(tower);tower.__starCooldown=Math.max(0,tower.__starCooldown-dt*(scene.__ace?scene.__ace.rate(tower):1));   // Hailstorm slows the attack clock, never the damage
  const b=v.get('Path2Level').getAsNumber();
  if(b>=4&&star.time-(tower.__starLastShot??star.time)+1e-8>=star.config.Rhythm.ResetAfter&&v.get('RhythmStacks').getAsNumber()>0){v.get('RhythmStacks').setNumber(0);star.syncStats(tower);}
  if(sv.get('GameOver').getAsBoolean())continue;
@@ -252,7 +252,7 @@ for(const tower of get('StarCannonTower')){
   if(!tower.__starOverdrive&&star.time+1e-8>=tower.__starNextOverdrive){tower.__starOverdrive=true;tower.__starOverdriveEnd=star.time+star.config.Overdrive.Duration;star.effect('Surge',...scene.__freePlacement.center(tower),75);}
   v.get('OverdriveActive').setBoolean(!!tower.__starOverdrive);v.get('OverdriveRemaining').setNumber(tower.__starOverdrive?Math.max(0,tower.__starOverdriveEnd-star.time):Math.max(0,tower.__starNextOverdrive-star.time));
  }
- if(scene.__king?.stunned(tower)){tower.__starTargetId=0;v.get('TargetId').setNumber(0);continue;} // Root Binding (tools/king-runtime.js): no aim, no shot
+ if(scene.__king?.stunned(tower)||scene.__ace?.frozen(tower)){tower.__starTargetId=0;v.get('TargetId').setNumber(0);continue;} // Root Binding (tools/king-runtime.js) / Ice Rain (tools/ace-runtime.js): no aim, no shot
  let target=enemies.find(e=>e.getUniqueId()===tower.__starTargetId);
  if(!star.targetValid(tower,target,liveSet)){
   const [x,y]=scene.__freePlacement.center(tower);let nearest=Infinity;target=null;

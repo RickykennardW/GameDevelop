@@ -1,0 +1,69 @@
+{
+  "Note": "ACE, THE FROST EXECUTIONER: Chapter 4 boss (user, 2026-12-10). Visuals, Hailstorm, Ice Rain and intro; HP, armour, speed and reward come from the Chapter 4 Boss block of tools/campaign-config.json. Built into the AceConfig scene variable and EnemyTypes.Ace by tools/build-ace.py.",
+  "Type": "Ace",
+  "EnemyType": {
+    "Name": "Ace, the Frost Executioner",
+    "Role": "An ancient executioner of Frostvoid who commands the bitter cold of the celestial wasteland. Through Hailstorm and Ice Rain, he can slow or completely freeze the defensive structures of those who oppose him.",
+    "Hint": "The wastes grow quiet before he arrives. Even the stars seem to stop moving.",
+    "Classification": "Boss",
+    "SpecialAbility": "Hailstorm / Ice Rain",
+    "FirstAppearance": "STAGE 4-5 BOSS",
+    "DiscoverOn": "Defeat",
+    "MinimumWave": 9999,
+    "Scale": 1,
+    "Tint": "255;255;255"
+  },
+  "LogicalSize": 76,
+  "RenderSize": 220,
+  "Modes": ["Idle", "Move", "Attack", "Ready", "HailPrep", "HailCast", "RainPrep", "RainCast", "Recover", "Hit", "Death"],
+  "IdleDuration": 1.8,
+  "MoveDuration": 1.1,
+  "AttackDuration": 0.6,
+  "HitDuration": 0.2,
+  "DeathDuration": 1.7,
+  "EmpoweredThreshold": 0.5,
+  "MinimumGap": 5,
+  "Hailstorm": {
+    "FirstDelay": 8,
+    "Cooldown": 20,
+    "EmpoweredCooldown": 17,
+    "MinimumCooldown": 15,
+    "PrepDuration": 1.3,
+    "StormDuration": 1.4,
+    "RecoverDuration": 0.8,
+    "Radius": 240,
+    "MaxTowers": 4,
+    "SlowPercent": 0.35,
+    "Duration": 8,
+    "RepeatPenalty": 0.6
+  },
+  "IceRain": {
+    "FirstDelay": 18,
+    "Cooldown": 32,
+    "EmpoweredCooldown": 28,
+    "MinimumCooldown": 24,
+    "PrepDuration": 2.0,
+    "FallDuration": 1.0,
+    "RecoverDuration": 1.0,
+    "Radius": 240,
+    "MaxTowers": 2,
+    "FreezeDuration": 7,
+    "MaxFreezeDuration": 7,
+    "ClicksToBreak": 5,
+    "RepeatPenalty": 0.45
+  },
+  "Intro": {
+    "Duration": 3.8,
+    "Darken": 0.6,
+    "Title": "ACE",
+    "Subtitle": "THE FROST EXECUTIONER",
+    "Chapter": "CHAPTER 4 — FROSTVOID"
+  },
+  "Colors": {
+    "Ice": "#8fd8ff",
+    "Cyan": "#3fc4ff",
+    "Pale": "#e6f4ff",
+    "Navy": "#0b1630",
+    "Violet": "#8a7cff"
+  }
+}

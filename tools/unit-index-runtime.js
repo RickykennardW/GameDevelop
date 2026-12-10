@@ -183,6 +183,12 @@ if(selected){
    paragraph('kingSkill','Stops, raises his greatclub and slams the ground: roots bind up to '+t.MaxTowers+' towers within '+t.Radius+' px, which cannot fire for '+t.StunDuration+' s. Cooldown: '+t.Cooldown+' s ('+t.EmpoweredCooldown+' s below half HP). Spread your towers.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
+  if(e.id==='Ace'&&sv.has('AceConfig')){
+   const c=sv.get('AceConfig').toJSObject(),h=c.Hailstorm,r=c.IceRain;
+   paragraph('aceHail','Hailstorm: slows up to '+h.MaxTowers+' towers within '+h.Radius+' px by '+Math.round(h.SlowPercent*100)+'% for '+h.Duration+' s; they still fire. Cooldown: '+h.Cooldown+' s.');
+   paragraph('aceRain','Ice Rain: freezes up to '+r.MaxTowers+' towers for '+r.FreezeDuration+' s. Click or tap a frozen tower '+r.ClicksToBreak+' times to break the ice early. Cooldown: '+r.Cooldown+' s.');
+   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  }
   paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
   // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
   const EV=scene.__enemyVariant;

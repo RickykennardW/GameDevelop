@@ -30,7 +30,8 @@ const hud=scene.getObjects('HUDPanel')[0],hl=scene.getLayer('UI'),a=hl.convertIn
 if(screen[0]>=a[0]&&screen[0]<=b[0]&&screen[1]>=a[1]&&screen[1]<=b[1])return;
 if(p.active||!scene.getObjects('TilePlacement_Indicator')[0].isHidden())return;
 const tower=p.towers().filter(o=>pick.towerHit(o,x,y)).sort((a,b)=>b.getZOrder()-a.getZOrder())[0];
-if(tower){scene.__obstaclePanel?.close();sv.get('SelectedTower').setNumber(tower.getVariables().get('TowerId').getAsNumber());return;}
+if(tower){scene.__ace?.tap(tower);   // Ice Rain: a press on a frozen tower chips its ice (tools/ace-runtime.js)
+ scene.__obstaclePanel?.close();sv.get('SelectedTower').setNumber(tower.getVariables().get('TowerId').getAsNumber());return;}
 const obstacle=scene.getObjects('Ground_Decoration').filter(o=>['RemovableObstacle','RestorableRuin','RefineryStructure'].includes(o.getVariables().get('EnvironmentCategory').getAsString())&&pick.obstacleHit(o,x,y)).sort((a,b)=>b.getZOrder()-a.getZOrder())[0];
 sv.get('SelectedTower').setNumber(0);
 if(obstacle)scene.__obstaclePanel.select(obstacle);else scene.__obstaclePanel?.close();

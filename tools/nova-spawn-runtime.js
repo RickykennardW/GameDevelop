@@ -11,7 +11,7 @@ if (state && sv.get("WaveActive").getAsBoolean() && !sv.get("GameOver").getAsBoo
     const prefix=stats.AnimationPrefix||(type==="VoidHound"?"Hound":"Nova");vars.get("EnemyName").setString(stats.Name);vars.get("Armor").setNumber(stats.Armor);vars.get("Facing").setString("Right");vars.get("MovementAnimation").setString(prefix+"Move_Right");vars.get("IdleAnimation").setString(prefix+"Idle_Right");vars.get("AnimationReferenceSpeed").setNumber(stats.Speed);
     const point=sv.get("MonsterPathPoints").getChild(0);
     enemy.setAnimationName(vars.get("MovementAnimation").getAsString()+(runtimeScene.__enemyVariant?.suffix(type)||""));
-    const size=type==='VoidGolem'?runtimeScene.__voidGolem.config.LogicalSize:type==='Jack'&&runtimeScene.__jack?runtimeScene.__jack.config.LogicalSize:type==='Queen'&&runtimeScene.__queen?runtimeScene.__queen.config.LogicalSize:type==='King'&&runtimeScene.__king?runtimeScene.__king.config.LogicalSize:48;
+    const size=type==='VoidGolem'?runtimeScene.__voidGolem.config.LogicalSize:type==='Jack'&&runtimeScene.__jack?runtimeScene.__jack.config.LogicalSize:type==='Queen'&&runtimeScene.__queen?runtimeScene.__queen.config.LogicalSize:type==='King'&&runtimeScene.__king?runtimeScene.__king.config.LogicalSize:type==='Ace'&&runtimeScene.__ace?runtimeScene.__ace.config.LogicalSize:48;
     enemy.setWidth(size);enemy.setHeight(size);
     enemy.setPosition(point.getChild("X").getAsNumber()-size/2,point.getChild("Y").getAsNumber()-size/2);
     enemy.getBehavior("Health").SetMaxHealth(stats.HP);enemy.getBehavior("Health").SetHealth(stats.HP);enemy.getBehavior("Health").SetFlatDamageReduction(stats.Armor);enemy.getBehavior("Health").SetPercentDamageReduction(0);

@@ -27,7 +27,7 @@
       "a SQUIRES SUMMONED callout marks the portal",
       "the first summon records the Vanguard Squire in the Monster Index",
       "portal closes and leaves residue; Jack recovers",
-      "next summon in 19.42 s (configured 18-22)",
+      "next summon in 20.84 s (configured 18-22)",
       "troops advance along the road (max 0.0 px off its line)",
       "a killed troop pays exactly its 3 Gold bounty",
       "a troop reaching the Finish costs Lives under the normal rule (20 -> 19)",
@@ -70,7 +70,8 @@
         },
         "progress": [
           0.235,
-          0.228
+          0.228,
+          0.221
         ]
       },
       "unlockedName": "Jack, the Vanguard",
@@ -79,14 +80,14 @@
         "JackStep": 23,
         "JackCharge": 7,
         "JackPortal": 5,
-        "JackEmerge": 10,
+        "JackEmerge": 11,
         "JackSummonDone": 4,
         "JackHit": 2,
         "JackDeath": 1
       },
       "stats": {
         "summons": 4,
-        "troops": 10,
+        "troops": 11,
         "blocked": 4,
         "fallback": 2,
         "portals": 5,
@@ -100,7 +101,7 @@
           "JackCharge": 7,
           "JackHit": 2,
           "JackPortal": 5,
-          "JackEmerge": 10,
+          "JackEmerge": 11,
           "JackSummonDone": 4,
           "JackDeath": 1
         },

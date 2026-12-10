@@ -35,32 +35,12 @@
       "native boss scene transition Game Scene",
       "boss is actual configured native enemy: 4-5",
       "boss has dedicated name/health display: 4",
-      "Index separates standard elite and named boss reward: 4",
-      "telegraphed stationary cast begins: 4",
+      "Index keeps the Ace archive sealed until his first defeat: 4",
+      "Hailstorm cast begins: 4",
       "boss cannot drift during casting: 4",
-      "one cast releases fortification once: 4",
-      "native Fortification buff applies to boss: 4",
-      "chapter shield uses existing Health reduction once: 4",
-      "half-health reserves match one configured group: 4",
-      "reserves cannot repeat every frame: 4",
-      "temporary shield expires cleanly: 4",
+      "Ace has no shield of his own: 4",
       "boss death pays native configured reward once: 4",
-      "boss corpse cannot duplicate Gold: 4",
-      "native boss scene transition Levels",
-      "native boss scene transition Game Scene",
-      "boss is actual configured native enemy: 4-5",
-      "boss has dedicated name/health display: 5",
-      "Index separates standard elite and named boss reward: 5",
-      "telegraphed stationary cast begins: 5",
-      "boss cannot drift during casting: 5",
-      "one cast releases fortification once: 5",
-      "native Fortification buff applies to boss: 5",
-      "chapter shield uses existing Health reduction once: 5",
-      "half-health reserves match one configured group: 5",
-      "reserves cannot repeat every frame: 5",
-      "temporary shield expires cleanly: 5",
-      "boss death pays native configured reward once: 5",
-      "boss corpse cannot duplicate Gold: 5"
+      "boss corpse cannot duplicate Gold: 4"
     ],
     "balance": false,
     "results": [
@@ -82,17 +62,12 @@
       },
       {
         "level": "4-5",
-        "castCount": 1,
-        "releases": 1,
-        "reserves": 8,
-        "shield": 10
+        "boss": "Ace",
+        "hail": 1
       },
       {
-        "level": "4-5",
-        "castCount": 1,
-        "releases": 1,
-        "reserves": 8,
-        "shield": 10
+        "chapter": 5,
+        "skipped": "hidden chapter (cannot be launched from Levels)"
       }
     ],
     "fixture": "forced cast/health thresholds / native skill and reward handlers",

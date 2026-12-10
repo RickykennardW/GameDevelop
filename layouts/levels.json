@@ -660,7 +660,7 @@
                     {
                       "name": "Name",
                       "type": "string",
-                      "value": "The Void Sovereign"
+                      "value": "Ace, the Frost Executioner"
                     },
                     {
                       "name": "HP",
@@ -690,17 +690,17 @@
                     {
                       "name": "ShieldPercent",
                       "type": "number",
-                      "value": 10
+                      "value": 0
                     },
                     {
                       "name": "ShieldSeconds",
                       "type": "number",
-                      "value": 3
+                      "value": 0
                     },
                     {
                       "name": "SurgeMultiplier",
                       "type": "number",
-                      "value": 1.25
+                      "value": 1
                     },
                     {
                       "name": "SurgeSeconds",
@@ -710,48 +710,7 @@
                     {
                       "name": "Reserves",
                       "type": "array",
-                      "children": [
-                        {
-                          "name": "0",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "1",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "2",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "3",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "4",
-                          "type": "string",
-                          "value": "VoidHound"
-                        },
-                        {
-                          "name": "5",
-                          "type": "string",
-                          "value": "VoidHound"
-                        },
-                        {
-                          "name": "6",
-                          "type": "string",
-                          "value": "VoidHound"
-                        },
-                        {
-                          "name": "7",
-                          "type": "string",
-                          "value": "VoidHound"
-                        }
-                      ]
+                      "children": []
                     },
                     {
                       "name": "ReserveThreshold",
@@ -761,7 +720,12 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Horizon surge: a telegraphed burst of speed after casting."
+                      "value": "Hailstorm: every 20 s a hailstorm slows up to 4 towers within his reach by 35% for 8 s (they still fire). Ice Rain: every 32 s ice falls on up to 2 towers and freezes them for 7 s; click or tap a frozen tower 5 times to break the ice early. Spread your towers and rescue the important ones first."
+                    },
+                    {
+                      "name": "Type",
+                      "type": "string",
+                      "value": "Ace"
                     }
                   ]
                 },

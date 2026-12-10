@@ -87,28 +87,20 @@
       "Description": "Wind-carved snowfields and frozen reliquaries. Roads of cut ice cross the white waste.",
       "Background": "assets/ui/campaign/chapter_4.svg",
       "Boss": {
-        "Name": "The Void Sovereign",
+        "Name": "Ace, the Frost Executioner",
         "HP": 11000,
         "Armor": 18,
         "Speed": 37,
         "Reward": 1200,
         "CastCooldown": 10,
-        "ShieldPercent": 10,
-        "ShieldSeconds": 3,
-        "SurgeMultiplier": 1.25,
+        "ShieldPercent": 0,
+        "ShieldSeconds": 0,
+        "SurgeMultiplier": 1,
         "SurgeSeconds": 4,
-        "Reserves": [
-          "VoidGuard",
-          "VoidGuard",
-          "VoidGuard",
-          "VoidGuard",
-          "VoidHound",
-          "VoidHound",
-          "VoidHound",
-          "VoidHound"
-        ],
+        "Reserves": [],
         "ReserveThreshold": 0.5,
-        "Pattern": "Horizon surge: a telegraphed burst of speed after casting."
+        "Pattern": "Hailstorm: every 20 s a hailstorm slows up to 4 towers within his reach by 35% for 8 s (they still fire). Ice Rain: every 32 s ice falls on up to 2 towers and freezes them for 7 s; click or tap a frozen tower 5 times to break the ice early. Spread your towers and rescue the important ones first.",
+        "Type": "Ace"
       },
       "MapId": "4-1",
       "Status": "IMPLEMENTED"
