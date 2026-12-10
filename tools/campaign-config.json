@@ -62,7 +62,7 @@
       "Description": "An overgrown sanctuary where starlight feeds ancient trees and mossy flagstone paths.",
       "Background": "assets/ui/campaign/chapter_3.svg",
       "Boss": {
-        "Name": "The Astral Colossus",
+        "Name": "King, the Conqueror",
         "HP": 9500,
         "Armor": 15,
         "Speed": 35,
@@ -72,14 +72,10 @@
         "ShieldSeconds": 0,
         "SurgeMultiplier": 1,
         "SurgeSeconds": 4,
-        "Reserves": [
-          "VoidGuard",
-          "VoidGuard",
-          "VoidGuard",
-          "VoidGuard"
-        ],
+        "Reserves": [],
         "ReserveThreshold": 0.5,
-        "Pattern": "Ancient procession: reinforcements arrive once at half health."
+        "Pattern": "Root Binding: King stops, raises his greatclub and slams it down. Corrupted roots erupt toward up to 3 of your towers within his reach and stun them for 3 s (22 s cooldown, a little faster below 50% HP). Spread your towers so one cast cannot bind your whole defense.",
+        "Type": "King"
       },
       "MapId": "3-1",
       "Status": "IMPLEMENTED"

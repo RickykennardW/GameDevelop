@@ -21,7 +21,7 @@
   R.pendingWave=true;step(2);S.__waveManager.elapsed=V.get('SpawnInterval').getAsNumber();step();const B=R.boss;
   ok(!!B&&B.enemy.getVariables().get('CampaignBoss').getAsBoolean()&&B.enemy.getBehavior('Health').MaxHealth()===B.config.HP,'boss is actual configured native enemy: '+R.level.Id);ok(R.bossUI.visible&&R.bossName.text.includes(B.config.Name.toUpperCase()),'boss has dedicated name/health display: '+chapter);
   if(!balance){
-   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);if(B.enemy.__jackState){index.select('Jack');step(3);ok(index.detail.id==='Jack'&&index.detail.locked,'Index keeps the Jack archive sealed until his first defeat: '+chapter);}else if(B.enemy.__queenState){index.select('Queen');step(3);ok(index.detail.id==='Queen'&&index.detail.locked,'Index keeps the Queen archive sealed until her first defeat: '+chapter);}else{index.select('VoidGolem');step(3);
+   V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);if(B.enemy.__jackState){index.select('Jack');step(3);ok(index.detail.id==='Jack'&&index.detail.locked,'Index keeps the Jack archive sealed until his first defeat: '+chapter);}else if(B.enemy.__kingState){index.select('King');step(3);ok(index.detail.id==='King'&&index.detail.locked,'Index keeps the King archive sealed until his first defeat: '+chapter);}else if(B.enemy.__queenState){index.select('Queen');step(3);ok(index.detail.id==='Queen'&&index.detail.locked,'Index keeps the Queen archive sealed until her first defeat: '+chapter);}else{index.select('VoidGolem');step(3);
    const actual=B.enemy.getVariables().get('GoldReward').getAsNumber();
    ok(!index.detail.locked&&index.objects.statValue3.getString()===R.rewardFor('VoidGolem')+' Gold'&&index.objects.bossReward.getString()===B.config.Name+'  /  '+actual+' Gold per boss defeat','Index separates standard elite and named boss reward: '+chapter);
    }
@@ -34,6 +34,13 @@
    st.nextSummon=J.now;step(2);ok(st.phase==='prep'&&st.casting,'telegraphed stationary summon begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(40,50);
    ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position&&st.spawned>=J.config.Summon.CountMin,'boss holds still while '+st.spawned+' troops emerge: '+chapter);ok(h.PercentDamageReduction()===0,'no shield while summoning: '+chapter);
    const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()-money<=J.config.Summon.TroopReward*0,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'Jack',summons:J.stats.summons,troops:J.stats.troops});
+  }
+  else if(B.enemy.__kingState){
+   // King (Root Binding) is covered in depth by tools/king-boss-qa.js; here: stationary cast, no shield of his own, reward once.
+   const e=B.enemy,h=e.getBehavior('Health'),K=S.__king,state=e.__kingState;state.introUntil=K.now;state.nextCast=K.now;step(4);ok(state.phase==='prep'&&state.casting,'Root Binding cast begins: '+chapter);
+   const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(12);ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position,'boss cannot drift during casting: '+chapter);
+   ok(h.PercentDamageReduction()===0,'King has no shield of his own: '+chapter);
+   const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()===money||V.get('Money').getAsNumber()-money<=40*B.config.Reserves.length,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'King',casts:K.stats.casts});
   }
   else if(B.enemy.__queenState){
    // Queen (Royal Tide) is covered in depth by tools/queen-boss-qa.js; here: stationary cast, no self-shield, reward once.

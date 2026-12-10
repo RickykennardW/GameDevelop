@@ -103,7 +103,7 @@ if(!scene.__hitNumbers){
  const fmt=v=>v>=10||v<=0?String(Math.round(v)):v>=1?String(Math.round(v)):v.toFixed(1);
  hn.kind=(owner,tick)=>{if(tick)return'poison';const n=owner?.getName?.()||'';const f=scene.__fusionEvolution?.type?.(owner);if(f)return'fusion';return n==='SolarPrismTower'?'beam':n==='NebulaBloomTower'?'bloom':'fusion';};
  hn.add=(enemy,amount,owner,style='stack',tick=false)=>{
-  if(!hn.enabled||!enemy||!(amount>0))return;const id=enemy.getUniqueId(),boss=enemy.getVariables().get('CampaignBoss')?.getAsBoolean?.()||!!enemy.__jackState||!!enemy.__golemState||!!enemy.__queenState,royal=(scene.__queen?.reduction(enemy)||0)>0;
+  if(!hn.enabled||!enemy||!(amount>0))return;const id=enemy.getUniqueId(),boss=enemy.getVariables().get('CampaignBoss')?.getAsBoolean?.()||!!enemy.__jackState||!!enemy.__golemState||!!enemy.__queenState||!!enemy.__kingState,royal=(scene.__queen?.reduction(enemy)||0)>0;
   if(style==='single'){
    if(hn.live.length>=hn.max)drop(hn.live.shift());
    const n={kind:'single',enemy,id,age:0,life:.62,dx:(Math.random()-.5)*12,dy:-4-Math.random()*6,t:take(fmt(amount),royal?0xbff6ff:COL.single,boss),boss};hn.live.push(n);hn.stats.single++;hn.stats.shown++;return;

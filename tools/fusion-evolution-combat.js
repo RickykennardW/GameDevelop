@@ -369,6 +369,7 @@ function poseAfterFire(state, aligned) {
 
 function tickTower(state, dt, enemies) {
  const {stats:s, tower, id} = state;
+ if (scene.__king?.stunned(tower)) enemies = [];  // Root Binding (tools/king-runtime.js): a bound Fusion sees no target, so it cannot aim or fire
  if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt,enemies);  // continuous beam kit (prism-fusion-runtime.js)
  if (scene.__lightFusion?.owns(state)) return scene.__lightFusion?.tick(state,dt,enemies);  // Solar Prism hybrids (light-fusion-runtime.js)
  const target = targetFor(state,enemies);

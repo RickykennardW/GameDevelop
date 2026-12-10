@@ -61,6 +61,7 @@ if(!scene.__solarPrism){
    const v=t.getVariables(),s=sp.state(t);
    if(t.__spLifetime!==t.getUniqueId()){t.__spLifetime=t.getUniqueId();if(v.get('TotalInvestment').getAsNumber()<=0)v.get('TotalInvestment').setNumber(v.get('PurchasePrice').getAsNumber()||config.Cost);sp.apply(t);}
    const st=t.__spStats||(sp.apply(t),t.__spStats);if(!st)continue;const [x,y]=scene.__freePlacement.center(t),range=st.AttackRange;
+   if(scene.__king?.stunned(t)){if(s.target){sp.endBeam(t,s,'stunned');s.target=null;s.targetId=0;}v.get('BeamPhase').setString(s.phase);continue;} // Root Binding: the beam drops, no new target
    if(s.target&&!(s.target.getUniqueId()===s.targetId&&sp.alive(s.target)&&sp.inRange(s.target,x,y,range))){s.lostWhileFiring=s.phase==='Firing';sp.endBeam(t,s,'lost');s.target=null;s.targetId=0;}
    if(!s.target){
     const next=order.find(e=>sp.inRange(e,x,y,range));

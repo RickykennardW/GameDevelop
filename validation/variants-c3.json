@@ -1,0 +1,41 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "chapter 3 (3-1) selects variant set c3",
+      "all six enemy types spawned natively in 3-1",
+      "Nova Wisp keeps its original animation and texture (NovaMove_Right)",
+      "VoidSentinel wears its c3 animation (VoidSentinelMove_Right_c3)",
+      "VoidSentinel size, campaign HP and speed unchanged by the variant",
+      "VoidSentinel variant animation has the original hitboxes, origins and timing",
+      "VoidGuard wears its c3 animation (VoidGuardMove_Right_c3)",
+      "VoidGuard size, campaign HP and speed unchanged by the variant",
+      "VoidGuard variant animation has the original hitboxes, origins and timing",
+      "VoidBrute wears its c3 animation (VoidBruteMove_Right_c3)",
+      "VoidBrute size, campaign HP and speed unchanged by the variant",
+      "VoidBrute variant animation has the original hitboxes, origins and timing",
+      "VoidHound draws its c3 atlas",
+      "VoidGolem draws its c3 atlas",
+      "no other chapter's variant appears in 3-1",
+      "variant enemies stay on the road (max 0.0 px from its line)",
+      "chapter particles (spore) drift off the variant enemies"
+    ],
+    "mode": "shot-c3",
+    "info": {
+      "nova": [
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png",
+        "assets/nova_wisp/NovaWisp_Right.png"
+      ],
+      "VoidSentinelc3": "assets/enemies/variants/c3/enemies/void_sentinel/Move_Right_0.png",
+      "VoidGuardc3": "assets/enemies/variants/c3/enemies/void_guard/Move_Right_1.png",
+      "VoidBrutec3": "assets/enemies/variants/c3/enemies/void_brute/Move_Right_0.png",
+      "VoidHoundc3": "assets/enemies/variants/c3/void_hound/VoidHound_Right_Atlas.png",
+      "VoidGolemc3": "assets/enemies/variants/c3/enemies/void_golem/VoidGolem_Right.png",
+      "offc3": 0
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

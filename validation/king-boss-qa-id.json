@@ -1,0 +1,159 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 3-5 boss block selects King, the Conqueror",
+      "Jack and Queen stay defined; neither is used on Stage 3-5",
+      "Aethergrove mob variants are active on Stage 3-5 and Nova Wisp stays locked",
+      "Monster Index lists King as a locked silhouette, no name before the fight",
+      "boss wave queue opens with King",
+      "King is the native boss enemy with the configured 9500 HP",
+      "King keeps an invisible logical hitbox of 80 px",
+      "boss bar shows King with his title",
+      "boss intro starts with King",
+      "intro darkens the field, roots and a rune break the ground, King emerges, lights up, swings his greatclub; title KING / THE CONQUEROR / CHAPTER 3 \u2014 AETHERGROVE",
+      "intro ends cleanly; King held his place during it",
+      "King marches along the route with his Move animation from the King atlas",
+      "boss bar shows the Root Binding countdown (ROOT BINDING IN 7 S)",
+      "King walks until the first Root Binding is due (9.0 s after the intro)",
+      "four Star Cannons placed inside his reach and one outside it, through the real shop",
+      "Root Binding begins: King stops and the root rune opens at his feet",
+      "he marks the 3 most invested towers in reach (never the one outside)",
+      "boss bar warns ROOT BINDING - CASTING during the prep",
+      "after 1.5 s of warning the greatclub slams down (King held still)",
+      "roots erupt toward each chosen tower",
+      "the roots bind the chosen towers; the others stay free",
+      "no tower is destroyed or removed by the bind",
+      "bound towers deal no damage and hold no target while stunned",
+      "the unbound tower keeps firing during the stun",
+      "each bound tower shows the stun badge with a countdown (1.3 s, 1.3 s, 1.3 s)",
+      "a bound tower can still be upgraded and stays bound",
+      "repeated binds refresh the stun to at most 3 s, never stacking",
+      "every stun ends on its own (longest 3.00 s)",
+      "released towers fire again",
+      "levels, range, interval and damage are unchanged after the stun",
+      "next Root Binding in 22.00 s (configured 22 s)",
+      "the next cast rotates to the tower that was spared last time",
+      "selling a bound tower removes its stun and badge at once",
+      "a Starburst Fusion is built in his reach through the real Fusion flow",
+      "the Fusion tower is bound and cannot fire while stunned",
+      "the Fusion is released and fires again, still a Fusion",
+      "with no tower in reach the slam creates no roots and no status",
+      "below 50% HP King is empowered: cooldown 19 s, stun still capped at 3 s",
+      "a hit flashes King",
+      "a test cast begins",
+      "King can be defeated mid-cast",
+      "boss defeat pays the configured 800 Gold",
+      "death animation plays, King is removed, no eruption after death",
+      "first defeat records King in the Monster Archive",
+      "Monster Index now shows King, the Conqueror",
+      "all thirteen King cues are requested through the audio owner",
+      "boss wave completes and Stage 3-5 is won"
+    ],
+    "mode": "id",
+    "info": {
+      "launch": {
+        "level": "3-5",
+        "type": "King"
+      },
+      "variant": "c3",
+      "bar": [
+        "KING, THE CONQUEROR",
+        "THE CONQUEROR",
+        true
+      ],
+      "walkModes": [
+        "Move"
+      ],
+      "hint": "ROOT BINDING IN 7 S",
+      "placed": {
+        "near": 4,
+        "far": true
+      },
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "hintPrep": "ROOT BINDING - CASTING",
+      "during": [
+        0,
+        0,
+        0,
+        35
+      ],
+      "stunFor": 4.7,
+      "after": [
+        150,
+        142.5,
+        70
+      ],
+      "second": [
+        0,
+        3,
+        1
+      ],
+      "fuse": {
+        "A": [
+          5,
+          2
+        ],
+        "B": [
+          2,
+          5
+        ],
+        "begin": true,
+        "choose": true,
+        "why": ""
+      },
+      "fusion": true,
+      "unlockedName": "King, the Conqueror",
+      "sounds": {
+        "KingAppear": 1,
+        "KingStep": 38,
+        "KingSwing": 6,
+        "KingSlam": 4,
+        "KingCharge": 6,
+        "KingCrack": 4,
+        "KingErupt": 3,
+        "KingWrap": 7,
+        "KingStun": 7,
+        "KingWithdraw": 6,
+        "KingEmpower": 1,
+        "KingHit": 25,
+        "KingDeath": 1
+      },
+      "stats": {
+        "casts": 5,
+        "eruptions": 4,
+        "stunned": 7,
+        "refreshed": 2,
+        "released": 6,
+        "cancelled": 0,
+        "sold": 1,
+        "empty": 1,
+        "empowered": 1,
+        "intros": 1,
+        "sounds": {
+          "KingAppear": 1,
+          "KingSwing": 6,
+          "KingStep": 38,
+          "KingCharge": 6,
+          "KingHit": 25,
+          "KingSlam": 4,
+          "KingCrack": 4,
+          "KingErupt": 3,
+          "KingWrap": 7,
+          "KingStun": 7,
+          "KingWithdraw": 6,
+          "KingEmpower": 1,
+          "KingDeath": 1
+        },
+        "lastTargets": [],
+        "maxStun": 3
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

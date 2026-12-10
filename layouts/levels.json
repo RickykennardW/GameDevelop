@@ -543,7 +543,7 @@
                     {
                       "name": "Name",
                       "type": "string",
-                      "value": "The Astral Colossus"
+                      "value": "King, the Conqueror"
                     },
                     {
                       "name": "HP",
@@ -593,28 +593,7 @@
                     {
                       "name": "Reserves",
                       "type": "array",
-                      "children": [
-                        {
-                          "name": "0",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "1",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "2",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        },
-                        {
-                          "name": "3",
-                          "type": "string",
-                          "value": "VoidGuard"
-                        }
-                      ]
+                      "children": []
                     },
                     {
                       "name": "ReserveThreshold",
@@ -624,7 +603,12 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Ancient procession: reinforcements arrive once at half health."
+                      "value": "Root Binding: King stops, raises his greatclub and slams it down. Corrupted roots erupt toward up to 3 of your towers within his reach and stun them for 3 s (22 s cooldown, a little faster below 50% HP). Spread your towers so one cast cannot bind your whole defense."
+                    },
+                    {
+                      "name": "Type",
+                      "type": "string",
+                      "value": "King"
                     }
                   ]
                 },

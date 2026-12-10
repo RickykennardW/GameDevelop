@@ -1,0 +1,31 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 3-5 boss block selects King, the Conqueror",
+      "Jack and Queen stay defined; neither is used on Stage 3-5",
+      "Aethergrove mob variants are active on Stage 3-5 and Nova Wisp stays locked",
+      "Monster Index lists King as a locked silhouette, no name before the fight",
+      "boss wave queue opens with King",
+      "King is the native boss enemy with the configured 9500 HP",
+      "King keeps an invisible logical hitbox of 80 px",
+      "boss bar shows King with his title",
+      "boss intro starts with King"
+    ],
+    "mode": "shot-intro",
+    "info": {
+      "launch": {
+        "level": "3-5",
+        "type": "King"
+      },
+      "variant": "c3",
+      "bar": [
+        "KING, THE CONQUEROR",
+        "THE CONQUEROR",
+        true
+      ]
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

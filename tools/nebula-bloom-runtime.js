@@ -63,7 +63,7 @@ if(!scene.__nebulaBloom){
   if(nb.disposed||sv.get('GameOver').getAsBoolean())return;const dt=Math.min(.2,Math.max(0,scene.getTimeManager().getElapsedTime()/1000));nb.time+=dt;const all=get('Enemy');nb.liveSet=new Set(all);const enemies=all.filter(nb.alive);
   for(const t of get('NebulaBloomTower')){
    const v=t.getVariables();if(t.__nebulaLifetime!==t.getUniqueId()){t.__nebulaLifetime=t.getUniqueId();t.__nebulaCooldown=0;t.__nebulaFacing=-90;t.__nebulaFired=-10;if(v.get('TotalInvestment').getAsNumber()<=0)v.get('TotalInvestment').setNumber(v.get('PurchasePrice').getAsNumber()||config.Cost);nb.apply(t);}nb.rig(t);t.__nebulaCooldown=Math.max(0,t.__nebulaCooldown-dt);
-   const [x,y]=scene.__freePlacement.center(t),range=v.get('AttackRange').getAsNumber();let target=null,nearest=Infinity;for(const e of enemies){const d=Math.hypot(e.getCenterXInScene()-x,e.getCenterYInScene()-y);if(d<=range&&d<nearest){nearest=d;target=e;}}
+   const [x,y]=scene.__freePlacement.center(t),range=v.get('AttackRange').getAsNumber();let target=null,nearest=Infinity;for(const e of scene.__king?.stunned(t)?[]:enemies){const d=Math.hypot(e.getCenterXInScene()-x,e.getCenterYInScene()-y);if(d<=range&&d<nearest){nearest=d;target=e;}}
    t.__nebulaTarget=target?.getUniqueId()||0;if(target){const facing=Math.atan2(target.getCenterYInScene()-y,target.getCenterXInScene()-x)*180/Math.PI,difference=(facing-t.__nebulaFacing+540)%360-180,limit=config.AimDegreesPerSecond*dt;t.__nebulaFacing+=Math.max(-limit,Math.min(limit,difference));if(t.__nebulaCooldown<=0&&nb.fire(t,target))t.__nebulaCooldown=v.get('AttackInterval').getAsNumber();}
   }
   for(const r of [...nb.pods.values()]){

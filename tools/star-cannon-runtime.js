@@ -252,6 +252,7 @@ for(const tower of get('StarCannonTower')){
   if(!tower.__starOverdrive&&star.time+1e-8>=tower.__starNextOverdrive){tower.__starOverdrive=true;tower.__starOverdriveEnd=star.time+star.config.Overdrive.Duration;star.effect('Surge',...scene.__freePlacement.center(tower),75);}
   v.get('OverdriveActive').setBoolean(!!tower.__starOverdrive);v.get('OverdriveRemaining').setNumber(tower.__starOverdrive?Math.max(0,tower.__starOverdriveEnd-star.time):Math.max(0,tower.__starNextOverdrive-star.time));
  }
+ if(scene.__king?.stunned(tower)){tower.__starTargetId=0;v.get('TargetId').setNumber(0);continue;} // Root Binding (tools/king-runtime.js): no aim, no shot
  let target=enemies.find(e=>e.getUniqueId()===tower.__starTargetId);
  if(!star.targetValid(tower,target,liveSet)){
   const [x,y]=scene.__freePlacement.center(tower);let nearest=Infinity;target=null;

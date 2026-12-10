@@ -1,0 +1,55 @@
+{
+  "Note": "KING, THE CONQUEROR: Chapter 3 boss (user, 2026-12-10). Visuals, Root Binding and intro; HP, armour, speed and reward come from the Chapter 3 Boss block of tools/campaign-config.json. Built into the KingConfig scene variable and EnemyTypes.King by tools/build-king.py.",
+  "Type": "King",
+  "EnemyType": {
+    "Name": "King, the Conqueror",
+    "Role": "An ancient sovereign of Aethergrove who commands the living roots of the corrupted forest. Through Root Binding, he can temporarily disable nearby defensive towers and turn the battlefield against his enemies.",
+    "Hint": "Something old and crowned walks the Aethergrove. Where it passes, the roots remember who they serve.",
+    "Classification": "Boss",
+    "SpecialAbility": "Root Binding",
+    "FirstAppearance": "STAGE 3-5 BOSS",
+    "DiscoverOn": "Defeat",
+    "MinimumWave": 9999,
+    "Scale": 1,
+    "Tint": "255;255;255"
+  },
+  "LogicalSize": 80,
+  "RenderSize": 220,
+  "Modes": ["Idle", "Move", "Attack", "Slam", "Prep", "Cast", "Recover", "Hit", "Death"],
+  "IdleDuration": 1.8,
+  "MoveDuration": 1.2,
+  "AttackDuration": 0.7,
+  "HitDuration": 0.2,
+  "DeathDuration": 1.7,
+  "RootBinding": {
+    "FirstDelay": 9,
+    "Cooldown": 22,
+    "EmpoweredThreshold": 0.5,
+    "EmpoweredCooldown": 19,
+    "MinimumCooldown": 16,
+    "PrepDuration": 1.5,
+    "EruptionDuration": 1.0,
+    "RecoverDuration": 1.0,
+    "Radius": 240,
+    "MaxTowers": 3,
+    "StunDuration": 3,
+    "MaxStunDuration": 3,
+    "RepeatPenalty": 0.45,
+    "WarningLead": 3,
+    "EmpoweredRootScale": 1.25
+  },
+  "Intro": {
+    "Duration": 3.8,
+    "Darken": 0.62,
+    "Title": "KING",
+    "Subtitle": "THE CONQUEROR",
+    "Chapter": "CHAPTER 3 — AETHERGROVE"
+  },
+  "Colors": {
+    "Violet": "#a052ff",
+    "Green": "#5fe36a",
+    "Moss": "#2f6b2a",
+    "Gold": "#c9a24a",
+    "Deep": "#0b120a"
+  }
+}

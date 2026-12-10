@@ -25,15 +25,10 @@
       "native boss scene transition Game Scene",
       "boss is actual configured native enemy: 3-5",
       "boss has dedicated name/health display: 3",
-      "Index separates standard elite and named boss reward: 3",
-      "telegraphed stationary cast begins: 3",
+      "Index keeps the King archive sealed until his first defeat: 3",
+      "Root Binding cast begins: 3",
       "boss cannot drift during casting: 3",
-      "one cast releases fortification once: 3",
-      "native Fortification buff applies to boss: 3",
-      "chapter shield uses existing Health reduction once: 3",
-      "half-health reserves match one configured group: 3",
-      "reserves cannot repeat every frame: 3",
-      "temporary shield expires cleanly: 3",
+      "King has no shield of his own: 3",
       "boss death pays native configured reward once: 3",
       "boss corpse cannot duplicate Gold: 3",
       "native boss scene transition Levels",
@@ -82,10 +77,8 @@
       },
       {
         "level": "3-5",
-        "castCount": 1,
-        "releases": 1,
-        "reserves": 4,
-        "shield": 0
+        "boss": "King",
+        "casts": 1
       },
       {
         "level": "4-5",

@@ -178,6 +178,11 @@ if(selected){
    paragraph('queenSkill','Stops and raises her scepter, then releases a tidal wave: up to '+t.MaxTargets+' troops within '+t.Radius+' px regain '+Math.round(t.HealPercent*100)+'% HP and take '+Math.round(t.DamageReduction*100)+'% less damage for '+t.ArmorDuration+' s. Cooldown: '+t.Cooldown+' s ('+t.EmpoweredCooldown+' s below half HP). Never heals herself.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
+  if(e.id==='King'&&sv.has('KingConfig')){
+   const t=sv.get('KingConfig').toJSObject().RootBinding;
+   paragraph('kingSkill','Stops, raises his greatclub and slams the ground: roots bind up to '+t.MaxTowers+' towers within '+t.Radius+' px, which cannot fire for '+t.StunDuration+' s. Cooldown: '+t.Cooldown+' s ('+t.EmpoweredCooldown+' s below half HP). Spread your towers.');
+   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  }
   paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
   // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
   const EV=scene.__enemyVariant;
