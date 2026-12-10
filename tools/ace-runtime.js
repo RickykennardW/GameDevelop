@@ -54,6 +54,7 @@ if(!a&&sv.has('AceConfig')){
   r={id,tower:t,start:a.now,until:a.now+H.Duration,pulse:1,gone:false,pos:center(t)};a.slows.set(id,r);attachCleanup(a.slows,r);a.stats.slowed++;play('AceSlow');return r;
  };
  a.freeze=t=>{
+  if(scene.__king?.stunned(t)){a.stats.skippedStunned=(a.stats.skippedStunned||0)+1;return null;}   // never two hard disables on one tower
   const id=t.getUniqueId();let r=a.freezes.get(id);const want=a.now+Math.min(Rn.FreezeDuration,Rn.MaxFreezeDuration);
   if(r&&r.tower===t&&!r.gone){r.until=Math.min(a.now+Rn.MaxFreezeDuration,Math.max(r.until,want));r.pulse=1;a.stats.freezeRefreshed++;return r;}
   r={id,tower:t,start:a.now,until:want,clicks:0,need:Rn.ClicksToBreak,pulse:1,gone:false,lastTap:-1,crack:[],pos:center(t)};a.freezes.set(id,r);attachCleanup(a.freezes,r);a.stats.frozen++;play('AceFreeze');return r;
@@ -84,10 +85,10 @@ if(!a&&sv.has('AceConfig')){
  a.hold=(e,st)=>{const v=e.getVariables();if(!st.hold)st.hold={x:e.getX(),y:e.getY(),waypoint:v.get('Waypoint').getAsNumber(),facing:v.get('Facing').getAsString()||'Right'};
   e.setPosition(st.hold.x,st.hold.y);v.get('Waypoint').setNumber(st.hold.waypoint);v.get('Facing').setString(st.hold.facing);v.get('IsMoving').setBoolean(false);};
  // strategic targets: most invested towers in reach; last cast's targets penalised; Ice Rain always leaves one tower on the map free
- a.pick=(e,T,last,cap)=>{
+ a.pick=(e,T,last,cap,exclude)=>{   // exclude(tower): Joker keeps a second hard disable off a bound tower (tools/joker-runtime.js)
   const x=e.getCenterXInScene(),y=e.getCenterYInScene(),list=[];
   for(const t of a.towers()){
-   if(!a.towerAlive(t))continue;const [tx,ty]=center(t),d=Math.hypot(tx-x,ty-y);if(d>T.Radius)continue;
+   if(!a.towerAlive(t)||exclude?.(t))continue;const [tx,ty]=center(t),d=Math.hypot(tx-x,ty-y);if(d>T.Radius)continue;
    const v=t.getVariables(),worth=(v.has('TotalInvestment')?v.get('TotalInvestment').getAsNumber():0)||(v.has('PurchasePrice')?v.get('PurchasePrice').getAsNumber():0)||100;
    list.push({t,score:worth*(last.has(t.getUniqueId())?T.RepeatPenalty:1)-d*.05});
   }
@@ -147,7 +148,7 @@ if(!a&&sv.has('AceConfig')){
   // storms land: hail slows, ice rain freezes; a storm whose tower was sold or whose caster died lands nothing
   for(const s of a.storms){
    if(s.hit)continue;const ok=s.tower.getUniqueId()===s.towerId&&a.towerAlive(s.tower);if(!ok){s.hit=true;s.void=true;continue;}
-   if(a.now-s.start>=s.hitAt){s.hit=true;const r=s.kind==='hail'?a.slow(s.tower):a.freeze(s.tower);r.pos=[s.x,s.y];r.big=s.big;
+   if(a.now-s.start>=s.hitAt){s.hit=true;const r=s.kind==='hail'?a.slow(s.tower):a.freeze(s.tower);if(!r){s.void=true;continue;}r.pos=[s.x,s.y];r.big=s.big;
     if(s.kind==='rain'){play('AceRainImpact');a.fx.push({kind:'impact',x:s.x,y:s.y,start:a.now,life:.5,big:s.big});a.shards(s.x,s.y,8);}}
   }
   a.storms=a.storms.filter(s=>a.now-s.start<s.life);

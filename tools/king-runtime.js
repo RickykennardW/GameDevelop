@@ -30,6 +30,7 @@ if(!k&&sv.has('KingConfig')){
  k.stunned=t=>{if(!t)return false;const r=k.stuns.get(t.getUniqueId());return !!r&&r.tower===t&&k.now<r.until;};
  k.stunLeft=t=>{const r=t&&k.stuns.get(t.getUniqueId());return r&&r.tower===t?Math.max(0,r.until-k.now):0;};
  k.stun=t=>{
+  if(scene.__ace?.frozen(t)){k.stats.skippedFrozen=(k.stats.skippedFrozen||0)+1;return null;}   // never two hard disables on one tower
   const id=t.getUniqueId();let r=k.stuns.get(id);const until=k.now+Math.min(T.StunDuration,T.MaxStunDuration);
   if(r&&r.tower===t&&!r.gone){r.until=Math.min(k.now+T.MaxStunDuration,Math.max(r.until,until));r.pulse=1;k.stats.refreshed++;return r;}
   r={id,tower:t,start:k.now,until,pulse:1,gone:false,releasing:0};k.stuns.set(id,r);k.stats.stunned++;
@@ -56,15 +57,16 @@ if(!k&&sv.has('KingConfig')){
  k.hold=(e,st)=>{const v=e.getVariables();if(!st.hold)st.hold={x:e.getX(),y:e.getY(),waypoint:v.get('Waypoint').getAsNumber(),facing:v.get('Facing').getAsString()||'Right'};
   e.setPosition(st.hold.x,st.hold.y);v.get('Waypoint').setNumber(st.hold.waypoint);v.get('Facing').setString(st.hold.facing);v.get('IsMoving').setBoolean(false);};
  // Strategic targets: the most invested towers in reach first; towers bound by the previous cast only when nothing else qualifies.
- k.pick=e=>{
-  const x=e.getCenterXInScene(),y=e.getCenterYInScene(),list=[];
+ // o (Joker, tools/joker-runtime.js): radius / max / cap override and an exclude(tower) filter (no second hard disable).
+ k.pick=(e,o={})=>{
+  const x=e.getCenterXInScene(),y=e.getCenterYInScene(),list=[],R=o.radius||T.Radius;
   for(const t of k.towers()){
-   if(!k.towerAlive(t))continue;const [tx,ty]=center(t),d=Math.hypot(tx-x,ty-y);if(d>T.Radius)continue;
+   if(!k.towerAlive(t)||o.exclude?.(t))continue;const [tx,ty]=center(t),d=Math.hypot(tx-x,ty-y);if(d>R)continue;
    const v=t.getVariables(),worth=(v.has('TotalInvestment')?v.get('TotalInvestment').getAsNumber():0)||(v.has('PurchasePrice')?v.get('PurchasePrice').getAsNumber():0)||100;
    list.push({t,d,score:worth*(k.lastTargets.has(t.getUniqueId())?T.RepeatPenalty:1)-d*.05});
   }
   const all=k.towers().filter(k.towerAlive).length;   // never bind every tower on the map
-  return list.sort((a,b)=>b.score-a.score).slice(0,Math.max(0,Math.min(T.MaxTowers,all-1))).map(o=>o.t);
+  return list.sort((a,b)=>b.score-a.score).slice(0,Math.max(0,Math.min(o.max??T.MaxTowers,o.cap??all-1,all-1))).map(o=>o.t);
  };
  k.begin=(e,st)=>{
   st.phase='prep';st.phaseStart=k.now;st.casting=true;st.castStart=k.now;st.castCount++;st.hold=null;k.hold(e,st);k.stats.casts++;
@@ -96,7 +98,7 @@ if(!k&&sv.has('KingConfig')){
   for(const t of targets){
    const [tx,ty]=center(t),dist=Math.hypot(tx-x,ty-y),n=Math.max(3,Math.round(dist/30)),spikes=[];
    for(let i=1;i<=n;i++){const q=i/n,jx=(Math.random()-.5)*14,jy=(Math.random()-.5)*8;spikes.push({x:x+(tx-x)*q+jx,y:y+(ty-y)*q+jy,at:travel*q,flip:Math.random()<.5,scale:(.2+.1*Math.random())*big*(i===n?0:1)});}
-   k.roots.push({owner:st.id,tower:t,towerId:t.getUniqueId(),x,y,tx,ty,start:k.now,travel,spikes,arrived:false,withdraw:-1,scale:big});
+   k.roots.push({owner:st.id,ownerAlive:st.ownerAlive,tower:t,towerId:t.getUniqueId(),x,y,tx,ty,start:k.now,travel,spikes,arrived:false,withdraw:-1,scale:big});
   }
  };
  k.update=()=>{
@@ -111,8 +113,9 @@ if(!k&&sv.has('KingConfig')){
   // roots reach their tower, bind it; a root whose tower was sold, or whose King died, withdraws without binding
   for(const r of k.roots){
    if(r.withdraw>=0)continue;const owner=[...k.actors.values()].find(e=>e.__kingState.id===r.owner),valid=r.tower.getUniqueId()===r.towerId&&k.towerAlive(r.tower);
-   if(!valid||!owner||owner.__kingState.dying){if(!r.arrived)k.stats.cancelled++;r.withdraw=k.now;continue;}
-   if(!r.arrived&&k.now-r.start>=r.travel){r.arrived=true;const s=k.stun(r.tower);s.pos=[r.tx,r.ty];s.scale=r.scale;s.root=r;r.stun=s;}
+   const caster=r.ownerAlive?r.ownerAlive():!!owner&&!owner.__kingState.dying;   // Joker casts Root Binding through this runtime
+   if(!valid||!caster){if(!r.arrived)k.stats.cancelled++;r.withdraw=k.now;continue;}
+   if(!r.arrived&&k.now-r.start>=r.travel){r.arrived=true;const s=k.stun(r.tower);if(!s){r.withdraw=k.now;continue;}s.pos=[r.tx,r.ty];s.scale=r.scale;s.root=r;r.stun=s;}
   }
   for(const s of [...k.stuns.values()]){
    const t=s.tower;if(t.getUniqueId()!==s.id||!k.towerAlive(t)){k.drop(s,false);continue;}

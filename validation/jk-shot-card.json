@@ -1,0 +1,74 @@
+{
+  "result": {
+    "checks": [
+      "Chapter 5 is still hidden in a normal save",
+      "native transition reaches Game Scene",
+      "Stage 5-5 boss block selects Joker, the Final Conductor",
+      "Stage 5-5 is the last campaign level",
+      "the Jack, Queen, King and Ace runtimes are loaded on Stage 5-5 (Joker casts through them)",
+      "Celestial Nexus mob variants are active on Stage 5-5 and Nova Wisp stays locked",
+      "Monster Index lists Joker as a locked silhouette, no name before the fight",
+      "boss wave queue opens with Joker",
+      "Joker is the native boss enemy with the configured 16000 HP",
+      "Joker keeps an invisible logical hitbox of 78 px",
+      "boss bar shows Joker and PHASE I \u2014 THE ORCHESTRATOR",
+      "the old Chapter 5 shield and reserves are gone: Joker fights with his cards",
+      "boss intro starts with Joker",
+      "intro: darkness, four Archon cards appear and turn, a purple portal, Joker rises lit, raises the scepter, four colours fold into one shockwave; title JOKER / THE FINAL CONDUCTOR / CHAPTER 5 \u2014 CELESTIAL NEXUS",
+      "intro ends cleanly; Joker held his place during it",
+      "Joker floats along the route (Move animation from the Phase I atlas, a gentle hover)",
+      "four cards orbit him, split behind and in front of his body",
+      "boss bar counts down to the next card (NEXT CARD IN 5 S)",
+      "the first card is drawn 6 s after the intro",
+      "six Star Cannons placed in his reach through the real shop",
+      "a card leaves the orbit: Joker draws it (card animation, A CARD IS DRAWN)",
+      "the drawn card leaves the orbit and rises toward his head",
+      "the card is revealed face up above his head (the King root symbol, larger than the orbit cards)",
+      "he takes the King casting pose; the bar names the card: ROOT DOMINION - CASTING",
+      "King's own root rune is drawn at Joker's feet during the warning",
+      "select, reveal and the purple-to-green transition play, then King's own charge"
+    ],
+    "mode": "shot-card",
+    "info": {
+      "launch": {
+        "level": "5-5",
+        "type": "Joker",
+        "index": 25,
+        "of": 25
+      },
+      "variant": "c5",
+      "bar": [
+        "JOKER, THE FINAL CONDUCTOR",
+        "PHASE I \u2014 THE ORCHESTRATOR"
+      ],
+      "intro": {
+        "darkSeen": true,
+        "cards": 4,
+        "portal": true,
+        "lit": true,
+        "raised": true,
+        "wave": true,
+        "titleSeen": true
+      },
+      "walk": {
+        "modes": [
+          "Move"
+        ],
+        "moved": 65.33625353934673,
+        "img": "assets/enemies/joker/Joker_Right.png",
+        "bob": 11
+      },
+      "orbit": 4,
+      "hint": "NEXT CARD IN 5 S",
+      "placed": 6,
+      "sel": {
+        "cat": "King",
+        "ab": "King",
+        "targets": 3
+      },
+      "prepPose": "KingPrep"
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

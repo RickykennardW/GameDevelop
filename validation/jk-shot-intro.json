@@ -1,0 +1,35 @@
+{
+  "result": {
+    "checks": [
+      "Chapter 5 is still hidden in a normal save",
+      "native transition reaches Game Scene",
+      "Stage 5-5 boss block selects Joker, the Final Conductor",
+      "Stage 5-5 is the last campaign level",
+      "the Jack, Queen, King and Ace runtimes are loaded on Stage 5-5 (Joker casts through them)",
+      "Celestial Nexus mob variants are active on Stage 5-5 and Nova Wisp stays locked",
+      "Monster Index lists Joker as a locked silhouette, no name before the fight",
+      "boss wave queue opens with Joker",
+      "Joker is the native boss enemy with the configured 16000 HP",
+      "Joker keeps an invisible logical hitbox of 78 px",
+      "boss bar shows Joker and PHASE I \u2014 THE ORCHESTRATOR",
+      "the old Chapter 5 shield and reserves are gone: Joker fights with his cards",
+      "boss intro starts with Joker"
+    ],
+    "mode": "shot-intro",
+    "info": {
+      "launch": {
+        "level": "5-5",
+        "type": "Joker",
+        "index": 25,
+        "of": 25
+      },
+      "variant": "c5",
+      "bar": [
+        "JOKER, THE FINAL CONDUCTOR",
+        "PHASE I \u2014 THE ORCHESTRATOR"
+      ]
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

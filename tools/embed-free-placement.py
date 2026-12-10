@@ -56,6 +56,13 @@ if not any(entry[2]=='ace-runtime.js' for entry in mapping):
     group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
     mapping.append([10,[0,0,len(group['events'])-1],'ace-runtime.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
+if not any(entry[2]=='joker-runtime.js' for entry in mapping):
+    # Chapter 5 final boss Joker: per-frame owner right after Ace (group 10.0.0); his cards run through the Jack, Queen,
+    # King and Ace owners above, so it must come after them.
+    group=scene['events'][10]['events'][0]['events'][0]
+    group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    mapping.append([10,[0,0,len(group['events'])-1],'joker-runtime.js'])
+    (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
 for filename in ['enemy-variant-runtime.js']:
     # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
     if not any(entry[2]==filename for entry in mapping):

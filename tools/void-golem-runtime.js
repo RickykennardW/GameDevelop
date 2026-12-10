@@ -80,7 +80,7 @@ if(!g){
  // The Chapter 1 boss Jack (tools/jack-runtime.js) is claimed here too, so every existing golem hook (spawn size, movement
  // pause, animation, death, render) reaches his owner without a second dispatch path.
  // Chapter 2 boss Queen (tools/queen-runtime.js), Chapter 3 boss King (tools/king-runtime.js) and Chapter 4 boss Ace (tools/ace-runtime.js) are claimed the same way.
- const bossOwner=e=>scene.__jack?.claims(e)?scene.__jack:scene.__queen?.has(e)?scene.__queen:scene.__king?.has(e)?scene.__king:scene.__ace?.has(e)?scene.__ace:null;
+ const bossOwner=e=>scene.__jack?.claims(e)?scene.__jack:scene.__queen?.has(e)?scene.__queen:scene.__king?.has(e)?scene.__king:scene.__ace?.has(e)?scene.__ace:scene.__joker?.has(e)?scene.__joker:null;
  g.has=e=>e.getVariables().get('EnemyType').getAsString()==='VoidGolem'||!!bossOwner(e);
  g.ensure=e=>{
   {const o=bossOwner(e);if(o)return o.ensure(e);}
@@ -132,7 +132,7 @@ if(!g){
    if(!state.applied&&elapsed+1e-8>=config.Skill.ReleaseTime){state.applied=true;state.releaseTargets=f.apply(e);state.releaseCount++;v.get('SkillAppliedThisCast').setBoolean(true);}
    if(elapsed+1e-8>=config.Skill.CastDuration){state.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');g.setAnimation(e,'Idle');}
   }
-  g.time=g.frameTime;scene.__jack?.postCombat();scene.__queen?.postCombat();scene.__king?.postCombat();scene.__ace?.postCombat();
+  g.time=g.frameTime;scene.__jack?.postCombat();scene.__queen?.postCombat();scene.__king?.postCombat();scene.__ace?.postCombat();scene.__joker?.postCombat();
  };
  g.texture=(dir,mode,frame)=>{
   // chapter material variant atlas (tools/enemy-variant-runtime.js); same cells, anchors and frames as the original
@@ -172,7 +172,7 @@ if(!g){
    const parent=scene.getLayer(o.getLayer()).getRenderer().getRendererObject();if(rig.parent!==parent)parent.addChild(rig);
    const layout=o.__golemPortrait;if(!layout){rig.visible=false;continue;}rig.visible=true;rig.zIndex=o.getZOrder()+.25;rig.anchor.set(.5,.5);rig.position.set(layout.x,layout.y);rig.scale.set(layout.size/rig.texture.height);o.setOpacity(0);
   }
-  f.render();scene.__jack?.render();scene.__queen?.render();scene.__king?.render();scene.__ace?.render();
+  f.render();scene.__jack?.render();scene.__queen?.render();scene.__king?.render();scene.__ace?.render();scene.__joker?.render();
  };
 }
 g.frameTime=g.time+gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene);

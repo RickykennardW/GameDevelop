@@ -1,0 +1,470 @@
+{
+  "result": {
+    "checks": [
+      "Chapter 5 is still hidden in a normal save",
+      "native transition reaches Game Scene",
+      "Bahasa Indonesia: every Joker bar, phase and title string is translated (FASE I \u2014 SANG PENGATUR / FASE II \u2014 SANG PENGURAI / FASE III \u2014 BABAK TERAKHIR)",
+      "Stage 5-5 boss block selects Joker, the Final Conductor",
+      "Stage 5-5 is the last campaign level",
+      "the Jack, Queen, King and Ace runtimes are loaded on Stage 5-5 (Joker casts through them)",
+      "Celestial Nexus mob variants are active on Stage 5-5 and Nova Wisp stays locked",
+      "Monster Index lists Joker as a locked silhouette, no name before the fight",
+      "boss wave queue opens with Joker",
+      "Joker is the native boss enemy with the configured 16000 HP",
+      "Joker keeps an invisible logical hitbox of 78 px",
+      "boss bar shows Joker and PHASE I \u2014 THE ORCHESTRATOR",
+      "the old Chapter 5 shield and reserves are gone: Joker fights with his cards",
+      "boss intro starts with Joker",
+      "intro: darkness, four Archon cards appear and turn, a purple portal, Joker rises lit, raises the scepter, four colours fold into one shockwave; title JOKER / THE FINAL CONDUCTOR / CHAPTER 5 \u2014 CELESTIAL NEXUS",
+      "intro ends cleanly; Joker held his place during it",
+      "Joker floats along the route (Move animation from the Phase I atlas, a gentle hover)",
+      "four cards orbit him, split behind and in front of his body",
+      "boss bar counts down to the next card (NEXT CARD IN 5 S)",
+      "the first card is drawn 6 s after the intro",
+      "six Star Cannons placed in his reach through the real shop",
+      "a card leaves the orbit: Joker draws it (card animation, A CARD IS DRAWN)",
+      "the drawn card leaves the orbit and rises toward his head",
+      "the card is revealed face up above his head (the King root symbol, larger than the orbit cards)",
+      "he takes the King casting pose; the bar names the card: ROOT DOMINION - CASTING",
+      "King's own root rune is drawn at Joker's feet during the warning",
+      "select, reveal and the purple-to-green transition play, then King's own charge",
+      "Root Dominion picks the 3 most invested towers in reach",
+      "King's roots erupt from Joker and bind the towers (King's root sprites, King's stun)",
+      "stunned towers fire nothing",
+      "a stunned tower can still be upgraded and stays stunned",
+      "a stunned tower can never be frozen on top (one hard disable at a time)",
+      "the stun ends on its own after at most 3 s",
+      "the card resolves and Joker resumes",
+      "for 4 s after a release those towers are left out of the next hard disable",
+      "the Ace card can bring the Hailstorm",
+      "Hailstorm pose and warning: FROST CATASTROPHE: HAILSTORM - CASTING",
+      "Ace's own hailstorm slows 4 towers by 35%",
+      "slowed towers still fire, at 70% of their earlier rate",
+      "no negative attack cooldowns",
+      "Hailstorm resolves",
+      "the Ace card can bring Ice Rain",
+      "Ice Rain pose and warning: FROST CATASTROPHE: ICE RAIN - CASTING",
+      "Ace's own ice rain freezes 2 towers",
+      "a frozen tower can never be stunned on top",
+      "five real clicks break the ice early, buying or selling nothing",
+      "touch taps count too (3/5)",
+      "left alone, the ice thaws after at most 7 s",
+      "Ice Rain resolves",
+      "Royal Reinforcement plans 2 troops",
+      "summoning pose and warning; Jack's own summoning circle marks the portal on the road",
+      "Jack's portal opens and his Vanguard Squires step onto the route as native enemies",
+      "the wave counts every summoned troop",
+      "the summon resolves and the portal closes",
+      "summoned troops walk the route",
+      "repeated summons never exceed 6 summoned troops alive",
+      "at the cap the Jack card is not castable (no infinite spawning)",
+      "Sovereign Benediction finds wounded troops near Joker",
+      "benediction pose and warning; Queen's own tide circle at his feet",
+      "Queen's own pulse heals the troops (never above max HP) and grants Royal Armor",
+      "Joker never buffs himself",
+      "a dead troop is not revived",
+      "a recast refreshes Royal Armor, never stacks it",
+      "the benediction resolves",
+      "left alone he keeps drawing cards (9 casts in 98 s)",
+      "never the same Archon twice in a row (Ace > Queen > Jack > King > Ace > King > Jack > Queen > Jack)",
+      "all four Archon cards appear within the first deals",
+      "every sequence waits the global recovery (8 s in Phase I)",
+      "each ability respects its own cooldown",
+      "Phase I casts one card at a time (no combinations)",
+      "no tower was ever stunned and frozen at once, and never every tower disabled",
+      "a card is being cast",
+      "below 70% the phase change waits: the current card is never interrupted",
+      "then PHASE II begins (transition pose, sound); HP is not reset",
+      "banner and boss bar read PHASE II \u2014 THE UNRAVELING",
+      "from Phase II he is drawn with the corrupted sprites (glowing fractures)",
+      "Phase II chains sequential combinations from the allowed list (Jack+Queen, King+Hail)",
+      "the second card waits for the first to resolve (recover, link, select, prep, cast)",
+      "combinations never stack a stun and a freeze on one tower, never disable every tower",
+      "below 30% PHASE III \u2014 THE FINAL ACT erupts; HP is not reset",
+      "the boss bar reads PHASE III \u2014 THE FINAL ACT; the chest eruption plays",
+      "Phase III quickens: recovery 4.5 s (never zero), cooldowns scaled but floored, freeze still capped at 7 s",
+      "each phase happened once, in order",
+      "selling a stunned, slowed tower removes every status",
+      "fusing a root-bound tower works and leaves no orphaned stun",
+      "a summon portal is open",
+      "Joker can be defeated mid-cast",
+      "his death closes the open portal",
+      "no troop arrives after his death",
+      "final boss defeat pays the configured 2000 Gold",
+      "death animation plays (the cards scatter) and Joker is removed",
+      "the reward is paid once",
+      "first defeat records Joker in the Monster Archive",
+      "Monster Index now shows Joker, the Final Conductor",
+      "Joker cues are requested through the audio owner (15/15)",
+      "every inherited ability plays its own Archon sounds",
+      "the final wave completes and Stage 5-5 is won",
+      "the result screen reads CAMPAIGN COMPLETE"
+    ],
+    "mode": "id",
+    "info": {
+      "idText": [
+        "FASE I \u2014 SANG PENGATUR",
+        "FASE II \u2014 SANG PENGURAI",
+        "FASE III \u2014 BABAK TERAKHIR",
+        "SEBUAH KARTU DITARIK",
+        "KEKUASAAN AKAR - MERAPAL",
+        "BENCANA ES: HUJAN ES - MERAPAL",
+        "KARTU BERIKUTNYA DALAM 5 DTK",
+        "SANG KONDUKTOR TERAKHIR",
+        "Joker, Sang Konduktor Terakhir"
+      ],
+      "launch": {
+        "level": "5-5",
+        "type": "Joker",
+        "index": 25,
+        "of": 25
+      },
+      "variant": "c5",
+      "bar": [
+        "JOKER, THE FINAL CONDUCTOR",
+        "PHASE I \u2014 THE ORCHESTRATOR"
+      ],
+      "intro": {
+        "darkSeen": true,
+        "cards": 4,
+        "portal": true,
+        "lit": true,
+        "raised": true,
+        "wave": true,
+        "titleSeen": true
+      },
+      "walk": {
+        "modes": [
+          "Move"
+        ],
+        "moved": 65.33625353934673,
+        "img": "assets/enemies/joker/Joker_Right.png",
+        "bob": 11
+      },
+      "orbit": 4,
+      "hint": "NEXT CARD IN 5 S",
+      "placed": 6,
+      "sel": {
+        "cat": "King",
+        "ab": "King",
+        "targets": 3
+      },
+      "prepPose": "KingPrep",
+      "kingT": [
+        0,
+        1,
+        2
+      ],
+      "grace": [
+        3,
+        4
+      ],
+      "base": [
+        6,
+        6,
+        6,
+        5,
+        6,
+        6
+      ],
+      "hailRatio": 0.7,
+      "touch": 3,
+      "troops": [
+        [
+          "JackSquire",
+          16
+        ],
+        [
+          "JackSquire",
+          14
+        ]
+      ],
+      "count": [
+        49,
+        51,
+        48,
+        47,
+        47
+      ],
+      "cap": [
+        6,
+        6
+      ],
+      "heal": [
+        0.62,
+        0.62,
+        0.53,
+        0.62,
+        0.53
+      ],
+      "probe": [
+        [
+          "Rain",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Queen",
+          true,
+          4,
+          false,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          false,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "King",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Hail",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "King",
+          false,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          5
+        ],
+        [
+          "Queen",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          -1
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          -1
+        ]
+      ],
+      "schedule": {
+        "castLog": [
+          [
+            "Rain",
+            85.7
+          ],
+          [
+            "Queen",
+            98
+          ],
+          [
+            "Jack",
+            109.5
+          ],
+          [
+            "King",
+            121.9
+          ],
+          [
+            "Hail",
+            133.8
+          ],
+          [
+            "King",
+            146.1
+          ],
+          [
+            "Jack",
+            158
+          ],
+          [
+            "Queen",
+            170.4
+          ],
+          [
+            "Jack",
+            181.9
+          ]
+        ],
+        "repeats": 0,
+        "gaps": 0,
+        "minGap": 8,
+        "blocked": 0
+      },
+      "p2": {
+        "phase": "transition",
+        "stage": 1,
+        "hp": 9749.999999999998,
+        "hp2": 10559.999999999998,
+        "snd": 1
+      },
+      "banner": "PHASE II \u2014 THE UNRAVELING",
+      "p2img": "assets/enemies/joker/Joker_Corrupt_Up.png",
+      "combos": [
+        "Jack+Queen",
+        "King+Hail"
+      ],
+      "link": "select,prep,cast,recover,link,walk,select,prep,cast,recover,link,select,prep,cast,recover,walk",
+      "fusion": {
+        "begin": true,
+        "choose": true,
+        "made": true
+      },
+      "deathCast": {
+        "dj": true,
+        "phase": "cast",
+        "ab": "Jack",
+        "portal": true
+      },
+      "unlockedName": "Joker, the Final Conductor",
+      "sounds": {
+        "JokerAppear": 1,
+        "JokerFloat": 43,
+        "JokerCardShuffle": 24,
+        "JokerCardSelect": 25,
+        "JokerCardReveal": 25,
+        "JokerCharge": 25,
+        "JokerCast": 25,
+        "JokerToJack": 9,
+        "JokerToQueen": 3,
+        "JokerToKing": 7,
+        "JokerToAce": 6,
+        "JokerPhase": 1,
+        "JokerFinalAct": 1,
+        "JokerHit": 847,
+        "JokerDeath": 1
+      },
+      "inherited": {
+        "JackCharge": 9,
+        "JackPortal": 9,
+        "JackEmerge": 16,
+        "QueenCharge": 3,
+        "QueenPulse": 3,
+        "QueenArmor": 2,
+        "KingCharge": 7,
+        "KingSlam": 7,
+        "KingErupt": 7,
+        "KingStun": 22,
+        "AceHailCharge": 4,
+        "AceHailStorm": 4,
+        "AceRainCharge": 2,
+        "AceRainImpact": 4,
+        "AceFreeze": 4,
+        "AceTap": 7,
+        "AceShatter": 1,
+        "AceThaw": 3
+      },
+      "result": "CAMPAIGN COMPLETE",
+      "stats": {
+        "casts": {
+          "Jack": 9,
+          "Queen": 3,
+          "King": 7,
+          "Hail": 4,
+          "Rain": 2
+        },
+        "sequence": 14,
+        "combos": 2,
+        "comboPairs": [
+          "Jack+Queen",
+          "King+Hail"
+        ],
+        "transitions": 2,
+        "stageAt": [
+          {
+            "stage": 1,
+            "ratio": 0.609,
+            "hp": 9750
+          },
+          {
+            "stage": 2,
+            "ratio": 0.26,
+            "hp": 4160
+          }
+        ],
+        "intros": 1,
+        "sounds": {
+          "JokerAppear": 1,
+          "JokerFloat": 43,
+          "JokerCardSelect": 25,
+          "JokerCardReveal": 25,
+          "JokerToJack": 9,
+          "JokerCharge": 25,
+          "JackCharge": 9,
+          "JokerCast": 25,
+          "JokerCardShuffle": 24,
+          "JokerHit": 847,
+          "JokerToKing": 7,
+          "KingCharge": 7,
+          "KingSwing": 7,
+          "JokerToAce": 6,
+          "AceHailCharge": 4,
+          "AceSwing": 6,
+          "AceRainCharge": 2,
+          "JokerToQueen": 3,
+          "QueenScepter": 3,
+          "QueenCharge": 3,
+          "JokerPhase": 1,
+          "JokerFinalAct": 1,
+          "JokerDeath": 1
+        },
+        "blocked": 0,
+        "summoned": 16,
+        "maxSummoned": 6,
+        "repeats": 0,
+        "hardOverlap": 0,
+        "allDisabled": 0,
+        "lastTargets": [],
+        "selects": 25,
+        "reveals": 25,
+        "cancelled": 1,
+        "gapViolations": 4,
+        "minGap": 0.05000000000001137
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

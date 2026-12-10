@@ -1,0 +1,63 @@
+{
+  "Note": "JOKER, THE FINAL CONDUCTOR: Chapter 5 final boss (user, 2026-12-10). Visuals, the Conductor's Repertoire (Jack, Queen, King and Ace cards), phases and intro; HP, armour, speed and reward come from the Chapter 5 Boss block of tools/campaign-config.json. The four abilities run through the existing Jack, Queen, King and Ace runtimes with their own values (tools/jack-config.json, queen-config.json, king-config.json, ace-config.json); this file holds only Joker's scheduler, per-card cooldowns and phase modifiers. Built into the JokerConfig scene variable and EnemyTypes.Joker by tools/build-joker.py.",
+  "Type": "Joker",
+  "EnemyType": {
+    "Name": "Joker, the Final Conductor",
+    "Role": "The final and most powerful Card Archon. A master manipulator who commands the powers of Jack, Queen, King and Ace. Through his celestial cards, he orchestrates the battlefield itself, turning every previous threat into one final performance.",
+    "Hint": "Four cards turn in the dark above the Nexus. Someone is still holding them.",
+    "Classification": "Boss",
+    "SpecialAbility": "The Conductor's Repertoire",
+    "FirstAppearance": "STAGE 5-5 FINAL BOSS",
+    "DiscoverOn": "Defeat",
+    "MinimumWave": 9999,
+    "Scale": 1,
+    "Tint": "255;255;255"
+  },
+  "LogicalSize": 78,
+  "RenderSize": 228,
+  "Modes": ["Idle", "Move", "Cards", "JackPrep", "QueenPrep", "KingPrep", "HailPrep", "RainPrep", "Cast", "Transition", "Recover", "Hit", "Death"],
+  "IdleDuration": 2.0,
+  "MoveDuration": 1.6,
+  "HitDuration": 0.2,
+  "DeathDuration": 2.0,
+  "Repertoire": {
+    "FirstDelay": 6,
+    "SelectDuration": 0.7,
+    "CastDurations": { "Jack": 1.5, "Queen": 0.6, "King": 1.0, "Hail": 1.4, "Rain": 1.4 },
+    "RecoverDuration": 0.7,
+    "ComboGap": 1.2,
+    "ComboPrepScale": 0.8,
+    "RetryDelay": 1.5,
+    "TransitionDuration": 2.2,
+    "Cooldowns": { "Jack": 16, "Queen": 16, "King": 20, "Hail": 18, "Rain": 28 },
+    "MinimumCooldowns": { "Jack": 12, "Queen": 12, "King": 15, "Hail": 13, "Rain": 22 },
+    "Combos": [["Jack", "Queen"], ["King", "Hail"], ["Jack", "Ace"]],
+    "HardControlGrace": 4,
+    "MaxSummoned": 6,
+    "Phases": [
+      { "Name": "PHASE I — THE ORCHESTRATOR", "Threshold": 1.0, "Recovery": 8, "Prep": 1.5, "ComboChance": 0, "CooldownScale": 1, "RadiusScale": 1, "Summon": [2, 2], "Orbit": 0.6 },
+      { "Name": "PHASE II — THE UNRAVELING", "Threshold": 0.7, "Recovery": 6, "Prep": 1.3, "ComboChance": 0.55, "CooldownScale": 0.85, "RadiusScale": 1.12, "Summon": [2, 3], "Orbit": 1.0 },
+      { "Name": "PHASE III — THE FINAL ACT", "Threshold": 0.3, "Recovery": 4.5, "Prep": 1.1, "ComboChance": 0.85, "CooldownScale": 0.72, "RadiusScale": 1.2, "Summon": [3, 3], "Orbit": 1.6 }
+    ]
+  },
+  "Cards": {
+    "Jack": { "Title": "ROYAL REINFORCEMENT", "Color": "#ff2a44", "Frame": 1 },
+    "Queen": { "Title": "SOVEREIGN BENEDICTION", "Color": "#3fe6ff", "Frame": 2 },
+    "King": { "Title": "ROOT DOMINION", "Color": "#5fe36a", "Frame": 3 },
+    "Ace": { "Title": "FROST CATASTROPHE", "Color": "#8fd8ff", "Frame": 4 }
+  },
+  "Intro": {
+    "Duration": 4.8,
+    "Darken": 0.66,
+    "Title": "JOKER",
+    "Subtitle": "THE FINAL CONDUCTOR",
+    "Chapter": "CHAPTER 5 — CELESTIAL NEXUS"
+  },
+  "Colors": {
+    "Purple": "#a24cff",
+    "Magenta": "#e04cff",
+    "Gold": "#c9a24a",
+    "Ivory": "#efe6d6",
+    "Deep": "#120720"
+  }
+}

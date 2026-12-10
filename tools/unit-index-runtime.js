@@ -189,6 +189,12 @@ if(selected){
    paragraph('aceRain','Ice Rain: freezes up to '+r.MaxTowers+' towers for '+r.FreezeDuration+' s. Click or tap a frozen tower '+r.ClicksToBreak+' times to break the ice early. Cooldown: '+r.Cooldown+' s.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
+  if(e.id==='Joker'&&sv.has('JokerConfig')){
+   const c=sv.get('JokerConfig').toJSObject().Repertoire;
+   paragraph('jokerCards',"The Conductor's Repertoire: before each ability he draws a card and shows it above his head. Jack summons troops, Queen heals and armours them, King's roots stun towers, Ace slows or freezes towers (click a frozen tower to break the ice).");
+   paragraph('jokerPhases','Three phases: below '+Math.round(c.Phases[1].Threshold*100)+'% HP he chains two cards in a row; below '+Math.round(c.Phases[2].Threshold*100)+'% the rotation quickens. Recovery between cards: '+c.Phases.map(p=>p.Recovery).join(' / ')+' s.');
+   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  }
   paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
   // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
   const EV=scene.__enemyVariant;
