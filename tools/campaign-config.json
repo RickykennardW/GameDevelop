@@ -37,19 +37,20 @@
       "Description": "A luminous seabed of coral, shells and drowned causeways lit by bioluminescent tides.",
       "Background": "assets/ui/campaign/chapter_2.svg",
       "Boss": {
-        "Name": "The Nebula Warden",
+        "Name": "Queen, the Drowned Sovereign",
         "HP": 7000,
         "Armor": 10,
         "Speed": 36,
         "Reward": 500,
         "CastCooldown": 12,
-        "ShieldPercent": 18,
-        "ShieldSeconds": 4,
+        "ShieldPercent": 0,
+        "ShieldSeconds": 0,
         "SurgeMultiplier": 1,
         "SurgeSeconds": 4,
         "Reserves": [],
         "ReserveThreshold": 0.5,
-        "Pattern": "Nebula shield: a brief, visible defense after each cast."
+        "Pattern": "Royal Tide: Queen stops, raises her scepter and releases a healing wave: up to 6 nearby troops regain 12% HP and take 20% less damage for 7 s (18 s cooldown, faster below 50% HP). She never heals herself and stays vulnerable while casting: focus her down.",
+        "Type": "Queen"
       },
       "MapId": "2-1",
       "Status": "IMPLEMENTED"

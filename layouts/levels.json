@@ -426,7 +426,7 @@
                     {
                       "name": "Name",
                       "type": "string",
-                      "value": "The Nebula Warden"
+                      "value": "Queen, the Drowned Sovereign"
                     },
                     {
                       "name": "HP",
@@ -456,12 +456,12 @@
                     {
                       "name": "ShieldPercent",
                       "type": "number",
-                      "value": 18
+                      "value": 0
                     },
                     {
                       "name": "ShieldSeconds",
                       "type": "number",
-                      "value": 4
+                      "value": 0
                     },
                     {
                       "name": "SurgeMultiplier",
@@ -486,7 +486,12 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Nebula shield: a brief, visible defense after each cast."
+                      "value": "Royal Tide: Queen stops, raises her scepter and releases a healing wave: up to 6 nearby troops regain 12% HP and take 20% less damage for 7 s (18 s cooldown, faster below 50% HP). She never heals herself and stays vulnerable while casting: focus her down."
+                    },
+                    {
+                      "name": "Type",
+                      "type": "string",
+                      "value": "Queen"
                     }
                   ]
                 },

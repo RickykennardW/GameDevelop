@@ -15,15 +15,10 @@
       "native boss scene transition Game Scene",
       "boss is actual configured native enemy: 2-5",
       "boss has dedicated name/health display: 2",
-      "Index separates standard elite and named boss reward: 2",
-      "telegraphed stationary cast begins: 2",
+      "Index keeps the Queen archive sealed until her first defeat: 2",
+      "Royal Tide cast begins: 2",
       "boss cannot drift during casting: 2",
-      "one cast releases fortification once: 2",
-      "native Fortification buff applies to boss: 2",
-      "chapter shield uses existing Health reduction once: 2",
-      "half-health reserves match one configured group: 2",
-      "reserves cannot repeat every frame: 2",
-      "temporary shield expires cleanly: 2",
+      "Queen has no shield of her own: 2",
       "boss death pays native configured reward once: 2",
       "boss corpse cannot duplicate Gold: 2",
       "native boss scene transition Levels",
@@ -82,10 +77,8 @@
       },
       {
         "level": "2-5",
-        "castCount": 1,
-        "releases": 1,
-        "reserves": 0,
-        "shield": 18
+        "boss": "Queen",
+        "casts": 1
       },
       {
         "level": "3-5",

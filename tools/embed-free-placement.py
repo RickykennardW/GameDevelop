@@ -38,6 +38,12 @@ if not any(entry[2]=='jack-runtime.js' for entry in mapping):
     group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
     mapping.append([10,[0,0,len(group['events'])-1],'jack-runtime.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
+if not any(entry[2]=='queen-runtime.js' for entry in mapping):
+    # Chapter 2 boss Queen: per-frame owner right after Jack (group 10.0.0), before combat reads her Royal Armor.
+    group=scene['events'][10]['events'][0]['events'][0]
+    group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    mapping.append([10,[0,0,len(group['events'])-1],'queen-runtime.js'])
+    (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
 for filename in ['enemy-variant-runtime.js']:
     # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
     if not any(entry[2]==filename for entry in mapping):

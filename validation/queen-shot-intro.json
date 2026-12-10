@@ -1,0 +1,31 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 2-5 boss block selects Queen, the Drowned Sovereign",
+      "Jack stays defined for Chapter 1 and is not used on Stage 2-5",
+      "Monster Index lists Queen as a locked silhouette, no name before the fight",
+      "boss wave queue opens with Queen",
+      "Queen is the native boss enemy with the configured 7000 HP",
+      "Queen keeps an invisible logical hitbox of 72 px",
+      "boss bar shows Queen with her title",
+      "boss intro starts with Queen"
+    ],
+    "mode": "shot-intro",
+    "info": {
+      "launch": {
+        "level": "2-5",
+        "type": "Queen",
+        "name": "Queen, the Drowned Sovereign"
+      },
+      "lockedDesc": "CRYPTIC HINT\nA crowned shape stirs beneath the Tidelands. Wherever it walks, the fallen ri",
+      "bar": [
+        "QUEEN, THE DROWNED SOVEREIGN",
+        "THE DROWNED SOVEREIGN",
+        true
+      ]
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

@@ -173,6 +173,11 @@ if(selected){
    paragraph('jackSkill','Stops, raises his glaive and opens a crimson portal: '+sum.CountMin+'-'+sum.CountMax+' troops every '+sum.CooldownMin+'-'+sum.CooldownMax+' s, at most '+sum.MaxActive+' at once. Not shielded while summoning.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
+  if(e.id==='Queen'&&sv.has('QueenConfig')){
+   const t=sv.get('QueenConfig').toJSObject().RoyalTide;
+   paragraph('queenSkill','Stops and raises her scepter, then releases a tidal wave: up to '+t.MaxTargets+' troops within '+t.Radius+' px regain '+Math.round(t.HealPercent*100)+'% HP and take '+Math.round(t.DamageReduction*100)+'% less damage for '+t.ArmorDuration+' s. Cooldown: '+t.Cooldown+' s ('+t.EmpoweredCooldown+' s below half HP). Never heals herself.');
+   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  }
   paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
   // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
   const EV=scene.__enemyVariant;

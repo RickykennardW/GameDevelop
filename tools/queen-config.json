@@ -1,0 +1,62 @@
+{
+  "Note": "QUEEN, THE DROWNED SOVEREIGN: Chapter 2 boss (user, 2026-12-10). Visuals, Royal Tide and intro; HP, armour, speed and reward come from the Chapter 2 Boss block of tools/campaign-config.json. Built into the QueenConfig scene variable and EnemyTypes.Queen by tools/build-queen.py.",
+  "Type": "Queen",
+  "EnemyType": {
+    "Name": "Queen, the Drowned Sovereign",
+    "Role": "An ancient ruler of the Tidelands. Through the power of the Royal Tide, she restores and protects the corrupted forces under her command.",
+    "Hint": "A crowned shape stirs beneath the Tidelands. Wherever it walks, the fallen rise again.",
+    "Classification": "Boss",
+    "SpecialAbility": "Royal Tide",
+    "FirstAppearance": "STAGE 2-5 BOSS",
+    "DiscoverOn": "Defeat",
+    "MinimumWave": 9999,
+    "Scale": 1,
+    "Tint": "255;255;255"
+  },
+  "LogicalSize": 72,
+  "RenderSize": 200,
+  "Modes": [
+    "Idle",
+    "Move",
+    "Prep",
+    "Cast",
+    "Recover",
+    "Hit",
+    "Death"
+  ],
+  "IdleDuration": 1.6,
+  "MoveDuration": 1.1,
+  "HitDuration": 0.2,
+  "DeathDuration": 1.6,
+  "RoyalTide": {
+    "FirstDelay": 8,
+    "Cooldown": 18,
+    "EmpoweredThreshold": 0.5,
+    "EmpoweredCooldown": 15,
+    "MinimumCooldown": 12,
+    "PrepDuration": 1.2,
+    "PulseDuration": 0.6,
+    "RecoverDuration": 0.7,
+    "Radius": 190,
+    "MaxTargets": 6,
+    "HealPercent": 0.12,
+    "DamageReduction": 0.2,
+    "ArmorDuration": 7,
+    "WarningLead": 3,
+    "ExpiryWarning": 1.2
+  },
+  "Intro": {
+    "Duration": 3.6,
+    "Darken": 0.6,
+    "Title": "QUEEN",
+    "Subtitle": "THE DROWNED SOVEREIGN",
+    "Chapter": "CHAPTER 2 — TIDELANDS"
+  },
+  "Colors": {
+    "Cyan": "#3fe6ff",
+    "Teal": "#1aa6b8",
+    "Deep": "#06213a",
+    "Violet": "#8a6bff",
+    "Silver": "#d6e2ee"
+  }
+}

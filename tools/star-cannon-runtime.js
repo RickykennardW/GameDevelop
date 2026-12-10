@@ -169,7 +169,7 @@ if(!star){
  };
  star.deal=(owner,enemy,damage,tick=false,style='stack')=>{
   const health=enemy.getBehavior('Health');if(health.IsDead()||!Number.isFinite(damage)||damage<=0)return 0;
-  const before=Math.max(0,health.Health()),armor=Math.max(0,health.FlatDamageReduction());health.Hit(Math.max(damage,armor+config.MinimumDamage),false,armor>0);
+  const before=Math.max(0,health.Health()),armor=Math.max(0,health.FlatDamageReduction()),royal=scene.__queen?.reduction(enemy)||0;health.Hit(Math.max(damage*(1-royal),armor+config.MinimumDamage),false,armor>0);if(royal&&scene.__queen)scene.__queen.stats.reduced++;
   const actual=Math.max(0,before-Math.max(0,health.Health()));if(owner)owner.getVariables().get('DamageDealt').add(actual);scene.__hitNumbers?.add(enemy,actual,owner,style,tick);return actual;
  };
  star.targetValid=(tower,target,liveSet)=>{

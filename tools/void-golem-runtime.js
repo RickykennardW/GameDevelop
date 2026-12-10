@@ -79,9 +79,11 @@ if(!g){
  };
  // The Chapter 1 boss Jack (tools/jack-runtime.js) is claimed here too, so every existing golem hook (spawn size, movement
  // pause, animation, death, render) reaches his owner without a second dispatch path.
- g.has=e=>e.getVariables().get('EnemyType').getAsString()==='VoidGolem'||!!scene.__jack?.claims(e);
+ // Chapter 2 boss Queen (tools/queen-runtime.js) is claimed the same way.
+ const bossOwner=e=>scene.__jack?.claims(e)?scene.__jack:scene.__queen?.has(e)?scene.__queen:null;
+ g.has=e=>e.getVariables().get('EnemyType').getAsString()==='VoidGolem'||!!bossOwner(e);
  g.ensure=e=>{
-  if(scene.__jack?.claims(e))return scene.__jack.ensure(e);
+  {const o=bossOwner(e);if(o)return o.ensure(e);}
   if(e.__golemUid===e.getUniqueId())return e.__golemState;
   const id=e.getUniqueId(),v=e.getVariables(),health=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
   e.setAnimationName('VoidGolemIdle_'+(v.get('Facing').getAsString()||'Right'));e.setWidth(config.LogicalSize);e.setHeight(config.LogicalSize);e.setPosition(cx-config.LogicalSize/2,cy-config.LogicalSize/2);e.setAngle(0);e.flipX(false);e.setOpacity(0);
@@ -92,14 +94,14 @@ if(!g){
   const cleanup=()=>{f.remove(e);g.actors.delete(id);e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);f.ensure(e);return state;
  };
  g.setAnimation=(e,requested)=>{
-  if(scene.__jack?.claims(e))return scene.__jack.setAnimation(e,requested);
+  {const o=bossOwner(e);if(o)return o.setAnimation(e,requested);}
   const state=g.ensure(e),v=e.getVariables(),dir=state.casting?state.facing:v.get('Facing').getAsString()||'Right';
   const mode=state.dying?'Death':state.casting?'Skill':g.frameTime<state.hitUntil?'Hit':requested.includes('Move')?'Move':'Idle',name='VoidGolem'+mode+'_'+dir;
   if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene();e.setAnimationName(name);e.setWidth(config.LogicalSize);e.setHeight(config.LogicalSize);e.setPosition(cx-config.LogicalSize/2,cy-config.LogicalSize/2);e.setAnimationFrame(0);e.setAnimationElapsedTime(0);e.setAnimationSpeedScale(1);e.playAnimation();state.modeStart=g.frameTime;}
   state.mode=mode;state.direction=dir;
  };
  g.beforeMove=e=>{
-  if(scene.__jack?.claims(e))return scene.__jack.beforeMove(e);
+  {const o=bossOwner(e);if(o)return o.beforeMove(e);}
   const state=g.ensure(e),v=e.getVariables();
   if(v.get('PathFinished').getAsBoolean()||v.get('Waypoint').getAsNumber()>=sv.get('MonsterPathPointCount').getAsNumber()){
    state.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('ReachedBase');v.get('PathFinished').setBoolean(true);f.remove(e);return false;
@@ -116,7 +118,7 @@ if(!g){
   v.get('EnemyState').setString('Moving');return true;
  };
  g.beginDeath=e=>{
-  if(scene.__jack?.claims(e))return scene.__jack.beginDeath(e);
+  {const o=bossOwner(e);if(o)return o.beginDeath(e);}
   const state=g.ensure(e);if(state.dying)return;state.dying=true;state.deathStart=g.frameTime;state.casting=false;state.hitUntil=0;
   const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Dying');v.get('IsMoving').setBoolean(false);f.remove(e);g.setAnimation(e,'Death');
  };
@@ -130,7 +132,7 @@ if(!g){
    if(!state.applied&&elapsed+1e-8>=config.Skill.ReleaseTime){state.applied=true;state.releaseTargets=f.apply(e);state.releaseCount++;v.get('SkillAppliedThisCast').setBoolean(true);}
    if(elapsed+1e-8>=config.Skill.CastDuration){state.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');g.setAnimation(e,'Idle');}
   }
-  g.time=g.frameTime;scene.__jack?.postCombat();
+  g.time=g.frameTime;scene.__jack?.postCombat();scene.__queen?.postCombat();
  };
  g.texture=(dir,mode,frame)=>{
   // chapter material variant atlas (tools/enemy-variant-runtime.js); same cells, anchors and frames as the original
@@ -170,7 +172,7 @@ if(!g){
    const parent=scene.getLayer(o.getLayer()).getRenderer().getRendererObject();if(rig.parent!==parent)parent.addChild(rig);
    const layout=o.__golemPortrait;if(!layout){rig.visible=false;continue;}rig.visible=true;rig.zIndex=o.getZOrder()+.25;rig.anchor.set(.5,.5);rig.position.set(layout.x,layout.y);rig.scale.set(layout.size/rig.texture.height);o.setOpacity(0);
   }
-  f.render();scene.__jack?.render();
+  f.render();scene.__jack?.render();scene.__queen?.render();
  };
 }
 g.frameTime=g.time+gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene);

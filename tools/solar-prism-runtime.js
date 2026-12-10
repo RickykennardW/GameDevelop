@@ -43,7 +43,7 @@ if(!scene.__solarPrism){
  // erase small beam ticks. ArmorPerSecond=1 removes `armor` DPS, close to what armor costs Star Cannon per second.
  sp.deal=(tower,enemy,raw,sear)=>{
   const h=enemy.getBehavior('Health');if(h.IsDead()||!(raw>0))return 0;
-  const armor=Math.max(0,h.FlatDamageReduction())*(1-sear),amount=Math.max(config.MinimumDPS*config.TickSeconds,raw-armor*config.ArmorPerSecond*config.TickSeconds);
+  const armor=Math.max(0,h.FlatDamageReduction())*(1-sear),royal=scene.__queen?.reduction(enemy)||0,amount=Math.max(config.MinimumDPS*config.TickSeconds,raw*(1-royal)-armor*config.ArmorPerSecond*config.TickSeconds);if(royal&&scene.__queen)scene.__queen.stats.reduced++;
   const before=Math.max(0,h.Health());h.Hit(amount,false,false);const actual=Math.max(0,before-Math.max(0,h.Health()));
   if(get('SolarPrismTower').includes(tower))tower.getVariables().get('DamageDealt').add(actual);sp.metrics.damage+=actual;scene.__hitNumbers?.add(enemy,actual,tower,'stack');return actual;
  };

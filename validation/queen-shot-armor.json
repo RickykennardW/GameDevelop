@@ -1,0 +1,75 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 2-5 boss block selects Queen, the Drowned Sovereign",
+      "Jack stays defined for Chapter 1 and is not used on Stage 2-5",
+      "Monster Index lists Queen as a locked silhouette, no name before the fight",
+      "boss wave queue opens with Queen",
+      "Queen is the native boss enemy with the configured 7000 HP",
+      "Queen keeps an invisible logical hitbox of 72 px",
+      "boss bar shows Queen with her title",
+      "boss intro starts with Queen",
+      "intro darkens the field, a cyan pool opens, Queen rises and her crown lights, title QUEEN / THE DROWNED SOVEREIGN / CHAPTER 2 \u2014 TIDELANDS",
+      "intro ends cleanly; Queen held her place during it",
+      "Queen glides along the route with her Move animation from the Queen atlas",
+      "boss bar shows the Royal Tide countdown (ROYAL TIDE IN 6 S)",
+      "nine ordinary troops are on the field for the Royal Tide tests (10)",
+      "Queen walks until the first Royal Tide is due (8.0 s after the intro)",
+      "Royal Tide begins: Queen stops and the cyan circle opens at her feet",
+      "Queen takes damage while casting (not invulnerable)",
+      "after 1.2 s the tidal wave is released",
+      "wounded troops in range regain 12% of their max HP",
+      "healing never exceeds max HP (95% troop capped at 100%)",
+      "a troop outside the 190 px radius is not healed or protected",
+      "Queen never heals or protects herself",
+      "a troop killed before the pulse is not revived or targeted",
+      "every target gains Royal Armor (20% damage reduction)",
+      "each protected troop shows the Royal Armor status icon (5)",
+      "Royal Armor is a temporary StatusEffects entry on each target",
+      "Royal Tide does not change any troop movement values",
+      "heals show \"+N\" numbers on the troops",
+      "a protected troop still takes damage (160.0 from a 200 hit)"
+    ],
+    "mode": "shot-armor",
+    "info": {
+      "launch": {
+        "level": "2-5",
+        "type": "Queen",
+        "name": "Queen, the Drowned Sovereign"
+      },
+      "lockedDesc": "CRYPTIC HINT\nA crowned shape stirs beneath the Tidelands. Wherever it walks, the fallen ri",
+      "bar": [
+        "QUEEN, THE DROWNED SOVEREIGN",
+        "THE DROWNED SOVEREIGN",
+        true
+      ],
+      "walkModes": [
+        "Move"
+      ],
+      "hint": "ROYAL TIDE IN 6 S",
+      "heals": [
+        19,
+        42,
+        19,
+        23,
+        8
+      ],
+      "targets": 5,
+      "corpse": {
+        "corpseGone": true,
+        "corpseId": 162,
+        "targets": [
+          153,
+          147,
+          144,
+          150,
+          156
+        ]
+      },
+      "healNumbers": 5
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

@@ -27,7 +27,7 @@
       "a SQUIRES SUMMONED callout marks the portal",
       "the first summon records the Vanguard Squire in the Monster Index",
       "portal closes and leaves residue; Jack recovers",
-      "next summon in 20.57 s (configured 18-22)",
+      "next summon in 21.99 s (configured 18-22)",
       "troops advance along the road (max 0.0 px off its line)",
       "a killed troop pays exactly its 3 Gold bounty",
       "a troop reaching the Finish costs Lives under the normal rule (20 -> 19)",
@@ -57,8 +57,8 @@
       ],
       "cap": {
         "maxActive": 6,
-        "blocked": 4,
-        "summons": 3
+        "blocked": 3,
+        "summons": 4
       },
       "fallback": {
         "spot": {
@@ -77,32 +77,32 @@
       "unlockedName": "Jack, the Vanguard",
       "sounds": {
         "JackAppear": 1,
-        "JackStep": 23,
-        "JackCharge": 7,
-        "JackPortal": 5,
+        "JackStep": 24,
+        "JackCharge": 8,
+        "JackPortal": 6,
         "JackEmerge": 11,
-        "JackSummonDone": 4,
+        "JackSummonDone": 5,
         "JackHit": 2,
         "JackDeath": 1
       },
       "stats": {
-        "summons": 4,
+        "summons": 5,
         "troops": 11,
-        "blocked": 4,
+        "blocked": 3,
         "fallback": 2,
-        "portals": 5,
-        "closed": 5,
+        "portals": 6,
+        "closed": 6,
         "cancelled": 1,
         "intros": 1,
-        "charges": 5,
+        "charges": 6,
         "sounds": {
           "JackAppear": 1,
-          "JackStep": 23,
-          "JackCharge": 7,
+          "JackStep": 24,
+          "JackCharge": 8,
           "JackHit": 2,
-          "JackPortal": 5,
+          "JackPortal": 6,
           "JackEmerge": 11,
-          "JackSummonDone": 4,
+          "JackSummonDone": 5,
           "JackDeath": 1
         },
         "spots": [
@@ -122,6 +122,11 @@
             "spot": 0.053
           },
           {
+            "fallback": false,
+            "progress": 0.046,
+            "spot": 0.053
+          },
+          {
             "fallback": true,
             "progress": 0.86,
             "spot": 0.22
@@ -132,7 +137,7 @@
             "spot": 0.22
           }
         ],
-        "callouts": 5
+        "callouts": 6
       }
     }
   },

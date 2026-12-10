@@ -103,15 +103,20 @@ if(!scene.__hitNumbers){
  const fmt=v=>v>=10||v<=0?String(Math.round(v)):v>=1?String(Math.round(v)):v.toFixed(1);
  hn.kind=(owner,tick)=>{if(tick)return'poison';const n=owner?.getName?.()||'';const f=scene.__fusionEvolution?.type?.(owner);if(f)return'fusion';return n==='SolarPrismTower'?'beam':n==='NebulaBloomTower'?'bloom':'fusion';};
  hn.add=(enemy,amount,owner,style='stack',tick=false)=>{
-  if(!hn.enabled||!enemy||!(amount>0))return;const id=enemy.getUniqueId(),boss=enemy.getVariables().get('CampaignBoss')?.getAsBoolean?.()||!!enemy.__jackState||!!enemy.__golemState;
+  if(!hn.enabled||!enemy||!(amount>0))return;const id=enemy.getUniqueId(),boss=enemy.getVariables().get('CampaignBoss')?.getAsBoolean?.()||!!enemy.__jackState||!!enemy.__golemState||!!enemy.__queenState,royal=(scene.__queen?.reduction(enemy)||0)>0;
   if(style==='single'){
    if(hn.live.length>=hn.max)drop(hn.live.shift());
-   const n={kind:'single',enemy,id,age:0,life:.62,dx:(Math.random()-.5)*12,dy:-4-Math.random()*6,t:take(fmt(amount),COL.single,boss),boss};hn.live.push(n);hn.stats.single++;hn.stats.shown++;return;
+   const n={kind:'single',enemy,id,age:0,life:.62,dx:(Math.random()-.5)*12,dy:-4-Math.random()*6,t:take(fmt(amount),royal?0xbff6ff:COL.single,boss),boss};hn.live.push(n);hn.stats.single++;hn.stats.shown++;return;
   }
   const kind=hn.kind(owner,tick),key=id+':'+kind;let n=hn.stacks.get(key);
   if(!n||n.enemy.getUniqueId()!==id){if(hn.live.length>=hn.max)drop(hn.live.shift());
    const slot={beam:-1,bloom:1,poison:0,fusion:0}[kind];n={kind,key,enemy,id,total:0,age:0,idle:0,pulse:0,dx:slot*10,dy:kind==='poison'?6:-2,t:take('',COL[kind],boss),boss};hn.stacks.set(key,n);hn.live.push(n);hn.stats.shown++;}
-  n.total+=amount;n.idle=0;n.pulse=1;n.t.text=fmt(n.total);hn.stats.stack++;
+  n.total+=amount;n.idle=0;n.pulse=1;n.t.text=fmt(n.total);n.t.style.fill=royal?0xbff6ff:COL[kind];hn.stats.stack++;if(royal)hn.stats.royal=(hn.stats.royal||0)+1;
+ };
+ // Royal Tide heal (tools/queen-runtime.js): a green-cyan "+N" that rises like a single hit.
+ hn.heal=(enemy,amount)=>{
+  if(!hn.enabled||!enemy||!(amount>0))return;if(hn.live.length>=hn.max)drop(hn.live.shift());
+  const n={kind:'single',enemy,id:enemy.getUniqueId(),age:0,life:.9,dx:(Math.random()-.5)*8,dy:-10,t:take('+'+fmt(amount),0x6fffd2,false),boss:false};hn.live.push(n);hn.stats.heal=(hn.stats.heal||0)+1;hn.stats.shown++;
  };
  // Sized in screen pixels (about 11 px, 13 px on a boss) whatever the camera zoom, so they stay small but readable.
  hn.tick=dt=>{

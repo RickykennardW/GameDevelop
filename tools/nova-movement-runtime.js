@@ -32,13 +32,13 @@ vars.get("PathFinished").setBoolean(waypoint >= count);
 if(waypoint>=count)runtimeScene.__missionStory?.keepFinalWisp?.(enemy);
 vars.get("IsMoving").setBoolean(moved);
 vars.get('Facing').setString(facing);enemy.flipX(false);enemy.setAngle(0);
-const type=vars.get('EnemyType').getAsString(),prefix=type==='VoidGolem'?'VoidGolem':type==='Jack'||type==='JackSquire'?type:runtimeScene.__voidCommon?.has(type)?type:type==='VoidHound'?'Hound':'Nova';
+const type=vars.get('EnemyType').getAsString(),prefix=type==='VoidGolem'?'VoidGolem':type==='Jack'||type==='JackSquire'||type==='Queen'?type:runtimeScene.__voidCommon?.has(type)?type:type==='VoidHound'?'Hound':'Nova';
 vars.get('MovementAnimation').setString(prefix+'Move_'+facing);vars.get('IdleAnimation').setString(prefix+'Idle_'+facing);
 const moveAnimation = vars.get("MovementAnimation").getAsString();
 const idleAnimation = vars.get("IdleAnimation").getAsString();
 const animation = moved || !idleAnimation ? moveAnimation : idleAnimation;
 if (animation && enemy.getAnimationName() !== animation) {
-  if(prefix==='VoidGolem'||prefix==='Jack'||prefix==='JackSquire')runtimeScene.__voidGolem.setAnimation(enemy,animation);else if(runtimeScene.__voidCommon?.has(type))runtimeScene.__voidCommon.setAnimation(enemy,animation);else if(prefix==='Hound')runtimeScene.__voidHound.setAnimation(enemy,animation);else enemy.setAnimationName(animation);
+  if(prefix==='VoidGolem'||prefix==='Jack'||prefix==='JackSquire'||prefix==='Queen')runtimeScene.__voidGolem.setAnimation(enemy,animation);else if(runtimeScene.__voidCommon?.has(type))runtimeScene.__voidCommon.setAnimation(enemy,animation);else if(prefix==='Hound')runtimeScene.__voidHound.setAnimation(enemy,animation);else enemy.setAnimationName(animation);
 }
 if (moved) {
   enemy.setAnimationSpeedScale(speed / Math.max(1, vars.get("AnimationReferenceSpeed").getAsNumber()));
