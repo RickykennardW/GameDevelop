@@ -40542,22 +40542,22 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "surprised"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "What was that...?"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "after"
+                              "value": "Warden! My scanner is picking up a much stronger signal from inside that cave!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_01.ending_01"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "strongSignal"
                             }
                           ]
                         },
@@ -40573,22 +40573,22 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "I don't know... Whatever it was, it's a bad sign."
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "inspect"
+                              "value": "So that is where all this came from?"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_01.ending_02"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "investigate"
                             }
                           ]
                         },
@@ -40604,17 +40604,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden, wait! There's a much stronger energy signal... coming from deeper within the Caldera!"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "strongSignal"
+                              "value": "Maybe. We need to go deeper and check."
                             },
                             {
                               "name": "Key",
@@ -40640,12 +40635,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then we must investigate its source. Perhaps we'll find the answers there."
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "investigate"
+                              "value": "All right. Stay close to me."
                             },
                             {
                               "name": "Key",
@@ -40671,26 +40661,21 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Okay! But this time, stay close to me, alright?"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "rejoin"
+                              "value": "Always!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_01.ending_05"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "rejoin"
                             }
                           ]
                         }
                       ]
-                    },
-                    {
-                      "name": "NextDestination",
-                      "type": "string",
-                      "value": "NEXT DESTINATION: ASHEN SIGNAL JUNCTION"
                     }
                   ]
                 },
@@ -40998,7 +40983,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden, look! The signal is getting stronger! We must be close!"
+                              "value": "Warden, my scanner is at maximum. The signal is coming from here!"
                             },
                             {
                               "name": "Key",
@@ -41611,17 +41596,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Good. Now we can find out what's really happening."
+                              "value": "Good. Now we can find out what happened."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_02.cinematic_02"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "approach"
                             }
                           ]
                         },
@@ -41673,17 +41653,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "An earthquake?! No... this is too powerful!"
+                              "value": "An earthquake?! This place is not safe!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_02.cinematic_04"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "protect"
                             }
                           ]
                         },
@@ -41704,7 +41679,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... that energy surge came from deeper inside the region."
+                              "value": "At least we got the data."
                             },
                             {
                               "name": "Key",
@@ -41714,59 +41689,7 @@
                             {
                               "name": "Beat",
                               "type": "string",
-                              "value": "surge"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "So we haven't found the true source of the disturbance yet."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_06"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "It seems that way. But perhaps the data we downloaded can give us a clue."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_07"
+                              "value": "close"
                             }
                           ]
                         }
@@ -41793,7 +41716,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "This place is no longer safe. We must return and report everything to Command."
+                              "value": "We need to leave the cave now and report this to Command!"
                             },
                             {
                               "name": "Key",
@@ -41824,74 +41747,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Agreed. We'll also need help analyzing this much data."
+                              "value": "Agreed! Let us go back the way we came!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_02.ending_02"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "close"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "2",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "happy"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Let's go home. We've had enough surprises for one day."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_02.ending_03"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "hand"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "3",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "teasing"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Hehe... let's hope Command has some better news for us."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_02.ending_04"
                             }
                           ]
                         }

@@ -25,7 +25,7 @@ if(!r){
   if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
- r.canStart=wave=>!level.Prologue;
+ r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal());
  r.spawned=(enemy,type,index)=>{
   const spec=level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);

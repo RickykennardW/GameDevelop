@@ -104,6 +104,19 @@ if(!M){
   for(const s of [red,cyan,body])s.anchor.set(.5);red.tint=0xff3355;cyan.tint=0x55e0ff;red.blendMode=cyan.blendMode=PIXI.BLEND_MODES.ADD;red.alpha=cyan.alpha=0;
   const dust=new PIXI.Graphics();c.addChild(glow,red,cyan,body,dust);
   M.wisp={c,glow,red,cyan,body,dust,x:p.x,y:p.y,size:Math.max(34,Math.min(70,p.w||46)),age:0,beat:'linger',beatAge:0,dir:p.dir||'Left',fade:1,parts:[],gone:false,tx:p.x,ty:p.y};
+  if(level.Id==='1-1'){
+   const rim=new PIXI.Container(),white=new PIXI.filters.ColorMatrixFilter();
+   white.matrix=[0,0,0,0,1, 0,0,0,0,1, 0,0,0,0,1, 0,0,0,1,0];
+   rim.filters=[white];
+   // Two rings of alpha silhouettes follow the active directional sprite.
+   const copies=[1.25,3.2].flatMap((radius,ring)=>Array.from({length:8},(_,i)=>{
+    const angle=i*Math.PI/4,sprite=new PIXI.Sprite(PIXI.Texture.EMPTY);
+    sprite.anchor.set(.5);sprite.alpha=ring?.055:.24;rim.addChild(sprite);
+    return {sprite,x:Math.cos(angle)*radius,y:Math.sin(angle)*radius};
+   }));
+   c.addChildAt(rim,c.getChildIndex(body));
+   Object.assign(M.wisp,{highlight:white,rim,copies,corruption:0});
+  }
   M.stats.cinematic=true;
   M.say('cinematic',def.Cinematic);M.audioDuck(.35);
   const nav=calderaWalkable(scene,M.wisp);
@@ -128,10 +141,7 @@ if(!M){
   if(b==='strongSignal'){
    M.detector=true;M.detectorAge=0;scene.__audio?.play('ScannerDetection');A.hop=.5;
   }
-  if(b==='investigate'){
-   M.walk(Wd,{x:A.x+35,y:A.y+10});
-   M.lookSource=true;
-  }
+  if(b==='investigate')M.lookSource=true;
   if(b==='rejoin'){M.walk(A,{x:Wd.x-32,y:Wd.y+12});M.detector=false;}
   if(!w)return;
   const toward=(actor,n)=>{const dx=w.x-actor.x,dy=w.y-actor.y,len=Math.hypot(dx,dy)||1;M.walk(actor,{x:actor.x+dx*n/len,y:actor.y+dy*n/len});};
@@ -169,10 +179,14 @@ if(!M){
   const w=M.wisp;if(!w||w.beat===b)return;w.beat=b;w.beatAge=0;
   if(b==='voice'){a?.play('SignalCorruption');M.audioDuck(.18);a?.play('SignalTransmission');}
   else if(b==='gaze'){M.audioDuck(0);if(M.actors){const target=M.actors.Astra;w.dir=calderaFacing(target.x-w.x,target.y-w.y);target.hop=1;}a?.play('CoreInstability');}
-  else if(b==='rupture'){a?.play('CoreRupture');w.rupture=0;for(let k=0;k<46;k++){const ang=k*2.399,sp=40+(k*53%90);w.parts.push({x:w.x,y:w.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp*.8-20,age:0,max:.9+(k%7)*.12,c:k%3?0x2a0f3d:0x9b5cff,r:1.6+(k%4)*.7});}M.flashSoft=1;}
+  else if(b==='rupture'){a?.play('CoreRupture');w.rupture=0;for(let k=0;k<46;k++){const ang=k*2.399,sp=40+(k*53%90);w.parts.push({x:w.x,y:w.y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp*.8-20,age:0,max:.9+(k%7)*.12,c:k%3?0x2a0f3d:0x9b5cff,r:1.6+(k%4)*.7});}if(level.Id!=='1-1')M.flashSoft=1;}
   else if(b==='after'){M.audioDuck(.45);a?.play('EnergyDissipate');if(M.actors)M.actors.Astra.hop=.6;}
  };
- M.clearWisp=()=>{if(M.wisp){M.wisp.c.destroy({children:true});M.wisp=null;}};
+ M.clearWisp=()=>{
+  const w=M.wisp;if(!w)return;
+  if(w.highlight){w.rim.filters=null;w.highlight.destroy();}
+  w.c.destroy({children:true});M.wisp=null;
+ };
  // ---------------------------------------------------------------- the observatory device (def.Finale 'device', Stage 1-2)
  M.deco=kind=>{const q=(map?.Decorations||[]).find(d=>d[0]===kind);return q?{x:q[1],y:q[2],size:q[3]*64}:null;};
  M.devicePoint=()=>{const q=M.deco(def.Device);if(!q)return null;const [fx,fy]=def.DeviceLens||[.5,.5];return {x:q.x+(fx-.5)*q.size,y:q.y+(fy-.5)*q.size,foot:q.y+(.64-.5)*q.size,size:q.size};};
@@ -221,21 +235,23 @@ if(!M){
  M.stopWalk=()=>{for(const a of Object.values(M.actors||{})){a.path=[];a.tx=a.x;a.ty=a.y;}};
  M.home=()=>{for(const a of Object.values(M.actors||{})){a.tx=a.hx;a.ty=a.hy;a.face=a.home;}};
  M.toClear=()=>{if(level.Id==='1-1'){M.stopWalk();M.planWalk=null;}M.clearWisp();M.clearDevice();M.stc=null;M.tr=null;if(M.st&&M.phase!=='transition')M.st.focus=null;M.audioDuck(1);M.say('clear',null);M.d.root.visible=false;M.stageClear=0;M.stats.clear=true;scene.__audio?.play('StoryChime');if(level.Id!=='1-1')M.home();};
- M.release=()=>{if(level.Id==='1-1'){M.stopWalk();M.detector=false;M.source=null;
+ M.release=()=>{if(M.released)return;if(level.Id==='1-1'){M.stopWalk();M.detector=false;M.lookSource=false;M.caveCamera=null;M.planWalk=null;M.lines=null;
  const audio=scene.__audio;
  for(const voice of audio?.voices||[])if(['SignalTransmission','SignalCorruption','CoreRupture','EnergyDissipate','ScannerDetection'].includes(voice.key)){voice.sound?.stop();voice.end=audio.now;}
-M.signalFX?.clear();if(M.vista)M.vista.visible=false;scene.getSoundManager().getSoundOnChannel(1078)?.stop();C.complete(run);M.unlock();}M.clearWisp();M.clearDevice();M.stc=null;M.tr=null;if(M.st)M.st.focus=null;scene.__cameraFocus=null;M.audioDuck(1);M.phase='';M.released=true;M.state='STAGE_CLEAR_DISPLAYED';M.d.root.visible=false;M.skip.visible=false;M.root.visible=false;};
+M.signalFX?.clear();scene.getSoundManager().getSoundOnChannel(1078)?.stop();C.complete(run);M.unlock();}M.clearWisp();M.clearDevice();M.stc=null;M.tr=null;if(M.st)M.st.focus=null;scene.__cameraFocus=null;M.audioDuck(1);M.phase='';M.released=true;M.state='STAGE_CLEAR_DISPLAYED';M.d.root.visible=false;M.skip.visible=false;M.root.visible=false;};
  // After the intro: a stage with def.StartBanner shows a short non-blocking MISSION START card (Stage 1-3).
  M.afterIntro=()=>{if(def.StartBanner){M.phase='card';M.age=0;M.startCard=true;}else M.phase='';};
  M.next=()=>{
   if(M.phase==='intro'){if(M.field&&def.Shield?.length){M.say('shield',def.Shield);return;}M.afterIntro();M.d.root.visible=false;M.startRefinery();return;}
   if(M.phase==='shield'){M.phase='';M.d.root.visible=false;M.shieldOn=true;M.startRefinery();return;}
   if(M.phase==='cinematic'){M.clearWisp();M.audioDuck(1);if(def.Transition){M.startTransition();return;}if(def.Ending?.length){M.stats.ending=true;M.say('ending',def.Ending);if(M.actors){if(level.Id!=='1-1')M.home();M.actors.Astra.face='Left';M.actors.Warden.face='Right';}return;}M.toClear();return;}
-  if(M.phase==='ending'){if(level.Id==='1-1'){M.phase='depart';M.d.root.visible=false;const surface=scene.__chapterMap.config.Surface;
-   M.source={x:surface.right-110,y:surface.top+130};
-   M.vistaAge=0;
-   for(const [i,a] of Object.values(M.actors).entries()){a.face=calderaFacing(M.source.x-a.x,M.source.y-a.y);M.walk(a,{x:M.source.x-i*38,y:M.source.y+i*26});a.delay=i*.3;}
-   return;}M.toClear();return;}
+  if(M.phase==='ending'){
+   if(level.Id==='1-1'){
+    M.phase='depart';M.d.root.visible=false;M.detector=false;M.lookSource=false;
+    startCaveDeparture(M);
+   }else M.toClear();
+   return;
+  }
   M.release();
  };
  M.dispose=()=>{M.clearWisp();M.clearDevice();scene.__cameraFocus=null;if(M.st){if(M.st.dishObj)M.st.dishObj.setAngle(M.st.dishAngle);for(const k of ['g','add','holoC','scr'])M.st[k].destroy({children:true});}if(M.ambOn)scene.getSoundManager().getSoundOnChannel(1078)?.stop();for(const a of Object.values(M.actors||{})){a.sprite.destroy();a.shadow.destroy();}M.domeBack?.destroy();M.domeFront?.destroy();M.guide?.destroy();if(scene.__audio)scene.__audio.storyDuckTarget=1;};
@@ -261,6 +277,8 @@ layer.show(true);M.age+=real;M.lineAge=(M.lineAge||0)+real;
 const defeat=sv.get('DefeatActive').getAsBoolean();
 if(run.level.Id==='1-2'&&!M.junction&&scene.__freePlacement){configureSignalJunction(M,scene,run,kit,C);M.onLine(M.d.line);}
 M.junction?.tick(real,W,H,s,mapW);
+if(run.level.Id==='1-1'&&!M.cave&&scene.__freePlacement)M.cave=cavePassage(scene);
+if(run.level.Id==='1-1'&&M.phase==='depart')advanceCaveDeparture(M,real);
 // ---------------------------------------------------------------- music duck (story beats), eased; the mixer keeps the player's volume settings
 {const a=scene.__audio;if(a){const t=a.storyDuckTarget??1;a.storyDuck=(a.storyDuck??1)+(t-(a.storyDuck??1))*Math.min(1,real*(t<(a.storyDuck??1)?1.6:.9));}}
 // ---------------------------------------------------------------- field presentation
@@ -270,7 +288,7 @@ if(M.field){
  if(!scene.__chapterMap?.config?.RouteEnds?.Base)for(const bm of scene.getObjects('BaseMarker'))if(!bm.isHidden())bm.hide();
  const hub=M.hub,t=M.age,critical=scene.__celestialSonar?.state==='CRITICAL';
  for(const a of Object.values(M.actors)){
-  if(run.level.Id==='1-1'&&a.path?.length){
+  if(run.level.Id==='1-1'&&M.phase!=='depart'&&a.path?.length){
    a.delay=Math.max(0,a.delay-real);
    if(!a.delay){
     const q=a.path[0],dx=q.x-a.x,dy=q.y-a.y,mv=Math.hypot(dx,dy),step=Math.min(mv,real*(a.name==='Warden'?170:161));
@@ -279,8 +297,9 @@ if(M.field){
    }
   }
   if(!['1-1','1-2'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
-  a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);a.sprite.visible=!defeat||true;
-  a.shadow.clear().beginFill(0x000000,.28).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
+  a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);
+  a.sprite.alpha=a.caveAlpha??1;a.sprite.visible=a.sprite.alpha>0;
+  a.shadow.clear().beginFill(0x000000,.28*(a.caveAlpha??1)).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
  if(M.phase==='approach'&&Object.values(M.actors).every(a=>!a.path.length)){
   for(const a of Object.values(M.actors)){a.face=calderaFacing(M.wisp.x-a.x,M.wisp.y-a.y);a.tx=a.x;a.ty=a.y;}
   M.phase='cinematic';M.d.root.visible=true;M.onLine(M.lines[M.i]);
@@ -372,7 +391,7 @@ if(M.wisp){
  const tex=M.texFor(w.dir);for(const sp of [w.body,w.red,w.cyan])if(sp.texture!==tex)sp.texture=tex;
  const sz=w.size,bob=w.beat==='linger'?Math.sin(t*2.2)*4:0,voice=w.beat==='voice'||w.beat==='gaze',rupt=w.beat==='rupture'||w.beat==='after';
  let fade=1;if(rupt){w.rupture=(w.rupture||0)+real;fade=Math.max(0,1-w.rupture/.6);}
- const jitter=voice&&((t*13)%1)<.16?((t*97)%1-.5)*6:0;
+ const jitter=!w.highlight&&voice&&((t*13)%1)<.16?((t*97)%1-.5)*6:0;
  for(const sp of [w.body,w.red,w.cyan]){sp.width=sp.height=sz*(1+(rupt?(1-fade)*.4:0));}
  w.body.position.set(w.x+jitter,w.y+bob);w.body.alpha=fade;w.body.tint=voice?0x9a7ab8:0xffffff;
  w.red.position.set(w.x+jitter-3,w.y+bob);w.cyan.position.set(w.x+jitter+3,w.y+bob);w.red.alpha=w.cyan.alpha=voice?.35*fade:0;
@@ -380,13 +399,35 @@ if(M.wisp){
  const g=w.glow.clear(),flick=voice&&Math.sin(t*23)>.55,core=w.beat==='linger'?0x9b5cff:flick?0xff2a4a:0x4a1670,ph=.5+.5*Math.sin(t*(voice?7:3));
  g.beginFill(core,(.14+.12*ph)*fade).drawCircle(w.x,w.y+bob,sz*.62).endFill().beginFill(core,(.3+.25*ph)*fade).drawCircle(w.x,w.y+bob,sz*.22).endFill();
  if(voice)g.beginFill(0x1a0626,.18*fade).drawCircle(w.x,w.y+bob,sz*.95).endFill();
- const dg=w.dust.clear();for(let n=0;n<10;n++){const a=n*.63+t*.6,r=sz*(.6+.25*Math.sin(t*1.3+n));dg.beginFill(n%2?0x3b1458:0xb48cff,.5*fade).drawCircle(w.x+Math.cos(a)*r,w.y+bob+Math.sin(a)*r*.6,1.3).endFill();}
+ const dg=w.dust.clear();if(!w.highlight)for(let n=0;n<10;n++){const a=n*.63+t*.6,r=sz*(.6+.25*Math.sin(t*1.3+n));dg.beginFill(n%2?0x3b1458:0xb48cff,.5*fade).drawCircle(w.x+Math.cos(a)*r,w.y+bob+Math.sin(a)*r*.6,1.3).endFill();}
  w.parts=w.parts.filter(p=>{p.age+=real;if(p.age>p.max)return false;p.vy+=30*real;p.x+=p.vx*real;p.y+=p.vy*real;const q=1-p.age/p.max;dg.beginFill(p.c,.9*q).drawCircle(p.x,p.y,p.r*q+.3).endFill();return true;});
- // Camera focus without moving the camera: a soft vignette around the wisp (screen space).
- const [sx,sy]=toScreen(w.x,w.y),spot=M.spot.clear(),dark=Math.min(1,M.age/1.2)*(rupt?Math.max(.3,fade):1);
- spot.beginFill(0x05030c,.5*dark).drawRect(0,0,W,H).beginHole().drawCircle(sx,sy,150*s).endHole().endFill();
- for(let n=1;n<=4;n++)spot.lineStyle(26*s,0x05030c,.11*dark*(n/4)).drawCircle(sx,sy,(150-n*24+12)*s);
- if(M.flashSoft){M.flashSoft=Math.max(0,M.flashSoft-real*2.5);spot.lineStyle(0).beginFill(0x9b7aff,.18*M.flashSoft).drawRect(0,0,W,H).endFill();}
+ if(w.highlight){
+  if(voice||rupt)w.corruption=Math.min(1,w.corruption+real/.8);
+  const amount=w.corruption,white=(1-amount)*fade;
+  const pulse=.5+.5*Math.sin(t*3);
+  w.rim.alpha=white*(.75+.15*pulse);
+  w.rim.position.copyFrom(w.body.position);
+  for(const {sprite,x,y} of w.copies){
+   if(sprite.texture!==tex)sprite.texture=tex;
+   sprite.width=w.body.width;sprite.height=w.body.height;sprite.position.set(x,y);
+  }
+  w.body.tint=(Math.round(255-112*amount)<<16)|(Math.round(255-160*amount)<<8)|Math.round(255-80*amount);
+  w.red.alpha=amount*(.15+.15*Math.pow(pulse,3))*fade;
+  w.cyan.tint=0x501179;w.cyan.alpha=amount*.26*fade;
+  g.clear().beginFill(0x422052,.23*amount*fade).drawCircle(w.x,w.y+bob,sz*.68).endFill();
+  for(let n=0;n<7;n++){
+   const angle=n*2.399+t*.64,radius=sz*(.48+.08*Math.sin(t*1.5+n));
+   dg.beginFill(0xffffff,white*(.3+.38*pulse))
+    .drawCircle(w.x+Math.cos(angle)*radius,w.y+bob+Math.sin(angle)*radius*.73,n%3===0?1.4:.85).endFill();
+  }
+  M.spot.clear();
+ }else{
+  // Legacy vignette for other story directors.
+  const [sx,sy]=toScreen(w.x,w.y),spot=M.spot.clear(),dark=Math.min(1,M.age/1.2)*(rupt?Math.max(.3,fade):1);
+  spot.beginFill(0x05030c,.5*dark).drawRect(0,0,W,H).beginHole().drawCircle(sx,sy,150*s).endHole().endFill();
+  for(let n=1;n<=4;n++)spot.lineStyle(26*s,0x05030c,.11*dark*(n/4)).drawCircle(sx,sy,(150-n*24+12)*s);
+  if(M.flashSoft){M.flashSoft=Math.max(0,M.flashSoft-real*2.5);spot.lineStyle(0).beginFill(0x9b7aff,.18*M.flashSoft).drawRect(0,0,W,H).endFill();}
+ }
 }else if(M.dev){
  // The observatory device: power-on glow and ground rings, the corrupted hologram, its collapse, then the star map.
  const v=M.dev,t=(v.age+=real);v.beatAge+=real;const on=['power','approach','recording','cut','map'].indexOf(v.beat);
@@ -501,17 +542,10 @@ if(M.st){
 if(run.level.Id==='1-1'&&!M.released&&M.victoryStarted){
  const actors=Object.values(M.actors),w=M.wisp;
  if(M.phase==='dissolve'&&w?.rupture>=1.8){M.clearWisp();M.stats.ending=true;M.say('ending',def.Ending);M.audioDuck(.45);}
- if(M.phase==='depart'&&M.vistaAge>=1.8&&actors.every(a=>!a.path?.length)){M.phase='fade';M.fadeAge=0;}
- if(M.phase==='fade'){M.fadeAge+=real;if(M.fadeAge>=1.2)M.release();}
- if(!M.released){
-  const voice=w&&['gaze','voice'].includes(w.beat),focus=w&&M.phase!=='ending'&&M.phase!=='depart'&&M.phase!=='fade'?w:{x:(actors[0].x+actors[1].x)/2,y:(actors[0].y+actors[1].y)/2};
-  const aim=M.detector?{x:M.actors.Astra.x,y:M.actors.Astra.y-30}:M.source||focus;
-  const targetZoom=M.detector?1.28:M.phase==='depart'?1.02:M.phase==='fade'?1:voice?1.22:1.08;
-  const camera=M.signalCamera||(M.signalCamera={x:aim.x,y:aim.y,zoom:1});
-  const ease=1-Math.exp(-real*2);
-  camera.x+=(aim.x-camera.x)*ease;camera.y+=(aim.y-camera.y)*ease;camera.zoom+=(targetZoom-camera.zoom)*ease;
-  scene.__cameraFocus={...camera,k:Math.min(1,M.age/1.5)};
- }
+ if(M.phase==='depart'&&M.cave.departed){M.phase='fade';M.fadeAge=0;}
+ if(M.phase==='fade'){M.fadeAge+=real;if(M.fadeAge>=1.35)M.release();}
+ if(!M.released)followCaveActors(scene,M,real,M.wisp);
+
 }
 // ---------------------------------------------------------------- drawing: title card, intro bands, stage clear
 M.root.visible=!!M.phase||!!M.talk;
@@ -526,25 +560,8 @@ if(run.level.Id==='1-1'){
   for(let i=0;i<4;i++)fx.lineStyle(0).beginFill(0xb68cff,.65+.3*pulse).drawRect(x-9*s+i*5*s,y+11*s-(i+1)*5*s,3*s,(i+1)*5*s).endFill();
   for(let i=0;i<3;i++){const q=(M.detectorAge*.6+i/3)%1;fx.lineStyle(2*s,0x9b6cff,.5*(1-q)).drawCircle(x,y,(20+q*45)*s);}
  }
- const vista=M.source&&!M.released;
- if(vista){
-  M.vistaAge+=real;
-  if(!M.vista){M.vista=new PIXI.Container();M.root.addChildAt(M.vista,0);M.peaks=[];
-   for(let i=0;i<5;i++){const sp=new PIXI.Sprite(PIXI.Texture.EMPTY);sp.anchor.set(.5,1);M.vista.addChild(sp);M.peaks.push(sp);}
-   M.destination=new PIXI.Text('',{fontFamily:kit.SERIF,fontSize:14,fill:'#e8d7ff',letterSpacing:2});M.destination.anchor.set(.5);M.vista.addChild(M.destination);
-  }
-  M.vista.visible=true;M.vista.alpha=Math.min(1,M.vistaAge/1.4);
-  const tex=kit.tex('assets/map/chapters/emberfall/Rocks/obsidian_peak.png');
-  M.peaks.forEach((sp,i)=>{if(tex){sp.texture=tex;sp.width=(170+i%2*85)*s;sp.height=(145+i%2*65)*s;}sp.tint=0x30263f;sp.position.set(mapW*(.17+i*.17)-Math.min(40,M.vistaAge*8)*s,H*.36);});
-  const x=mapW*.72,y=H*.19;
-  for(let n=0;n<4;n++)fx.lineStyle(0).beginFill(0x915aff,(.13-n*.025)*M.vista.alpha).drawEllipse(x,y,(70+n*35)*s,(50+n*18)*s).endFill();
-  fx.lineStyle(3*s,0xc2a0ff,.75*M.vista.alpha).moveTo(x,y+35*s).lineTo(x+4*s,y-45*s);
-  M.destination.text=def.NextDestination;M.destination.style.fontSize=f(14,10);M.destination.position.set(mapW/2,H*.43);
- }
- if(M.vista)M.vista.visible=!!vista;
  if(M.lookSource&&!Object.values(M.actors).some(a=>a.path?.length)){
-  const sf=scene.__chapterMap.config.Surface;
-  for(const a of Object.values(M.actors))a.face=calderaFacing(sf.right-a.x,sf.top-a.y);
+  const mouth=M.cave?.mouth;if(mouth)for(const a of Object.values(M.actors))a.face=calderaFacing(mouth.x-a.x,mouth.y-a.y);
  }
 }
 M.shade.clear();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
@@ -586,6 +603,9 @@ const heldKey=gdjs.evtTools.input.isKeyPressed(scene,'Space')||gdjs.evtTools.inp
 const key=(story||M.phase==='clear')&&!M.keyHeld&&(gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'));
 M.keyHeld=heldKey;
 if(M.junction&&(act==='story_skip'||act==='story_scene_skip'))M.junction.skip();
+else if(run.level.Id==='1-1'&&M.victoryStarted&&(act==='story_skip'||act==='story_scene_skip')&&M.phase!=='clear'){
+ M.stats.skipped=true;finishCaveDeparture(M);M.release();
+}
 else if(M.phase==='clear'&&(act==='story_scene_skip'||key||act==='story_clear'))M.release();
 else if(act==='story_scene_skip'){M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}
 else if(story){
@@ -601,17 +621,22 @@ else if(story){
  else if(act==='story_next'||act==='story_panel'){if(d.typing())d.finishTyping();else if(++M.talk.i>=M.talk.lines.length)M.endTalk();else d.set(M.talk.lines[M.talk.i]);}
 }
 
+
 function calderaFacing(dx,dy){
  return Math.abs(dx)>Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');
 }
 
 // The frozen field supplies exactly the live placement footprints. The hidden finish
 // marker and its own shield are traversable by the two inhabitants of that shield.
-function calderaWalkable(scene,wisp){
+function calderaWalkable(scene,wisp,{doorway=false}={}){
  const p=scene.__freePlacement,{left,right,top,bottom}=scene.__chapterMap.config.Surface;
  const radius=12,cell=22,cols=Math.ceil((right-left)/cell),rows=Math.ceil((bottom-top)/cell);
  p.refresh();
- const obstacles=p.blockers.filter(b=>!(p.extraBlockers||[]).includes(b)&&!(b.owner?.getName()==='BaseMarker'&&b.owner.isHidden()));
+ const obstacles=p.blockers.filter(b=>{
+  const owner=b.owner;
+  return !(p.extraBlockers||[]).includes(b)&&!(owner?.getName()==='BaseMarker'&&owner.isHidden())&&
+   !(doorway&&(owner?.getName()==='SpawnMarker'||owner?.getVariables().get('Kind').getAsString()==='RouteSpawn'));
+ });
  for(const o of p.towers()){const [x,y]=p.center(o);obstacles.push({x,y,r:p.radius(o)});}
  obstacles.push({x:wisp.x,y:wisp.y,r:32});
  for(const poly of scene.__islandRockRegions||[]){
@@ -664,85 +689,200 @@ function calderaWalkable(scene,wisp){
  };
  return {route,segment,safe};
 }
+
+function cavePassage(scene){
+ const [first,next]=scene.__chapterMap.config.Points;
+ const length=Math.hypot(next.X-first.X,next.Y-first.Y)||1;
+ const direction={x:(next.X-first.X)/length,y:(next.Y-first.Y)/length};
+ const mouth={x:first.X,y:first.Y};
+ const at=offset=>({x:mouth.x+direction.x*offset,y:mouth.y+direction.y*offset});
+ return {scene,mouth,direction,at,inside:at(-36)};
+}
+
+function cavePath(cave){
+ const empty={x:-10000,y:-10000},nav=calderaWalkable(cave.scene,empty);
+ const passage=calderaWalkable(cave.scene,empty,{doorway:true});
+ // The only collision exception is the entrance decoration and marker on the
+ // short, straight tunnel aligned with the existing Spawn lane.
+ for(let offset=60;offset<=240;offset+=8){
+  const outside=cave.at(offset);
+  if(nav.safe(outside.x,outside.y)&&passage.segment(outside,cave.inside))return {nav,outside};
+ }
+ return {nav,outside:null};
+}
+
+function moveCaveActor(actor,dt){
+ actor.delay=Math.max(0,(actor.delay||0)-dt);
+ if(actor.delay||!actor.path.length)return;
+ const next=actor.path[0],dx=next.x-actor.x,dy=next.y-actor.y,distance=Math.hypot(dx,dy);
+ const step=dt*(actor.name==='Warden'?170:161);
+ actor.tx=next.x;actor.ty=next.y;actor.face=calderaFacing(dx,dy);
+ if(distance<=step){actor.x=next.x;actor.y=next.y;actor.path.shift();}
+ else{actor.x+=dx*step/distance;actor.y+=dy*step/distance;}
+}
+
+function caveVisibility(cave,actor){
+ const depth=(actor.x-cave.mouth.x)*cave.direction.x+(actor.y-cave.mouth.y)*cave.direction.y;
+ actor.caveAlpha=Math.max(0,Math.min(1,(depth+36)/44));
+}
+
+function startCaveDeparture(M){
+ const cave=M.cave,{nav,outside}=cavePath(cave);
+ cave.outside=outside;cave.departed=false;
+ const {Warden,Astra}=M.actors;
+ for(const a of [Warden,Astra]){
+  a.path=outside?nav.route(a,outside):[];
+  a.delay=a===Astra?.58:0;
+  a.caveCrossing=false;
+ }
+}
+
+function advanceCaveDeparture(M,dt){
+ const cave=M.cave,{Warden,Astra}=M.actors;
+ if(!cave.outside)return;
+ for(const a of [Warden,Astra]){
+  const atDoor=Math.hypot(a.x-cave.outside.x,a.y-cave.outside.y)<1;
+  if(!a.caveCrossing&&!a.path.length&&atDoor&&(a===Warden||Warden.caveAlpha===0)){
+   a.path=[cave.inside];a.caveCrossing=true;
+  }
+  moveCaveActor(a,dt);
+  if(a.caveCrossing)caveVisibility(cave,a);
+ }
+ cave.departed=Warden.caveAlpha===0&&Astra.caveAlpha===0;
+}
+
+function finishCaveDeparture(M){
+ M.stopWalk();M.pendingApproach=M.pendingRupture=false;
+ for(const a of Object.values(M.actors)){
+  const {x,y}=M.cave.inside;
+  a.x=a.tx=x;a.y=a.ty=y;a.delay=0;a.hop=0;a.caveAlpha=0;
+  a.face=calderaFacing(-M.cave.direction.x,-M.cave.direction.y);
+  a.sprite.position.set(x,y);a.sprite.visible=false;a.shadow.clear();
+ }
+ M.cave.departed=true;
+}
+
+function followCaveActors(scene,M,dt,subject=null,shake=0){
+ const actors=Object.values(M.actors);
+ const subjects=actors.filter(a=>a.caveAlpha!==0);
+ if(!subjects.length)subjects.push(M.cave.mouth);
+ if(subject)subjects.push(subject);
+ const x=(Math.min(...subjects.map(a=>a.x))+Math.max(...subjects.map(a=>a.x)))/2;
+ const y=(Math.min(...subjects.map(a=>a.y))+Math.max(...subjects.map(a=>a.y)))/2-28;
+ const camera=M.caveCamera||(M.caveCamera={x,y,k:0});
+ const ease=1-Math.exp(-dt*5);
+ camera.x+=(x-camera.x)*ease;camera.y+=(y-camera.y)*ease;
+ camera.k+=(1-camera.k)*ease;
+ scene.__cameraFocus={x:camera.x+Math.sin(M.age*93)*shake*10,y:camera.y+Math.cos(M.age*79)*shake*7,
+  k:camera.k,subjects,cave:true,dialogue:M.d.root.visible};
+}
+
 function configureSignalJunction(M,scene,run,kit,C){
- const J=M.junction={percent:0,started:false,completed:false,walking:false,shake:0,age:0,ready:false};
- const actors=Object.values(M.actors),surface=scene.__chapterMap.config.Surface;
- const start=scene.__chapterMap.config.Points[0];
- const nav=calderaWalkable(scene,{x:-10000,y:-10000});
- J.nav=nav;J.entry={x:start.X+100,y:start.Y+100};
+ const J=M.junction={percent:0,started:false,completed:false,shake:0,age:0,ready:false};
+ const {Warden,Astra}=M.actors,actors=[Warden,Astra],surface=scene.__chapterMap.config.Surface;
+ const cave=M.cave=cavePassage(scene),{nav,outside}=cavePath(cave);
+ J.nav=nav;J.entry=cave.mouth;J.device=M.devicePoint?.()||{x:M.hub.x,y:M.hub.y-90};
+ const point=J.device;
  J.fx=new PIXI.Graphics();scene.getLayer('').getRenderer().getRendererObject().addChild(J.fx);J.fx.zIndex=30000;
+ J.card=new PIXI.Container();J.card.visible=false;M.u.root.addChild(J.card);
+ J.hudPanel=new PIXI.Graphics();
  J.hud=new PIXI.Text('',{fontFamily:kit.SERIF,fontSize:13,fill:'#e7dbff',letterSpacing:1});
- J.hud.anchor.set(.5);J.hudPanel=new PIXI.Graphics();M.u.root.addChild(J.hudPanel,J.hud);
- const point=M.devicePoint?.()||{x:M.hub.x,y:M.hub.y-90};J.device=point;
- J.move=(a,goal)=>{a.path=nav.route(a,goal);a.delay=a.name==='Astra'?.35:0;};
+ J.hud.anchor.set(.5);J.hud.__i18nRaw=true;J.card.addChild(J.hudPanel,J.hud);
  const safeNear=(goal,other)=>{
   let best=null,distance=Infinity;
   for(let y=surface.top+16;y<surface.bottom-16;y+=18)for(let x=surface.left+16;x<surface.right-16;x+=18){
    const d=Math.hypot(x-goal.x,y-goal.y);
-   if(d<distance&&(!other||Math.hypot(x-other.x,y-other.y)>36)&&nav.safe(x,y)){best={x,y};distance=d;}
+   if(d<distance&&(!other||Math.hypot(x-other.x,y-other.y)>36)&&nav.safe(x,y)){
+    best={x,y};distance=d;
+   }
   }
   return best;
  };
- let entry=null,home=null;
+ J.home={Warden:safeNear({x:Warden.hx,y:Warden.hy})};
+ J.home.Astra=safeNear({x:point.x-25,y:(point.foot??point.y)+38},J.home.Warden);
+ const setHome=a=>{
+  const {x,y}=J.home[a.name];
+  a.x=a.tx=a.hx=x;a.y=a.ty=a.hy=y;a.caveAlpha=1;
+  a.face=a.name==='Astra'?calderaFacing(point.x-x,point.y-y):a.home;
+  a.delay=0;a.hop=0;a.sprite.position.set(x,y);a.sprite.alpha=1;a.sprite.visible=true;
+ };
  for(const a of actors){
-  const h=safeNear({x:a.hx,y:a.hy},home);if(h){a.hx=h.x;a.hy=h.y;home=h;}
-  const q=safeNear(J.entry,entry)||h;if(q){a.x=q.x;a.y=q.y;a.tx=q.x;a.ty=q.y;entry=q;}
+  const home=J.home[a.name];a.hx=home.x;a.hy=home.y;
+  a.x=a.tx=cave.inside.x;a.y=a.ty=cave.inside.y;a.caveAlpha=0;
+  a.path=outside?[outside,...nav.route(outside,home)]:[];
+  a.delay=a===Astra?.62:0;
  }
  const modal=M.modal,onLine=M.onLine,next=M.next,release=M.release,dispose=M.dispose;
- M.d.caldera=true;
+ M.d.caldera=true;M.phase='junctionWalk';M.d.root.visible=false;M.shieldOn=false;
  M.modal=()=>modal()||['junctionWalk','junctionExit','junctionFade'].includes(M.phase);
- M.onLine=line=>{onLine(line);if(!line)return;
-  J.cue=line.Beat||'';
-  if(line.Beat==='scanner'||line.Beat==='panel')scene.__audio?.play('ScannerDetection');
-  if(line.Beat==='spawn'){J.spawnCue=1;scene.__audio?.play('StoryChime');}
-  if(line.Beat==='approach')J.move(M.actors.Warden,{x:M.actors.Astra.x+36,y:M.actors.Astra.y+10});
-  if(line.Beat==='tremor'){J.shake=1;J.tremor=true;scene.__audio?.play('CoreRupture');scene.__audio?.play('CoreInstability');}
-  if(line.Beat==='protect')J.move(M.actors.Warden,{x:M.actors.Astra.x-30,y:M.actors.Astra.y-10});
-  if(line.Beat==='surge')J.shake=Math.min(J.shake,.3);
-  if(line.Beat==='close')J.dataClosed=true;
-  if(line.Beat==='hand')J.move(M.actors.Astra,{x:M.actors.Warden.x+30,y:M.actors.Warden.y+10});
+ M.onLine=line=>{
+  onLine(line);if(!line)return;J.cue=line.Beat||'';
+  const audio=scene.__audio;
+  if(J.cue==='scanner'||J.cue==='panel')audio?.play('ScannerDetection');
+  if(J.cue==='spawn'){J.spawnCue=1;audio?.play('StoryChime');}
+  if(J.cue==='tremor'){
+   J.shake=1;J.tremor=true;audio?.play('CoreRupture');audio?.play('CoreInstability');
+  }
+  if(J.cue==='close')J.dataClosed=true;
  };
- J.enable=()=>{J.done=null;M.stopWalk();M.phase='';M.d.root.visible=false;M.shieldOn=true;J.ready=true;J.percent=0;};
- J.walkTo=(phase,done,goal)=>{
-  M.phase=phase;M.d.root.visible=false;J.done=done;
-  for(const [i,a]of actors.entries())J.move(a,goal?{x:goal.x+i*34,y:goal.y+i*18}:{x:a.hx,y:a.hy});
+ const stopEffects=()=>{
+  J.shake=0;J.spawnCue=0;J.cue='';J.fx.clear();M.caveCamera=null;scene.__cameraFocus=null;
+  for(const voice of scene.__audio?.voices||[])if(['CoreRupture','CoreInstability','ScannerDetection','SignalTransmission'].includes(voice.key)){
+   voice.sound?.stop();voice.end=scene.__audio.now;
+  }
+ };
+ J.enable=(skipped=false)=>{
+  if(J.ready||M.released)return;
+  M.stopWalk();if(skipped)for(const a of actors)setHome(a);
+  stopEffects();M.phase='';M.lines=null;M.d.root.visible=false;
+  M.shieldOn=true;J.ready=true;J.percent=0;
  };
  M.next=()=>{
-  if(M.phase==='intro'){J.walkTo('junctionWalk',()=>M.say('shield',M.def.Shield));return;}
+  if(M.phase==='intro'){M.say('shield',M.def.Shield);return;}
   if(M.phase==='shield'){J.enable();return;}
   if(M.phase==='cinematic'){M.stats.ending=true;M.say('ending',M.def.Ending);return;}
-  if(M.phase==='ending'){J.walkTo('junctionExit',()=>{M.phase='junctionFade';J.fade=0;},J.entry);return;}
+  if(M.phase==='ending'){
+   M.phase='junctionExit';M.d.root.visible=false;
+   startCaveDeparture(M);return;
+  }
   next();
  };
- M.startJunction=()=>{J.percent=100;J.completed=true;J.started=true;M.stats.cinematic=true;M.say('cinematic',M.def.Cinematic);M.audioDuck(.4);};
- M.release=()=>{
-  if(run.finished){C.complete(run);M.unlock();}
-  J.done=null;J.hud.visible=false;J.hudPanel.clear();J.fx.clear();J.shake=0;J.ready=false;M.stopWalk();
-  for(const voice of scene.__audio?.voices||[])if(['CoreRupture','CoreInstability','ScannerDetection','SignalTransmission'].includes(voice.key)){voice.sound?.stop();voice.end=scene.__audio.now;}
-  scene.getSoundManager().getSoundOnChannel(1078)?.stop();
-  release();
+ M.startJunction=()=>{
+  J.percent=100;J.completed=true;J.started=true;M.stats.cinematic=true;
+  M.say('cinematic',M.def.Cinematic);M.audioDuck(.4);
  };
- J.skip=()=>{if(run.finished)M.release();else J.enable();};
- M.dispose=()=>{J.fx.destroy();J.hudPanel.destroy();J.hud.destroy({texture:true,baseTexture:true});dispose();};
+ M.release=()=>{
+  if(M.released)return;
+  if(run.finished){C.complete(run);M.unlock();}
+  J.ready=false;J.card.visible=J.hud.visible=false;J.hudPanel.clear();
+  stopEffects();M.stopWalk();M.lines=null;
+  scene.getSoundManager().getSoundOnChannel(1078)?.stop();release();
+ };
+ J.skip=()=>{
+  M.stats.skipped=true;
+  if(run.finished){finishCaveDeparture(M);M.release();}
+  else J.enable(true);
+ };
+ M.dispose=()=>{J.fx.destroy();J.card.destroy({children:true});dispose();};
  J.tick=(dt,W,H,s,mapW)=>{
-  J.age+=dt;const v=scene.getVariables(),wave=v.get('Wave').getAsNumber(),rewarded=v.get('LastRewardedWave').getAsNumber();
-  if(wave>0)J.started=true;
-  if(!J.completed)J.percent=J.started?Math.min(99,Math.floor(rewarded/run.level.Waves.length*100)):0;
-  for(const a of actors)if(a.path?.length){
-   a.delay=Math.max(0,a.delay-dt);if(a.delay)continue;
-   const q=a.path[0],dx=q.x-a.x,dy=q.y-a.y,d=Math.hypot(dx,dy),step=Math.min(d,dt*(a.name==='Warden'?170:161));
-   a.tx=q.x;a.ty=q.y;a.face=calderaFacing(dx,dy);
-   if(d<=step){a.x=q.x;a.y=q.y;a.path.shift();}else{a.x+=dx*step/d;a.y+=dy*step/d;}
+  J.age+=dt;
+  const v=scene.getVariables(),wave=v.get('Wave').getAsNumber(),rewarded=v.get('LastRewardedWave').getAsNumber();
+  if(J.ready&&wave>0)J.started=true;
+  if(!J.completed)J.percent=J.started?Math.max(0,Math.min(99,Math.floor(rewarded/run.level.Waves.length*100))):0;
+  if(M.phase==='junctionWalk'){
+   for(const a of actors){moveCaveActor(a,dt);caveVisibility(cave,a);}
+   if(outside&&actors.every(a=>Math.hypot(a.x-a.hx,a.y-a.hy)<1&&!a.path.length)){
+    for(const a of actors)a.face=calderaFacing(point.x-a.x,point.y-a.y);
+    M.say('intro',M.def.Lines);
+   }
   }
-  if(J.done&&actors.every(a=>!a.path?.length)){const done=J.done;J.done=null;done();}
-  if(M.phase==='junctionFade'){J.fade+=dt;if(J.fade>=1.2)M.release();}
-  J.shake=Math.max(0,J.shake-dt*.35);
-  const target=M.phase==='intro'||M.phase==='junctionWalk'?{x:(actors[0].x+actors[1].x)/2,y:(actors[0].y+actors[1].y)/2}:J.cue==='spawn'?{x:start.X,y:start.Y}:point;
-  if(M.modal()&&!M.released){
-   const c=J.camera||(J.camera={x:target.x,y:target.y,zoom:1});
-   const e=1-Math.exp(-dt*2);c.x+=(target.x-c.x)*e;c.y+=(target.y-c.y)*e;
-   scene.__cameraFocus={x:c.x+Math.sin(J.age*93)*J.shake*10,y:c.y+Math.cos(J.age*79)*J.shake*7,zoom:M.phase==='junctionExit'?1:1.1,k:Math.min(1,M.age)};
-  }else if(!M.released)scene.__cameraFocus=null;
+  if(M.phase==='junctionExit'){
+   advanceCaveDeparture(M,dt);
+   if(cave.departed){M.phase='junctionFade';J.fade=0;}
+  }
+  if(M.phase==='junctionFade'){J.fade+=dt;if(J.fade>=1.35)M.release();}
+  J.shake=Math.max(0,J.shake-dt*1.4);
+  if(M.modal()&&!M.released)followCaveActors(scene,M,dt,null,J.shake);
   const g=J.fx.clear(),pulse=.5+.5*Math.sin(J.age*(2+J.percent/15));
   if(!M.released){
    g.beginFill(0x9a55ff,.12+pulse*.14).drawCircle(point.x,point.y,25+pulse*10).endFill();
@@ -750,21 +890,35 @@ function configureSignalJunction(M,scene,run,kit,C){
     g.lineStyle(1,0xb99aff,.8).beginFill(0x121329,.7).drawRoundedRect(point.x-42,point.y-82,84,48,4).endFill();
     for(let i=0;i<6;i++)g.lineStyle(1,0xb99aff,.5).moveTo(point.x-34,point.y-72+i*6).lineTo(point.x-34+(Math.sin(J.age*2+i)+1)*25,point.y-72+i*6);
    }
-   if(J.spawnCue>0){J.spawnCue=Math.max(0,J.spawnCue-dt*.15);for(let i=0;i<4;i++)g.beginFill(0x9b67ff,.4*J.spawnCue).drawCircle(start.X+i*18,start.Y+Math.sin(J.age+i)*16,4).endFill();}
-   if(J.tremor){
-    const k=Math.max(.15,J.shake);
-    g.lineStyle(3,0xb76dff,.6*k).moveTo(point.x-80,point.y+25).lineTo(point.x-25,point.y+45).lineTo(point.x+5,point.y+31).lineTo(point.x+80,point.y+60);
-    for(let i=0;i<12;i++){const t=(J.age*.9+i/12)%1;g.beginFill(i%2?0x4d3b51:0xac79ff,.7*(1-t)).drawCircle(point.x+Math.sin(i*17)*60,point.y-65+t*100,2+i%3).endFill();}
+   if(J.spawnCue>0){
+    J.spawnCue=Math.max(0,J.spawnCue-dt);
+    for(let i=0;i<4;i++)g.beginFill(0x9b67ff,.4*J.spawnCue).drawCircle(cave.mouth.x+i*18,cave.mouth.y+Math.sin(J.age+i)*16,4).endFill();
+   }
+   if(J.shake>0){
+    g.lineStyle(3,0xb76dff,.6*J.shake).moveTo(point.x-80,point.y+25).lineTo(point.x-25,point.y+45).lineTo(point.x+5,point.y+31).lineTo(point.x+80,point.y+60);
+    for(let i=0;i<12;i++){
+     const t=(J.age*.9+i/12)%1;
+     g.beginFill(i%2?0x4d3b51:0xac79ff,.7*(1-t)*J.shake).drawCircle(point.x+Math.sin(i*17)*60,point.y-65+t*100,2+i%3).endFill();
+    }
    }
   }
-  J.hud.visible=!M.released&&J.ready;
-  const width=Math.max(80,Math.min(205*s,W-mapW-24*s)),cx=(mapW+W)/2,cy=H*.6;
-  J.hud.text='DATA DOWNLOAD — '+J.percent+'%';J.hud.style.fontSize=12*s;J.hud.position.set(cx,cy);
-  const plate=J.hudPanel.clear();
-  if(J.hud.visible){
-   plate.lineStyle(s,0x9d8762,.8).beginFill(0x100d24,.93).drawRoundedRect(cx-width/2-5*s,cy-21*s,width+10*s,54*s,5*s).endFill();
-   plate.lineStyle(0).beginFill(0x302640).drawRect(cx-width/2,cy+17*s,width,5*s).endFill();
-   plate.beginFill(0xbca0f0).drawRect(cx-width/2,cy+17*s,width*J.percent/100,5*s).endFill();
-  }
+  J.card.visible=J.hud.visible=J.ready&&!M.released&&!['junctionExit','junctionFade'].includes(M.phase);
+  J.hudPanel.clear();if(!J.card.visible)return;
+  const area=scene.__towerShopUI?.gameArea;
+  const right=area?.right||mapW,ui=scene.getLayer('UI'),hud=scene.getObjects('HUDPanel')[0];
+  const hudBottom=hud?ui.convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:50*s;
+  const audio=scene.__audio?.geometry?.().button,dev=scene.__devCheats?.g?.button;
+  const width=Math.min(244*s,right-24*s),height=42*s;
+  const y=Math.max(hudBottom,audio?audio.y+audio.h:0,dev?dev.y+dev.h:0)+8*s;
+  J.cardRect={x:(right-width)/2,y,w:width,h:height};
+  J.card.position.set(J.cardRect.x,y);
+  const game=scene.getGame();
+  J.hud.text=game.__i18n?.t('story.download',{percent:J.percent})||'DATA DOWNLOAD — '+J.percent+'%';J.hud.style.fontSize=13*s;
+  J.hud.position.set(width/2,15*s);
+  const inset=12*s,barWidth=width-inset*2,fill=barWidth*J.percent/100,barY=29*s;
+  const plate=J.hudPanel;
+  plate.lineStyle(s,0xc5a171,.95).beginFill(0x100d24,.94).drawRoundedRect(0,0,width,height,5*s).endFill();
+  plate.lineStyle(0).beginFill(0x302640).drawRoundedRect(inset,barY,barWidth,5*s,2*s).endFill();
+  if(fill>0)plate.beginFill(0xbca0f0,.83+.13*pulse).drawRoundedRect(inset,barY,fill,5*s,2*s).endFill();
  };
 }

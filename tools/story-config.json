@@ -557,41 +557,38 @@
       "Ending": [
         {
           "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "What was that...?",
-          "Beat": "after",
-          "Key": "story.emberfall_01_01.ending_01"
+          "Expression": "surprised",
+          "Text": "Warden! My scanner is picking up a much stronger signal from inside that cave!",
+          "Key": "story.emberfall_01_01.ending_01",
+          "Beat": "strongSignal"
         },
         {
           "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "I don't know... Whatever it was, it's a bad sign.",
-          "Beat": "inspect",
-          "Key": "story.emberfall_01_01.ending_02"
+          "Expression": "neutral",
+          "Text": "So that is where all this came from?",
+          "Key": "story.emberfall_01_01.ending_02",
+          "Beat": "investigate"
         },
         {
           "Speaker": "Astra",
-          "Expression": "surprised",
-          "Text": "Warden, wait! There's a much stronger energy signal... coming from deeper within the Caldera!",
-          "Beat": "strongSignal",
+          "Expression": "neutral",
+          "Text": "Maybe. We need to go deeper and check.",
           "Key": "story.emberfall_01_01.ending_03"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Then we must investigate its source. Perhaps we'll find the answers there.",
-          "Beat": "investigate",
+          "Text": "All right. Stay close to me.",
           "Key": "story.emberfall_01_01.ending_04"
         },
         {
           "Speaker": "Astra",
           "Expression": "happy",
-          "Text": "Okay! But this time, stay close to me, alright?",
-          "Beat": "rejoin",
-          "Key": "story.emberfall_01_01.ending_05"
+          "Text": "Always!",
+          "Key": "story.emberfall_01_01.ending_05",
+          "Beat": "rejoin"
         }
-      ],
-      "NextDestination": "NEXT DESTINATION: ASHEN SIGNAL JUNCTION"
+      ]
     },
     "story_emberfall_01_01": {
       "Kind": "Record",
@@ -661,7 +658,7 @@
         {
           "Speaker": "Astra",
           "Expression": "surprised",
-          "Text": "Warden, look! The signal is getting stronger! We must be close!",
+          "Text": "Warden, my scanner is at maximum. The signal is coming from here!",
           "Key": "story.emberfall_01_02.lines_01",
           "Beat": "scanner"
         },
@@ -802,9 +799,8 @@
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Good. Now we can find out what's really happening.",
-          "Key": "story.emberfall_01_02.cinematic_02",
-          "Beat": "approach"
+          "Text": "Good. Now we can find out what happened.",
+          "Key": "story.emberfall_01_02.cinematic_02"
         },
         {
           "Speaker": "Astra",
@@ -816,57 +812,30 @@
         {
           "Speaker": "Warden",
           "Expression": "worried",
-          "Text": "An earthquake?! No... this is too powerful!",
-          "Key": "story.emberfall_01_02.cinematic_04",
-          "Beat": "protect"
+          "Text": "An earthquake?! This place is not safe!",
+          "Key": "story.emberfall_01_02.cinematic_04"
         },
         {
           "Speaker": "Astra",
           "Expression": "worried",
-          "Text": "Warden... that energy surge came from deeper inside the region.",
+          "Text": "At least we got the data.",
           "Key": "story.emberfall_01_02.cinematic_05",
-          "Beat": "surge"
-        },
-        {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "So we haven't found the true source of the disturbance yet.",
-          "Key": "story.emberfall_01_02.cinematic_06"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "neutral",
-          "Text": "It seems that way. But perhaps the data we downloaded can give us a clue.",
-          "Key": "story.emberfall_01_02.cinematic_07"
+          "Beat": "close"
         }
       ],
       "Ending": [
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "This place is no longer safe. We must return and report everything to Command.",
+          "Text": "We need to leave the cave now and report this to Command!",
           "Key": "story.emberfall_01_02.ending_01",
           "Beat": "return"
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "Agreed. We'll also need help analyzing this much data.",
-          "Key": "story.emberfall_01_02.ending_02",
-          "Beat": "close"
-        },
-        {
-          "Speaker": "Warden",
-          "Expression": "happy",
-          "Text": "Let's go home. We've had enough surprises for one day.",
-          "Key": "story.emberfall_01_02.ending_03",
-          "Beat": "hand"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "teasing",
-          "Text": "Hehe... let's hope Command has some better news for us.",
-          "Key": "story.emberfall_01_02.ending_04"
+          "Text": "Agreed! Let us go back the way we came!",
+          "Key": "story.emberfall_01_02.ending_02"
         }
       ],
       "DeviceLens": [

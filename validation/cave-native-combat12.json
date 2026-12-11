@@ -1,0 +1,288 @@
+{
+  "result": {
+    "checks": [
+      "Native transition Game Scene",
+      "Native Stage 1-2 intro Skip releases combat",
+      "Paid placement 1-2 StarCannonTower",
+      "Paid upgrade 1-2 Star Compression",
+      "Native authored wave 1-2/1",
+      "Native reward reconciliation 1-2/1",
+      "Authored wave terminates 1-2/1",
+      "Paid upgrade 1-2 Astral Accelerator",
+      "Native authored wave 1-2/2",
+      "Native reward reconciliation 1-2/2",
+      "Authored wave terminates 1-2/2",
+      "Native authored wave 1-2/3",
+      "Native reward reconciliation 1-2/3",
+      "Authored wave terminates 1-2/3",
+      "Paid upgrade 1-2 Rapid Starflow",
+      "Native authored wave 1-2/4",
+      "Native reward reconciliation 1-2/4",
+      "Authored wave terminates 1-2/4",
+      "Native authored wave 1-2/5",
+      "Native reward reconciliation 1-2/5",
+      "Authored wave terminates 1-2/5",
+      "Paid placement 1-2 StarCannonTower",
+      "Native authored wave 1-2/6",
+      "Native reward reconciliation 1-2/6",
+      "Authored wave terminates 1-2/6",
+      "Paid upgrade 1-2 Star Compression",
+      "Native authored wave 1-2/7",
+      "Native reward reconciliation 1-2/7",
+      "Authored wave terminates 1-2/7",
+      "Paid placement 1-2 StarCannonTower",
+      "Native authored wave 1-2/8",
+      "Native reward reconciliation 1-2/8",
+      "Authored wave terminates 1-2/8",
+      "Paid upgrade 1-2 Astral Accelerator",
+      "Native authored wave 1-2/9",
+      "Native reward reconciliation 1-2/9",
+      "Authored wave terminates 1-2/9",
+      "Paid placement 1-2 StarCannonTower",
+      "Native authored wave 1-2/10",
+      "Native reward reconciliation 1-2/10",
+      "Authored wave terminates 1-2/10",
+      "Paid upgrade 1-2 Star Compression",
+      "Paid upgrade 1-2 Astral Accelerator",
+      "Native authored wave 1-2/11",
+      "Native reward reconciliation 1-2/11",
+      "Authored wave terminates 1-2/11",
+      "Paid placement 1-2 NebulaBloomTower",
+      "Native authored wave 1-2/12",
+      "Native reward reconciliation 1-2/12",
+      "Authored wave terminates 1-2/12",
+      "Native transition Levels"
+    ],
+    "results": [
+      {
+        "mission": "1-2",
+        "chapter": 1,
+        "strategy": "mixed-area",
+        "won": true,
+        "startingGold": 560,
+        "spent": 2760,
+        "killGold": 1900,
+        "clearGold": 810,
+        "finalGold": 510,
+        "lives": 20,
+        "observed": 190,
+        "rows": [
+          {
+            "wave": 1,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 190,
+            "spent": 450,
+            "elapsed": 20.65000000000016,
+            "completed": true
+          },
+          {
+            "wave": 2,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 165,
+            "spent": 580,
+            "elapsed": 22.650000000000187,
+            "completed": true
+          },
+          {
+            "wave": 3,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 295,
+            "spent": 580,
+            "elapsed": 25.80000000000023,
+            "completed": true
+          },
+          {
+            "wave": 4,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 140,
+            "spent": 850,
+            "elapsed": 23.100000000000193,
+            "completed": true
+          },
+          {
+            "wave": 5,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 300,
+            "spent": 850,
+            "elapsed": 27.00000000000025,
+            "completed": true
+          },
+          {
+            "wave": 6,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 215,
+            "spent": 1150,
+            "elapsed": 53.99999999999907,
+            "completed": true
+          },
+          {
+            "wave": 7,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 305,
+            "spent": 1300,
+            "elapsed": 52.89999999999913,
+            "completed": true
+          },
+          {
+            "wave": 8,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 190,
+            "spent": 1600,
+            "elapsed": 26.100000000000236,
+            "completed": true
+          },
+          {
+            "wave": 9,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 330,
+            "spent": 1730,
+            "elapsed": 35.450000000000124,
+            "completed": true
+          },
+          {
+            "wave": 10,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 395,
+            "spent": 2030,
+            "elapsed": 37.200000000000024,
+            "completed": true
+          },
+          {
+            "wave": 11,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 515,
+            "spent": 2310,
+            "elapsed": 51.39999999999922,
+            "completed": true
+          },
+          {
+            "wave": 12,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 510,
+            "spent": 2760,
+            "elapsed": 40.84999999999982,
+            "completed": true
+          }
+        ],
+        "purchases": [
+          {
+            "wave": 1,
+            "type": "StarCannonTower",
+            "site": [
+              1176,
+              266
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 1,
+            "type": "StarCannonTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 150
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 130
+          },
+          {
+            "wave": 4,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 2,
+            "cost": 270
+          },
+          {
+            "wave": 6,
+            "type": "StarCannonTower",
+            "site": [
+              952,
+              842
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 7,
+            "type": "StarCannonTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 150
+          },
+          {
+            "wave": 8,
+            "type": "StarCannonTower",
+            "site": [
+              856,
+              290
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 9,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 130
+          },
+          {
+            "wave": 10,
+            "type": "StarCannonTower",
+            "site": [
+              568,
+              266
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 11,
+            "type": "StarCannonTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 150
+          },
+          {
+            "wave": 11,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 130
+          },
+          {
+            "wave": 12,
+            "type": "NebulaBloomTower",
+            "site": [
+              632,
+              530
+            ],
+            "cost": 450
+          }
+        ],
+        "fixtureGold": 0,
+        "fixtureDamage": 0
+      }
+    ],
+    "naturalCombat": true,
+    "allPurchasesUseActualPrices": true,
+    "saveUnlockFixture": true,
+    "notHumanWinRateStudy": true
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"mission\":\"1-2\",\"chapter\":1,\"strategy\":\"mixed-area\",\"won\":true,\"startingGold\":560,\"spent\":2760,\"killGold\":1900,\"clearGold\":810,\"finalGold\":510,\"lives\":20,\"observed\":190,\"fixtureGold\":0,\"fixtureDamage\":0}"
+  ],
+  "consoleErrors": []
+}
