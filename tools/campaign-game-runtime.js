@@ -12,11 +12,13 @@ if(!r){
  r.bossUI=new PIXI.Container();u.root.addChild(r.bossUI);r.bossPanel=new PIXI.Graphics();r.bossUI.addChild(r.bossPanel);r.bossBar=new PIXI.Graphics();r.bossUI.addChild(r.bossBar);r.bossMask=new PIXI.Graphics();r.bossUI.addChild(r.bossMask);r.bossSub=u.text('',9,0x9aa0c0,true,r.bossUI);r.bossBurst=u.text('',13,0xffe2a8,true,r.bossUI);r.bossFx={trail:1,hold:0,flash:0,shake:0,lastHP:-1,burst:0,burstAge:9,shown:0};r.bossName=u.text('',14,0xe9cb97,true,r.bossUI);r.bossHealth=u.text('',10,0xcdd6ed,false,r.bossUI);r.bossHint=u.text('',11,0xc0c4dc,false,r.bossUI);r.bossRing=new PIXI.Graphics();r.bossRing.zIndex=11980;scene.getLayer('').getRenderer().getRendererObject().addChild(r.bossRing);
  r.rewardFor=(type,boss=false)=>boss?chapter.Boss.Reward:level.EnemyRewards?.[type]??sv.get('EnemyTypes').getChild(type).getChild('Reward').getAsNumber();
  r.wavePlan=wave=>{
-  const spec=level.Waves[wave-1];if(!spec)throw Error('Campaign wave outside mission configuration');const queue=[];for(const [type,count]of Object.entries(spec.Enemies))for(let i=0;i<count;i++)queue.push(type);
+  const spec=level.Waves[wave-1];if(!spec)throw Error('Campaign wave outside mission configuration');const queue=[];// Chapter creatures are dealt in the order of the enemy whose role they fill, so every seeded spawn order stays what it was.
+  const roleOf=type=>{const t=sv.get('EnemyTypes').getChild(type);return t.hasChild('Reference')?t.getChild('Reference').getAsString():type;};
+  for(const [type,count]of Object.entries(spec.Enemies).sort((a,b)=>roleOf(a[0])<roleOf(b[0])?-1:1))for(let i=0;i<count;i++)queue.push(type);
   let seed=level.Index*777+wave;for(let i=queue.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[queue[i],queue[j]]=[queue[j],queue[i]];}
   if(spec.EliteSpawnSlots){
-   const ordinary=queue.filter(type=>type!=='VoidGolem');
-   for(const slot of spec.EliteSpawnSlots)ordinary.splice(slot-1,0,'VoidGolem');
+   const elites=queue.filter(type=>sv.get('EnemyTypes').getChild(type).hasChild('Classification')&&sv.get('EnemyTypes').getChild(type).getChild('Classification').getAsString()==='Elite'),ordinary=queue.filter(type=>!elites.includes(type));
+   for(const slot of spec.EliteSpawnSlots)ordinary.splice(slot-1,0,elites[0]);
    queue.splice(0,queue.length,...ordinary);
   }
   // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Vanguard; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner; Chapter 5: Joker, the Final Conductor); default is the Void Golem.
@@ -28,7 +30,7 @@ if(!r){
   const spec=level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
   v.get('GoldReward').setNumber(r.rewardFor(type,isBoss));v.get('CampaignBoss').setBoolean(isBoss);
-  health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState'])if(enemy[key])enemy[key].lastHP=hp;
+  health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;
   if(!isBoss)return;
   const boss=chapter.Boss;health.SetMaxHealth(boss.HP);health.SetHealth(boss.HP);health.SetFlatDamageReduction(boss.Armor);v.get('MoveSpeed').setNumber(boss.Speed);v.get('EnemyName').setString(boss.Name);v.get('BaseArmor').setNumber(boss.Armor);v.get('Armor').setNumber(boss.Armor);
   const rec=scene.__voidGolem.fort.members.get(enemy.getUniqueId());if(rec){rec.baseArmor=boss.Armor;scene.__voidGolem.fort.armor(rec);}

@@ -66,7 +66,7 @@
   // All six live archetypes use their own speed, animations, collision and skill.
   S.__campaignRun.pendingWave=true;step(2);const manager=S.__waveManager;
   ok(manager.index===0,'Movement fixture starts before first spawn '+chapter);
-  manager.queue=Object.entries(V.get('EnemyTypes').toJSObject()).filter(([,t])=>t.Classification!=='Boss'&&t.DiscoverOn!=='Summon').map(([k])=>k); // the six wave archetypes; boss-only Jack and his summon-only Vanguard Squire have tools/jack-boss-qa.jsmanager.index=0;V.get('EnemiesToSpawn').setNumber(manager.queue.length);V.get('WaveEnemyCount').setNumber(manager.queue.length);
+  manager.queue=Object.entries(V.get('EnemyTypes').toJSObject()).filter(([,t])=>t.Classification!=='Boss'&&t.DiscoverOn!=='Summon'&&(chapter===1?!t.Chapter:t.Chapter===chapter)).map(([k])=>k); // this chapter's own family: the six wave archetypes; boss-only Jack and his summon-only Vanguard Squire have tools/jack-boss-qa.jsmanager.index=0;V.get('EnemiesToSpawn').setNumber(manager.queue.length);V.get('WaveEnemyCount').setNumber(manager.queue.length);
   const R=S.__campaignRun,spawned=R.spawned,records=new Map(),types=manager.queue.slice();
   R.spawned=(e,type,index)=>{spawned(e,type,index);const id=e.getUniqueId(),rec={e,type,age:0,finished:false,directions:new Set(),frames:new Set(),casts:0,dimensions:[e.getWidth(),e.getHeight()]};records.set(id,rec);const cleanup=()=>{rec.finished=e.getVariables().get('PathFinished').getAsBoolean();rec.gone=true;e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);};
   let time=0;
@@ -75,9 +75,9 @@
    for(const rec of records.values()){
     if(rec.gone||!get('Enemy').includes(rec.e))continue; // GDevelop recycles destroyed objects (e.g. as Jack's troops): stop tracking at destruction
     const e=rec.e,v=e.getVariables(),waypoint=v.get('Waypoint').getAsNumber();rec.age+=.08;
-    rec.directions.add(v.get('Facing').getAsString());rec.frames.add(rec.type==='VoidHound'?e.__houndRig?.frame:rec.type==='Basic'?Math.floor((e.__novaState?.age||0)*8)%4:e.getAnimationFrame());
+    rec.directions.add(v.get('Facing').getAsString());rec.frames.add(e.__creatureState?e.__creatureState.frame:rec.type==='VoidHound'?e.__houndRig?.frame:rec.type==='Basic'?Math.floor((e.__novaState?.age||0)*8)%4:e.getAnimationFrame());
     if(waypoint>0&&waypoint<L.points.length){const prev=L.points[waypoint-1],next=L.points[waypoint];if(P.segment(e.getCenterXInScene(),e.getCenterYInScene(),[prev.X,prev.Y],[next.X,next.Y])>.04)throw Error('Off-route '+chapter+' '+rec.type);}
-    if(e.__golemState?.casting)rec.casts++;
+    if(e.__golemState?.casting||e.__creatureState?.casting)rec.casts++;
     if(e.getWidth()!==rec.dimensions[0]||e.getHeight()!==rec.dimensions[1])throw Error('Collision dimensions changed during travel');
    }
    if(frames%600===0)await wait(1);
@@ -85,7 +85,7 @@
   console.log('BALANCE PROGRESS '+JSON.stringify({chapter,records:[...records.values()].map(r=>({type:r.type,finished:r.finished,directions:[...r.directions],frames:[...r.frames],age:r.age})),live:get('Enemy').length}));
   const headings=new Set(L.points.slice(1).map((q,i)=>{const a=L.points[i],dx=q.X-a.X,dy=q.Y-a.Y;return Math.abs(dx)>=Math.abs(dy)?(dx>0?'Right':'Left'):(dy>0?'Down':'Up');}));/* 2026-12-08: the 1-1 Guard Post serpentine never heads Up; check every heading the route actually has */
   ok(records.size===6&&[...records.values()].every(r=>r.finished&&[...headings].every(h=>r.directions.has(h))&&r.frames.size>1),'Six archetypes animate and traverse every route heading ('+[...headings].join('/')+') to Finish '+chapter);
-  ok([...records.values()].find(r=>r.type==='VoidGolem').casts>0,'Stationary Golem casting remains active during travel '+chapter);
+  ok([...records.values()].find(r=>V.get('EnemyTypes').getChild(r.type).toJSObject().Classification==='Elite').casts>0,'Stationary elite casting remains active during travel '+chapter);
   ok(n('Lives')===R.level.StartingLives-6,'Exactly six valid arrivals deduct six Lives '+chapter);
   row.travel=Object.fromEntries([...records.values()].map(r=>[r.type,{seconds:r.age,dimensions:r.dimensions,headings:[...r.directions],animationFrames:r.frames.size,castingFrames:r.casts}]));row.simulatedSeconds=time;
   results.push(row);console.log('BALANCE PROGRESS '+JSON.stringify({chapter,geometry:true,travel:true,sites:row.sites}));

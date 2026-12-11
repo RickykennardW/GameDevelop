@@ -286,7 +286,8 @@
       },
       "MapId": "1-1",
       "MapName": "Western Caldera Guard Post",
-      "Identity": "Tutorial: Nova Wisps gather in increasingly dense waves."
+      "Identity": "Tutorial: Nova Wisps gather in increasingly dense waves.",
+      "DefaultEnemy": "Basic"
     },
     {
       "Id": "1-2",
@@ -468,7 +469,8 @@
         "VoidBrute": 20,
         "VoidGolem": 40
       },
-      "Identity": "Ashen Signal Junction: Nova Wisp download defense."
+      "Identity": "Ashen Signal Junction: Nova Wisp download defense.",
+      "DefaultEnemy": "Basic"
     },
     {
       "Id": "1-3",
@@ -700,7 +702,8 @@
         "VoidBrute": 14,
         "VoidGolem": 28
       },
-      "Identity": "Lava Crossing: steady sentinel streams on a short road."
+      "Identity": "Lava Crossing: steady sentinel streams on a short road.",
+      "DefaultEnemy": "Basic"
     },
     {
       "Id": "1-4",
@@ -717,157 +720,148 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 3,
             "VoidHound": 2,
-            "VoidSentinel": 1
+            "VoidSentinel": 3
           },
-          "SpawnInterval": 1.5,
+          "SpawnInterval": 1.8,
           "HealthScale": 0.9,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 49,
-          "CompletionGold": 45
+          "ExpectedGold": 44,
+          "CompletionGold": 50
         },
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 4,
             "VoidHound": 2,
-            "VoidSentinel": 2
+            "VoidSentinel": 5
           },
-          "SpawnInterval": 1.179,
+          "SpawnInterval": 1.347,
           "HealthScale": 0.925,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 64,
-          "CompletionGold": 50
+          "ExpectedGold": 60,
+          "CompletionGold": 54
         },
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
             "VoidHound": 3,
-            "VoidSentinel": 2
+            "VoidSentinel": 6
           },
-          "SpawnInterval": 0.986,
+          "SpawnInterval": 1.096,
           "HealthScale": 1.062,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Armor",
-          "ExpectedGold": 81,
-          "CompletionGold": 55
+          "ExpectedGold": 78,
+          "CompletionGold": 58
         },
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
             "VoidHound": 2,
-            "VoidSentinel": 1,
+            "VoidSentinel": 3,
             "VoidGuard": 1
           },
-          "SpawnInterval": 1.469,
+          "SpawnInterval": 1.714,
           "HealthScale": 1.058,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 60,
-          "CompletionGold": 60
+          "ExpectedGold": 55,
+          "CompletionGold": 65
         },
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
             "VoidHound": 3,
-            "VoidSentinel": 3,
+            "VoidSentinel": 7,
             "VoidGuard": 2
           },
-          "SpawnInterval": 0.824,
+          "SpawnInterval": 0.893,
           "HealthScale": 1.0,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 111,
-          "CompletionGold": 65
+          "ExpectedGold": 108,
+          "CompletionGold": 68
         },
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 7,
             "VoidHound": 4,
-            "VoidSentinel": 4,
+            "VoidSentinel": 10,
             "VoidGuard": 4
           },
-          "SpawnInterval": 0.586,
+          "SpawnInterval": 0.619,
           "HealthScale": 1.025,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 165,
-          "CompletionGold": 70
+          "ExpectedGold": 164,
+          "CompletionGold": 71
         },
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 23
+            "VoidHound": 23,
+            "VoidSentinel": 4
           },
-          "SpawnInterval": 0.413,
+          "SpawnInterval": 0.428,
           "HealthScale": 0.959,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Rush",
-          "ExpectedGold": 265,
-          "CompletionGold": 75
+          "ExpectedGold": 262,
+          "CompletionGold": 78
         },
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 5,
             "VoidHound": 3,
-            "VoidSentinel": 3,
+            "VoidSentinel": 7,
             "VoidGuard": 2
           },
-          "SpawnInterval": 0.923,
+          "SpawnInterval": 1.0,
           "HealthScale": 1.166,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 111,
-          "CompletionGold": 80
+          "ExpectedGold": 108,
+          "CompletionGold": 83
         },
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 9,
             "VoidHound": 5,
-            "VoidSentinel": 5,
+            "VoidSentinel": 12,
             "VoidGuard": 4
           },
-          "SpawnInterval": 0.54,
+          "SpawnInterval": 0.591,
           "HealthScale": 1.1,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 197,
-          "CompletionGold": 85
+          "ExpectedGold": 190,
+          "CompletionGold": 92
         },
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 11,
             "VoidHound": 5,
-            "VoidSentinel": 5,
+            "VoidSentinel": 14,
             "VoidGuard": 5
           },
-          "SpawnInterval": 0.495,
+          "SpawnInterval": 0.536,
           "HealthScale": 1.125,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 222,
-          "CompletionGold": 90
+          "ExpectedGold": 217,
+          "CompletionGold": 95
         },
         {
           "Number": 11,
@@ -885,80 +879,76 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 9,
             "VoidHound": 4,
-            "VoidSentinel": 4,
+            "VoidSentinel": 11,
             "VoidGuard": 4
           },
-          "SpawnInterval": 0.653,
+          "SpawnInterval": 0.722,
           "HealthScale": 1.274,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 179,
-          "CompletionGold": 100
+          "ExpectedGold": 172,
+          "CompletionGold": 107
         },
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 17,
             "VoidHound": 9,
-            "VoidSentinel": 9,
+            "VoidSentinel": 23,
             "VoidGuard": 9
           },
-          "SpawnInterval": 0.321,
+          "SpawnInterval": 0.344,
           "HealthScale": 1.249,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 380,
-          "CompletionGold": 105
+          "ExpectedGold": 373,
+          "CompletionGold": 112
         },
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 18,
             "VoidHound": 9,
-            "VoidSentinel": 9,
+            "VoidSentinel": 24,
             "VoidGuard": 9
           },
-          "SpawnInterval": 0.324,
+          "SpawnInterval": 0.347,
           "HealthScale": 1.372,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 387,
-          "CompletionGold": 110
+          "ExpectedGold": 381,
+          "CompletionGold": 116
         },
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 19,
             "VoidHound": 9,
-            "VoidSentinel": 9,
+            "VoidSentinel": 24,
             "VoidGuard": 9
           },
-          "SpawnInterval": 0.326,
+          "SpawnInterval": 0.357,
           "HealthScale": 1.493,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 394,
-          "CompletionGold": 115
+          "ExpectedGold": 381,
+          "CompletionGold": 128
         }
       ],
-      "ExpectedKillGold": 2885,
+      "ExpectedKillGold": 2813,
       "MapId": "1-4",
       "MapName": "Furnace Trail",
       "EnemyRewards": {
-        "Basic": 7,
         "VoidHound": 10,
         "VoidSentinel": 8,
         "VoidGuard": 11,
         "VoidBrute": 14,
         "VoidGolem": 28
       },
-      "Identity": "Furnace Trail: the first armor. Guards punish bare cannons."
+      "Identity": "Furnace Trail: the first armor. Guards punish bare cannons.",
+      "DefaultEnemy": "VoidSentinel"
     },
     {
       "Id": "1-5",
@@ -975,90 +965,85 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 3,
             "VoidHound": 1,
-            "VoidSentinel": 1,
+            "VoidSentinel": 3,
             "VoidGuard": 1
           },
-          "SpawnInterval": 1.5,
+          "SpawnInterval": 1.8,
           "HealthScale": 0.9,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 52,
-          "CompletionGold": 65
+          "ExpectedGold": 49,
+          "CompletionGold": 68
         },
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
             "VoidHound": 2,
-            "VoidSentinel": 2,
+            "VoidSentinel": 4,
             "VoidGuard": 1
           },
-          "SpawnInterval": 1.183,
+          "SpawnInterval": 1.352,
           "HealthScale": 0.927,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 71,
-          "CompletionGold": 75
+          "ExpectedGold": 68,
+          "CompletionGold": 78
         },
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 14
+            "VoidHound": 14,
+            "VoidSentinel": 2
           },
-          "SpawnInterval": 0.584,
+          "SpawnInterval": 0.62,
           "HealthScale": 0.871,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Rush",
-          "ExpectedGold": 161,
-          "CompletionGold": 80
+          "ExpectedGold": 158,
+          "CompletionGold": 83
         },
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
             "VoidHound": 2,
-            "VoidSentinel": 2,
+            "VoidSentinel": 4,
             "VoidGuard": 1
           },
-          "SpawnInterval": 1.298,
+          "SpawnInterval": 1.483,
           "HealthScale": 1.064,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 71,
-          "CompletionGold": 90
+          "ExpectedGold": 68,
+          "CompletionGold": 93
         },
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 7,
             "VoidHound": 3,
-            "VoidSentinel": 3,
+            "VoidSentinel": 9,
             "VoidGuard": 3
           },
-          "SpawnInterval": 0.678,
+          "SpawnInterval": 0.723,
           "HealthScale": 1.008,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 142,
-          "CompletionGold": 95
+          "ExpectedGold": 147,
+          "CompletionGold": 90
         },
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 9,
             "VoidHound": 5,
-            "VoidSentinel": 5,
+            "VoidSentinel": 12,
             "VoidGuard": 5
           },
-          "SpawnInterval": 0.471,
+          "SpawnInterval": 0.514,
           "HealthScale": 1.035,
           "SpeedScale": 0.92,
           "Boss": false,
@@ -1082,125 +1067,120 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 7,
             "VoidHound": 4,
-            "VoidSentinel": 3,
+            "VoidSentinel": 9,
             "VoidGuard": 3
           },
-          "SpawnInterval": 0.719,
+          "SpawnInterval": 0.764,
           "HealthScale": 1.181,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 152,
-          "CompletionGold": 120
+          "ExpectedGold": 157,
+          "CompletionGold": 115
         },
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 12,
             "VoidHound": 6,
-            "VoidSentinel": 6,
+            "VoidSentinel": 16,
             "VoidGuard": 6
           },
-          "SpawnInterval": 0.423,
+          "SpawnInterval": 0.453,
           "HealthScale": 1.115,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 270,
-          "CompletionGold": 130
+          "ExpectedGold": 276,
+          "CompletionGold": 124
         },
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 12
+            "VoidHound": 12,
+            "VoidSentinel": 23
           },
-          "SpawnInterval": 0.321,
+          "SpawnInterval": 0.376,
           "HealthScale": 1.296,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Swarm",
-          "ExpectedGold": 323,
-          "CompletionGold": 135
+          "ExpectedGold": 327,
+          "CompletionGold": 131
         },
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 17,
             "VoidHound": 9,
-            "VoidSentinel": 8,
+            "VoidSentinel": 18,
             "VoidGuard": 8,
             "VoidGolem": 1
           },
-          "SpawnInterval": 0.317,
+          "SpawnInterval": 0.379,
           "HealthScale": 1.246,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Elite",
-          "ExpectedGold": 406,
-          "CompletionGold": 145
+          "ExpectedGold": 377,
+          "CompletionGold": 174
         },
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 17,
             "VoidHound": 9,
-            "VoidSentinel": 9,
+            "VoidSentinel": 23,
             "VoidGuard": 8
           },
-          "SpawnInterval": 0.327,
+          "SpawnInterval": 0.352,
           "HealthScale": 1.496,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 386,
-          "CompletionGold": 150
+          "ExpectedGold": 393,
+          "CompletionGold": 143
         },
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 18,
             "VoidHound": 9,
-            "VoidSentinel": 9,
+            "VoidSentinel": 22,
             "VoidGuard": 9
           },
-          "SpawnInterval": 0.323,
+          "SpawnInterval": 0.363,
           "HealthScale": 1.669,
           "SpeedScale": 0.92,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 405,
-          "CompletionGold": 160
+          "ExpectedGold": 396,
+          "CompletionGold": 169
         },
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 38
+            "VoidHound": 38,
+            "VoidSentinel": 6
           },
-          "SpawnInterval": 0.326,
+          "SpawnInterval": 0.341,
           "HealthScale": 1.193,
           "SpeedScale": 0.92,
           "Boss": true,
           "Rhythm": "Rush",
-          "ExpectedGold": 736,
-          "CompletionGold": 165
+          "ExpectedGold": 734,
+          "CompletionGold": 167
         }
       ],
-      "ExpectedKillGold": 3573,
+      "ExpectedKillGold": 3548,
       "MapId": "1-5",
       "MapName": "Core Approach",
       "EnemyRewards": {
-        "Basic": 7,
         "VoidHound": 10,
         "VoidSentinel": 9,
         "VoidGuard": 12,
         "VoidBrute": 15,
         "VoidGolem": 29
       },
-      "Identity": "The Rift Devourer: everything Chapter 1 taught, a first elite, then the boss."
+      "Identity": "The Rift Devourer: everything Chapter 1 taught, a first elite, then the boss.",
+      "DefaultEnemy": "VoidSentinel"
     },
     {
       "Id": "2-1",
@@ -1217,10 +1197,10 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 1,
-            "VoidGuard": 2
+            "BrineSkitter": 2,
+            "RiptideStalker": 2,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.429,
           "HealthScale": 1.0,
@@ -1233,10 +1213,10 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 2,
-            "VoidSentinel": 1,
-            "VoidGuard": 2
+            "BrineSkitter": 3,
+            "RiptideStalker": 2,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.304,
           "HealthScale": 1.032,
@@ -1249,8 +1229,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 14
+            "BrineSkitter": 3,
+            "RiptideStalker": 14
           },
           "SpawnInterval": 0.639,
           "HealthScale": 0.972,
@@ -1263,10 +1243,10 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 2,
-            "VoidSentinel": 1,
-            "VoidGuard": 2
+            "BrineSkitter": 3,
+            "RiptideStalker": 2,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.411,
           "HealthScale": 1.189,
@@ -1279,10 +1259,10 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 1,
-            "VoidGuard": 4
+            "BrineSkitter": 5,
+            "RiptideStalker": 5,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.781,
           "HealthScale": 1.129,
@@ -1295,7 +1275,7 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 12
+            "ShellwardSentry": 12
           },
           "SpawnInterval": 1.012,
           "HealthScale": 1.298,
@@ -1308,10 +1288,10 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 2,
-            "VoidGuard": 6
+            "BrineSkitter": 6,
+            "RiptideStalker": 6,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 6
           },
           "SpawnInterval": 0.629,
           "HealthScale": 1.193,
@@ -1324,10 +1304,10 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 1,
-            "VoidGuard": 4
+            "BrineSkitter": 5,
+            "RiptideStalker": 5,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.867,
           "HealthScale": 1.329,
@@ -1340,10 +1320,10 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 2,
-            "VoidGuard": 8
+            "BrineSkitter": 8,
+            "RiptideStalker": 8,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 8
           },
           "SpawnInterval": 0.516,
           "HealthScale": 1.257,
@@ -1356,10 +1336,10 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 3,
-            "VoidGuard": 9
+            "BrineSkitter": 9,
+            "RiptideStalker": 9,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 9
           },
           "SpawnInterval": 0.462,
           "HealthScale": 1.289,
@@ -1372,8 +1352,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 37
+            "BrineSkitter": 7,
+            "RiptideStalker": 37
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.513,
@@ -1386,10 +1366,10 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 3,
-            "VoidGuard": 7
+            "BrineSkitter": 7,
+            "RiptideStalker": 7,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 7
           },
           "SpawnInterval": 0.613,
           "HealthScale": 1.468,
@@ -1402,10 +1382,10 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 14,
-            "VoidSentinel": 5,
-            "VoidGuard": 14
+            "BrineSkitter": 14,
+            "RiptideStalker": 14,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 14
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.523,
@@ -1418,10 +1398,10 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 14,
-            "VoidSentinel": 5,
-            "VoidGuard": 14
+            "BrineSkitter": 15,
+            "RiptideStalker": 14,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 14
           },
           "SpawnInterval": 0.324,
           "HealthScale": 1.661,
@@ -1434,10 +1414,10 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 15,
-            "VoidSentinel": 5,
-            "VoidGuard": 15
+            "BrineSkitter": 15,
+            "RiptideStalker": 15,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 15
           },
           "SpawnInterval": 0.32,
           "HealthScale": 1.827,
@@ -1452,14 +1432,15 @@
       "MapId": "2-1",
       "MapName": "Reef Outpost",
       "EnemyRewards": {
-        "Basic": 7,
-        "VoidHound": 10,
-        "VoidSentinel": 9,
-        "VoidGuard": 12,
-        "VoidBrute": 15,
-        "VoidGolem": 30
+        "BrineSkitter": 7,
+        "RiptideStalker": 10,
+        "LumenDrifter": 9,
+        "ShellwardSentry": 12,
+        "AbyssalHulk": 15,
+        "TidecallerNautilus": 30
       },
-      "Identity": "Reef Outpost: fast and shielded formations."
+      "Identity": "Reef Outpost: fast and shielded formations.",
+      "DefaultEnemy": "BrineSkitter"
     },
     {
       "Id": "2-2",
@@ -1476,10 +1457,10 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 1
+            "BrineSkitter": 4,
+            "RiptideStalker": 1,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 1
           },
           "SpawnInterval": 1.25,
           "HealthScale": 1.0,
@@ -1492,8 +1473,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 5
+            "BrineSkitter": 12,
+            "RiptideStalker": 5
           },
           "SpawnInterval": 0.615,
           "HealthScale": 0.818,
@@ -1506,10 +1487,10 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 1
+            "BrineSkitter": 6,
+            "RiptideStalker": 2,
+            "LumenDrifter": 4,
+            "ShellwardSentry": 1
           },
           "SpawnInterval": 0.84,
           "HealthScale": 1.069,
@@ -1522,10 +1503,10 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 3,
-            "VoidGuard": 1
+            "BrineSkitter": 4,
+            "RiptideStalker": 2,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 1
           },
           "SpawnInterval": 1.138,
           "HealthScale": 1.197,
@@ -1538,10 +1519,10 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 5,
-            "VoidGuard": 2
+            "BrineSkitter": 9,
+            "RiptideStalker": 4,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 0.592,
           "HealthScale": 1.138,
@@ -1554,10 +1535,10 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 5,
-            "VoidSentinel": 8,
-            "VoidGuard": 3
+            "BrineSkitter": 13,
+            "RiptideStalker": 5,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 3
           },
           "SpawnInterval": 0.424,
           "HealthScale": 1.173,
@@ -1570,8 +1551,8 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 28,
-            "VoidHound": 11
+            "BrineSkitter": 28,
+            "RiptideStalker": 11
           },
           "SpawnInterval": 0.327,
           "HealthScale": 1.077,
@@ -1584,10 +1565,10 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 6,
-            "VoidGuard": 2
+            "BrineSkitter": 9,
+            "RiptideStalker": 4,
+            "LumenDrifter": 6,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 0.63,
           "HealthScale": 1.347,
@@ -1600,10 +1581,10 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 17,
-            "VoidHound": 7,
-            "VoidSentinel": 10,
-            "VoidGuard": 3
+            "BrineSkitter": 17,
+            "RiptideStalker": 7,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 3
           },
           "SpawnInterval": 0.37,
           "HealthScale": 1.277,
@@ -1616,8 +1597,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 31,
-            "VoidHound": 13
+            "BrineSkitter": 31,
+            "RiptideStalker": 13
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.594,
@@ -1630,10 +1611,10 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 21,
-            "VoidHound": 8,
-            "VoidSentinel": 12,
-            "VoidGuard": 4
+            "BrineSkitter": 21,
+            "RiptideStalker": 8,
+            "LumenDrifter": 12,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.385,
@@ -1646,10 +1627,10 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 21,
-            "VoidHound": 9,
-            "VoidSentinel": 13,
-            "VoidGuard": 4
+            "BrineSkitter": 21,
+            "RiptideStalker": 9,
+            "LumenDrifter": 13,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 1.934,
@@ -1662,10 +1643,10 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 22,
-            "VoidHound": 9,
-            "VoidSentinel": 13,
-            "VoidGuard": 4
+            "BrineSkitter": 22,
+            "RiptideStalker": 9,
+            "LumenDrifter": 13,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.157,
@@ -1678,10 +1659,10 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 23,
-            "VoidHound": 9,
-            "VoidSentinel": 14,
-            "VoidGuard": 4
+            "BrineSkitter": 23,
+            "RiptideStalker": 9,
+            "LumenDrifter": 14,
+            "ShellwardSentry": 4
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.378,
@@ -1696,14 +1677,15 @@
       "MapId": "2-2",
       "MapName": "Coral Loop",
       "EnemyRewards": {
-        "Basic": 9,
-        "VoidHound": 12,
-        "VoidSentinel": 10,
-        "VoidGuard": 14,
-        "VoidBrute": 17,
-        "VoidGolem": 35
+        "BrineSkitter": 9,
+        "RiptideStalker": 12,
+        "LumenDrifter": 10,
+        "ShellwardSentry": 14,
+        "AbyssalHulk": 17,
+        "TidecallerNautilus": 35
       },
-      "Identity": "Coral Loop: dense swarms on a long loop."
+      "Identity": "Coral Loop: dense swarms on a long loop.",
+      "DefaultEnemy": "BrineSkitter"
     },
     {
       "Id": "2-3",
@@ -1720,10 +1702,10 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2
+            "BrineSkitter": 3,
+            "RiptideStalker": 1,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.25,
           "HealthScale": 1.0,
@@ -1736,10 +1718,10 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2
+            "BrineSkitter": 4,
+            "RiptideStalker": 1,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.14,
           "HealthScale": 1.02,
@@ -1752,8 +1734,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "VoidSentinel": 4,
-            "VoidGuard": 5
+            "LumenDrifter": 4,
+            "ShellwardSentry": 5
           },
           "SpawnInterval": 1.169,
           "HealthScale": 1.289,
@@ -1766,10 +1748,10 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2
+            "BrineSkitter": 3,
+            "RiptideStalker": 1,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2
           },
           "SpawnInterval": 1.348,
           "HealthScale": 1.148,
@@ -1782,11 +1764,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 1,
-            "VoidSentinel": 3,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "BrineSkitter": 4,
+            "RiptideStalker": 1,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 0.92,
           "HealthScale": 1.078,
@@ -1799,8 +1781,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 6,
-            "VoidBrute": 4
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 1.13,
           "HealthScale": 1.227,
@@ -1813,11 +1795,11 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 1,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "BrineSkitter": 5,
+            "RiptideStalker": 1,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 3
           },
           "SpawnInterval": 0.771,
           "HealthScale": 1.117,
@@ -1830,11 +1812,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "BrineSkitter": 4,
+            "RiptideStalker": 1,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 1.075,
           "HealthScale": 1.233,
@@ -1847,11 +1829,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "BrineSkitter": 5,
+            "RiptideStalker": 2,
+            "LumenDrifter": 4,
+            "ShellwardSentry": 4,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.636,
           "HealthScale": 1.157,
@@ -1864,11 +1846,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "BrineSkitter": 7,
+            "RiptideStalker": 2,
+            "LumenDrifter": 4,
+            "ShellwardSentry": 4,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.588,
           "HealthScale": 1.176,
@@ -1881,9 +1863,9 @@
         {
           "Number": 11,
           "Enemies": {
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 9
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 9
           },
           "SpawnInterval": 0.841,
           "HealthScale": 1.483,
@@ -1896,11 +1878,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 2,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "BrineSkitter": 5,
+            "RiptideStalker": 2,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 3
           },
           "SpawnInterval": 0.804,
           "HealthScale": 1.318,
@@ -1913,11 +1895,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 3,
-            "VoidSentinel": 6,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "BrineSkitter": 8,
+            "RiptideStalker": 3,
+            "LumenDrifter": 6,
+            "ShellwardSentry": 5,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.486,
           "HealthScale": 1.235,
@@ -1930,8 +1912,8 @@
         {
           "Number": 14,
           "Enemies": {
-            "VoidGuard": 13,
-            "VoidBrute": 9
+            "ShellwardSentry": 13,
+            "AbyssalHulk": 9
           },
           "SpawnInterval": 0.609,
           "HealthScale": 1.402,
@@ -1944,11 +1926,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 3,
-            "VoidSentinel": 7,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "BrineSkitter": 10,
+            "RiptideStalker": 3,
+            "LumenDrifter": 7,
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 6
           },
           "SpawnInterval": 0.427,
           "HealthScale": 1.274,
@@ -1961,11 +1943,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 2,
-            "VoidSentinel": 5,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "BrineSkitter": 7,
+            "RiptideStalker": 2,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 4,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.632,
           "HealthScale": 1.403,
@@ -1978,11 +1960,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "BrineSkitter": 11,
+            "RiptideStalker": 4,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 7,
+            "AbyssalHulk": 7
           },
           "SpawnInterval": 0.383,
           "HealthScale": 1.313,
@@ -1995,11 +1977,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "BrineSkitter": 12,
+            "RiptideStalker": 4,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 8
           },
           "SpawnInterval": 0.361,
           "HealthScale": 1.333,
@@ -2012,9 +1994,9 @@
         {
           "Number": 19,
           "Enemies": {
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 17
+            "LumenDrifter": 6,
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 17
           },
           "SpawnInterval": 0.507,
           "HealthScale": 1.677,
@@ -2027,11 +2009,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 3,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "BrineSkitter": 9,
+            "RiptideStalker": 3,
+            "LumenDrifter": 6,
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 6
           },
           "SpawnInterval": 0.499,
           "HealthScale": 1.488,
@@ -2044,11 +2026,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "BrineSkitter": 14,
+            "RiptideStalker": 5,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 9
           },
           "SpawnInterval": 0.324,
           "HealthScale": 1.434,
@@ -2061,11 +2043,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 10,
-            "VoidBrute": 9
+            "BrineSkitter": 14,
+            "RiptideStalker": 5,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 10,
+            "AbyssalHulk": 9
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.896,
@@ -2078,11 +2060,11 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "BrineSkitter": 14,
+            "RiptideStalker": 5,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 10,
+            "AbyssalHulk": 10
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.007,
@@ -2095,11 +2077,11 @@
         {
           "Number": 24,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "BrineSkitter": 15,
+            "RiptideStalker": 5,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 10,
+            "AbyssalHulk": 10
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.117,
@@ -2114,14 +2096,15 @@
       "MapId": "2-3",
       "MapName": "Deep Trench",
       "EnemyRewards": {
-        "Basic": 6,
-        "VoidHound": 8,
-        "VoidSentinel": 7,
-        "VoidGuard": 10,
-        "VoidBrute": 12,
-        "VoidGolem": 24
+        "BrineSkitter": 6,
+        "RiptideStalker": 8,
+        "LumenDrifter": 7,
+        "ShellwardSentry": 10,
+        "AbyssalHulk": 12,
+        "TidecallerNautilus": 24
       },
-      "Identity": "Deep Trench: brutes arrive on a short trench."
+      "Identity": "Deep Trench: brutes arrive on a short trench.",
+      "DefaultEnemy": "BrineSkitter"
     },
     {
       "Id": "2-4",
@@ -2138,11 +2121,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "BrineSkitter": 2,
+            "RiptideStalker": 2,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 1,
+            "AbyssalHulk": 1
           },
           "SpawnInterval": 1.25,
           "HealthScale": 1.0,
@@ -2155,11 +2138,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 3,
-            "VoidSentinel": 3,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "BrineSkitter": 4,
+            "RiptideStalker": 3,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 1
           },
           "SpawnInterval": 0.798,
           "HealthScale": 1.028,
@@ -2172,11 +2155,11 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 3,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 2
+            "BrineSkitter": 5,
+            "RiptideStalker": 3,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 0.672,
           "HealthScale": 1.056,
@@ -2189,11 +2172,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "BrineSkitter": 3,
+            "RiptideStalker": 2,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 1
           },
           "SpawnInterval": 1.113,
           "HealthScale": 1.176,
@@ -2206,11 +2189,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 3,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "BrineSkitter": 4,
+            "RiptideStalker": 3,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 1
           },
           "SpawnInterval": 0.958,
           "HealthScale": 1.207,
@@ -2223,11 +2206,11 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 5,
-            "VoidSentinel": 4,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "BrineSkitter": 7,
+            "RiptideStalker": 5,
+            "LumenDrifter": 4,
+            "ShellwardSentry": 4,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 0.54,
           "HealthScale": 1.141,
@@ -2240,11 +2223,11 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 7,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "BrineSkitter": 10,
+            "RiptideStalker": 7,
+            "LumenDrifter": 6,
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 3
           },
           "SpawnInterval": 0.383,
           "HealthScale": 1.169,
@@ -2257,11 +2240,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "BrineSkitter": 11,
+            "RiptideStalker": 8,
+            "LumenDrifter": 7,
+            "ShellwardSentry": 7,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.341,
           "HealthScale": 1.197,
@@ -2274,11 +2257,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 5,
-            "VoidSentinel": 4,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "BrineSkitter": 7,
+            "RiptideStalker": 5,
+            "LumenDrifter": 4,
+            "ShellwardSentry": 4,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 0.591,
           "HealthScale": 1.329,
@@ -2291,12 +2274,12 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 4,
-            "VoidGolem": 1
+            "BrineSkitter": 13,
+            "RiptideStalker": 8,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 4,
+            "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.318,
           "HealthScale": 1.327,
@@ -2309,11 +2292,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 9,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "BrineSkitter": 13,
+            "RiptideStalker": 9,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.327,
           "HealthScale": 1.281,
@@ -2326,11 +2309,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 4
+            "BrineSkitter": 13,
+            "RiptideStalker": 9,
+            "LumenDrifter": 9,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 1.75,
@@ -2343,11 +2326,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 4
+            "BrineSkitter": 14,
+            "RiptideStalker": 9,
+            "LumenDrifter": 9,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.948,
@@ -2360,11 +2343,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "BrineSkitter": 11,
+            "RiptideStalker": 8,
+            "LumenDrifter": 7,
+            "ShellwardSentry": 7,
+            "AbyssalHulk": 4
           },
           "SpawnInterval": 0.402,
           "HealthScale": 1.481,
@@ -2377,11 +2360,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 10,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 5
+            "BrineSkitter": 14,
+            "RiptideStalker": 10,
+            "LumenDrifter": 9,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.34,
@@ -2394,11 +2377,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 10,
-            "VoidSentinel": 10,
-            "VoidGuard": 9,
-            "VoidBrute": 5
+            "BrineSkitter": 14,
+            "RiptideStalker": 10,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.533,
@@ -2411,11 +2394,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 10,
-            "VoidSentinel": 10,
-            "VoidGuard": 10,
-            "VoidBrute": 5
+            "BrineSkitter": 15,
+            "RiptideStalker": 10,
+            "LumenDrifter": 10,
+            "ShellwardSentry": 10,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.755,
@@ -2430,14 +2413,15 @@
       "MapId": "2-4",
       "MapName": "Tide Terrace",
       "EnemyRewards": {
-        "Basic": 8,
-        "VoidHound": 11,
-        "VoidSentinel": 10,
-        "VoidGuard": 13,
-        "VoidBrute": 16,
-        "VoidGolem": 32
+        "BrineSkitter": 8,
+        "RiptideStalker": 11,
+        "LumenDrifter": 10,
+        "ShellwardSentry": 13,
+        "AbyssalHulk": 16,
+        "TidecallerNautilus": 32
       },
-      "Identity": "Tide Terrace: hard tides then calm ebbs."
+      "Identity": "Tide Terrace: hard tides then calm ebbs.",
+      "DefaultEnemy": "BrineSkitter"
     },
     {
       "Id": "2-5",
@@ -2454,11 +2438,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 1,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "BrineSkitter": 2,
+            "RiptideStalker": 2,
+            "LumenDrifter": 1,
+            "ShellwardSentry": 1,
+            "AbyssalHulk": 1
           },
           "SpawnInterval": 1.429,
           "HealthScale": 1.0,
@@ -2471,11 +2455,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "BrineSkitter": 2,
+            "RiptideStalker": 2,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 1.033,
           "HealthScale": 1.025,
@@ -2488,8 +2472,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 21
+            "BrineSkitter": 4,
+            "RiptideStalker": 21
           },
           "SpawnInterval": 0.427,
           "HealthScale": 0.959,
@@ -2502,11 +2486,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "BrineSkitter": 2,
+            "RiptideStalker": 2,
+            "LumenDrifter": 2,
+            "ShellwardSentry": 2,
+            "AbyssalHulk": 2
           },
           "SpawnInterval": 1.1,
           "HealthScale": 1.166,
@@ -2519,11 +2503,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "BrineSkitter": 5,
+            "RiptideStalker": 4,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 3
           },
           "SpawnInterval": 0.63,
           "HealthScale": 1.1,
@@ -2536,8 +2520,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 9,
-            "VoidBrute": 6
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 6
           },
           "SpawnInterval": 0.778,
           "HealthScale": 1.258,
@@ -2550,12 +2534,12 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 4,
-            "VoidGolem": 1
+            "BrineSkitter": 7,
+            "RiptideStalker": 5,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 5,
+            "AbyssalHulk": 4,
+            "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.444,
           "HealthScale": 1.212,
@@ -2568,11 +2552,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "BrineSkitter": 5,
+            "RiptideStalker": 4,
+            "LumenDrifter": 3,
+            "ShellwardSentry": 3,
+            "AbyssalHulk": 3
           },
           "SpawnInterval": 0.685,
           "HealthScale": 1.274,
@@ -2585,11 +2569,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 5
+            "BrineSkitter": 8,
+            "RiptideStalker": 6,
+            "LumenDrifter": 6,
+            "ShellwardSentry": 6,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.409,
           "HealthScale": 1.2,
@@ -2602,8 +2586,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 11
+            "BrineSkitter": 29,
+            "RiptideStalker": 11
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.788,
@@ -2616,12 +2600,12 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 7,
-            "VoidBrute": 7,
-            "VoidGolem": 1
+            "BrineSkitter": 11,
+            "RiptideStalker": 8,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 7,
+            "AbyssalHulk": 7,
+            "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.317,
           "HealthScale": 1.423,
@@ -2634,11 +2618,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 7
+            "BrineSkitter": 11,
+            "RiptideStalker": 8,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 7
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.314,
@@ -2651,11 +2635,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "BrineSkitter": 11,
+            "RiptideStalker": 8,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.456,
@@ -2668,8 +2652,8 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 37
+            "BrineSkitter": 7,
+            "RiptideStalker": 37
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.916,
@@ -2682,11 +2666,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "BrineSkitter": 10,
+            "RiptideStalker": 7,
+            "LumenDrifter": 7,
+            "ShellwardSentry": 7,
+            "AbyssalHulk": 7
           },
           "SpawnInterval": 0.386,
           "HealthScale": 1.464,
@@ -2699,11 +2683,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 9,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "BrineSkitter": 13,
+            "RiptideStalker": 9,
+            "LumenDrifter": 8,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.877,
@@ -2716,11 +2700,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "BrineSkitter": 13,
+            "RiptideStalker": 9,
+            "LumenDrifter": 9,
+            "ShellwardSentry": 8,
+            "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.542,
@@ -2733,11 +2717,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 8
+            "BrineSkitter": 13,
+            "RiptideStalker": 9,
+            "LumenDrifter": 9,
+            "ShellwardSentry": 9,
+            "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.736,
@@ -2750,11 +2734,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 6,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "BrineSkitter": 8,
+            "RiptideStalker": 6,
+            "LumenDrifter": 5,
+            "ShellwardSentry": 5,
+            "AbyssalHulk": 5
           },
           "SpawnInterval": 0.552,
           "HealthScale": 1.573,
@@ -2769,14 +2753,15 @@
       "MapId": "2-5",
       "MapName": "Leviathan Approach",
       "EnemyRewards": {
-        "Basic": 8,
-        "VoidHound": 11,
-        "VoidSentinel": 9,
-        "VoidGuard": 12,
-        "VoidBrute": 15,
-        "VoidGolem": 31
+        "BrineSkitter": 8,
+        "RiptideStalker": 11,
+        "LumenDrifter": 9,
+        "ShellwardSentry": 12,
+        "AbyssalHulk": 15,
+        "TidecallerNautilus": 31
       },
-      "Identity": "The Nebula Warden: shields and elites before the Warden."
+      "Identity": "The Nebula Warden: shields and elites before the Warden.",
+      "DefaultEnemy": "BrineSkitter"
     },
     {
       "Id": "3-1",
@@ -2793,11 +2778,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 1,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "Thornling": 1,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.429,
           "HealthScale": 1.1,
@@ -2810,11 +2795,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 1
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 3,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.04,
           "HealthScale": 1.137,
@@ -2827,8 +2812,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "VoidGuard": 5,
-            "VoidBrute": 3
+            "RingbarkWarden": 5,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 1.35,
           "HealthScale": 1.312,
@@ -2841,11 +2826,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 1
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 3,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.12,
           "HealthScale": 1.312,
@@ -2858,11 +2843,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 2,
-            "VoidSentinel": 6,
-            "VoidGuard": 5,
-            "VoidBrute": 2
+            "Thornling": 3,
+            "BriarMantis": 2,
+            "SamaraWraith": 6,
+            "RingbarkWarden": 5,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.644,
           "HealthScale": 1.247,
@@ -2875,11 +2860,11 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 3,
-            "VoidSentinel": 10,
-            "VoidGuard": 7,
-            "VoidBrute": 2
+            "Thornling": 5,
+            "BriarMantis": 3,
+            "SamaraWraith": 10,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.444,
           "HealthScale": 1.283,
@@ -2892,11 +2877,11 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 2,
-            "VoidSentinel": 9,
-            "VoidGuard": 7,
-            "VoidBrute": 2
+            "Thornling": 5,
+            "BriarMantis": 2,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.496,
           "HealthScale": 1.32,
@@ -2909,11 +2894,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 2,
-            "VoidSentinel": 7,
-            "VoidGuard": 5,
-            "VoidBrute": 2
+            "Thornling": 3,
+            "BriarMantis": 2,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 5,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.674,
           "HealthScale": 1.472,
@@ -2926,11 +2911,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 3,
-            "VoidSentinel": 12,
-            "VoidGuard": 9,
-            "VoidBrute": 3
+            "Thornling": 6,
+            "BriarMantis": 3,
+            "SamaraWraith": 12,
+            "RingbarkWarden": 9,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.4,
           "HealthScale": 1.393,
@@ -2943,11 +2928,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 3,
-            "VoidSentinel": 14,
-            "VoidGuard": 10,
-            "VoidBrute": 3
+            "Thornling": 7,
+            "BriarMantis": 3,
+            "SamaraWraith": 14,
+            "RingbarkWarden": 10,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.368,
           "HealthScale": 1.43,
@@ -2960,8 +2945,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "VoidGuard": 17,
-            "VoidBrute": 12
+            "RingbarkWarden": 17,
+            "RootmaulBehemoth": 12
           },
           "SpawnInterval": 0.483,
           "HealthScale": 1.64,
@@ -2974,11 +2959,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 3,
-            "VoidSentinel": 11,
-            "VoidGuard": 8,
-            "VoidBrute": 3
+            "Thornling": 5,
+            "BriarMantis": 3,
+            "SamaraWraith": 11,
+            "RingbarkWarden": 8,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.48,
           "HealthScale": 1.631,
@@ -2991,11 +2976,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 17,
-            "VoidGuard": 13,
-            "VoidBrute": 4
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 17,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.731,
@@ -3008,11 +2993,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 17,
-            "VoidGuard": 13,
-            "VoidBrute": 4
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 17,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.39,
@@ -3025,11 +3010,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 18,
-            "VoidGuard": 13,
-            "VoidBrute": 4
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 18,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
           "HealthScale": 2.614,
@@ -3042,11 +3027,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 5,
-            "VoidSentinel": 18,
-            "VoidGuard": 14,
-            "VoidBrute": 4
+            "Thornling": 9,
+            "BriarMantis": 5,
+            "SamaraWraith": 18,
+            "RingbarkWarden": 14,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.871,
@@ -3061,14 +3046,15 @@
       "MapId": "3-1",
       "MapName": "Grove Entrance",
       "EnemyRewards": {
-        "Basic": 11,
-        "VoidHound": 15,
-        "VoidSentinel": 13,
-        "VoidGuard": 17,
-        "VoidBrute": 21,
-        "VoidGolem": 43
+        "Thornling": 11,
+        "BriarMantis": 15,
+        "SamaraWraith": 13,
+        "RingbarkWarden": 17,
+        "RootmaulBehemoth": 21,
+        "ElderbloomAncient": 43
       },
-      "Identity": "Grove Entrance: sentinels and guards in long processions."
+      "Identity": "Grove Entrance: sentinels and guards in long processions.",
+      "DefaultEnemy": "Thornling"
     },
     {
       "Id": "3-2",
@@ -3085,11 +3071,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 3,
-            "VoidSentinel": 2,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "Thornling": 2,
+            "BriarMantis": 3,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 1,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.111,
           "HealthScale": 1.1,
@@ -3102,8 +3088,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 18
+            "Thornling": 3,
+            "BriarMantis": 18
           },
           "SpawnInterval": 0.493,
           "HealthScale": 1.034,
@@ -3116,8 +3102,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 19,
-            "VoidHound": 8
+            "Thornling": 19,
+            "BriarMantis": 8
           },
           "SpawnInterval": 0.397,
           "HealthScale": 0.921,
@@ -3130,11 +3116,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 5,
-            "VoidSentinel": 2,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "Thornling": 3,
+            "BriarMantis": 5,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 1,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 0.922,
           "HealthScale": 1.298,
@@ -3147,11 +3133,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 4,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Thornling": 6,
+            "BriarMantis": 9,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.496,
           "HealthScale": 1.229,
@@ -3164,8 +3150,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 30
+            "Thornling": 6,
+            "BriarMantis": 30
           },
           "SpawnInterval": 0.327,
           "HealthScale": 1.41,
@@ -3178,11 +3164,11 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Thornling": 10,
+            "BriarMantis": 14,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.328,
           "HealthScale": 1.333,
@@ -3195,11 +3181,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 4,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Thornling": 6,
+            "BriarMantis": 9,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.542,
           "HealthScale": 1.439,
@@ -3212,11 +3198,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Thornling": 11,
+            "BriarMantis": 14,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 1.39,
@@ -3229,8 +3215,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 34
+            "Thornling": 7,
+            "BriarMantis": 34
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.344,
@@ -3243,8 +3229,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 30,
-            "VoidHound": 12
+            "Thornling": 30,
+            "BriarMantis": 12
           },
           "SpawnInterval": 0.322,
           "HealthScale": 2.396,
@@ -3257,11 +3243,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Thornling": 10,
+            "BriarMantis": 14,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.375,
           "HealthScale": 1.579,
@@ -3274,11 +3260,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 16,
-            "VoidSentinel": 8,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Thornling": 12,
+            "BriarMantis": 16,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.108,
@@ -3291,8 +3277,8 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 38
+            "Thornling": 7,
+            "BriarMantis": 38
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -3305,11 +3291,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 17,
-            "VoidSentinel": 8,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Thornling": 13,
+            "BriarMantis": 17,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -3322,11 +3308,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 17,
-            "VoidSentinel": 9,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Thornling": 13,
+            "BriarMantis": 17,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -3339,11 +3325,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 18,
-            "VoidSentinel": 9,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Thornling": 13,
+            "BriarMantis": 18,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -3356,11 +3342,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 18,
-            "VoidSentinel": 9,
-            "VoidGuard": 5,
-            "VoidBrute": 4
+            "Thornling": 14,
+            "BriarMantis": 18,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 5,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -3375,14 +3361,15 @@
       "MapId": "3-2",
       "MapName": "Blooming Pass",
       "EnemyRewards": {
-        "Basic": 9,
-        "VoidHound": 13,
-        "VoidSentinel": 11,
-        "VoidGuard": 15,
-        "VoidBrute": 18,
-        "VoidGolem": 37
+        "Thornling": 9,
+        "BriarMantis": 13,
+        "SamaraWraith": 11,
+        "RingbarkWarden": 15,
+        "RootmaulBehemoth": 18,
+        "ElderbloomAncient": 37
       },
-      "Identity": "Blooming Pass: runner swarms through a narrow pass."
+      "Identity": "Blooming Pass: runner swarms through a narrow pass.",
+      "DefaultEnemy": "Thornling"
     },
     {
       "Id": "3-3",
@@ -3399,11 +3386,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 1,
-            "VoidHound": 1,
-            "VoidSentinel": 1,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Thornling": 1,
+            "BriarMantis": 1,
+            "SamaraWraith": 1,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.429,
           "HealthScale": 1.1,
@@ -3416,11 +3403,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 3,
-            "VoidBrute": 2
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.046,
           "HealthScale": 1.142,
@@ -3433,9 +3420,9 @@
         {
           "Number": 3,
           "Enemies": {
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 6
+            "SamaraWraith": 2,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 6
           },
           "SpawnInterval": 1.092,
           "HealthScale": 1.469,
@@ -3448,11 +3435,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 3,
+            "RootmaulBehemoth": 3
           },
           "SpawnInterval": 1.035,
           "HealthScale": 1.331,
@@ -3465,11 +3452,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "Thornling": 4,
+            "BriarMantis": 2,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 6,
+            "RootmaulBehemoth": 6
           },
           "SpawnInterval": 0.538,
           "HealthScale": 1.269,
@@ -3482,8 +3469,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.586,
           "HealthScale": 1.466,
@@ -3496,12 +3483,12 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 3,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10,
-            "VoidGolem": 1
+            "Thornling": 6,
+            "BriarMantis": 3,
+            "SamaraWraith": 6,
+            "RingbarkWarden": 10,
+            "RootmaulBehemoth": 10,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.355,
           "HealthScale": 1.427,
@@ -3514,11 +3501,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 7,
-            "VoidBrute": 6
+            "Thornling": 4,
+            "BriarMantis": 2,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 6
           },
           "SpawnInterval": 0.575,
           "HealthScale": 1.514,
@@ -3531,11 +3518,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 11
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.438,
@@ -3548,11 +3535,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 12,
-            "VoidBrute": 12
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 12,
+            "RootmaulBehemoth": 12
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.607,
@@ -3565,9 +3552,9 @@
         {
           "Number": 11,
           "Enemies": {
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 25
+            "SamaraWraith": 8,
+            "RingbarkWarden": 8,
+            "RootmaulBehemoth": 25
           },
           "SpawnInterval": 0.356,
           "HealthScale": 1.889,
@@ -3580,11 +3567,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 13,
-            "VoidBrute": 13
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.558,
@@ -3597,11 +3584,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 9,
-            "VoidGuard": 13,
-            "VoidBrute": 13
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.847,
@@ -3614,11 +3601,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 9,
-            "VoidGuard": 14,
-            "VoidBrute": 14
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 14,
+            "RootmaulBehemoth": 14
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -3633,14 +3620,15 @@
       "MapId": "3-3",
       "MapName": "Rooted Bend",
       "EnemyRewards": {
-        "Basic": 13,
-        "VoidHound": 18,
-        "VoidSentinel": 16,
-        "VoidGuard": 21,
-        "VoidBrute": 26,
-        "VoidGolem": 52
+        "Thornling": 13,
+        "BriarMantis": 18,
+        "SamaraWraith": 16,
+        "RingbarkWarden": 21,
+        "RootmaulBehemoth": 26,
+        "ElderbloomAncient": 52
       },
-      "Identity": "Rooted Bend: heavy constructs."
+      "Identity": "Rooted Bend: heavy constructs.",
+      "DefaultEnemy": "Thornling"
     },
     {
       "Id": "3-4",
@@ -3657,11 +3645,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.25,
           "HealthScale": 1.1,
@@ -3674,11 +3662,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.939,
           "HealthScale": 1.131,
@@ -3691,12 +3679,12 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 1,
-            "VoidSentinel": 3,
-            "VoidGuard": 4,
-            "VoidBrute": 2,
-            "VoidGolem": 1
+            "Thornling": 3,
+            "BriarMantis": 1,
+            "SamaraWraith": 3,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 2,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.762,
           "HealthScale": 1.224,
@@ -3709,11 +3697,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Thornling": 2,
+            "BriarMantis": 1,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.0,
           "HealthScale": 1.293,
@@ -3726,11 +3714,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 4,
-            "VoidGuard": 6,
-            "VoidBrute": 4
+            "Thornling": 4,
+            "BriarMantis": 2,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 6,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.567,
           "HealthScale": 1.222,
@@ -3743,9 +3731,9 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidSentinel": 3,
-            "VoidGuard": 4,
-            "VoidBrute": 10
+            "SamaraWraith": 3,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 10
           },
           "SpawnInterval": 0.686,
           "HealthScale": 1.554,
@@ -3758,12 +3746,12 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 3,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 6,
-            "VoidGolem": 1
+            "Thornling": 6,
+            "BriarMantis": 3,
+            "SamaraWraith": 6,
+            "RingbarkWarden": 10,
+            "RootmaulBehemoth": 6,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.375,
           "HealthScale": 1.353,
@@ -3776,12 +3764,12 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 4,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 7,
-            "VoidGolem": 1
+            "Thornling": 7,
+            "BriarMantis": 4,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 7,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.333,
           "HealthScale": 1.385,
@@ -3794,11 +3782,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 2,
-            "VoidSentinel": 5,
-            "VoidGuard": 7,
-            "VoidBrute": 5
+            "Thornling": 5,
+            "BriarMantis": 2,
+            "SamaraWraith": 5,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 5
           },
           "SpawnInterval": 0.528,
           "HealthScale": 1.458,
@@ -3811,11 +3799,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 12,
-            "VoidBrute": 8
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 12,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.388,
@@ -3828,11 +3816,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.552,
@@ -3845,12 +3833,12 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 8,
-            "VoidGuard": 13,
-            "VoidBrute": 8,
-            "VoidGolem": 1
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.318,
           "HealthScale": 2.127,
@@ -3863,11 +3851,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 7
+            "Thornling": 8,
+            "BriarMantis": 4,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 7
           },
           "SpawnInterval": 0.378,
           "HealthScale": 1.591,
@@ -3880,11 +3868,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 4,
-            "VoidSentinel": 9,
-            "VoidGuard": 13,
-            "VoidBrute": 9
+            "Thornling": 9,
+            "BriarMantis": 4,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.106,
@@ -3897,9 +3885,9 @@
         {
           "Number": 15,
           "Enemies": {
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 27
+            "SamaraWraith": 9,
+            "RingbarkWarden": 9,
+            "RootmaulBehemoth": 27
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.985,
@@ -3912,12 +3900,12 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 5,
-            "VoidSentinel": 9,
-            "VoidGuard": 14,
-            "VoidBrute": 9,
-            "VoidGolem": 1
+            "Thornling": 9,
+            "BriarMantis": 5,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 14,
+            "RootmaulBehemoth": 9,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.319,
           "HealthScale": 3.0,
@@ -3930,11 +3918,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 5,
-            "VoidSentinel": 9,
-            "VoidGuard": 14,
-            "VoidBrute": 9
+            "Thornling": 10,
+            "BriarMantis": 5,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 14,
+            "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -3947,11 +3935,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 14,
-            "VoidBrute": 9
+            "Thornling": 10,
+            "BriarMantis": 5,
+            "SamaraWraith": 10,
+            "RingbarkWarden": 14,
+            "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -3964,11 +3952,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 5,
-            "VoidSentinel": 10,
-            "VoidGuard": 15,
-            "VoidBrute": 10
+            "Thornling": 10,
+            "BriarMantis": 5,
+            "SamaraWraith": 10,
+            "RingbarkWarden": 15,
+            "RootmaulBehemoth": 10
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -3983,14 +3971,15 @@
       "MapId": "3-4",
       "MapName": "Ancient Gardens",
       "EnemyRewards": {
-        "Basic": 10,
-        "VoidHound": 14,
-        "VoidSentinel": 12,
-        "VoidGuard": 16,
-        "VoidBrute": 20,
-        "VoidGolem": 40
+        "Thornling": 10,
+        "BriarMantis": 14,
+        "SamaraWraith": 12,
+        "RingbarkWarden": 16,
+        "RootmaulBehemoth": 20,
+        "ElderbloomAncient": 40
       },
-      "Identity": "Ancient Gardens: golem processions with armored escorts."
+      "Identity": "Ancient Gardens: golem processions with armored escorts.",
+      "DefaultEnemy": "Thornling"
     },
     {
       "Id": "3-5",
@@ -4007,11 +3996,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "Thornling": 2,
+            "BriarMantis": 2,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 2,
+            "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.111,
           "HealthScale": 1.1,
@@ -4024,11 +4013,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Thornling": 2,
+            "BriarMantis": 2,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.861,
           "HealthScale": 1.131,
@@ -4041,8 +4030,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 28
+            "Thornling": 5,
+            "BriarMantis": 28
           },
           "SpawnInterval": 0.323,
           "HealthScale": 1.06,
@@ -4055,11 +4044,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Thornling": 2,
+            "BriarMantis": 2,
+            "SamaraWraith": 2,
+            "RingbarkWarden": 4,
+            "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.917,
           "HealthScale": 1.293,
@@ -4072,11 +4061,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "Thornling": 4,
+            "BriarMantis": 4,
+            "SamaraWraith": 4,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.493,
           "HealthScale": 1.222,
@@ -4089,8 +4078,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 12,
-            "VoidBrute": 8
+            "RingbarkWarden": 12,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.583,
           "HealthScale": 1.401,
@@ -4103,9 +4092,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 4,
-            "VoidGuard": 5,
-            "VoidBrute": 13
+            "SamaraWraith": 4,
+            "RingbarkWarden": 5,
+            "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.545,
           "HealthScale": 1.592,
@@ -4118,12 +4107,12 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 7,
-            "VoidGolem": 1
+            "Thornling": 7,
+            "BriarMantis": 7,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 10,
+            "RootmaulBehemoth": 7,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.316,
           "HealthScale": 1.509,
@@ -4136,11 +4125,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 7,
-            "VoidBrute": 5
+            "Thornling": 5,
+            "BriarMantis": 5,
+            "SamaraWraith": 5,
+            "RingbarkWarden": 7,
+            "RootmaulBehemoth": 5
           },
           "SpawnInterval": 0.469,
           "HealthScale": 1.458,
@@ -4153,11 +4142,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 7
+            "Thornling": 8,
+            "BriarMantis": 7,
+            "SamaraWraith": 7,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 7
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.625,
@@ -4170,8 +4159,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 12
+            "Thornling": 29,
+            "BriarMantis": 12
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -4184,12 +4173,12 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 7,
-            "VoidGolem": 1
+            "Thornling": 8,
+            "BriarMantis": 8,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 7,
+            "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.318,
           "HealthScale": 2.481,
@@ -4202,11 +4191,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 8
+            "Thornling": 8,
+            "BriarMantis": 8,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 11,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.246,
@@ -4219,11 +4208,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 12,
-            "VoidBrute": 8
+            "Thornling": 8,
+            "BriarMantis": 8,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 12,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.44,
@@ -4236,8 +4225,8 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 38
+            "Thornling": 7,
+            "BriarMantis": 38
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4250,11 +4239,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "Thornling": 9,
+            "BriarMantis": 8,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.055,
@@ -4267,11 +4256,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 8,
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "Thornling": 9,
+            "BriarMantis": 9,
+            "SamaraWraith": 8,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4284,11 +4273,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "Thornling": 9,
+            "BriarMantis": 9,
+            "SamaraWraith": 9,
+            "RingbarkWarden": 13,
+            "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4301,9 +4290,9 @@
         {
           "Number": 19,
           "Enemies": {
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 25
+            "SamaraWraith": 8,
+            "RingbarkWarden": 8,
+            "RootmaulBehemoth": 25
           },
           "SpawnInterval": 0.39,
           "HealthScale": 2.047,
@@ -4318,14 +4307,15 @@
       "MapId": "3-5",
       "MapName": "Arboreal Heart",
       "EnemyRewards": {
-        "Basic": 10,
-        "VoidHound": 15,
-        "VoidSentinel": 12,
-        "VoidGuard": 17,
-        "VoidBrute": 21,
-        "VoidGolem": 42
+        "Thornling": 10,
+        "BriarMantis": 15,
+        "SamaraWraith": 12,
+        "RingbarkWarden": 17,
+        "RootmaulBehemoth": 21,
+        "ElderbloomAncient": 42
       },
-      "Identity": "The Astral Colossus: a siege, then the Colossus and its guard."
+      "Identity": "The Astral Colossus: a siege, then the Colossus and its guard.",
+      "DefaultEnemy": "Thornling"
     },
     {
       "Id": "4-1",
@@ -4342,11 +4332,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 3,
-            "VoidSentinel": 1,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "Rimeling": 3,
+            "GlacierFang": 3,
+            "Hoarwing": 1,
+            "IceboundWarden": 2,
+            "GlacialTusker": 1
           },
           "SpawnInterval": 1.0,
           "HealthScale": 1.2,
@@ -4359,8 +4349,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 19
+            "Rimeling": 4,
+            "GlacierFang": 19
           },
           "SpawnInterval": 0.445,
           "HealthScale": 1.124,
@@ -4373,8 +4363,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 23
+            "Rimeling": 5,
+            "GlacierFang": 23
           },
           "SpawnInterval": 0.374,
           "HealthScale": 1.152,
@@ -4387,11 +4377,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 5,
-            "VoidSentinel": 1,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "Rimeling": 4,
+            "GlacierFang": 5,
+            "Hoarwing": 1,
+            "IceboundWarden": 2,
+            "GlacialTusker": 1
           },
           "SpawnInterval": 0.824,
           "HealthScale": 1.402,
@@ -4404,11 +4394,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Rimeling": 6,
+            "GlacierFang": 9,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.476,
           "HealthScale": 1.324,
@@ -4421,11 +4411,11 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 12,
-            "VoidSentinel": 3,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "Rimeling": 9,
+            "GlacierFang": 12,
+            "Hoarwing": 3,
+            "IceboundWarden": 6,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.339,
           "HealthScale": 1.355,
@@ -4438,8 +4428,8 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 29
+            "Rimeling": 6,
+            "GlacierFang": 29
           },
           "SpawnInterval": 0.327,
           "HealthScale": 1.842,
@@ -4452,11 +4442,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 8,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Rimeling": 6,
+            "GlacierFang": 8,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.53,
           "HealthScale": 1.537,
@@ -4469,11 +4459,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 14,
-            "VoidSentinel": 3,
-            "VoidGuard": 7,
-            "VoidBrute": 3
+            "Rimeling": 10,
+            "GlacierFang": 14,
+            "Hoarwing": 3,
+            "IceboundWarden": 7,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.479,
@@ -4486,8 +4476,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 31
+            "Rimeling": 6,
+            "GlacierFang": 31
           },
           "SpawnInterval": 0.328,
           "HealthScale": 2.597,
@@ -4500,8 +4490,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 32
+            "Rimeling": 6,
+            "GlacierFang": 32
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.885,
@@ -4514,11 +4504,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 12,
-            "VoidSentinel": 3,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "Rimeling": 9,
+            "GlacierFang": 12,
+            "Hoarwing": 3,
+            "IceboundWarden": 6,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.382,
           "HealthScale": 1.671,
@@ -4531,11 +4521,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 4,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "Rimeling": 11,
+            "GlacierFang": 14,
+            "Hoarwing": 4,
+            "IceboundWarden": 7,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.229,
@@ -4548,11 +4538,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 4,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "Rimeling": 11,
+            "GlacierFang": 14,
+            "Hoarwing": 4,
+            "IceboundWarden": 7,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -4565,8 +4555,8 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 34
+            "Rimeling": 7,
+            "GlacierFang": 34
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -4579,11 +4569,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 15,
-            "VoidSentinel": 4,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "Rimeling": 11,
+            "GlacierFang": 15,
+            "Hoarwing": 4,
+            "IceboundWarden": 8,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.001,
@@ -4596,11 +4586,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 15,
-            "VoidSentinel": 4,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "Rimeling": 12,
+            "GlacierFang": 15,
+            "Hoarwing": 4,
+            "IceboundWarden": 8,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -4613,8 +4603,8 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 36
+            "Rimeling": 7,
+            "GlacierFang": 36
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -4627,8 +4617,8 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 37
+            "Rimeling": 7,
+            "GlacierFang": 37
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -4641,11 +4631,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 17,
-            "VoidSentinel": 4,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "Rimeling": 12,
+            "GlacierFang": 17,
+            "Hoarwing": 4,
+            "IceboundWarden": 8,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -4658,11 +4648,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 17,
-            "VoidSentinel": 4,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "Rimeling": 13,
+            "GlacierFang": 17,
+            "Hoarwing": 4,
+            "IceboundWarden": 8,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -4675,11 +4665,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 17,
-            "VoidSentinel": 4,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "Rimeling": 13,
+            "GlacierFang": 17,
+            "Hoarwing": 4,
+            "IceboundWarden": 8,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4694,14 +4684,15 @@
       "MapId": "4-1",
       "MapName": "Frostgate Descent",
       "EnemyRewards": {
-        "Basic": 10,
-        "VoidHound": 14,
-        "VoidSentinel": 12,
-        "VoidGuard": 16,
-        "VoidBrute": 20,
-        "VoidGolem": 39
+        "Rimeling": 10,
+        "GlacierFang": 14,
+        "Hoarwing": 12,
+        "IceboundWarden": 16,
+        "GlacialTusker": 20,
+        "CryolithOracle": 39
       },
-      "Identity": "Frostgate Descent: hound packs out of the storm."
+      "Identity": "Frostgate Descent: hound packs out of the storm.",
+      "DefaultEnemy": "Rimeling"
     },
     {
       "Id": "4-2",
@@ -4718,11 +4709,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 1,
-            "VoidHound": 1,
-            "VoidSentinel": 1,
-            "VoidGuard": 3,
-            "VoidBrute": 2
+            "Rimeling": 1,
+            "GlacierFang": 1,
+            "Hoarwing": 1,
+            "IceboundWarden": 3,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 1.25,
           "HealthScale": 1.2,
@@ -4735,8 +4726,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "VoidGuard": 5,
-            "VoidBrute": 4
+            "IceboundWarden": 5,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 1.148,
           "HealthScale": 1.39,
@@ -4749,11 +4740,11 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 1,
-            "VoidSentinel": 1,
-            "VoidGuard": 6,
-            "VoidBrute": 4
+            "Rimeling": 3,
+            "GlacierFang": 1,
+            "Hoarwing": 1,
+            "IceboundWarden": 6,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.711,
           "HealthScale": 1.287,
@@ -4766,11 +4757,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 1,
-            "VoidSentinel": 1,
-            "VoidGuard": 5,
-            "VoidBrute": 3
+            "Rimeling": 2,
+            "GlacierFang": 1,
+            "Hoarwing": 1,
+            "IceboundWarden": 5,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.917,
           "HealthScale": 1.443,
@@ -4783,11 +4774,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 8,
-            "VoidBrute": 6
+            "Rimeling": 4,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 8,
+            "GlacialTusker": 6
           },
           "SpawnInterval": 0.515,
           "HealthScale": 1.373,
@@ -4800,8 +4791,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 13,
-            "VoidBrute": 9
+            "IceboundWarden": 13,
+            "GlacialTusker": 9
           },
           "SpawnInterval": 0.53,
           "HealthScale": 1.584,
@@ -4814,9 +4805,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 14
+            "Hoarwing": 5,
+            "IceboundWarden": 5,
+            "GlacialTusker": 14
           },
           "SpawnInterval": 0.5,
           "HealthScale": 1.811,
@@ -4829,11 +4820,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 9,
-            "VoidBrute": 6
+            "Rimeling": 4,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 9,
+            "GlacialTusker": 6
           },
           "SpawnInterval": 0.536,
           "HealthScale": 1.631,
@@ -4846,11 +4837,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 14,
-            "VoidBrute": 11
+            "Rimeling": 7,
+            "GlacierFang": 4,
+            "Hoarwing": 3,
+            "IceboundWarden": 14,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.602,
@@ -4863,8 +4854,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "VoidGuard": 23,
-            "VoidBrute": 16
+            "IceboundWarden": 23,
+            "GlacialTusker": 16
           },
           "SpawnInterval": 0.333,
           "HealthScale": 1.778,
@@ -4877,11 +4868,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 15,
-            "VoidBrute": 11
+            "Rimeling": 7,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 15,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.325,
           "HealthScale": 2.078,
@@ -4894,11 +4885,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 14,
-            "VoidBrute": 10
+            "Rimeling": 7,
+            "GlacierFang": 4,
+            "Hoarwing": 3,
+            "IceboundWarden": 14,
+            "GlacialTusker": 10
           },
           "SpawnInterval": 0.36,
           "HealthScale": 1.819,
@@ -4911,11 +4902,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 15,
-            "VoidBrute": 12
+            "Rimeling": 8,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 15,
+            "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.555,
@@ -4928,11 +4919,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 16,
-            "VoidBrute": 12
+            "Rimeling": 8,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 16,
+            "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4945,11 +4936,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 17,
-            "VoidBrute": 12
+            "Rimeling": 8,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 17,
+            "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4962,11 +4953,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 17,
-            "VoidBrute": 13
+            "Rimeling": 8,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 17,
+            "GlacialTusker": 13
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -4981,14 +4972,15 @@
       "MapId": "4-2",
       "MapName": "Glacier Rim",
       "EnemyRewards": {
-        "Basic": 15,
-        "VoidHound": 21,
-        "VoidSentinel": 18,
-        "VoidGuard": 24,
-        "VoidBrute": 30,
-        "VoidGolem": 60
+        "Rimeling": 15,
+        "GlacierFang": 21,
+        "Hoarwing": 18,
+        "IceboundWarden": 24,
+        "GlacialTusker": 30,
+        "CryolithOracle": 60
       },
-      "Identity": "Glacier Rim: armored lines."
+      "Identity": "Glacier Rim: armored lines.",
+      "DefaultEnemy": "Rimeling"
     },
     {
       "Id": "4-3",
@@ -5005,11 +4997,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 3,
-            "VoidSentinel": 3,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "Rimeling": 4,
+            "GlacierFang": 3,
+            "Hoarwing": 3,
+            "IceboundWarden": 1,
+            "GlacialTusker": 1
           },
           "SpawnInterval": 0.833,
           "HealthScale": 1.2,
@@ -5022,8 +5014,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 19,
-            "VoidHound": 8
+            "Rimeling": 19,
+            "GlacierFang": 8
           },
           "SpawnInterval": 0.378,
           "HealthScale": 0.969,
@@ -5036,8 +5028,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 23,
-            "VoidHound": 9
+            "Rimeling": 23,
+            "GlacierFang": 9
           },
           "SpawnInterval": 0.325,
           "HealthScale": 1.005,
@@ -5050,11 +5042,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 1,
-            "VoidBrute": 1
+            "Rimeling": 5,
+            "GlacierFang": 4,
+            "Hoarwing": 3,
+            "IceboundWarden": 1,
+            "GlacialTusker": 1
           },
           "SpawnInterval": 0.757,
           "HealthScale": 1.386,
@@ -5067,11 +5059,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Rimeling": 9,
+            "GlacierFang": 6,
+            "Hoarwing": 6,
+            "IceboundWarden": 2,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.432,
           "HealthScale": 1.304,
@@ -5084,11 +5076,11 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 9,
-            "VoidSentinel": 8,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 11,
+            "GlacierFang": 9,
+            "Hoarwing": 8,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.324,
           "HealthScale": 1.393,
@@ -5101,8 +5093,8 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 25,
-            "VoidHound": 10
+            "Rimeling": 25,
+            "GlacierFang": 10
           },
           "SpawnInterval": 0.32,
           "HealthScale": 1.807,
@@ -5115,11 +5107,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Rimeling": 8,
+            "GlacierFang": 6,
+            "Hoarwing": 6,
+            "IceboundWarden": 2,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.475,
           "HealthScale": 1.499,
@@ -5132,11 +5124,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 12,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 12,
+            "GlacierFang": 9,
+            "Hoarwing": 9,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
           "HealthScale": 1.592,
@@ -5149,8 +5141,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 26,
-            "VoidHound": 10
+            "Rimeling": 26,
+            "GlacierFang": 10
           },
           "SpawnInterval": 0.328,
           "HealthScale": 2.49,
@@ -5163,8 +5155,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 26,
-            "VoidHound": 11
+            "Rimeling": 26,
+            "GlacierFang": 11
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.77,
@@ -5177,11 +5169,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 11,
+            "GlacierFang": 9,
+            "Hoarwing": 9,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.349,
           "HealthScale": 1.612,
@@ -5194,11 +5186,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 10,
-            "VoidSentinel": 9,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 13,
+            "GlacierFang": 10,
+            "Hoarwing": 9,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.341,
@@ -5211,11 +5203,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 13,
-            "VoidHound": 10,
-            "VoidSentinel": 10,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 13,
+            "GlacierFang": 10,
+            "Hoarwing": 10,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -5228,8 +5220,8 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 11
+            "Rimeling": 29,
+            "GlacierFang": 11
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -5242,11 +5234,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 10,
-            "VoidSentinel": 10,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "Rimeling": 14,
+            "GlacierFang": 10,
+            "Hoarwing": 10,
+            "IceboundWarden": 3,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.325,
           "HealthScale": 2.08,
@@ -5259,11 +5251,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 10,
-            "VoidSentinel": 10,
-            "VoidGuard": 4,
-            "VoidBrute": 3
+            "Rimeling": 14,
+            "GlacierFang": 10,
+            "Hoarwing": 10,
+            "IceboundWarden": 4,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -5276,8 +5268,8 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 12
+            "Rimeling": 29,
+            "GlacierFang": 12
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -5290,8 +5282,8 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 30,
-            "VoidHound": 12
+            "Rimeling": 30,
+            "GlacierFang": 12
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -5304,11 +5296,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 11,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 3
+            "Rimeling": 14,
+            "GlacierFang": 11,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.727,
@@ -5321,11 +5313,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 11,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 3
+            "Rimeling": 14,
+            "GlacierFang": 11,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -5338,11 +5330,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 14,
-            "VoidHound": 11,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Rimeling": 14,
+            "GlacierFang": 11,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -5355,8 +5347,8 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 32,
-            "VoidHound": 13
+            "Rimeling": 32,
+            "GlacierFang": 13
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -5369,11 +5361,11 @@
         {
           "Number": 24,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 11,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Rimeling": 15,
+            "GlacierFang": 11,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -5386,11 +5378,11 @@
         {
           "Number": 25,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 12,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Rimeling": 15,
+            "GlacierFang": 12,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -5403,11 +5395,11 @@
         {
           "Number": 26,
           "Enemies": {
-            "Basic": 15,
-            "VoidHound": 12,
-            "VoidSentinel": 11,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Rimeling": 15,
+            "GlacierFang": 12,
+            "Hoarwing": 11,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -5422,14 +5414,15 @@
       "MapId": "4-3",
       "MapName": "Shattered Floe",
       "EnemyRewards": {
-        "Basic": 11,
-        "VoidHound": 15,
-        "VoidSentinel": 13,
-        "VoidGuard": 17,
-        "VoidBrute": 21,
-        "VoidGolem": 43
+        "Rimeling": 11,
+        "GlacierFang": 15,
+        "Hoarwing": 13,
+        "IceboundWarden": 17,
+        "GlacialTusker": 21,
+        "CryolithOracle": 43
       },
-      "Identity": "Shattered Floe: split swarms on the shortest road."
+      "Identity": "Shattered Floe: split swarms on the shortest road.",
+      "DefaultEnemy": "Rimeling"
     },
     {
       "Id": "4-4",
@@ -5446,11 +5439,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Rimeling": 2,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 2,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 1.0,
           "HealthScale": 1.2,
@@ -5463,11 +5456,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 3
+            "Rimeling": 2,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 3
           },
           "SpawnInterval": 0.792,
           "HealthScale": 1.238,
@@ -5480,12 +5473,12 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 4,
-            "VoidGolem": 2
+            "Rimeling": 2,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4,
+            "CryolithOracle": 2
           },
           "SpawnInterval": 0.662,
           "HealthScale": 1.346,
@@ -5498,11 +5491,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "Rimeling": 2,
+            "GlacierFang": 2,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 4
           },
           "SpawnInterval": 0.777,
           "HealthScale": 1.426,
@@ -5515,11 +5508,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "Rimeling": 5,
+            "GlacierFang": 4,
+            "Hoarwing": 4,
+            "IceboundWarden": 7,
+            "GlacialTusker": 7
           },
           "SpawnInterval": 0.414,
           "HealthScale": 1.353,
@@ -5532,9 +5525,9 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidSentinel": 4,
-            "VoidGuard": 5,
-            "VoidBrute": 13
+            "Hoarwing": 4,
+            "IceboundWarden": 5,
+            "GlacialTusker": 13
           },
           "SpawnInterval": 0.521,
           "HealthScale": 1.726,
@@ -5547,12 +5540,12 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 9,
-            "VoidGolem": 2
+            "Rimeling": 6,
+            "GlacierFang": 6,
+            "Hoarwing": 6,
+            "IceboundWarden": 9,
+            "GlacialTusker": 9,
+            "CryolithOracle": 2
           },
           "SpawnInterval": 0.31,
           "HealthScale": 1.557,
@@ -5565,11 +5558,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 9
+            "Rimeling": 6,
+            "GlacierFang": 6,
+            "Hoarwing": 6,
+            "IceboundWarden": 10,
+            "GlacialTusker": 9
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.064,
@@ -5582,11 +5575,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "Rimeling": 5,
+            "GlacierFang": 5,
+            "Hoarwing": 5,
+            "IceboundWarden": 8,
+            "GlacialTusker": 8
           },
           "SpawnInterval": 0.398,
           "HealthScale": 1.633,
@@ -5599,11 +5592,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "Rimeling": 7,
+            "GlacierFang": 6,
+            "Hoarwing": 6,
+            "IceboundWarden": 10,
+            "GlacialTusker": 10
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.149,
@@ -5616,11 +5609,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "Rimeling": 7,
+            "GlacierFang": 7,
+            "Hoarwing": 6,
+            "IceboundWarden": 10,
+            "GlacialTusker": 10
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.387,
@@ -5633,12 +5626,12 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 10,
-            "VoidGolem": 2
+            "Rimeling": 7,
+            "GlacierFang": 7,
+            "Hoarwing": 7,
+            "IceboundWarden": 10,
+            "GlacialTusker": 10,
+            "CryolithOracle": 2
           },
           "SpawnInterval": 0.308,
           "HealthScale": 3.0,
@@ -5651,11 +5644,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 10
+            "Rimeling": 7,
+            "GlacierFang": 7,
+            "Hoarwing": 7,
+            "IceboundWarden": 11,
+            "GlacialTusker": 10
           },
           "SpawnInterval": 0.322,
           "HealthScale": 2.085,
@@ -5668,11 +5661,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "Rimeling": 7,
+            "GlacierFang": 7,
+            "Hoarwing": 7,
+            "IceboundWarden": 11,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -5685,9 +5678,9 @@
         {
           "Number": 15,
           "Enemies": {
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 26
+            "Hoarwing": 9,
+            "IceboundWarden": 9,
+            "GlacialTusker": 26
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -5700,11 +5693,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "Rimeling": 8,
+            "GlacierFang": 8,
+            "Hoarwing": 7,
+            "IceboundWarden": 11,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -5717,11 +5710,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "Rimeling": 8,
+            "GlacierFang": 8,
+            "Hoarwing": 7,
+            "IceboundWarden": 11,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -5734,11 +5727,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "Rimeling": 8,
+            "GlacierFang": 8,
+            "Hoarwing": 8,
+            "IceboundWarden": 11,
+            "GlacialTusker": 11
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -5753,14 +5746,15 @@
       "MapId": "4-4",
       "MapName": "Frozen Reliquary",
       "EnemyRewards": {
-        "Basic": 14,
-        "VoidHound": 20,
-        "VoidSentinel": 17,
-        "VoidGuard": 23,
-        "VoidBrute": 29,
-        "VoidGolem": 58
+        "Rimeling": 14,
+        "GlacierFang": 20,
+        "Hoarwing": 17,
+        "IceboundWarden": 23,
+        "GlacialTusker": 29,
+        "CryolithOracle": 58
       },
-      "Identity": "Frozen Reliquary: elites guard the relics."
+      "Identity": "Frozen Reliquary: elites guard the relics.",
+      "DefaultEnemy": "Rimeling"
     },
     {
       "Id": "4-5",
@@ -5777,11 +5771,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 3,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "Rimeling": 2,
+            "GlacierFang": 3,
+            "Hoarwing": 2,
+            "IceboundWarden": 2,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.909,
           "HealthScale": 1.2,
@@ -5794,11 +5788,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 4,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Rimeling": 3,
+            "GlacierFang": 4,
+            "Hoarwing": 2,
+            "IceboundWarden": 4,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.685,
           "HealthScale": 1.236,
@@ -5811,8 +5805,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 27
+            "Rimeling": 5,
+            "GlacierFang": 27
           },
           "SpawnInterval": 0.33,
           "HealthScale": 1.444,
@@ -5825,11 +5819,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "Rimeling": 3,
+            "GlacierFang": 4,
+            "Hoarwing": 3,
+            "IceboundWarden": 4,
+            "GlacialTusker": 2
           },
           "SpawnInterval": 0.677,
           "HealthScale": 1.419,
@@ -5842,11 +5836,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 8,
-            "VoidSentinel": 5,
-            "VoidGuard": 8,
-            "VoidBrute": 5
+            "Rimeling": 5,
+            "GlacierFang": 8,
+            "Hoarwing": 5,
+            "IceboundWarden": 8,
+            "GlacialTusker": 5
           },
           "SpawnInterval": 0.358,
           "HealthScale": 1.344,
@@ -5859,8 +5853,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 16,
-            "VoidBrute": 10
+            "IceboundWarden": 16,
+            "GlacialTusker": 10
           },
           "SpawnInterval": 0.438,
           "HealthScale": 1.544,
@@ -5873,9 +5867,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 5,
-            "VoidGuard": 6,
-            "VoidBrute": 16
+            "Hoarwing": 5,
+            "IceboundWarden": 6,
+            "GlacialTusker": 16
           },
           "SpawnInterval": 0.432,
           "HealthScale": 1.757,
@@ -5888,12 +5882,12 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 6,
-            "VoidGolem": 2
+            "Rimeling": 6,
+            "GlacierFang": 10,
+            "Hoarwing": 6,
+            "IceboundWarden": 9,
+            "GlacialTusker": 6,
+            "CryolithOracle": 2
           },
           "SpawnInterval": 0.306,
           "HealthScale": 2.133,
@@ -5906,11 +5900,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 6
+            "Rimeling": 6,
+            "GlacierFang": 9,
+            "Hoarwing": 6,
+            "IceboundWarden": 9,
+            "GlacialTusker": 6
           },
           "SpawnInterval": 0.34,
           "HealthScale": 1.615,
@@ -5923,11 +5917,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 6
+            "Rimeling": 7,
+            "GlacierFang": 10,
+            "Hoarwing": 6,
+            "IceboundWarden": 10,
+            "GlacialTusker": 6
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.46,
@@ -5940,8 +5934,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 33
+            "Rimeling": 6,
+            "GlacierFang": 33
           },
           "SpawnInterval": 0.328,
           "HealthScale": 3.0,
@@ -5954,8 +5948,8 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 11
+            "Rimeling": 29,
+            "GlacierFang": 11
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -5968,12 +5962,12 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 10,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 7,
-            "VoidGolem": 2
+            "Rimeling": 7,
+            "GlacierFang": 10,
+            "Hoarwing": 7,
+            "IceboundWarden": 10,
+            "GlacialTusker": 7,
+            "CryolithOracle": 2
           },
           "SpawnInterval": 0.31,
           "HealthScale": 3.0,
@@ -5986,11 +5980,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 11,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 7
+            "Rimeling": 7,
+            "GlacierFang": 11,
+            "Hoarwing": 7,
+            "IceboundWarden": 10,
+            "GlacialTusker": 7
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -6003,11 +5997,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 11,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 7
+            "Rimeling": 7,
+            "GlacierFang": 11,
+            "Hoarwing": 7,
+            "IceboundWarden": 11,
+            "GlacialTusker": 7
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -6020,8 +6014,8 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 37
+            "Rimeling": 7,
+            "GlacierFang": 37
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -6034,11 +6028,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 11,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 7
+            "Rimeling": 8,
+            "GlacierFang": 11,
+            "Hoarwing": 8,
+            "IceboundWarden": 11,
+            "GlacialTusker": 7
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -6051,11 +6045,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 11,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 8
+            "Rimeling": 8,
+            "GlacierFang": 11,
+            "Hoarwing": 8,
+            "IceboundWarden": 11,
+            "GlacialTusker": 8
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -6068,8 +6062,8 @@
         {
           "Number": 19,
           "Enemies": {
-            "VoidGuard": 28,
-            "VoidBrute": 18
+            "IceboundWarden": 28,
+            "GlacialTusker": 18
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.427,
@@ -6084,14 +6078,15 @@
       "MapId": "4-5",
       "MapName": "Heart of Winter",
       "EnemyRewards": {
-        "Basic": 14,
-        "VoidHound": 19,
-        "VoidSentinel": 17,
-        "VoidGuard": 22,
-        "VoidBrute": 28,
-        "VoidGolem": 55
+        "Rimeling": 14,
+        "GlacierFang": 19,
+        "Hoarwing": 17,
+        "IceboundWarden": 22,
+        "GlacialTusker": 28,
+        "CryolithOracle": 55
       },
-      "Identity": "The Void Sovereign: surges and a twin escort."
+      "Identity": "The Void Sovereign: surges and a twin escort.",
+      "DefaultEnemy": "Rimeling"
     },
     {
       "Id": "5-1",
@@ -6108,11 +6103,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "AstralVotary": 2,
+            "RiftStrider": 2,
+            "SeraphLens": 2,
+            "AegisCustodian": 2,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 1.0,
           "HealthScale": 1.3,
@@ -6125,11 +6120,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 3,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 2
+            "AstralVotary": 3,
+            "RiftStrider": 3,
+            "SeraphLens": 3,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.732,
           "HealthScale": 1.34,
@@ -6142,11 +6137,11 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 4,
-            "VoidSentinel": 4,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "AstralVotary": 5,
+            "RiftStrider": 4,
+            "SeraphLens": 4,
+            "AegisCustodian": 4,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.5,
           "HealthScale": 1.38,
@@ -6159,11 +6154,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 3,
-            "VoidSentinel": 3,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "AstralVotary": 3,
+            "RiftStrider": 3,
+            "SeraphLens": 3,
+            "AegisCustodian": 2,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.827,
           "HealthScale": 1.54,
@@ -6176,11 +6171,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "AstralVotary": 5,
+            "RiftStrider": 5,
+            "SeraphLens": 5,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.44,
           "HealthScale": 1.46,
@@ -6193,8 +6188,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 13,
-            "VoidBrute": 8
+            "AegisCustodian": 13,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.536,
           "HealthScale": 1.677,
@@ -6207,11 +6202,11 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 6
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.338,
           "HealthScale": 1.54,
@@ -6224,11 +6219,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "AstralVotary": 5,
+            "RiftStrider": 5,
+            "SeraphLens": 5,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.47,
           "HealthScale": 1.714,
@@ -6241,8 +6236,8 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 31
+            "AstralVotary": 6,
+            "RiftStrider": 31
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -6255,11 +6250,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "AstralVotary": 7,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.395,
           "HealthScale": 1.801,
@@ -6272,11 +6267,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 7
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.307,
@@ -6289,11 +6284,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 7
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.327,
           "HealthScale": 2.577,
@@ -6306,11 +6301,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -6323,11 +6318,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 9,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.193,
@@ -6340,11 +6335,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 9,
+            "RiftStrider": 9,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -6357,8 +6352,8 @@
         {
           "Number": 16,
           "Enemies": {
-            "VoidGuard": 25,
-            "VoidBrute": 17
+            "AegisCustodian": 25,
+            "EclipseJuggernaut": 17
           },
           "SpawnInterval": 0.327,
           "HealthScale": 2.966,
@@ -6371,11 +6366,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 9,
+            "RiftStrider": 9,
+            "SeraphLens": 9,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -6388,11 +6383,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 8
+            "AstralVotary": 9,
+            "RiftStrider": 9,
+            "SeraphLens": 9,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.99,
@@ -6405,11 +6400,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 9,
+            "RiftStrider": 9,
+            "SeraphLens": 9,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -6422,11 +6417,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 10,
+            "RiftStrider": 9,
+            "SeraphLens": 9,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -6439,11 +6434,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 9,
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 10,
+            "RiftStrider": 9,
+            "SeraphLens": 9,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -6458,14 +6453,15 @@
       "MapId": "5-1",
       "MapName": "Nexus Approach",
       "EnemyRewards": {
-        "Basic": 14,
-        "VoidHound": 20,
-        "VoidSentinel": 17,
-        "VoidGuard": 23,
-        "VoidBrute": 29,
-        "VoidGolem": 58
+        "AstralVotary": 14,
+        "RiftStrider": 20,
+        "SeraphLens": 17,
+        "AegisCustodian": 23,
+        "EclipseJuggernaut": 29,
+        "CelestialArbiter": 58
       },
-      "Identity": "Nexus Approach: every archetype, measured."
+      "Identity": "Nexus Approach: every archetype, measured.",
+      "DefaultEnemy": "AstralVotary"
     },
     {
       "Id": "5-2",
@@ -6482,11 +6478,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 5,
-            "VoidSentinel": 2,
-            "VoidGuard": 2,
-            "VoidBrute": 1
+            "AstralVotary": 4,
+            "RiftStrider": 5,
+            "SeraphLens": 2,
+            "AegisCustodian": 2,
+            "EclipseJuggernaut": 1
           },
           "SpawnInterval": 0.714,
           "HealthScale": 1.3,
@@ -6499,8 +6495,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 25
+            "AstralVotary": 5,
+            "RiftStrider": 25
           },
           "SpawnInterval": 0.34,
           "HealthScale": 1.216,
@@ -6513,11 +6509,11 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 9,
-            "VoidSentinel": 5,
-            "VoidGuard": 4,
-            "VoidBrute": 2
+            "AstralVotary": 7,
+            "RiftStrider": 9,
+            "SeraphLens": 5,
+            "AegisCustodian": 4,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.385,
           "HealthScale": 1.364,
@@ -6530,11 +6526,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 6,
-            "VoidSentinel": 3,
-            "VoidGuard": 3,
-            "VoidBrute": 1
+            "AstralVotary": 4,
+            "RiftStrider": 6,
+            "SeraphLens": 3,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 1
           },
           "SpawnInterval": 0.624,
           "HealthScale": 1.514,
@@ -6547,11 +6543,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 10,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 2
+            "AstralVotary": 8,
+            "RiftStrider": 10,
+            "SeraphLens": 5,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.36,
           "HealthScale": 1.428,
@@ -6564,8 +6560,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 28
+            "AstralVotary": 6,
+            "RiftStrider": 28
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.326,
@@ -6578,8 +6574,8 @@
         {
           "Number": 7,
           "Enemies": {
-            "Basic": 25,
-            "VoidHound": 10
+            "AstralVotary": 25,
+            "RiftStrider": 10
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.426,
@@ -6592,11 +6588,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 10,
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 2
+            "AstralVotary": 7,
+            "RiftStrider": 10,
+            "SeraphLens": 5,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.393,
           "HealthScale": 1.653,
@@ -6609,11 +6605,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 12,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "AstralVotary": 9,
+            "RiftStrider": 12,
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.322,
           "HealthScale": 2.146,
@@ -6626,8 +6622,8 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 30
+            "AstralVotary": 6,
+            "RiftStrider": 30
           },
           "SpawnInterval": 0.328,
           "HealthScale": 3.0,
@@ -6640,11 +6636,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 9,
-            "VoidHound": 13,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "AstralVotary": 9,
+            "RiftStrider": 13,
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -6657,11 +6653,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 13,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "AstralVotary": 10,
+            "RiftStrider": 13,
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.321,
           "HealthScale": 2.021,
@@ -6674,11 +6670,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 13,
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 3
+            "AstralVotary": 10,
+            "RiftStrider": 13,
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -6691,8 +6687,8 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 33
+            "AstralVotary": 6,
+            "RiftStrider": 33
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -6705,8 +6701,8 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 11
+            "AstralVotary": 29,
+            "RiftStrider": 11
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -6719,11 +6715,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 13,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 3
+            "AstralVotary": 10,
+            "RiftStrider": 13,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.325,
           "HealthScale": 2.804,
@@ -6736,11 +6732,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 3
+            "AstralVotary": 10,
+            "RiftStrider": 14,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -6753,8 +6749,8 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 34
+            "AstralVotary": 7,
+            "RiftStrider": 34
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -6767,11 +6763,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 3
+            "AstralVotary": 11,
+            "RiftStrider": 14,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -6784,11 +6780,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "AstralVotary": 11,
+            "RiftStrider": 14,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -6801,11 +6797,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 14,
-            "VoidSentinel": 7,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "AstralVotary": 11,
+            "RiftStrider": 14,
+            "SeraphLens": 7,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -6818,8 +6814,8 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 37
+            "AstralVotary": 7,
+            "RiftStrider": 37
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -6832,8 +6828,8 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 32,
-            "VoidHound": 13
+            "AstralVotary": 32,
+            "RiftStrider": 13
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -6846,11 +6842,11 @@
         {
           "Number": 24,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 15,
-            "VoidSentinel": 8,
-            "VoidGuard": 7,
-            "VoidBrute": 4
+            "AstralVotary": 11,
+            "RiftStrider": 15,
+            "SeraphLens": 8,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -6863,11 +6859,11 @@
         {
           "Number": 25,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 15,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "AstralVotary": 11,
+            "RiftStrider": 15,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -6880,11 +6876,11 @@
         {
           "Number": 26,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 15,
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 4
+            "AstralVotary": 11,
+            "RiftStrider": 15,
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -6899,14 +6895,15 @@
       "MapId": "5-2",
       "MapName": "Rift Bend",
       "EnemyRewards": {
-        "Basic": 13,
-        "VoidHound": 18,
-        "VoidSentinel": 16,
-        "VoidGuard": 21,
-        "VoidBrute": 26,
-        "VoidGolem": 52
+        "AstralVotary": 13,
+        "RiftStrider": 18,
+        "SeraphLens": 16,
+        "AegisCustodian": 21,
+        "EclipseJuggernaut": 26,
+        "CelestialArbiter": 52
       },
-      "Identity": "Rift Bend: fast mixed assaults."
+      "Identity": "Rift Bend: fast mixed assaults.",
+      "DefaultEnemy": "AstralVotary"
     },
     {
       "Id": "5-3",
@@ -6923,11 +6920,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 2,
-            "VoidSentinel": 3,
-            "VoidGuard": 2,
-            "VoidBrute": 2
+            "AstralVotary": 4,
+            "RiftStrider": 2,
+            "SeraphLens": 3,
+            "AegisCustodian": 2,
+            "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.769,
           "HealthScale": 1.3,
@@ -6940,8 +6937,8 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 22,
-            "VoidHound": 9
+            "AstralVotary": 22,
+            "RiftStrider": 9
           },
           "SpawnInterval": 0.33,
           "HealthScale": 1.19,
@@ -6954,8 +6951,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "VoidGuard": 9,
-            "VoidBrute": 6
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.697,
           "HealthScale": 1.535,
@@ -6968,11 +6965,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 3,
-            "VoidSentinel": 4,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "AstralVotary": 4,
+            "RiftStrider": 3,
+            "SeraphLens": 4,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.628,
           "HealthScale": 1.528,
@@ -6985,11 +6982,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 5,
-            "VoidSentinel": 8,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "AstralVotary": 8,
+            "RiftStrider": 5,
+            "SeraphLens": 8,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.352,
           "HealthScale": 1.445,
@@ -7002,8 +6999,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 24,
-            "VoidHound": 10
+            "AstralVotary": 24,
+            "RiftStrider": 10
           },
           "SpawnInterval": 0.328,
           "HealthScale": 2.558,
@@ -7016,9 +7013,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 5,
-            "VoidGuard": 5,
-            "VoidBrute": 16
+            "SeraphLens": 5,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 16
           },
           "SpawnInterval": 0.437,
           "HealthScale": 1.883,
@@ -7031,11 +7028,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 5,
-            "VoidSentinel": 8,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "AstralVotary": 8,
+            "RiftStrider": 5,
+            "SeraphLens": 8,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.374,
           "HealthScale": 1.686,
@@ -7048,8 +7045,8 @@
         {
           "Number": 9,
           "Enemies": {
-            "VoidGuard": 22,
-            "VoidBrute": 14
+            "AegisCustodian": 22,
+            "EclipseJuggernaut": 14
           },
           "SpawnInterval": 0.328,
           "HealthScale": 1.782,
@@ -7062,11 +7059,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 6,
-            "VoidSentinel": 9,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "AstralVotary": 10,
+            "RiftStrider": 6,
+            "SeraphLens": 9,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.829,
@@ -7079,11 +7076,11 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 6,
-            "VoidSentinel": 10,
-            "VoidGuard": 6,
-            "VoidBrute": 6
+            "AstralVotary": 10,
+            "RiftStrider": 6,
+            "SeraphLens": 10,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.863,
@@ -7096,8 +7093,8 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 28,
-            "VoidHound": 11
+            "AstralVotary": 28,
+            "RiftStrider": 11
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7110,8 +7107,8 @@
         {
           "Number": 13,
           "Enemies": {
-            "VoidGuard": 23,
-            "VoidBrute": 16
+            "AegisCustodian": 23,
+            "EclipseJuggernaut": 16
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.685,
@@ -7124,11 +7121,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 7,
-            "VoidSentinel": 10,
-            "VoidGuard": 7,
-            "VoidBrute": 6
+            "AstralVotary": 10,
+            "RiftStrider": 7,
+            "SeraphLens": 10,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.324,
           "HealthScale": 2.66,
@@ -7141,11 +7138,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 10,
-            "VoidHound": 7,
-            "VoidSentinel": 10,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "AstralVotary": 10,
+            "RiftStrider": 7,
+            "SeraphLens": 10,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -7158,8 +7155,8 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 29,
-            "VoidHound": 12
+            "AstralVotary": 29,
+            "RiftStrider": 12
           },
           "SpawnInterval": 0.327,
           "HealthScale": 3.0,
@@ -7172,9 +7169,9 @@
         {
           "Number": 17,
           "Enemies": {
-            "VoidSentinel": 8,
-            "VoidGuard": 9,
-            "VoidBrute": 25
+            "SeraphLens": 8,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 25
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -7187,11 +7184,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 7,
-            "VoidSentinel": 11,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "AstralVotary": 11,
+            "RiftStrider": 7,
+            "SeraphLens": 11,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.322,
           "HealthScale": 3.0,
@@ -7204,8 +7201,8 @@
         {
           "Number": 19,
           "Enemies": {
-            "VoidGuard": 26,
-            "VoidBrute": 18
+            "AegisCustodian": 26,
+            "EclipseJuggernaut": 18
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -7218,11 +7215,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 11,
-            "VoidGuard": 7,
-            "VoidBrute": 7
+            "AstralVotary": 11,
+            "RiftStrider": 8,
+            "SeraphLens": 11,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.325,
           "HealthScale": 3.0,
@@ -7235,11 +7232,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 11,
-            "VoidGuard": 8,
-            "VoidBrute": 7
+            "AstralVotary": 11,
+            "RiftStrider": 8,
+            "SeraphLens": 11,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -7252,11 +7249,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 11,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 11,
+            "RiftStrider": 8,
+            "SeraphLens": 11,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7269,11 +7266,11 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 11,
-            "VoidHound": 8,
-            "VoidSentinel": 11,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 11,
+            "RiftStrider": 8,
+            "SeraphLens": 11,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7288,14 +7285,15 @@
       "MapId": "5-3",
       "MapName": "Convergence Path",
       "EnemyRewards": {
-        "Basic": 16,
-        "VoidHound": 22,
-        "VoidSentinel": 19,
-        "VoidGuard": 25,
-        "VoidBrute": 31,
-        "VoidGolem": 62
+        "AstralVotary": 16,
+        "RiftStrider": 22,
+        "SeraphLens": 19,
+        "AegisCustodian": 25,
+        "EclipseJuggernaut": 31,
+        "CelestialArbiter": 62
       },
-      "Identity": "Convergence Path: all lanes converge, swarms and armor alternate."
+      "Identity": "Convergence Path: all lanes converge, swarms and armor alternate.",
+      "DefaultEnemy": "AstralVotary"
     },
     {
       "Id": "5-4",
@@ -7312,11 +7310,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 2,
-            "VoidSentinel": 2,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "AstralVotary": 2,
+            "RiftStrider": 2,
+            "SeraphLens": 2,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.833,
           "HealthScale": 1.3,
@@ -7329,9 +7327,9 @@
         {
           "Number": 2,
           "Enemies": {
-            "VoidSentinel": 2,
-            "VoidGuard": 3,
-            "VoidBrute": 7
+            "SeraphLens": 2,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.851,
           "HealthScale": 1.656,
@@ -7344,11 +7342,11 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 4,
-            "VoidHound": 4,
-            "VoidSentinel": 3,
-            "VoidGuard": 5,
-            "VoidBrute": 5
+            "AstralVotary": 4,
+            "RiftStrider": 4,
+            "SeraphLens": 3,
+            "AegisCustodian": 5,
+            "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.497,
           "HealthScale": 1.37,
@@ -7361,11 +7359,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 3,
-            "VoidSentinel": 2,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "AstralVotary": 3,
+            "RiftStrider": 3,
+            "SeraphLens": 2,
+            "AegisCustodian": 4,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.666,
           "HealthScale": 1.523,
@@ -7378,12 +7376,12 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 5,
-            "VoidSentinel": 5,
-            "VoidGuard": 8,
-            "VoidBrute": 7,
-            "VoidGolem": 2
+            "AstralVotary": 5,
+            "RiftStrider": 5,
+            "SeraphLens": 5,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 7,
+            "CelestialArbiter": 2
           },
           "SpawnInterval": 0.34,
           "HealthScale": 1.517,
@@ -7396,11 +7394,11 @@
         {
           "Number": 6,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 6,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.489,
@@ -7413,9 +7411,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 6,
-            "VoidGuard": 6,
-            "VoidBrute": 17
+            "SeraphLens": 6,
+            "AegisCustodian": 6,
+            "EclipseJuggernaut": 17
           },
           "SpawnInterval": 0.39,
           "HealthScale": 1.871,
@@ -7428,11 +7426,11 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 6,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.443,
@@ -7445,11 +7443,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 5,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 6,
+            "RiftStrider": 6,
+            "SeraphLens": 5,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.356,
           "HealthScale": 1.712,
@@ -7462,11 +7460,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 9
+            "AstralVotary": 6,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.461,
@@ -7479,9 +7477,9 @@
         {
           "Number": 11,
           "Enemies": {
-            "VoidSentinel": 7,
-            "VoidGuard": 8,
-            "VoidBrute": 23
+            "SeraphLens": 7,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 23
           },
           "SpawnInterval": 0.32,
           "HealthScale": 2.418,
@@ -7494,11 +7492,11 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 6,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7511,11 +7509,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 6,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 6,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.323,
           "HealthScale": 2.317,
@@ -7528,12 +7526,12 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10,
-            "VoidGolem": 2
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10,
+            "CelestialArbiter": 2
           },
           "SpawnInterval": 0.305,
           "HealthScale": 3.0,
@@ -7546,11 +7544,11 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7563,9 +7561,9 @@
         {
           "Number": 16,
           "Enemies": {
-            "VoidSentinel": 8,
-            "VoidGuard": 8,
-            "VoidBrute": 25
+            "SeraphLens": 8,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 25
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -7578,11 +7576,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7595,11 +7593,11 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7612,11 +7610,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "AstralVotary": 7,
+            "RiftStrider": 7,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -7629,9 +7627,9 @@
         {
           "Number": 20,
           "Enemies": {
-            "VoidSentinel": 9,
-            "VoidGuard": 9,
-            "VoidBrute": 26
+            "SeraphLens": 9,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 26
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7644,11 +7642,11 @@
         {
           "Number": 21,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 7,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "AstralVotary": 8,
+            "RiftStrider": 7,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7661,11 +7659,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -7678,11 +7676,11 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7695,11 +7693,11 @@
         {
           "Number": 24,
           "Enemies": {
-            "Basic": 8,
-            "VoidHound": 8,
-            "VoidSentinel": 8,
-            "VoidGuard": 11,
-            "VoidBrute": 11
+            "AstralVotary": 8,
+            "RiftStrider": 8,
+            "SeraphLens": 8,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7714,14 +7712,15 @@
       "MapId": "5-4",
       "MapName": "Orbital Crossing",
       "EnemyRewards": {
-        "Basic": 15,
-        "VoidHound": 21,
-        "VoidSentinel": 18,
-        "VoidGuard": 24,
-        "VoidBrute": 30,
-        "VoidGolem": 60
+        "AstralVotary": 15,
+        "RiftStrider": 21,
+        "SeraphLens": 18,
+        "AegisCustodian": 24,
+        "EclipseJuggernaut": 30,
+        "CelestialArbiter": 60
       },
-      "Identity": "Orbital Crossing: heavy orbit with elite milestones."
+      "Identity": "Orbital Crossing: heavy orbit with elite milestones.",
+      "DefaultEnemy": "AstralVotary"
     },
     {
       "Id": "5-5",
@@ -7738,11 +7737,11 @@
         {
           "Number": 1,
           "Enemies": {
-            "Basic": 2,
-            "VoidHound": 4,
-            "VoidSentinel": 2,
-            "VoidGuard": 3,
-            "VoidBrute": 3
+            "AstralVotary": 2,
+            "RiftStrider": 4,
+            "SeraphLens": 2,
+            "AegisCustodian": 3,
+            "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.714,
           "HealthScale": 1.3,
@@ -7755,11 +7754,11 @@
         {
           "Number": 2,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 5,
-            "VoidSentinel": 3,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "AstralVotary": 3,
+            "RiftStrider": 5,
+            "SeraphLens": 3,
+            "AegisCustodian": 4,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.538,
           "HealthScale": 1.335,
@@ -7772,8 +7771,8 @@
         {
           "Number": 3,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 27
+            "AstralVotary": 5,
+            "RiftStrider": 27
           },
           "SpawnInterval": 0.326,
           "HealthScale": 2.032,
@@ -7786,11 +7785,11 @@
         {
           "Number": 4,
           "Enemies": {
-            "Basic": 3,
-            "VoidHound": 5,
-            "VoidSentinel": 3,
-            "VoidGuard": 4,
-            "VoidBrute": 4
+            "AstralVotary": 3,
+            "RiftStrider": 5,
+            "SeraphLens": 3,
+            "AegisCustodian": 4,
+            "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.561,
           "HealthScale": 1.523,
@@ -7803,11 +7802,11 @@
         {
           "Number": 5,
           "Enemies": {
-            "Basic": 5,
-            "VoidHound": 8,
-            "VoidSentinel": 5,
-            "VoidGuard": 8,
-            "VoidBrute": 7
+            "AstralVotary": 5,
+            "RiftStrider": 8,
+            "SeraphLens": 5,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.329,
           "HealthScale": 1.525,
@@ -7820,8 +7819,8 @@
         {
           "Number": 6,
           "Enemies": {
-            "VoidGuard": 19,
-            "VoidBrute": 13
+            "AegisCustodian": 19,
+            "EclipseJuggernaut": 13
           },
           "SpawnInterval": 0.346,
           "HealthScale": 1.648,
@@ -7834,9 +7833,9 @@
         {
           "Number": 7,
           "Enemies": {
-            "VoidSentinel": 6,
-            "VoidGuard": 7,
-            "VoidBrute": 20
+            "SeraphLens": 6,
+            "AegisCustodian": 7,
+            "EclipseJuggernaut": 20
           },
           "SpawnInterval": 0.343,
           "HealthScale": 1.871,
@@ -7849,12 +7848,12 @@
         {
           "Number": 8,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 8,
-            "VoidSentinel": 6,
-            "VoidGuard": 8,
-            "VoidBrute": 8,
-            "VoidGolem": 2
+            "AstralVotary": 6,
+            "RiftStrider": 8,
+            "SeraphLens": 6,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8,
+            "CelestialArbiter": 2
           },
           "SpawnInterval": 0.303,
           "HealthScale": 2.756,
@@ -7867,11 +7866,11 @@
         {
           "Number": 9,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 8,
-            "VoidSentinel": 6,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 6,
+            "RiftStrider": 8,
+            "SeraphLens": 6,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
           "HealthScale": 1.867,
@@ -7884,11 +7883,11 @@
         {
           "Number": 10,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 6,
-            "VoidGuard": 8,
-            "VoidBrute": 8
+            "AstralVotary": 6,
+            "RiftStrider": 9,
+            "SeraphLens": 6,
+            "AegisCustodian": 8,
+            "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -7901,8 +7900,8 @@
         {
           "Number": 11,
           "Enemies": {
-            "Basic": 27,
-            "VoidHound": 11
+            "AstralVotary": 27,
+            "RiftStrider": 11
           },
           "SpawnInterval": 0.32,
           "HealthScale": 3.0,
@@ -7915,8 +7914,8 @@
         {
           "Number": 12,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 32
+            "AstralVotary": 6,
+            "RiftStrider": 32
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -7929,11 +7928,11 @@
         {
           "Number": 13,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 9,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 6,
+            "RiftStrider": 9,
+            "SeraphLens": 6,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -7946,11 +7945,11 @@
         {
           "Number": 14,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 9
+            "AstralVotary": 6,
+            "RiftStrider": 10,
+            "SeraphLens": 6,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -7963,12 +7962,12 @@
         {
           "Number": 15,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 9,
-            "VoidBrute": 9,
-            "VoidGolem": 2
+            "AstralVotary": 6,
+            "RiftStrider": 10,
+            "SeraphLens": 6,
+            "AegisCustodian": 9,
+            "EclipseJuggernaut": 9,
+            "CelestialArbiter": 2
           },
           "SpawnInterval": 0.311,
           "HealthScale": 3.0,
@@ -7981,11 +7980,11 @@
         {
           "Number": 16,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 9
+            "AstralVotary": 6,
+            "RiftStrider": 10,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
           "HealthScale": 3.0,
@@ -7998,11 +7997,11 @@
         {
           "Number": 17,
           "Enemies": {
-            "Basic": 6,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 6,
+            "RiftStrider": 10,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -8015,8 +8014,8 @@
         {
           "Number": 18,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 35
+            "AstralVotary": 7,
+            "RiftStrider": 35
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -8029,11 +8028,11 @@
         {
           "Number": 19,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 10,
-            "VoidSentinel": 6,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 10,
+            "SeraphLens": 6,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -8046,11 +8045,11 @@
         {
           "Number": 20,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 10,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 10,
+            "SeraphLens": 7,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -8063,8 +8062,8 @@
         {
           "Number": 21,
           "Enemies": {
-            "VoidGuard": 26,
-            "VoidBrute": 18
+            "AegisCustodian": 26,
+            "EclipseJuggernaut": 18
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -8077,11 +8076,11 @@
         {
           "Number": 22,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 11,
-            "VoidSentinel": 7,
-            "VoidGuard": 10,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 11,
+            "SeraphLens": 7,
+            "AegisCustodian": 10,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.324,
           "HealthScale": 3.0,
@@ -8094,11 +8093,11 @@
         {
           "Number": 23,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 11,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 11,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
           "HealthScale": 3.0,
@@ -8111,11 +8110,11 @@
         {
           "Number": 24,
           "Enemies": {
-            "Basic": 7,
-            "VoidHound": 11,
-            "VoidSentinel": 7,
-            "VoidGuard": 11,
-            "VoidBrute": 10
+            "AstralVotary": 7,
+            "RiftStrider": 11,
+            "SeraphLens": 7,
+            "AegisCustodian": 11,
+            "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
           "HealthScale": 3.0,
@@ -8130,14 +8129,15 @@
       "MapId": "5-5",
       "MapName": "The Final Nexus",
       "EnemyRewards": {
-        "Basic": 16,
-        "VoidHound": 23,
-        "VoidSentinel": 20,
-        "VoidGuard": 26,
-        "VoidBrute": 33,
-        "VoidGolem": 66
+        "AstralVotary": 16,
+        "RiftStrider": 23,
+        "SeraphLens": 20,
+        "AegisCustodian": 26,
+        "EclipseJuggernaut": 33,
+        "CelestialArbiter": 66
       },
-      "Identity": "The Entropy Architect: the full campaign in one siege."
+      "Identity": "The Entropy Architect: the full campaign in one siege.",
+      "DefaultEnemy": "AstralVotary"
     }
   ],
   "ChapterCapacity": 8,

@@ -15,7 +15,7 @@ if(!V&&sv.has('EnemyVariantConfig')){
  V.locked=type=>cfg.Locked.includes(type);
  V.has=type=>!V.locked(type)&&Object.prototype.hasOwnProperty.call(cfg.Types,type);
  V.chapter=()=>cfg.Chapters[V.key()]||null;
- V.suffix=type=>{if(V.locked(type)){V.stats.locked++;return '';}const k=V.key();if(!k||cfg.Types[type]!=='frames')return '';V.stats.suffix++;return '_'+k;};
+ V.suffix=type=>{if(V.locked(type)){V.stats.locked++;return '';}const k=V.key();if(!k||cfg.Types[type]!=='frames'||cfg.Chapters[k]?.Sheets===false)return '';V.stats.suffix++;return '_'+k;};
  // Variant atlases are referenced only by EnemyVariantConfig, so GDevelop does not preload them: start loading on first
  // use (and for the whole chapter at level start) and keep the original atlas until the variant texture is valid.
  const IM=scene.getGame().getImageManager();
@@ -24,7 +24,7 @@ if(!V&&sv.has('EnemyVariantConfig')){
 V.texture=img=>{const r=IM._getImageResource?.(img);if(!r)return null;const t=IM._loadedTextures.get(r);if(t)return t.valid&&!t.destroyed&&t.baseTexture?.valid?t:null;
  const n=IM.getOrLoadPIXITexture(img);return n&&n!==IM._invalidTexture&&n.valid&&n.baseTexture?.valid?n:null;};
 V.ready=img=>!!V.texture(img);
- V.preload=()=>{const c=V.chapter();if(!c||V.preloaded===V.key())return;V.preloaded=V.key();for(const t of Object.values(c.Atlas||{}))for(const img of Object.values(t))IM.getOrLoadPIXITexture(img);};
+ V.preload=()=>{const c=V.chapter();if(!c||V.preloaded===V.key())return;V.preloaded=V.key();const used=new Set((scene.__campaignRun?.level?.Waves||[]).flatMap(w=>Object.keys(w.Enemies||{})));for(const [type,t]of Object.entries(c.Atlas||{}))if(used.has(type))for(const img of Object.values(t))IM.getOrLoadPIXITexture(img);};
  V.atlas=(type,dir,fallback)=>{if(!V.has(type))return fallback;const c=V.chapter(),img=c?.Atlas?.[type]?.[dir];if(img&&V.ready(img)){const a=V.texture(img),b=fallback&&V.texture(fallback);if(!b||(a.width===b.width&&a.height===b.height)){V.stats.atlas++;return img;}V.stats.mismatch=(V.stats.mismatch||0)+1;return fallback;}if(img)V.stats.pending=(V.stats.pending||0)+1;return fallback;};
  // resource name of a chapter variant (same rule as tools/build-enemy-variants.py variant_name); Monster Index thumbnails
  V.resource=(name,key)=>'assets/enemies/variants/'+key+'/'+String(name).split('assets/').slice(1).join('assets/');
@@ -58,7 +58,7 @@ V.ready=img=>!!V.texture(img);
     const v=e.getVariables(),type=v.get('EnemyType').getAsString();if(!V.has(type))continue;
     const id=e.getUniqueId(),h=e.getBehavior('Health'),x=e.getCenterXInScene(),y=e.getCenterYInScene();live.add(id);
     let rec=V.seen.get(id);if(!rec){rec={acc:Math.random(),hp:h.Health(),dead:false};V.seen.set(id,rec);}
-    const big=type==='VoidGolem'?1.8:type==='VoidBrute'?1.3:1;
+    const ref=scene.__creatures?.config.Types[type]?.Reference||type,big=ref==='VoidGolem'?1.8:ref==='VoidBrute'?1.3:1;
     if(!h.IsDead()&&!v.get('PathFinished').getAsBoolean()){rec.acc+=dt*P.Rate*big;while(rec.acc>=1){rec.acc-=1;V.spawn(P.Kind,x,y-4,col,acc,{spread:16*big});}}
     const hp=h.Health();if(hp<rec.hp&&hp>0){for(let k=0;k<4;k++)V.spawn('spark',x,y-6,gcol,0xffffff,{spread:10});V.stats.sparks++;}rec.hp=hp;
     if(h.IsDead()&&!rec.dead){rec.dead=true;for(let k=0;k<Math.round(14*big);k++)V.spawn('burst',x,y-6,dcol,acc,{spread:10*big});V.spawn('ring',x,y,dcol,dcol,{spread:0});V.stats.bursts++;}

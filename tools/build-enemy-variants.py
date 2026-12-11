@@ -15,7 +15,7 @@ Originals are never overwritten: variants go to assets/enemies/variants/<chapter
   python tools/build-enemy-variants.py            render all variants, register resources, wire the Enemy object
   python tools/build-enemy-variants.py --preview  only write a comparison sheet to validation/enemy-variants.png
 """
-import copy, hashlib, json, sys
+import copy, hashlib, json, re, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -193,7 +193,7 @@ def spec_resources(t, spec, byname):
         enemy = next(o for o in scene['objects'] if o['name'] == 'Enemy')
         names = []
         for a in enemy['animations']:
-            if a['name'].startswith(spec['Prefix']) and not a['name'].startswith('Nova'):
+            if a['name'].startswith(spec['Prefix']) and not a['name'].startswith('Nova') and not re.search(r'_c\d+$', a['name']):  # skip built variants
                 for d in a['directions']:
                     for s in d['sprites']:
                         if s['image'] not in names: names.append(s['image'])
@@ -214,7 +214,7 @@ def preview():
     project = json.loads((ROOT / 'Tower Defense.json').read_text(encoding='utf-8'))
     byname = {r['name']: r['file'] for r in project['resources']['resources']}
     cell = 150
-    chapters = list(CFG['Chapters'])
+    chapters = [c for c, P in CFG['Chapters'].items() if P.get('Sheets', True)]
     sheet = Image.new('RGBA', (cell * (len(chapters) + 1), cell * len(picks)), (34, 32, 38, 255))
     for row, (t, name, crop) in enumerate(picks):
         src = ROOT / byname[name]

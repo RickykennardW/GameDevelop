@@ -7,7 +7,7 @@
       "Stage 5-5 boss block selects Joker, the Final Conductor",
       "Stage 5-5 is the last campaign level",
       "the Jack, Queen, King and Ace runtimes are loaded on Stage 5-5 (Joker casts through them)",
-      "Celestial Nexus mob variants are active on Stage 5-5 and Nova Wisp stays locked",
+      "Celestial Nexus uses its own creatures (no recolour) on Stage 5-5 and Nova Wisp stays locked",
       "Monster Index lists Joker as a locked silhouette, no name before the fight",
       "boss wave queue opens with Joker",
       "Joker is the native boss enemy with the configured 16000 HP",
@@ -66,7 +66,7 @@
       "a recast refreshes Royal Armor, never stacks it",
       "the benediction resolves",
       "left alone he keeps drawing cards (9 casts in 98 s)",
-      "never the same Archon twice in a row (Ace > Queen > Jack > King > Ace > King > Jack > Queen > Jack)",
+      "never the same Archon twice in a row (Ace > King > Queen > Jack > Ace > Queen > King > Jack > King)",
       "all four Archon cards appear within the first deals",
       "every sequence waits the global recovery (8 s in Phase I)",
       "each ability respects its own cooldown",
@@ -139,7 +139,7 @@
         ],
         "moved": 65.33625353934673,
         "img": "assets/enemies/joker/Joker_Right.png",
-        "bob": 11
+        "bob": 12
       },
       "orbit": 4,
       "hint": "NEXT CARD IN 5 S",
@@ -193,51 +193,11 @@
       "heal": [
         0.62,
         0.62,
-        0.53,
         0.62,
-        0.53
+        0.62,
+        0.62
       ],
       "probe": [
-        [
-          "Rain",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "Queen",
-          true,
-          4,
-          false,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "Jack",
-          true,
-          4,
-          false,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "King",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
         [
           "Hail",
           true,
@@ -259,16 +219,6 @@
           6
         ],
         [
-          "Jack",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          5
-        ],
-        [
           "Queen",
           true,
           4,
@@ -276,7 +226,47 @@
           2,
           6,
           0,
-          -1
+          6
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Rain",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Queen",
+          true,
+          4,
+          false,
+          2,
+          6,
+          0,
+          5
+        ],
+        [
+          "King",
+          true,
+          4,
+          false,
+          2,
+          6,
+          0,
+          2
         ],
         [
           "Jack",
@@ -287,45 +277,55 @@
           6,
           0,
           -1
+        ],
+        [
+          "King",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          2
         ]
       ],
       "schedule": {
         "castLog": [
           [
-            "Rain",
-            85.7
-          ],
-          [
-            "Queen",
-            98
-          ],
-          [
-            "Jack",
-            109.5
-          ],
-          [
-            "King",
-            121.9
-          ],
-          [
             "Hail",
-            133.8
+            86.9
           ],
           [
             "King",
-            146.1
-          ],
-          [
-            "Jack",
-            158
+            99.2
           ],
           [
             "Queen",
-            170.4
+            111.1
           ],
           [
             "Jack",
-            181.9
+            122.6
+          ],
+          [
+            "Rain",
+            135
+          ],
+          [
+            "Queen",
+            147.3
+          ],
+          [
+            "King",
+            158.8
+          ],
+          [
+            "Jack",
+            170.7
+          ],
+          [
+            "King",
+            183.1
           ]
         ],
         "repeats": 0,
@@ -336,7 +336,7 @@
       "p2": {
         "phase": "transition",
         "stage": 1,
-        "hp": 9749.999999999998,
+        "hp": 9929.999999999998,
         "hp2": 10559.999999999998,
         "snd": 1
       },
@@ -361,49 +361,49 @@
       "unlockedName": "Joker, the Final Conductor",
       "sounds": {
         "JokerAppear": 1,
-        "JokerFloat": 43,
+        "JokerFloat": 48,
         "JokerCardShuffle": 24,
         "JokerCardSelect": 25,
         "JokerCardReveal": 25,
         "JokerCharge": 25,
         "JokerCast": 25,
-        "JokerToJack": 9,
+        "JokerToJack": 8,
         "JokerToQueen": 3,
-        "JokerToKing": 7,
-        "JokerToAce": 6,
+        "JokerToKing": 5,
+        "JokerToAce": 9,
         "JokerPhase": 1,
         "JokerFinalAct": 1,
-        "JokerHit": 847,
+        "JokerHit": 808,
         "JokerDeath": 1
       },
       "inherited": {
-        "JackCharge": 9,
-        "JackPortal": 9,
-        "JackEmerge": 16,
+        "JackCharge": 8,
+        "JackPortal": 8,
+        "JackEmerge": 14,
         "QueenCharge": 3,
         "QueenPulse": 3,
-        "QueenArmor": 2,
-        "KingCharge": 7,
-        "KingSlam": 7,
-        "KingErupt": 7,
-        "KingStun": 22,
-        "AceHailCharge": 4,
-        "AceHailStorm": 4,
-        "AceRainCharge": 2,
-        "AceRainImpact": 4,
-        "AceFreeze": 4,
+        "QueenArmor": 3,
+        "KingCharge": 5,
+        "KingSlam": 5,
+        "KingErupt": 5,
+        "KingStun": 17,
+        "AceHailCharge": 5,
+        "AceHailStorm": 5,
+        "AceRainCharge": 4,
+        "AceRainImpact": 8,
+        "AceFreeze": 8,
         "AceTap": 7,
         "AceShatter": 1,
-        "AceThaw": 3
+        "AceThaw": 7
       },
       "result": "CAMPAIGN COMPLETE",
       "stats": {
         "casts": {
-          "Jack": 9,
+          "Jack": 8,
           "Queen": 3,
-          "King": 7,
-          "Hail": 4,
-          "Rain": 2
+          "King": 5,
+          "Hail": 5,
+          "Rain": 4
         },
         "sequence": 14,
         "combos": 2,
@@ -415,8 +415,8 @@
         "stageAt": [
           {
             "stage": 1,
-            "ratio": 0.609,
-            "hp": 9750
+            "ratio": 0.621,
+            "hp": 9930
           },
           {
             "stage": 2,
@@ -427,22 +427,22 @@
         "intros": 1,
         "sounds": {
           "JokerAppear": 1,
-          "JokerFloat": 43,
+          "JokerFloat": 48,
           "JokerCardSelect": 25,
           "JokerCardReveal": 25,
-          "JokerToJack": 9,
+          "JokerToJack": 8,
           "JokerCharge": 25,
-          "JackCharge": 9,
+          "JackCharge": 8,
           "JokerCast": 25,
           "JokerCardShuffle": 24,
-          "JokerHit": 847,
-          "JokerToKing": 7,
-          "KingCharge": 7,
-          "KingSwing": 7,
-          "JokerToAce": 6,
-          "AceHailCharge": 4,
-          "AceSwing": 6,
-          "AceRainCharge": 2,
+          "JokerHit": 808,
+          "JokerToKing": 5,
+          "KingCharge": 5,
+          "KingSwing": 5,
+          "JokerToAce": 9,
+          "AceHailCharge": 5,
+          "AceSwing": 9,
+          "AceRainCharge": 4,
           "JokerToQueen": 3,
           "QueenScepter": 3,
           "QueenCharge": 3,
@@ -451,7 +451,7 @@
           "JokerDeath": 1
         },
         "blocked": 0,
-        "summoned": 16,
+        "summoned": 14,
         "maxSummoned": 6,
         "repeats": 0,
         "hardOverlap": 0,

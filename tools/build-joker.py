@@ -6,7 +6,8 @@
 Writes (new files only, never an existing original):
     assets/enemies/joker/Joker_{Down,Up,Left,Right}.png          Phase I sheets: 13 rows (Idle Move Cards JackPrep QueenPrep KingPrep
                                                                   HailPrep RainPrep Cast Transition Recover Hit Death) x 4 frames,
-                                                                  uniform cells cropped to the union of every frame of both sets (pivot kept)
+                                                                  uniform cells cropped to the union of every frame of both sets (pivot kept),
+                                                                  pixelated (PIXEL, shared palette)
     assets/enemies/joker/Joker_Corrupt_{Down,Up,Left,Right}.png  Phases II-III sheets (violet fractures glow), same geometry
     assets/enemies/joker/Joker_Portrait.png, Joker_Icon.png
     assets/enemies/joker/Joker_Cards.png                         card strip: back + Jack, Queen, King, Ace faces (96 x 136 each),
@@ -18,6 +19,7 @@ scene variable (tools/joker-config.json + atlas geometry). The Chapter 5 boss bl
 import copy, json, math, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
+from pixel_art import ICON_PIXEL, PIXEL, PORTRAIT_PIXEL, make_palette, pixelate, snap_box
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / 'tools/joker-config.json').read_text(encoding='utf-8'))
@@ -26,6 +28,9 @@ MODES = CFG['Modes']
 OUT = 'assets/enemies/joker'
 PIVOT = (0.5, 0.74)
 CARD_W, CARD_H = 96, 136
+# Pixel look: tools/pixel_art.py. Joker's own palette accents: mask shadow, violets and the four Archon colours.
+CARD_PIXEL = 4
+ACCENTS = ['#b9a9c4', '#a24cff', '#e04cff', '#ff2a44', '#3fe6ff', '#5fe36a', '#8fd8ff', '#120720']
 
 
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -98,27 +103,29 @@ def render(dst):
 
 
 def compose(src):
-    (ROOT / OUT).mkdir(parents=True, exist_ok=True); views = {'Calm': {}, 'Corrupt': {}}
+    (ROOT / OUT).mkdir(parents=True, exist_ok=True)
+    pal = make_palette([Image.open(src / f'{s}_{d}_{m}_{f}.png') for s in ('Calm', 'Corrupt') for d in DIRS for m in MODES for f in (0, 2)], ACCENTS)
+    views = {'Calm': {}, 'Corrupt': {}}
     for d in DIRS:
         frames = {(s, m, f): Image.open(src / f'{s}_{d}_{m}_{f}.png').convert('RGBA') for s in views for m in MODES for f in range(4)}
         cell = next(iter(frames.values())).size; box = [cell[0], cell[1], 0, 0]
         for im in frames.values():
             b = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
             if b: box = [min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3])]
-        box = [max(0, box[0] - 4), max(0, box[1] - 4), min(cell[0], box[2] + 4), min(cell[1], box[3] + 4)]
+        box = [max(0, box[0] - 4), max(0, box[1] - 4), min(cell[0], box[2] + 4), min(cell[1], box[3] + 4)]; box = snap_box(box, cell)
         cw, ch = box[2] - box[0], box[3] - box[1]
         for s in views:
             atlas = Image.new('RGBA', (cw * 4, ch * len(MODES)), (0, 0, 0, 0))
             for r, m in enumerate(MODES):
-                for f in range(4): atlas.alpha_composite(frames[(s, m, f)].crop(box), (f * cw, r * ch))
+                for f in range(4): atlas.alpha_composite(pixelate(frames[(s, m, f)].crop(box), PIXEL, pal, 1.6), (f * cw, r * ch))
             name = f'{OUT}/Joker_{d}.png' if s == 'Calm' else f'{OUT}/Joker_Corrupt_{d}.png'; atlas.save(ROOT / name, optimize=True)
             views[s][d] = {'Image': name, 'CellWidth': cw, 'CellHeight': ch, 'Columns': 4,
                            'Anchor': [round((PIVOT[0] * cell[0] - box[0]) / cw, 4), round((PIVOT[1] * cell[1] - box[1]) / ch, 4)]}
     p = Image.open(src / 'portrait.png').convert('RGBA')
-    p.resize((256, 256), Image.LANCZOS).save(ROOT / f'{OUT}/Joker_Portrait.png', optimize=True)
+    pixelate(p.resize((256, 256), Image.LANCZOS), PORTRAIT_PIXEL, pal, 1.6).save(ROOT / f'{OUT}/Joker_Portrait.png', optimize=True)
     s = p.size[0]; icon = p.crop((int(s * .26), int(s * .02), int(s * .74), int(s * .5))).resize((128, 128), Image.LANCZOS)
-    icon.save(ROOT / f'{OUT}/Joker_Icon.png', optimize=True)
-    cards().save(ROOT / f'{OUT}/Joker_Cards.png', optimize=True)
+    pixelate(icon, ICON_PIXEL, pal, 1.6).save(ROOT / f'{OUT}/Joker_Icon.png', optimize=True)
+    pixelate(cards(), CARD_PIXEL, None, 1.6).save(ROOT / f'{OUT}/Joker_Cards.png', optimize=True)
     return views
 
 

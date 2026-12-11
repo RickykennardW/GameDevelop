@@ -54,12 +54,13 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
   d.testRun();d.hasDummies=true;
   for(let i=0;i<count;i++){
    const enemy=scene.createObject('Enemy'),v=enemy.getVariables(),health=enemy.getBehavior('Health');
-   enemy.__devDummy=enemy.getUniqueId();v.get('EnemyType').setString('Basic');
+   enemy.__devDummy=enemy.getUniqueId();v.get('EnemyType').setString(scene.__creatures?.defaultEnemy()||'Basic');
    enemy.setAnimationName('NovaIdle_Right');enemy.setWidth(48);enemy.setHeight(48);
    const x=kind==='pack'?(i%3-1)*26:0,y=kind==='pack'?(Math.floor(i/3)-1)*19:0;
    enemy.setPosition(site.X+x-24,site.Y+y-24);v.get('Waypoint').setNumber(path.indexOf(site));v.get('MoveSpeed').setNumber(0);v.get('GoldReward').setNumber(0);
-   health.SetMaxHealth(hp);health.SetHealth(hp);health.SetFlatDamageReduction(0);health.SetPercentDamageReduction(0);
    scene.__novaWisp.ensure(enemy);
+   v.get('MoveSpeed').setNumber(0);v.get('GoldReward').setNumber(0);health.SetMaxHealth(hp);health.SetHealth(hp);health.SetFlatDamageReduction(0);health.SetPercentDamageReduction(0);
+   for(const key of ['__novaState','__voidCommonState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;
   }
   d.feedback(count+' test target'+(count===1?'':'s')+' / '+hp+' HP');return true;
  };

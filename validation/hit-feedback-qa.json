@@ -9,16 +9,16 @@
       "a Star Cannon number never merges with the next hit",
       "Solar Prism beam damage shows as a stacked number",
       "Nebula Bloom mortar / poison damage shows as a stacked number",
-      "stacked numbers keep adding up while the damage continues (26 increases seen)",
+      "stacked numbers keep adding up while the damage continues (19 increases seen)",
       "one stacked number per mob and source, never a pile of duplicates",
       "hit numbers stay small but readable on screen (max 12.2 px)",
-      "numbers appear on the mob being hit (552 on / 0 off)",
+      "numbers appear on the mob being hit (542 on / 2 off)",
       "boss bar shows Jack",
       "a hit on Jack flashes the bar and leaves a lagging damage trail",
       "a running damage counter (-55) sits beside the bar",
-      "no boss bar text overlaps another over 177 frames (name, subtitle, HP, hint, damage counter)",
+      "no boss bar text overlaps another over 202 frames (name, subtitle, HP, hint, damage counter)",
       "HP readout shows current / max and percent (2745 / 2800   99%)",
-      "live hit numbers stay under the cap (7 live, 6 drawn at peak)",
+      "live hit numbers stay under the cap (2 live, 6 drawn at peak)",
       "Jack summons his own Vanguard Squires"
     ],
     "mode": "full",
@@ -30,16 +30,16 @@
       ],
       "stats": {
         "single": 7,
-        "stack": 45,
-        "shown": 26
+        "stack": 34,
+        "shown": 22
       },
       "kinds": [
         "beam",
         "bloom"
       ],
-      "growth": 26,
-      "onMob": 552,
-      "offMob": 0,
+      "growth": 19,
+      "onMob": 542,
+      "offMob": 2,
       "font": 12.1532,
       "bar": {
         "trail": 1,

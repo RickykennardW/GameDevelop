@@ -34,16 +34,19 @@ if(!d){
   if(d.disposed||!ids.includes(id)||d.has(id)||types[id]?.DiscoverOn!=='Defeat'||enemy.getVariables().get('EnemyType').getAsString()!==id)return false;
   d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
  };
- d.texture=id=>{
-  if(d.textures.has(id))return d.textures.get(id);
-  const meta=d.portraits[id],base=game.getImageManager().getPIXITexture(meta?.Image||animations.get(types[id].Animation));
+ // Creatures with a dedicated small icon (MonsterPortraitConfig Icon) use it in lists and the toast; others keep their portrait.
+ d.art=(id,small)=>{const meta=d.portraits[id];return small&&meta?.Icon?{Image:meta.Icon,VisualBounds:meta.IconBounds}:meta;};
+ d.texture=(id,small=false)=>{
+  const meta=d.art(id,small);if(small&&meta===d.portraits[id])small=false;const cacheKey=small?id+':icon':id;
+  if(d.textures.has(cacheKey))return d.textures.get(cacheKey);
+  const base=game.getImageManager().getPIXITexture(meta?.Image||animations.get(types[id].Animation));
   // Only atlases need frame extraction; individual PNGs remain shared unchanged.
   const texture=meta?.Frame?new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(...meta.Frame)):base;
   if(meta?.Frame)d.ownedTextures.add(texture);
-  if(texture)d.textures.set(id,texture);return texture;
+  if(texture)d.textures.set(cacheKey,texture);return texture;
  };
- d.fitPortrait=(sprite,id,x,y,width,height)=>{
-  const texture=d.texture(id),bounds=d.portraits[id]?.VisualBounds||[0,0,texture.width,texture.height];sprite.texture=texture;
+ d.fitPortrait=(sprite,id,x,y,width,height,small=false)=>{
+  const texture=d.texture(id,small),bounds=d.art(id,small)?.VisualBounds||[0,0,texture.width,texture.height];sprite.texture=texture;
   sprite.anchor.set((bounds[0]+bounds[2]/2)/texture.width,(bounds[1]+bounds[3]/2)/texture.height);
   sprite.scale.set(Math.min(width/bounds[2],height/bounds[3]));sprite.position.set(x,y);sprite.rotation=0;
  };
@@ -91,7 +94,7 @@ if(!d){
  d.bindPortrait=id=>{
   if(!d.texture(id))return false;
   name.text=types[id].Name||id;name.scale.set(1);name.scale.set(Math.min(1,198/Math.max(1,name.width),18/Math.max(1,name.height)));
-  d.fitPortrait(icon,id,27,30,38,40);d.boundPortrait=id;return true;
+  d.fitPortrait(icon,id,27,30,38,40,true);d.boundPortrait=id;return true;
  };
  d.begin=id=>{
   if(!d.bindPortrait(id))return false;toast.take('monster',id);d.active={id,age:0};d.stats.shown++;
@@ -121,7 +124,7 @@ if(!d){
    }
    const {root,mask,sprite}=portrait,parent=scene.getLayer(object.getLayer()).getRenderer().getRendererObject();if(root.parent!==parent)parent.addChild(root);
    root.zIndex=object.getZOrder();root.position.set(0);root.scale.set(1);root.rotation=0;root.alpha=1;root.visible=true;
-   d.fitPortrait(sprite,frame.id,frame.x,frame.y,frame.w,frame.h);
+   d.fitPortrait(sprite,frame.id,frame.x,frame.y,frame.w,frame.h,!!frame.small);
    // Read encounter state afresh. A new unlock stays black until the matching text refresh.
    const locked=!d.has(frame.id)||object.__discoveryLocked;sprite.tint=locked?0x000000:0xffffff;sprite.alpha=1;sprite.visible=true;sprite.blendMode=PIXI.BLEND_MODES.NORMAL;portrait.id=frame.id;portrait.locked=locked;
    const frameKey=[frame.x,frame.y,frame.w,frame.h].join(':');if(portrait.frameKey!==frameKey){mask.clear().beginFill(0xffffff).drawRect(frame.x-frame.w/2,frame.y-frame.h/2,frame.w,frame.h).endFill();portrait.frameKey=frameKey;}

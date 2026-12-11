@@ -4,7 +4,7 @@
       "native transition reaches Game Scene",
       "Stage 3-5 boss block selects King, the Conqueror",
       "Jack and Queen stay defined; neither is used on Stage 3-5",
-      "Aethergrove mob variants are active on Stage 3-5 and Nova Wisp stays locked",
+      "Aethergrove uses its own creatures (no recolour) on Stage 3-5 and Nova Wisp stays locked",
       "Monster Index lists King as a locked silhouette, no name before the fight",
       "boss wave queue opens with King",
       "King is the native boss enemy with the configured 9500 HP",
@@ -85,7 +85,7 @@
       "stunFor": 4.7,
       "after": [
         150,
-        142.5,
+        85,
         70
       ],
       "second": [
@@ -110,7 +110,7 @@
       "unlockedName": "King, the Conqueror",
       "sounds": {
         "KingAppear": 1,
-        "KingStep": 38,
+        "KingStep": 39,
         "KingSwing": 6,
         "KingSlam": 4,
         "KingCharge": 6,
@@ -120,7 +120,7 @@
         "KingStun": 7,
         "KingWithdraw": 6,
         "KingEmpower": 1,
-        "KingHit": 25,
+        "KingHit": 24,
         "KingDeath": 1
       },
       "stats": {
@@ -137,9 +137,9 @@
         "sounds": {
           "KingAppear": 1,
           "KingSwing": 6,
-          "KingStep": 38,
+          "KingStep": 39,
           "KingCharge": 6,
-          "KingHit": 25,
+          "KingHit": 24,
           "KingSlam": 4,
           "KingCrack": 4,
           "KingErupt": 3,

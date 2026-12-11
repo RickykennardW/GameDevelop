@@ -24,7 +24,7 @@
  ok(R.level.Id==='5-5'&&R.chapter.Boss.Type==='Joker'&&R.chapter.Boss.Name==='Joker, the Final Conductor','Stage 5-5 boss block selects Joker, the Final Conductor');
  ok(R.level.Index===C.config.Levels.length,'Stage 5-5 is the last campaign level');
  ok(!!Jk&&!!Q&&!!K&&!!A,'the Jack, Queen, King and Ace runtimes are loaded on Stage 5-5 (Joker casts through them)');
- const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.key()==='c5'&&EV.locked('Basic'),'Celestial Nexus mob variants are active on Stage 5-5 and Nova Wisp stays locked');
+ const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.key()==='c5'&&EV.chapter().Sheets===false&&!!S.__creatures&&EV.locked('Basic'),'Celestial Nexus uses its own creatures (no recolour) on Stage 5-5 and Nova Wisp stays locked');
  V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);index.select('Joker');step(3);
  const desc=d=>typeof d==='string'?d:d?.text??d?.getString?.()??'';
  ok(index.detail.id==='Joker'&&index.detail.locked&&!/Joker/i.test(desc(index.detail.name)),'Monster Index lists Joker as a locked silhouette, no name before the fight');

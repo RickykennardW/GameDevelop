@@ -131,6 +131,8 @@ for level in cfg['Levels']:
 print(f"{'id':5} {'waves':>5} {'start':>6} {'kill':>6} {'clear':>6} {'total':>6} {'enemies':>7} {'~min':>5}  rewards")
 for r in rows:
     print(f"{r['id']:5} {r['waves']:>5} {r['start']:>6} {r['kill']:>6} {r['clear']:>6} {r['total']:>6} {r['enemies']:>7} {r['estMinutes']:>5}  " + ' '.join(f"{k[:5]}{v}" for k, v in r['rewards'].items()))
+import campaign_roster                                                     # chapter creatures and the Nova Wisp level limit
+campaign_roster.apply(cfg, TYPES); campaign_roster.check(cfg)
 if '--report' not in sys.argv:
     (ROOT / 'tools/campaign-config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Wrote 25 generated missions to tools/campaign-config.json. No backup created.')

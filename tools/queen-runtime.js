@@ -19,7 +19,7 @@ if(!q&&sv.has('QueenConfig')){
   stats:{casts:0,pulses:0,buffed:0,refreshed:0,expired:0,healed:0,healHP:0,reduced:0,empowered:0,intros:0,sounds:{},lastTargets:[],lastHeals:[]}};
  const alive=e=>scene.getObjects('Enemy').includes(e)&&!e.getBehavior('Health').IsDead()&&!e.getVariables().get('PathFinished').getAsBoolean();
  const play=key=>{q.stats.sounds[key]=(q.stats.sounds[key]||0)+1;scene.__audio?.play(key);};
- const isBoss=e=>q.has(e)||!!scene.__jack?.has?.(e)||e.getVariables().get('CampaignBoss').getAsBoolean()||e.getVariables().get('EnemyType').getAsString()==='VoidGolem';
+ const isBoss=e=>q.has(e)||!!scene.__jack?.has?.(e)||e.getVariables().get('CampaignBoss').getAsBoolean()||e.getVariables().get('EnemyType').getAsString()==='VoidGolem'||!!scene.__creatures?.isElite(e);
  q.has=e=>e.getVariables().get('EnemyType').getAsString()===C.Type;
  // ---------------------------------------------------------------- native enemy owner
  q.ensure=e=>{

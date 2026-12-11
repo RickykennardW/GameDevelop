@@ -1,5 +1,5 @@
 {
-  "Note": "Chapter material variants of the regular mobs (user, 2026-12-10). One original sprite set per enemy, five chapter variants built by tools/build-enemy-variants.py. Nova Wisp (Basic) is permanently locked: never listed here, never recoloured (tools/check-nova-lock.py).",
+  "Note": "Chapter material variants of the regular mobs (user, 2026-12-10). One original sprite set per enemy, five chapter variants built by tools/build-enemy-variants.py. Nova Wisp (Basic) is permanently locked: never listed here, never recoloured (tools/check-nova-lock.py). Chapters 2-5 use their own creatures since 2026-12-11 (tools/creatures.json), so only the Emberfall variant c1 has sprite sheets; c2-c5 (\"Sheets\": false) keep only their hit, death and particle colours, which the creatures use.",
   "Locked": [
     "Basic"
   ],
@@ -231,7 +231,8 @@
         0.42,
         0.3,
         0.9
-      ]
+      ],
+      "Sheets": false
     },
     "c3": {
       "Name": "Aethergrove",
@@ -332,7 +333,8 @@
         0.5,
         0.32,
         0.9
-      ]
+      ],
+      "Sheets": false
     },
     "c4": {
       "Name": "Frostvoid",
@@ -428,7 +430,8 @@
         0.52,
         0.44,
         0.95
-      ]
+      ],
+      "Sheets": false
     },
     "c5": {
       "Name": "Celestial Nexus",
@@ -524,7 +527,8 @@
         0.48,
         0.26,
         0.85
-      ]
+      ],
+      "Sheets": false
     }
   },
   "Preview": [

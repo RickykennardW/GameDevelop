@@ -1,6 +1,6 @@
 """Render and wire the chapter enemy variants (called by tools/build-enemy-variants.py).
 
-* Renders every non-locked enemy frame / atlas once per chapter into assets/enemies/variants/<chapter>/...
+* Renders every non-locked enemy frame / atlas once per chapter that has "Sheets" (c1 only since 2-5 got their own creatures) into assets/enemies/variants/<chapter>/...
   (cached by source bytes + chapter material, so re-runs only redo what changed).
 * Registers each variant as an image resource (same smoothing as its original).
 * Enemy object: copies each common-enemy animation as '<name>_<chapter>' with the variant frames; collision masks,
@@ -44,6 +44,7 @@ def main():
     man = json.loads(CACHE.read_text(encoding='utf-8')) if CACHE.exists() else {}
     todo, plan = [], []
     for chapter, P in CFG['Chapters'].items():
+        if not P.get('Sheets', True): continue  # effects-only chapter (its own creatures carry the art)
         cdig = hashlib.sha256(json.dumps(P, sort_keys=True).encode() + (ROOT / 'tools/build-enemy-variants.py').read_bytes()).hexdigest()
         for t, name, f in srcs:
             vname, vfile = B['variant_name'](chapter, name), B['variant_file'](chapter, f)
@@ -74,13 +75,14 @@ def main():
     objects = {o['name']: o for o in scene['objects']}
     enemy = objects['Enemy']
     chapters = list(CFG['Chapters'])
+    sheets = [c for c in chapters if CFG['Chapters'][c].get('Sheets', True)]
     suffixes = tuple('_' + c for c in chapters)
     base = [a for a in enemy['animations'] if not a['name'].endswith(suffixes)]
     keep_variants = {a['name']: a for a in enemy['animations'] if a['name'].endswith(suffixes)}
     new = list(base)
     for t, spec in CFG['Types'].items():
         if spec['Kind'] != 'frames': continue
-        for chapter in chapters:
+        for chapter in sheets:
             for a in base:
                 if not a['name'].startswith(spec['Prefix']): continue
                 v = copy.deepcopy(a); v['name'] = a['name'] + '_' + chapter
@@ -91,9 +93,9 @@ def main():
     enemy['animations'] = new
     # EnemyVariantConfig (structure) for the runtime
     atlas = {c: {t: {Path(n).stem.split('_')[1]: B['variant_name'](c, n) for n in spec['Atlases']}
-                 for t, spec in CFG['Types'].items() if spec['Kind'] == 'atlas'} for c in chapters}
+                 for t, spec in CFG['Types'].items() if spec['Kind'] == 'atlas'} if c in sheets else {} for c in chapters}
     data = {'Locked': CFG['Locked'], 'Types': {t: s['Kind'] for t, s in CFG['Types'].items()},
-            'Chapters': {c: {'Key': c, 'Name': P['Name'], 'Theme': P['Theme'], 'Atlas': atlas[c], 'Particles': P['Particles'],
+            'Chapters': {c: {'Key': c, **({} if c in sheets else {'Sheets': False}), 'Name': P['Name'], 'Theme': P['Theme'], 'Atlas': atlas[c], 'Particles': P['Particles'],
                              'Hit': P['Hit'], 'Death': P['Death'], 'Glow': '#%02x%02x%02x' % tuple(int(min(1, x) * 255) for x in P['Glow'])}
                          for c, P in CFG['Chapters'].items()},
             'ChapterKeys': {str(i + 1): c for i, c in enumerate(chapters)}}

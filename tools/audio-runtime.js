@@ -92,7 +92,7 @@ if(!a){
  a.attachEnemy=e=>{const id=e.getUniqueId();if(e.__audioOwner===a&&e.__audioEnemyId===id)return;e.__audioOwner=a;e.__audioEnemyId=id;
   const cleanup=()=>{if(!a.disposed&&e.getUniqueId()===id&&e.getVariables().get('PathFinished').getAsBoolean()&&!e.getBehavior('Health').IsDead())a.pendingBase=(a.pendingBase||0)+1;e.unregisterDestroyCallback(cleanup);};e.__audioCleanup=cleanup;e.registerDestroyCallback(cleanup);
  };
- a.noteDeath=e=>{const v=e.getVariables();if(v.get('PathFinished').getAsBoolean())return;a.play(v.get('EnemyType').getAsString()==='VoidGolem'?'EliteEnemyDeath':'CommonEnemyDeath');if(!a.goldPending)a.goldStarted=a.now;a.goldPending+=v.get('GoldReward').getAsNumber();};
+ a.noteDeath=e=>{const v=e.getVariables();if(v.get('PathFinished').getAsBoolean())return;a.play(scene.__creatures?.has(e)?scene.__creatures.deathSound(e):v.get('EnemyType').getAsString()==='VoidGolem'?'EliteEnemyDeath':'CommonEnemyDeath');if(!a.goldPending)a.goldStarted=a.now;a.goldPending+=v.get('GoldReward').getAsNumber();};
  a.install=()=>{
   const star=scene.__starCannon,g=scene.__voidGolem;
   a.hook(scene.__novaWisp,'ensure',(fn,obj,args)=>{const result=fn.apply(obj,args);a.attachEnemy(args[0]);return result;});
@@ -106,7 +106,7 @@ if(!a){
   // Area attacks supply their own impact cue. Poison ticks stay silent.
   a.hook(star,'deal',(fn,obj,args)=>{const result=fn.apply(obj,args);if(!args[3]&&result>0&&!args[1].getBehavior('Health').IsDead())a.play('EnemyHit');return result;});
   a.hook(scene.__novaWisp,'death',(fn,obj,args)=>{const result=fn.apply(obj,args);a.noteDeath(args[0]);return result;});
-  for(const [obj,stateKey]of [[scene.__voidHound,'__houndState'],[scene.__voidCommon,'__voidCommonState'],[g,'__golemState']])a.hook(obj,'beginDeath',(fn,owner,args)=>{const before=args[0][stateKey]?.dying,result=fn.apply(owner,args);if(!before&&args[0][stateKey]?.dying)a.noteDeath(args[0]);return result;});
+  for(const [obj,stateKey]of [[scene.__voidHound,'__houndState'],[scene.__voidCommon,'__voidCommonState'],[g,'__golemState'],[scene.__creatures,'__creatureState']])a.hook(obj,'beginDeath',(fn,owner,args)=>{const before=args[0][stateKey]?.dying,result=fn.apply(owner,args);if(!before&&args[0][stateKey]?.dying)a.noteDeath(args[0]);return result;});
   a.hook(g,'beforeMove',(fn,obj,args)=>{const before=args[0].__golemState?.castCount||0,result=fn.apply(obj,args);if((args[0].__golemState?.castCount||0)>before){a.stats.casts++;a.play('VoidGolemSkillCast',scene.getTimeManager().getTimeScale());}return result;});
   a.hook(g?.fort,'apply',(fn,obj,args)=>{const result=fn.apply(obj,args);if(result.length){a.stats.applies++;a.play('VoidFortificationApply');}return result;});
   a.hook(scene.__obstaclePanel,'clear',(fn,obj,args)=>{const result=fn.apply(obj,args);a.play(result?'UIClick':'InvalidAction');return result;});

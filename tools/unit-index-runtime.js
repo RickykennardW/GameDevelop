@@ -27,34 +27,47 @@ const archetypes=sv.get('EnemyTypes').toJSObject(),catalog=sv.get('TowerShopCata
 // Story Records (CampaignConfig.Story, shown by game.__storyKit.reader): only scenes already seen are readable; the rest stay '???'.
 const campaign=game.__campaign,storyData=campaign?.config.Story,storySeen=campaign?.save.Story||{};
 const mission=scene.__campaignRun;
+// Monsters are listed by chapter from the campaign's real waves, bosses and summons (tools/creature-runtime.js roster), so an
+// enemy that cannot be met is never listed. A chapter the player has not been shown yet (secret Chapter 5) stays sealed.
+const roster=scene.__creatures?.roster,monsters=index.category==='Monsters'&&!!roster,seen=n=>!campaign?.chapterVisible||campaign.chapterVisible(n);
+index.chapter=index.chapter||0;if(index.chapter&&!seen(index.chapter))index.chapter=0;
+const sections=monsters?roster.map(s=>({...s,sealed:!seen(s.chapter)})).filter(s=>!index.chapter||s.chapter===index.chapter):[],chapterOf=id=>roster?.find(s=>s.ids.includes(id));
 if(!categories.includes(index.category))index.category='Towers';
 const entries=index.category==='Towers'?catalog.flatMap(item=>{
  const def=data.objects.find(o=>o.name===item.Type);if(!def)return[];const v=Object.fromEntries(def.variables.map(v=>[v.name,v.value])),isStar=item.Type==='StarCannonTower',isNebula=item.Type==='NebulaBloomTower',isPrism=item.Type==='SolarPrismTower',cfg=isNebula?sv.get('NebulaBloomConfig').toJSObject():star;
  if(isPrism){const pc=sv.get('SolarPrismConfig').toJSObject();return[{id:item.Type,type:item.Type,name:v.TowerName||item.Name,price:item.Cost,damage:pc.BaseDPS+' DPS',range:pc.BaseRange,cooldown:pc.TickSeconds,projectileSpeed:undefined,locked:false}];}
  return[{id:item.Type,type:item.Type,name:v.TowerName||item.Name,price:item.Cost,damage:isStar||isNebula?cfg.BaseDamage:v.Damage,range:isStar||isNebula?cfg.BaseRange:v.AttackRange,cooldown:isStar||isNebula?cfg.BaseInterval:v.AttackInterval,projectileSpeed:isNebula?undefined:isStar?star.ProjectileSpeed:v.ProjectileSpeed,locked:false}];
-}):index.category==='Story'?(storyData?.Records||[]).filter(id=>storyData.Scenes[id]).map(id=>{const d=storyData.Scenes[id];const from=Object.keys(storyData.Unlocks||{}).find(l=>storyData.Unlocks[l].includes(id));return{id,name:d.RecordTitle||d.Title,summary:d.RecordSummary||'',story:true,category:d.Category||'Story',from,lines:['Lines','Shield','Refinery','Cinematic','Ending','Victory'].reduce((n,k)=>n+(d[k]?.length||0),0),locked:!storySeen[id]};}):index.category==='Monsters'?discovery.ids.map(id=>({id,typeId:id,name:archetypes[id].Name||id,...archetypes[id],Reward:mission?.rewardFor(id)??archetypes[id].Reward,locked:!discovery.has(id),monster:true})):archive.catalog.map(def=>({id:def.Id,type:def.Id,name:def.Name,definition:def,fusion:true,locked:!archive.has(def.Id)}));
+}):index.category==='Story'?(storyData?.Records||[]).filter(id=>storyData.Scenes[id]).map(id=>{const d=storyData.Scenes[id];const from=Object.keys(storyData.Unlocks||{}).find(l=>storyData.Unlocks[l].includes(id));return{id,name:d.RecordTitle||d.Title,summary:d.RecordSummary||'',story:true,category:d.Category||'Story',from,lines:['Lines','Shield','Refinery','Cinematic','Ending','Victory'].reduce((n,k)=>n+(d[k]?.length||0),0),locked:!storySeen[id]};}):index.category==='Monsters'?(monsters?sections.flatMap(s=>s.sealed?[]:s.ids.filter(id=>discovery.ids.includes(id))):discovery.ids).map(id=>({id,typeId:id,name:archetypes[id].Name||id,...archetypes[id],Reward:mission?.rewardFor(id)??archetypes[id].Reward,locked:!discovery.has(id),monster:true})):archive.catalog.map(def=>({id:def.Id,type:def.Id,name:def.Name,definition:def,fusion:true,locked:!archive.has(def.Id)}));
 index.entries=entries;index.categories=categories;
 const categoryChanged=index.lastCategory!==index.category;
+const chapterChanged=index.lastChapter!==index.chapter;index.lastChapter=index.chapter;
 if(categoryChanged){index.scroll=0;index.collectionScroll=0;index.lastCategory=index.category;}
 if(!entries.some(e=>e.id===index.selected[index.category]))index.selected[index.category]=entries[0]?.id;
 const selected=entries.find(e=>e.id===index.selected[index.category]),selectedIndex=entries.indexOf(selected);
 const mobile=width<760,w=Math.min(1320,width-32),h=Math.min(900,height-32),x=(width-w)/2,y=(height-h)/2;
-const body={x:x+18,y:y+126,w:w-36,h:h-164},cw=Math.min(280,Math.max(196,w*.225));
+const chips=monsters?40:0,body={x:x+18,y:y+126+chips,w:w-36,h:h-164-chips},cw=Math.min(280,Math.max(196,w*.225));
 const collection=mobile?{x:body.x,y:body.y,w:body.w,h:92}:{x:body.x,y:body.y,w:cw,h:body.h};
 const detail=mobile?{x:body.x,y:body.y+106,w:body.w,h:body.h-106}:{x:body.x+cw+16,y:body.y,w:body.w-cw-16,h:body.h};
 index.geometry={x,y,w,h,content:detail,collection,detail,mobile};
 index.tabRects=categories.map((name,i)=>({name,x:x+20+i*(mobile?(w-20)/categories.length:154),y:y+74,w:mobile?(w-20)/categories.length-4:142,h:34}));
+const chipList=monsters?[0,...roster.map(s=>s.chapter)]:[],chipW=(w-40)/Math.max(1,chipList.length),narrow=chipW<150;
+index.chapterRects=chipList.map((n,i)=>({name:'Chapter'+n,chapter:n,x:x+20+i*chipW,y:y+118,w:chipW-6,h:30}));
 index.closeRect={x:x+w-58,y:y+20,w:36,h:36};
 const mx=gdjs.evtTools.input.getCursorX(scene,'IndexUI',0),my=gdjs.evtTools.input.getCursorY(scene,'IndexUI',0),inside=r=>!!r&&mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
-const stride=mobile?182:90,rowWidth=mobile?172:collection.w-14;
-index.collectionMaxScroll=Math.max(0,entries.length*stride-(mobile?collection.w:collection.h));
-if(categoryChanged&&selectedIndex>=0)index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,selectedIndex*stride+80-(mobile?collection.w:collection.h)));
+const stride=mobile?182:90,rowWidth=mobile?172:collection.w-14,headH=mobile?0:34;
+// One offset per card; on wide screens each chapter adds its own heading above its cards.
+const offsets=[],headings=[];let extent=0;
+if(monsters)for(const s of sections){headings.push({...s,at:extent});extent+=headH;if(s.sealed){if(!mobile)extent+=40;continue;}for(const e of entries)if(s.ids.includes(e.id)){offsets[entries.indexOf(e)]=extent;extent+=stride;}}
+else{entries.forEach((e,i)=>offsets.push(i*stride));extent=entries.length*stride;}
+index.collectionMaxScroll=Math.max(0,extent-(mobile?collection.w:collection.h));
+if(chapterChanged)index.collectionScroll=0;
+if((categoryChanged||chapterChanged)&&selectedIndex>=0)index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,offsets[selectedIndex]+80-(mobile?collection.w:collection.h)));
 const wheel=input.getMouseWheelDelta();if(inside(collection))index.collectionScroll-=Math.sign(wheel)*52;else if(inside(detail))index.scroll-=Math.sign(wheel)*60;
 index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,index.collectionScroll));
-const cardRects=()=>entries.map((e,i)=>({id:e.id,x:collection.x+(mobile?i*stride-index.collectionScroll:0),y:collection.y+(mobile?0:i*stride-index.collectionScroll),w:rowWidth,h:80}));
+const cardRects=()=>entries.map((e,i)=>({id:e.id,x:collection.x+(mobile?offsets[i]-index.collectionScroll:0),y:collection.y+(mobile?0:offsets[i]-index.collectionScroll),w:rowWidth,h:80}));
 index.cardRects=cardRects();
 const detailTrack={x:detail.x+detail.w-8,y:detail.y,w:8,h:detail.h},collectionTrack=mobile?null:{x:collection.x+collection.w-7,y:collection.y,w:7,h:collection.h};
-const hover=index.tabRects.find(inside)?.name||(inside(index.closeRect)?'Close':inside(index.readRect)?'ReadStory':inside(detailTrack)&&index.maxScroll>0?'DetailTrack':inside(collectionTrack)&&index.collectionMaxScroll>0?'CollectionTrack':inside(collection)?index.cardRects.find(inside)?.id:'')||'';
+const hover=index.tabRects.find(inside)?.name||index.chapterRects.find(inside)?.name||(inside(index.closeRect)?'Close':inside(index.readRect)?'ReadStory':inside(detailTrack)&&index.maxScroll>0?'DetailTrack':inside(collectionTrack)&&index.collectionMaxScroll>0?'CollectionTrack':inside(collection)?index.cardRects.find(inside)?.id:'')||'';
 if(down&&!index.wasDown){index.pressed=hover;if(hover.endsWith('Track'))index.dragging={list:hover==='CollectionTrack',y:my,value:hover==='CollectionTrack'?index.collectionScroll:index.scroll};}
 if(down&&index.dragging){const d=index.dragging,r=d.list?collection:detail,max=d.list?index.collectionMaxScroll:index.maxScroll,thumb=Math.max(24,r.h*r.h/(r.h+max)),value=d.value+(my-d.y)*max/Math.max(1,r.h-thumb);if(d.list)index.collectionScroll=value;else index.scroll=value;}
 index.collectionScroll=Math.max(0,Math.min(index.collectionMaxScroll,index.collectionScroll));index.cardRects=cardRects();
@@ -62,14 +75,15 @@ if(!down&&index.wasDown&&index.pressed===hover){
  if(hover==='Close'){sv.get('IndexOpen').setBoolean(false);open=false;}
  else if(hover==='ReadStory'&&index.readRect&&game.__storyKit){index.reader=game.__storyKit.reader(scene,index.readRect.id);index.readRect=null;index.wasDown=down;index.pressed='';return;}
  else if(categories.includes(hover)&&index.category!==hover){index.category=hover;index.renderKey=null;index.wasDown=down;index.pressed='';return;}
+ else if(/^Chapter\d$/.test(hover)){const n=Number(hover.slice(7));if(!n||seen(n)){index.chapter=n;index.renderKey=null;}index.wasDown=down;index.pressed='';return;}
  else if(entries.some(e=>e.id===hover)){index.select(hover);index.wasDown=down;index.pressed='';return;}
 }
 if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='index')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){sv.get('IndexOpen').setBoolean(false);open=false;}
 if(!down)index.dragging=null;
 index.scroll=Math.max(0,Math.min(index.maxScroll||0,index.scroll));
-const key=JSON.stringify([index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);
+const key=JSON.stringify([index.chapter,seen(5),index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);
 if(index.renderKey===key){index.wasDown=down;if(!down)index.pressed='';return;}index.renderKey=key;index.renderCount=(index.renderCount||0)+1;
-Object.values(index.objects).forEach(o=>o.hide());if(index.variantStrip&&!index.variantStrip.destroyed){index.variantStrip.removeChildren().forEach(c=>c.destroy({texture:false,baseTexture:false}));index.variantStrip.visible=false;}index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];
+Object.values(index.objects).forEach(o=>o.hide());index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];
 for(const g of Object.values(index.graphics))g.clear();
 for(const [name,r]of [['IndexList',collection],['IndexDetail',detail]])index.masks[name].clear().beginFill(0xffffff).drawRect(r.x,r.y,r.w,r.h).endFill();
 const C={border:0x494169,gold:0xc5ab72,white:'242;236;255',muted:'172;166;197'};
@@ -86,6 +100,12 @@ text('title','GALACTIC ARCHIVES',x+32,y+18,w-112,mobile?20:25,C.white,true);
 label('archiveMark','CELESTIAL VOID  /  FIELD ENCYCLOPEDIA',x+34,y+47,w-130,'IndexUI','150;165;192');
 box('IndexUI',index.closeRect,hover==='Close'?0x443458:0x211c36);text('buttonTextClose','X',index.closeRect.x+12,index.closeRect.y+9,20,15,C.white,true);
 for(const r of index.tabRects){const active=r.name===index.category;box('IndexUI',r,active?0x302446:0x17142b,active?C.gold:C.border,7);text('tabText'+r.name,r.name.toUpperCase(),r.x+15,r.y+10,r.w-20,11,active?'234;216;170':C.muted,true);}
+for(const r of index.chapterRects){
+ const s=roster.find(v=>v.chapter===r.chapter),shut=s&&!seen(s.chapter),active=r.chapter===index.chapter,ids=s?s.ids.filter(id=>discovery.ids.includes(id)):[];
+ box('IndexUI',r,active?0x302446:hover===r.name&&!shut?0x221c3d:0x14112a,active?C.gold:C.border,6);if(s&&!shut)g.lineStyle(0).beginFill(s.glow,active?1:.6).drawRect(r.x+8,r.y+r.h-4,r.w-16,1.5).endFill();
+ text('chapterText'+r.chapter,!s?'ALL':shut?(narrow?'?':'SEALED'):narrow?String(s.chapter):s.name,r.x+(narrow?r.w/2-(s?4:10):12),r.y+8,narrow?r.w:r.w-58,11,active?'234;216;170':shut?'105;100;128':C.muted,true);
+ if(s&&!shut&&!narrow)text('chapterCount'+r.chapter,ids.filter(id=>discovery.has(id)).length+' / '+ids.length,r.x+r.w-42,r.y+9,40,10,'139;150;180');
+}
 const found=entries.filter(e=>!e.locked).length;
 const compact=w<1000;
 text('subtitle',(index.category==='Towers'?'TOWER COLLECTION':index.category==='Monsters'?'MONSTER DISCOVERY':index.category==='Story'?'STORY RECORDS':'FUSION ARCHIVE')+'  /  '+found+' / '+entries.length+' DISCOVERED',mobile?x+20:compact?x+w-338:x+w-350,compact?y+h-25:y+86,mobile?w-40:320,10,C.muted);
@@ -95,17 +115,26 @@ if(!mobile)text('footer',compact?'SCROLL EACH PANEL / ESC TO CLOSE':'SELECT AN E
 const fit=(o,b,r)=>{o.setScale(1);const scale=Math.min(r.w/b[2],r.h/b[3]);o.setScale(scale);o.setPosition(r.x+r.w/2-(b[0]+b[2]/2)*scale,r.y+r.h/2-(b[1]+b[3]/2)*scale);index.artRects.push({id:o.__archiveId,object:o,x:o.getX()+b[0]*scale,y:o.getY()+b[1]*scale,w:b[2]*scale,h:b[3]*scale,frame:r});};
 const portrait=(key,e,r,layer)=>{
  if(e.story){const g=index.graphics[layer],cx=r.x+r.w/2,cy=r.y+r.h/2,k=Math.min(r.w,r.h)/60;g.lineStyle(1.5,e.locked?0x4b4563:0xc5ab72,.9).beginFill(e.locked?0x15132a:0x2a2140,.95).drawRoundedRect(cx-18*k,cy-22*k,36*k,44*k,4*k).endFill();if(!e.locked){g.lineStyle(1,0xe8d7a8,.55);for(let n=0;n<4;n++)g.moveTo(cx-11*k,cy-10*k+n*7*k).lineTo(cx+11*k,cy-10*k+n*7*k);}else g.lineStyle(0).beginFill(0x6d6488,.8).drawCircle(cx,cy,4*k).endFill();return null;}
- if(e.monster){const o=index.ensure(key,'IndexMonsterImage',layer,2);o.__archivePortraitOwned=true;o.setAnimationName(e.Animation);o.setColor(e.locked?'0;0;0':'255;255;255');o.setOpacity(0);o.__discoveryLocked=e.locked;o.__discoveryPortrait={id:e.id,x:r.x+r.w/2,y:r.y+r.h/2,w:r.w,h:r.h};o.setWidth(r.w);o.setHeight(r.h);o.setPosition(r.x,r.y);o.hide(false);index.monsterCards.push({sprite:o});return o;}
+ if(e.monster){const s=chapterOf(e.id);if(s){const gg=index.graphics[layer].lineStyle(0);for(let n=5;n>0;n--)gg.beginFill(s.glow,e.locked?.055:.025).drawEllipse(r.x+r.w/2,r.y+r.h*.54,r.w*.11*n,r.h*.1*n).endFill();}
+  const o=index.ensure(key,'IndexMonsterImage',layer,2);o.__archivePortraitOwned=true;o.setAnimationName(e.Animation);o.setColor(e.locked?'0;0;0':'255;255;255');o.setOpacity(0);o.__discoveryLocked=e.locked;o.__discoveryPortrait={id:e.id,x:r.x+r.w/2,y:r.y+r.h/2,w:r.w,h:r.h,small:layer==='IndexList'&&!e.locked};o.setWidth(r.w);o.setHeight(r.h);o.setPosition(r.x,r.y);o.hide(false);index.monsterCards.push({sprite:o});return o;}
  const meta=portraits[e.id],animation=meta&&data.objects.find(o=>o.name==='IndexShowcase').animations.find(a=>a.name===meta.Animation);
  if(!animation){label(key+'Pending','PORTRAIT PENDING',r.x+8,r.y+r.h/2-5,r.w-16,layer,'139;133;162');return null;}
  const o=index.ensure(key,'IndexShowcase',layer,2);o.setAnimationName(meta.Animation);o.setColor(e.locked?'0;0;0':'255;255;255');o.setOpacity(255);o.__archiveId=e.id;o.__fusionLocked=e.locked;o.hide(false);fit(o,meta.VisualBounds,r);return o;
 };
+if(!mobile)for(const s of headings){
+ const hy=collection.y+s.at-index.collectionScroll,ids=s.ids.filter(id=>discovery.ids.includes(id));
+ label('chapterHeading'+s.chapter,s.sealed?'SEALED CHAPTER':collection.w<240?s.name:'CHAPTER '+s.chapter+' \u2014 '+s.name,collection.x+4,hy+10,collection.w-64,'IndexList',s.sealed?'120;114;146':'214;193;142');
+ if(!s.sealed)text('chapterProgress'+s.chapter,ids.filter(id=>discovery.has(id)).length+' / '+ids.length,collection.x+collection.w-54,hy+10,40,10,C.muted,false,'IndexList');
+ else text('chapterSealed','Its records open when the chapter is revealed.',collection.x+4,hy+28,collection.w-24,10,'120;114;146',false,'IndexList');
+ index.graphics.IndexList.lineStyle(1,s.sealed?0x4b4563:s.glow,.45).moveTo(collection.x+4,hy+27).lineTo(collection.x+collection.w-14,hy+27).lineStyle(0);
+}
 for(const [i,e]of entries.entries()){
  const r=index.cardRects[i],active=e.id===index.selected[index.category];box('IndexList',r,active?0x302442:0x1a172f,active?C.gold:hover===e.id?0x8c79ba:0x403755,8);
  if(active)index.graphics.IndexList.beginFill(C.gold,.9).drawRoundedRect(r.x+1,r.y+14,3,r.h-28,2).endFill();
  const sprite=portrait('collection'+index.category+i,e,{x:r.x+9,y:r.y+10,w:56,h:60},'IndexList');
- const name=text('collectionName'+i,e.locked?'???':e.name,r.x+74,r.y+14,r.w-82,13,C.white,true,'IndexList');
- const status=text('collectionStatus'+i,e.story?(e.category||'Story').toUpperCase():e.locked?'UNDISCOVERED':e.monster||e.fusion?'DISCOVERED':'TOWER / AVAILABLE',r.x+74,r.y+48,r.w-82,9,e.locked?'154;139;175':'168;198;218',false,'IndexList');
+ const home=monsters?chapterOf(e.id):null,role=home?scene.__creatures.role(e.id).toUpperCase():'';
+ const name=text('collectionName'+i,e.locked?'???':e.name,r.x+74,r.y+14,r.w-82,13,C.white,true,'IndexList');for(let size=12;size>8&&name.getHeight()>33;size--)name.setCharacterSize(size);   // long names stay above the status line
+ const status=text('collectionStatus'+i,e.story?(e.category||'Story').toUpperCase():e.locked?(home&&mobile?'CHAPTER '+home.chapter:'UNDISCOVERED'):home?role:e.monster||e.fusion?'DISCOVERED':'TOWER / AVAILABLE',r.x+74,r.y+48,r.w-82,9,e.locked?'154;139;175':'168;198;218',false,'IndexList');
  index.cards.push({name,status,sprite,locked:e.locked,id:e.id});
 }
 const scrollBar=(layer,r,max,value,horizontal=false)=>{if(max<=0)return;const g=index.graphics[layer],len=horizontal?r.w:r.h,thumb=Math.max(24,len*len/(len+max)),pos=value/max*(len-thumb);g.beginFill(0x3b3454).drawRoundedRect(r.x,r.y,r.w,r.h,3).endFill();g.beginFill(0x9b89ba).drawRoundedRect(r.x+(horizontal?pos:0),r.y+(horizontal?0:pos),horizontal?thumb:r.w,horizontal?r.h:thumb,3).endFill();};
@@ -121,7 +150,10 @@ if(selected){
  label('detailType',e.story?(locked?'SEALED  /  '+e.category.toUpperCase():e.category.toUpperCase()+'  /  '+e.lines+' LINES'):locked?'UNIDENTIFIED ARCHIVE':e.fusion?e.definition.Kind.toUpperCase()+' FUSION':e.monster?(e.Classification||'COMMON')+' ENEMY':'CELESTIAL ARTILLERY',tx,ty,tw);
  const title=text('detailName',locked?'???':e.name,tx,ty+20,tw,tw<250?24:30,C.white,true,'IndexDetail');
  let yy=ty+20+title.getHeight()+10;
- const desc=e.story?(locked?(e.from?'Complete mission '+e.from+' to unlock this record.':'Play the Prologue to unlock this record.'):e.summary):locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:e.Hint?'CRYPTIC HINT\n'+e.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
+ const home=e.monster?chapterOf(e.id):null;
+ if(home){const place=label('detailChapter','CHAPTER '+home.chapter+' \u2014 '+home.name,tx,yy-4,tw,'IndexDetail','168;198;218');yy+=place.getHeight()+6;}
+ if(home&&!locked&&e.Description){const t=text('detailRole',e.Role,tx,yy,tw,14,'226;210;168',true,'IndexDetail');yy+=t.getHeight()+8;}
+ const desc=e.story?(locked?(e.from?'Complete mission '+e.from+' to unlock this record.':'Play the Prologue to unlock this record.'):e.summary):locked?(e.fusion?'CRYPTIC HINT\n'+e.definition.Hint:e.Hint?'CRYPTIC HINT\n'+e.Hint:'An unknown presence moves through the Void. Encounter this enemy to reveal its archive.'):(e.fusion?e.definition.Description:e.monster?(e.Description||e.Role||(e.id==='Basic'?'A wandering cosmic entity.':'Fast Void creature.')):e.type==='SolarPrismTower'?'A sun-forged prism that holds a continuous beam on the enemy furthest along the path. Focus it into an escalating, armor-searing judgment or split it into prismatic beams across several foes.':e.type==='NebulaBloomTower'?'A celestial flower mortar that lobs nebula seed pods at a predicted impact point. Specialize in lingering spores or heavy area detonation. Maxed builds can take part in Fusion.':'A single stellar cannon, forged in ivory and gold. Shape its energy through two upgrade paths.');
  const description=text('detailDescription',desc,tx,yy,tw,13,C.muted,false,'IndexDetail');yy+=description.getHeight()+18;
  const evolution=e.fusion&&scene.__fusionEvolution;
  const config=e.fusion?(evolution?.stats(e.id)|| (e.definition.StatsConfig?sv.get(e.definition.StatsConfig).toJSObject():e.definition.Stats||{})):null;
@@ -162,11 +194,10 @@ if(selected){
   }
   sectionY+=cols===2?Math.max(...starts):starts.reduce((a,b)=>a+b,0);paragraph('starRule','Level 3 specializes one path. The other path can reach level 2. Maximum level '+upgradeConfig.MaxLevel+'.');
  }else if(e.monster&&!locked){
-  section('abilityHeading','ENEMY PROFILE');paragraph('monsterProfile',!e.SpecialAbility||e.SpecialAbility==='None'?'No special ability.':'SPECIAL ABILITY  /  '+e.SpecialAbility);
-  if(e.id==='VoidGolem'){
-   const skill=sv.get('VoidGolemConfig').toJSObject().Skill;
-   paragraph('golemSkill','Stops to cast '+skill.Name+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');
-   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
+  section('abilityHeading','ENEMY PROFILE');if(home)paragraph('monsterRole','ROLE  /  '+scene.__creatures.role(e.id).toUpperCase());paragraph('monsterProfile',!e.SpecialAbility||e.SpecialAbility==='None'?'No special ability.':'SPECIAL ABILITY  /  '+e.SpecialAbility);
+  if(e.Classification==='Elite'){
+   const skill=sv.get('VoidGolemConfig').toJSObject().Skill;   // every elite casts the same fortification under its own name
+   paragraph('golemSkill','Stops to cast '+e.SpecialAbility+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');
   }
   if(e.id==='Jack'&&sv.has('JackConfig')){
    const sum=sv.get('JackConfig').toJSObject().Summon;
@@ -195,24 +226,7 @@ if(selected){
    paragraph('jokerPhases','Three phases: below '+Math.round(c.Phases[1].Threshold*100)+'% HP he chains two cards in a row; below '+Math.round(c.Phases[2].Threshold*100)+'% the rotation quickens. Recovery between cards: '+c.Phases.map(p=>p.Recovery).join(' / ')+' s.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
-  paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||'WAVE '+e.MinimumWave+'+'));
-  // Chapter variants (tools/enemy-variant-runtime.js): five material variants of the same enemy; Nova Wisp is locked.
-  const EV=scene.__enemyVariant;
-  if(EV&&EV.locked(e.id))paragraph('variantNote','CHAPTER VARIANTS  /  Nova Wisp keeps one form in every chapter.');
-  else if(EV&&EV.has(e.id)){
-   section('variantHeading','CHAPTER VARIANTS');const meta=discovery.portraits[e.id]||{},img=meta.Image||data.objects.find(o=>o.name==='IndexMonsterImage').animations.find(a=>a.name===e.Animation)?.directions[0].sprites[0].image;
-   const keys=Object.keys(EV.cfg.Chapters),gap=8,bw=Math.min(92,(dw-gap*(keys.length-1))/keys.length),now=EV.key(),IM=game.getImageManager();
-   if(!index.variantStrip||index.variantStrip.destroyed){index.variantStrip=new PIXI.Container();scene.getLayer('IndexDetail').getRenderer().getRendererObject().addChild(index.variantStrip);}
-   const strip=index.variantStrip;strip.visible=true;let pending=false;
-   const camp=game.__campaign,seen=k=>!camp?.chapterVisible||camp.chapterVisible(k+1); // the secret chapter stays sealed until it is revealed
-   keys.forEach((key,k)=>{const c=EV.cfg.Chapters[key],bx=dx+k*(bw+gap),current=key===now,open=seen(k);box('IndexDetail',{x:bx,y:sectionY,w:bw,h:bw},current?0x2c2140:0x17142a,current?C.gold:0x3d3656,6);
-    const base=EV.texture(EV.resource(img,key));if(!base){pending=true;}
-    else{const tex=meta.Frame?new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(...meta.Frame)):new PIXI.Texture(base.baseTexture),vb=meta.VisualBounds||[0,0,tex.width,tex.height],sp=new PIXI.Sprite(tex);
-     sp.anchor.set((vb[0]+vb[2]/2)/tex.width,(vb[1]+vb[3]/2)/tex.height);sp.scale.set(Math.min((bw-12)/vb[2],(bw-12)/vb[3]));sp.position.set(bx+bw/2,sectionY+bw/2);if(!open){sp.tint=0x000000;sp.alpha=.85;}strip.addChild(sp);}
-    label('variantName'+k,open?c.Name.toUpperCase():'SEALED',bx,sectionY+bw+6,bw,'IndexDetail',current?'232;205;140':'170;160;190');});
-   if(pending)index.renderKey=null;
-   sectionY+=bw+30;
-  }
+  paragraph('monsterFirstWave','FIRST APPEARANCE  /  '+(e.FirstAppearance||(home?.first[e.id]&&!scene.__enemyVariant?.locked(e.id)?'STAGE '+home.first[e.id]:'WAVE '+e.MinimumWave+'+')));
  }else if(e.fusion){
   section('recipeHeading',locked?'SEALED COMBINATION':'FUSION COMBINATION');const recipe=v=>v.Recipe.map(p=>p.Label||p.Type+' '+p.Path1+'-'+p.Path2).join(' + '),known=e.definition.Variants.filter(v=>archive.hasVariant(e.id,v.Id));
   paragraph('fusionRecipe'+selectedIndex,locked?'Combination locked':e.definition.AdaptiveVariants?'Each adaptive variant is discovered separately.':known.map(recipe).join('\n')||'Combination not yet recorded');

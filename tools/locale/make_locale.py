@@ -190,7 +190,7 @@ SECTIONS = [
   ('The Void Sovereign  /  {n} Gold per boss defeat', 'The Void Sovereign  /  {n} Gold tiap bos dikalahkan'),
  ('FIRST APPEARANCE  /  WAVE {n}+', 'KEMUNCULAN PERTAMA  /  GELOMBANG {n}+'),
   # Jack, the Vanguard (Chapter 1 boss, 2026-12-10)
-  ('SEALED', 'TERSEGEL'), ('CHAPTER VARIANTS', 'VARIAN BAB'), ('CHAPTER VARIANTS  /  Nova Wisp keeps one form in every chapter.', 'VARIAN BAB  /  Nova Wisp memiliki satu wujud di setiap bab.'),
+  ('SEALED', 'TERSEGEL'),
   ('Jack, the Vanguard', 'Jack, Sang Garda Depan'), ('JACK, THE VANGUARD', 'JACK, SANG GARDA DEPAN'), ('THE VANGUARD', 'SANG GARDA DEPAN'),
   ('CHAPTER 1 — EMBERFALL', 'BAB 1 — EMBERFALL'), ('THE VANGUARD ARRIVES', 'SANG GARDA DEPAN TIBA'),
   ('SUMMONING TROOPS - KEEP FIRING', 'MEMANGGIL PASUKAN - TERUS MENEMBAK'), ('TROOPS ON THE ROAD', 'PASUKAN DI JALUR'),
@@ -694,6 +694,19 @@ SECTIONS.append(('story', [('DATA DOWNLOAD — {percent}%', 'UNDUHAN DATA — {p
 STORY_ID['story.emberfall_01_02.stageClear']='STAGE SELESAI'
 STORY_ID['story.story_emberfall_01_02.lines_01']=STORY_ID['story.emberfall_01_02.recordSummary']
 STORY_ID['story.story_emberfall_01_02.recordSummary']=STORY_ID['story.emberfall_01_02.recordSummary']
+
+
+# Monster Archive by chapter and the Chapter 2-5 creatures (texts live in tools/creatures.json, both languages).
+_CR = json.loads((HERE.parent / 'creatures.json').read_text(encoding='utf-8'))
+_ROLE_ID = {'Swarm': 'KAWANAN', 'Fast': 'CEPAT', 'Floating': 'MELAYANG', 'Shielded': 'BERPERISAI', 'Heavy': 'BERAT', 'Elite': 'ELITE', 'Boss': 'BOS', 'Summoned': 'PANGGILAN'}
+SECTIONS.append(('archive', [('ALL', 'SEMUA'), ('SEALED CHAPTER', 'BAB TERSEGEL'), ('Its records open when the chapter is revealed.', 'Catatannya terbuka saat bab ini terungkap.'),
+  ('CHAPTER {n}', 'BAB {n}'), ('FIRST APPEARANCE  /  STAGE {n}-{n}', 'KEMUNCULAN PERTAMA  /  TAHAP {n1}-{n2}')]
+  + [(r.upper(), i) for r, i in _ROLE_ID.items()] + [('ROLE  /  ' + r.upper(), 'PERAN  /  ' + i) for r, i in _ROLE_ID.items()]
+  + [(c['Name'], c['Name']) for c in _CR['ArchiveChapters'].values()]))
+_FORT = ' within {radius} px for {seconds} s. Cooldown: {cooldown} s.'
+SECTIONS.append(('creature', [x for c in _CR['Creatures'] for x in ((c['Title'], c['Id_Title']), (c['Description'], c['Id_Description']), (c['Hint'], c['Id_Hint']))]
+  + [('SPECIAL ABILITY  /  ' + c['Skill'], 'KEMAMPUAN KHUSUS  /  ' + c['Skill']) for c in _CR['Chapters'].values()]
+  + [('Stops to cast ' + c['Skill'] + '. Grants +{armor} armor' + _FORT, 'Berhenti untuk merapal ' + c['Skill'] + '. Memberi +{armor} armor dalam {radius} px selama {seconds} dtk. Jeda: {cooldown} dtk.') for c in _CR['Chapters'].values()]))
 
 
 def slug(s):

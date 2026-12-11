@@ -65,7 +65,7 @@
       "a recast refreshes Royal Armor, never stacks it",
       "the benediction resolves",
       "left alone he keeps drawing cards (9 casts in 98 s)",
-      "never the same Archon twice in a row (King > Queen > Ace > Jack > Queen > Jack > Ace > King > Jack)",
+      "never the same Archon twice in a row (King > Ace > Queen > Jack > Ace > Jack > King > Queen > Jack)",
       "all four Archon cards appear within the first deals",
       "every sequence waits the global recovery (8 s in Phase I)",
       "each ability respects its own cooldown",
@@ -180,10 +180,30 @@
           6
         ],
         [
-          "Queen",
+          "Rain",
           true,
           4,
           true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Queen",
+          true,
+          4,
+          false,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          false,
           2,
           6,
           0,
@@ -197,7 +217,7 @@
           2,
           6,
           0,
-          6
+          2
         ],
         [
           "Jack",
@@ -207,7 +227,17 @@
           2,
           6,
           0,
-          3
+          -1
+        ],
+        [
+          "King",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          2
         ],
         [
           "Queen",
@@ -217,43 +247,13 @@
           2,
           6,
           0,
-          -1
+          1
         ],
         [
           "Jack",
           true,
           4,
           true,
-          2,
-          6,
-          0,
-          -1
-        ],
-        [
-          "Rain",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          2
-        ],
-        [
-          "King",
-          true,
-          4,
-          false,
-          2,
-          6,
-          0,
-          2
-        ],
-        [
-          "Jack",
-          true,
-          4,
-          false,
           2,
           6,
           0,
@@ -267,32 +267,32 @@
             85.3
           ],
           [
-            "Queen",
+            "Rain",
             97.2
           ],
           [
-            "Hail",
-            108.7
+            "Queen",
+            109.5
           ],
           [
             "Jack",
             121
           ],
           [
-            "Queen",
+            "Hail",
             133.4
           ],
           [
             "Jack",
-            144.9
-          ],
-          [
-            "Rain",
-            157.3
+            145.7
           ],
           [
             "King",
-            169.6
+            158.1
+          ],
+          [
+            "Queen",
+            170
           ],
           [
             "Jack",

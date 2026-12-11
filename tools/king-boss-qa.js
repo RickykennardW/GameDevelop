@@ -19,7 +19,7 @@
  ok(R.level.Id==='3-5'&&R.chapter.Boss.Type==='King'&&R.chapter.Boss.Name==='King, the Conqueror','Stage 3-5 boss block selects King, the Conqueror');
  ok(!!S.__jack&&!!S.__queen,'Jack and Queen stay defined; neither is used on Stage 3-5');
  // Chapter 3 mob variants (existing Aethergrove set) apply here; Nova Wisp is locked to its single form
- const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.cfg.Chapters[EV.key()]?.Name==='Aethergrove'&&EV.locked('Basic'),'Aethergrove mob variants are active on Stage 3-5 and Nova Wisp stays locked');
+ const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.key()==='c3'&&EV.chapter().Sheets===false&&!!S.__creatures&&EV.locked('Basic'),'Aethergrove uses its own creatures (no recolour) on Stage 3-5 and Nova Wisp stays locked');
  V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);index.select('King');step(3);
  const desc=d=>typeof d==='string'?d:d?.text??d?.getString?.()??'';
  ok(index.detail.id==='King'&&index.detail.locked&&!/King/.test(desc(index.detail.name)),'Monster Index lists King as a locked silhouette, no name before the fight');

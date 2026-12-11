@@ -4,7 +4,7 @@
       "native transition reaches Game Scene",
       "Stage 4-5 boss block selects Ace, the Frost Executioner",
       "Jack, Queen and King stay defined; none is used on Stage 4-5",
-      "Frostvoid mob variants are active on Stage 4-5 and Nova Wisp stays locked",
+      "Frostvoid uses its own creatures (no recolour) on Stage 4-5 and Nova Wisp stays locked",
       "Monster Index lists Ace as a locked silhouette, no name before the fight",
       "boss wave queue opens with Ace",
       "Ace is the native boss enemy with the configured 11000 HP",
@@ -24,7 +24,7 @@
       "after 1.3 s of warning the hailstorm falls on each marked tower",
       "marked towers are slowed by 35%; the others are not",
       "each slowed tower shows the Hailstorm badge with its timer",
-      "slowed towers still fire, at 71% of their earlier rate; the free tower keeps 117%",
+      "slowed towers still fire, at 68% of their earlier rate; the free tower keeps 117%",
       "damage per shot, range and interval stats are unchanged by the slow",
       "no negative attack cooldowns",
       "a recast refreshes the slow to 8 s, never stacking the reduction",
@@ -119,11 +119,11 @@
         5,
         5,
         5,
-        5,
+        4,
         7
       ],
       "ratio": [
-        0.71,
+        0.68,
         1.17
       ],
       "after": 1,
@@ -154,7 +154,7 @@
       "unlockedName": "Ace, the Frost Executioner",
       "sounds": {
         "AceAppear": 1,
-        "AceStep": 82,
+        "AceStep": 81,
         "AceSwing": 9,
         "AceHailCharge": 3,
         "AceHailStorm": 3,
@@ -167,7 +167,7 @@
         "AceShatter": 3,
         "AceThaw": 1,
         "AceEmpower": 1,
-        "AceHit": 162,
+        "AceHit": 172,
         "AceDeath": 1
       },
       "stats": {
@@ -193,8 +193,8 @@
           "AceShatter": 3,
           "AceSwing": 9,
           "AceHailStorm": 3,
-          "AceStep": 82,
-          "AceHit": 162,
+          "AceStep": 81,
+          "AceHit": 172,
           "AceHailCharge": 3,
           "AceShards": 2,
           "AceSlow": 10,

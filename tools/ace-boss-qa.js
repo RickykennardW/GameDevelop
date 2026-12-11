@@ -20,7 +20,7 @@
  info.launch={level:R.level.Id,type:R.chapter.Boss.Type};
  ok(R.level.Id==='4-5'&&R.chapter.Boss.Type==='Ace'&&R.chapter.Boss.Name==='Ace, the Frost Executioner','Stage 4-5 boss block selects Ace, the Frost Executioner');
  ok(!!S.__jack&&!!S.__queen&&!!S.__king,'Jack, Queen and King stay defined; none is used on Stage 4-5');
- const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.key()==='c4'&&EV.locked('Basic'),'Frostvoid mob variants are active on Stage 4-5 and Nova Wisp stays locked');
+ const EV=S.__enemyVariant;info.variant=EV?.key?.();ok(EV&&EV.key()==='c4'&&EV.chapter().Sheets===false&&!!S.__creatures&&EV.locked('Basic'),'Frostvoid uses its own creatures (no recolour) on Stage 4-5 and Nova Wisp stays locked');
  V.get('IndexOpen').setBoolean(true);const index=S.__unitIndex;index.category='Monsters';step(3);index.select('Ace');step(3);
  const desc=d=>typeof d==='string'?d:d?.text??d?.getString?.()??'';
  ok(index.detail.id==='Ace'&&index.detail.locked&&!/Ace/.test(desc(index.detail.name)),'Monster Index lists Ace as a locked silhouette, no name before the fight');
