@@ -25,9 +25,10 @@ if(!r){
   if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
- r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal());
+ // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
+ r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!level.Survival||!!scene.__outpost?.ready?.());
  r.spawned=(enemy,type,index)=>{
-  const spec=level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
+  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.())||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
   v.get('GoldReward').setNumber(r.rewardFor(type,isBoss));v.get('CampaignBoss').setBoolean(isBoss);
   health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;
@@ -41,7 +42,7 @@ if(!r){
   if(!r.bossPortrait){r.bossPortrait=new PIXI.Sprite(enemy.__jackState?scene.__jack.portraitTexture():enemy.__queenState?scene.__queen.portraitTexture():enemy.__kingState?scene.__king.portraitTexture():enemy.__aceState?scene.__ace.portraitTexture():enemy.__jokerState?scene.__joker.portraitTexture():scene.__voidGolem.texture('Down','Idle',0));r.bossPortrait.anchor.set(.5);r.bossUI.addChild(r.bossPortrait);}
  };
  r.defeated=enemy=>{r.killCount++;if(enemy.getUniqueId()===r.boss?.id&&enemy.getVariables().get('CampaignBoss').getAsBoolean()){r.bossKilled=true;scene.__monsterDiscovery?.onDefeat?.(enemy,enemy.getVariables().get('EnemyType').getAsString());}};
- r.validVictory=()=>sv.get('GameOver').getAsBoolean()&&sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=level.Waves.length&&sv.get('LastRewardedWave').getAsNumber()>=level.Waves.length&&r.started.size===level.Waves.length&&!scene.getObjects('Enemy').length&&scene.__waveManager?.index>=scene.__waveManager?.queue.length&&(!level.Boss||r.bossKilled)&&!r.bossEscaped;
+ r.validVictory=()=>sv.get('GameOver').getAsBoolean()&&sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=level.Waves.length&&sv.get('LastRewardedWave').getAsNumber()>=level.Waves.length&&r.started.size===level.Waves.length&&!scene.getObjects('Enemy').length&&scene.__waveManager?.index>=scene.__waveManager?.queue.length&&(!level.Boss||r.bossKilled)&&!r.bossEscaped&&(!level.Survival||!!scene.__outpost?.departed);
  r.leave=(target,id)=>{if(r.transition)return false;if(id&&!C.launch(id))return false;scene.__audio?.play('UIClick');r.transition={target,age:0};return true;};
  r.before=()=>{
   // The Prologue (scene.__prologue) reports its own modal/click state; missions only block input on the result screen.

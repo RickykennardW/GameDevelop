@@ -1,14 +1,16 @@
-// THE LAST STARLIGHT, Stage 1-3 "The Broken Frequency" (Ashen Divide): map (route, gate, landmarks, footprints, building
-// room, enemy movement, asset textures), story (intro + scanner + camera focus + MISSION START, the four station events,
-// the console scene, the silent ending transition, MISSION COMPLETE, records, persistence) and replays.
+// THE LAST STARLIGHT, Stage 1-3 "The Fallen Outpost" (Ember Hollow, 2026-12-12): intro, the burning settlement map
+// (outpost models, footprints, building room, textures, the war-aftermath ground), the survivors (separate from combat:
+// never Enemy objects, never blocking, rescued at the shield, scared by monsters), the evacuation vessel (failed launch
+// attempts), victory scene (launch / fail / tremor beats), MISSION COMPLETE, records, persistence, replay.
 // Run with --levels --story: PrologueDone is seeded and every story record starts sealed; 1-1 and 1-2 are marked complete
-// here so 1-3 is open. Fast-clear fixture hits only shorten combat; they never change waves, Gold, Lives or prices.
+// here so 1-3 is open. The QA plays the waves for real (no towers): it removes the monsters every few seconds like a
+// defence would, so the survivors have the time they would have in a normal game.
 //   python -B tools/balance-browser.py tools/stage-1-3-story-qa.js validation/stage-1-3-story.json --levels --story
-//   ... --mode=id                      the same run in Bahasa Indonesia
-//   ... --mode=shot-intro | shot-field | shot-event2 | shot-event3 | shot-event4 | shot-console | shot-voice | shot-transition | shot-clear
+//   ... --mode=id                       the same run in Bahasa Indonesia
+//   ... --mode=shot-intro | shot-field | shot-rescue | shot-launch
 (async()=>{
  const G=testGame,I=G.getInputManager(),checks=[],info={},wait=ms=>new Promise(r=>setTimeout(r,ms)),mode=globalThis.BALANCE_MODE||'full';let S=G.getSceneStack().getCurrentScene();G.pause(true);
- const ok=(v,m)=>{if(!v)throw Error(m+' | '+JSON.stringify(info).slice(-1600));checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};
+ const ok=(v,m)=>{if(!v)throw Error(m+' | '+JSON.stringify(info).slice(-1800));checks.push(m);},step=(n=1,ms=16.667)=>{for(let i=0;i<n;i++){G.getSceneStack().step(ms);I.onFrameEnded();}};
  const move=(x,y,layer='CampaignUI')=>{I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();};
  const click=(x,y,layer='CampaignUI')=>{move(x,y,layer);I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step();};
  const button=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);
@@ -16,156 +18,99 @@
  const shot=name=>mode==='shot-'+name,shown=t=>t._text;
  step(4);const C=G.__campaign,L=G.__i18n,story=C.config.Story;
  if(mode==='id')ok(L.set('id')&&L.lang==='id','Bahasa Indonesia selected');
- C.save.Completed['1-1']=true;C.save.Completed['1-2']=true;   // fixture: 1-1 and 1-2 cleared, so 1-3 is open (Story records stay sealed)
+ C.save.Completed['1-1']=true;C.save.Completed['1-2']=true;
  ok(!C.save.Story['Mission1-3']&&!C.save.Story['story_emberfall_01_03']&&C.available('1-3'),'1-3 is open and its story is still sealed');
- // ------------------------------------------------------------------ 1. intro: 17 lines, scanner + glitch, camera on the station, the shield, MISSION START
+ // ------------------------------------------------------------------ 1. intro
  const U=S.__levelsUI;U.chooseChapter(1);U.chooseLevel('1-3');step(2);button(U.launch);await enter('Game Scene');
- let R=S.__campaignRun,V=S.getVariables(),M=S.__missionStory;step(30);await wait(300);step(2);
- const def=M.def;
- ok(M.phase==='intro'&&M.title.text==='THE BROKEN FREQUENCY'&&def.Lines.length===17&&M.d.root.visible,'first launch plays the 17-line intro titled THE BROKEN FREQUENCY');
- if(mode==='id')ok(shown(M.title)==='FREKUENSI YANG RUSAK'&&M.d.full().startsWith('Koordinat ini'),'the intro is drawn in Bahasa Indonesia');
+ let R=S.__campaignRun,V=S.getVariables(),M=S.__missionStory,O=S.__outpost;step(30);await wait(300);step(2);
+ const def=M.def;O=S.__outpost;
+ ok(M.phase==='intro'&&M.title.text==='THE FALLEN OUTPOST'&&def.Lines.length===8&&M.d.root.visible,'first launch plays the 8-line intro titled THE FALLEN OUTPOST');
+ if(mode==='id')ok(shown(M.title)==='POS YANG RUNTUH'&&M.d.full().startsWith('Ember Hollow tepat'),'the intro is drawn in Bahasa Indonesia');
  ok(V.get('CampaignModal').getAsBoolean()&&V.get('Wave').getAsNumber()===0,'the intro is modal and no wave starts under it');
- ok(R.level.Name==='The Broken Frequency'&&S.__chapterMap.config.Name==='The Broken Frequency'&&R.level.Waves.length===14,'mission and map are The Broken Frequency (14 waves)');
+ ok(R.level.Name==='The Fallen Outpost'&&S.__chapterMap.config.Name==='The Fallen Outpost'&&R.level.Waves.length===14,'mission and map are The Fallen Outpost (14 waves, the balanced 1-3 route)');
+ ok(O&&O.mode==='Rescue'&&O.ready13,'the outpost runtime runs in Rescue mode');
  if(shot('intro')){step(60);return{checks,mode};}
- let scanSeen=false,focusIntro=0,glitch=0;
- for(let n=0;n<120&&M.phase==='intro';n++){button(M.d.next);step(3);if(M.scan&&M.scanG?.geometry?.graphicsData?.length)scanSeen=true;focusIntro=Math.max(focusIntro,S.__cameraFocus?.k||0);glitch=Math.max(glitch,M.st?.glitch||0);}
- info.intro={scanSeen,focusIntro:+focusIntro.toFixed(2),glitch:+glitch.toFixed(2)};
- ok(scanSeen&&glitch>0,'Astra\'s scanner pings the station and glitches on "Much stronger."');
- ok(focusIntro>0,'the camera eases toward the transmission station while they look at it');
- ok(M.phase==='card'&&M.kicker.text==='MISSION START'&&M.title.text==='THE BROKEN FREQUENCY'&&M.shieldOn&&!V.get('CampaignModal').getAsBoolean(),'MISSION START  -  THE BROKEN FREQUENCY; the shield is up and control returns');
- if(mode==='id')ok(shown(M.kicker)==='MISI DIMULAI','MISSION START drawn in Bahasa Indonesia');
- step(240);ok(M.phase===''&&!S.__cameraFocus,'the banner fades and the camera is back on the full map');
- // ------------------------------------------------------------------ 2. map: route, gate, finish, landmarks, footprints, building room, textures
- const cfg=S.__chapterMap.config,pts=cfg.Points,end=pts.at(-1),prev=pts.at(-2);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i].X-pts[i-1].X,pts[i].Y-pts[i-1].Y);
- info.route={length:Math.round(len),points:pts.length,turns:cfg.Turns};
- ok(len>4800&&len<5600&&cfg.Turns>=12&&cfg.Crossings===0,'a new winding canyon route: '+Math.round(len)+' px, '+cfg.Turns+' turns, no crossings');
- ok(end.Y<prev.Y&&Math.abs(end.X-prev.X)<1,'the road climbs north to the Primary Relay Station (Finish)');
- const deco=S.getObjects('Ground_Decoration').filter(o=>!o.isHidden()&&o.getVariables().get('Kind').getAsString()),kindOf=o=>o.getVariables().get('Kind').getAsString(),kinds=deco.map(kindOf);
- const canyon=cfg.Decorations.filter(d=>/^(Canyon|DecorCanyon)/.test(d[0])),assets=new Set(canyon.map(d=>cfg.PropAnimations[d[0]]));
- info.landmarks=canyon.length;ok(canyon.length>=25&&assets.size===canyon.length&&[...assets].every(a=>/^C01_ENV_CANYON_/.test(a)),'every landmark is its own new canyon model ('+canyon.length+' distinct, no Stage 1-2 assets)');
- ok(['CanyonStation','CanyonConsole','CanyonDish','CanyonTower','CanyonTowerBroken','CanyonAntenna','CanyonCliff','CanyonObsidian','CanyonVent','DecorCanyonFissure'].every(k=>kinds.includes(k)),'the relay station, console, dish, transmission spires, cliffs, obsidian, vent and magma fissure are on the battlefield');
- const spawnO=deco.find(o=>kindOf(o)==='RouteSpawn');
- ok(cfg.RouteEnds.Spawn&&!cfg.RouteEnds.Base&&cfg.PropAnimations.RouteSpawn==='C01_ENV_CANYON_GATE_001_default'&&spawnO&&spawnO.getAnimationName()==='C01_ENV_CANYON_GATE_001_default','the road leaves the damaged canyon gate (Start); no finish structure (Warden and Astra are the finish)');
+ for(let n=0;n<80&&M.phase==='intro';n++){button(M.d.next);step(3);}
+ ok(M.phase==='card'&&M.kicker.text==='MISSION START'&&M.shieldOn&&!V.get('CampaignModal').getAsBoolean(),'MISSION START; the shield is up and control returns');
+ step(240);
+ // ------------------------------------------------------------------ 2. the burning settlement
+ const cfg=S.__chapterMap.config,pts=cfg.Points,P=S.__freePlacement;
+ const deco=S.getObjects('Ground_Decoration').filter(o=>!o.isHidden()&&o.getVariables().get('Kind').getAsString()),kindOf=o=>o.getVariables().get('Kind').getAsString(),kinds=deco.map(kindOf),byKind=k=>deco.find(o=>kindOf(o)===k);
+ const outpost=cfg.Decorations.filter(d=>/^(Outpost|DecorOutpost)/.test(d[0]));info.landmarks=outpost.length;
+ ok(outpost.length>=25&&outpost.every(d=>/^C01_ENV_OUTPOST_/.test(cfg.PropAnimations[d[0]])),'the settlement is built from the outpost models ('+outpost.length+' pieces)');
+ ok(['OutpostHouseBurning','OutpostHouseHalf','OutpostHouseRubble','OutpostHall','OutpostRover','OutpostHauler','OutpostGenerator','OutpostComms','OutpostTreeBurning','OutpostTreeFelled','OutpostWall','OutpostShip','DecorOutpostCrater','DecorOutpostWreck'].every(k=>kinds.includes(k)),'burning and collapsed homes, the hall, wrecked vehicles, generator, comms, burning and felled trees, broken wall, craters and the evacuation vessel are on the map');
+ ok(cfg.PropAnimations.RouteSpawn==='C01_ENV_OUTPOST_GATE_001_default','the road enters through the breached outpost gate');
  const tex=o=>{const t=o.getRendererObject?.()?.texture;return !!t&&t.valid!==false&&t.width>16;};
- const badTex=deco.filter(o=>/^(Canyon|DecorCanyon|RouteSpawn)/.test(kindOf(o))&&!tex(o)).map(kindOf);info.badTex=badTex;
- ok(!badTex.length,'every new asset renders with its own texture at gameplay scale');
- const P=S.__freePlacement,blocking=o=>o.getVariables().get('Blocking').getAsBoolean(),byKind=k=>deco.find(o=>kindOf(o)===k);
- const decor=deco.filter(o=>kindOf(o).startsWith('DecorCanyon')),solid=deco.filter(o=>/^Canyon/.test(kindOf(o)));
- ok(decor.length>=8&&decor.every(o=>!blocking(o))&&solid.every(blocking),'decorative ground pieces ('+decor.length+') never block; machinery, rocks and the station ('+solid.length+') do');
- const onRoad=deco.filter(blocking).filter(o=>kindOf(o)!=='RouteSpawn').filter(o=>{const c=P.blockedCircle(o);return P.pathOverlaps(c.x,c.y,0);}).map(kindOf);
- info.onRoad=onRoad;ok(!onRoad.length,'no structure footprint lies on the enemy road');
- // decorative pieces leave no invisible blocker: a tower stands on the platform, the walkway, the plates and the debris
- const decorSpots=['DecorCanyonPlatform','DecorCanyonWalkway','DecorCanyonPlates','DecorCanyonAsh'].map(k=>{const o=byKind(k);return {k,ok:!!o&&P.validate('StarCannonTower',o.getCenterXInScene(),o.getCenterYInScene()+8,{cost:0}).valid};});
- info.decorSpots=decorSpots;ok(decorSpots.every(d=>d.ok),'towers can stand on the decorative platform, walkway, plates and ash (no invisible blockers)');
- // solid structures really block where they stand
- const solidSpots=['CanyonGenerator','CanyonDish','CanyonCrystals','CanyonCore'].map(k=>{const o=byKind(k),c=P.blockedCircle(o);return !P.validate('StarCannonTower',c.x,c.y,{cost:0}).valid;});
- ok(solidSpots.every(Boolean),'solid structures keep their footprints (no tower inside the generator, dish, crystals or power core)');
+ const badTex=deco.filter(o=>/^(Outpost|DecorOutpost|RouteSpawn)/.test(kindOf(o))&&!tex(o)).map(kindOf);info.badTex=badTex;ok(!badTex.length,'every outpost model renders with its texture');
+ const blocking=o=>o.getVariables().get('Blocking').getAsBoolean(),decor=deco.filter(o=>kindOf(o).startsWith('DecorOutpost')),solid=deco.filter(o=>/^Outpost/.test(kindOf(o)));
+ ok(decor.length>=8&&decor.every(o=>!blocking(o))&&solid.every(blocking),'ground pieces ('+decor.length+') never block; buildings and wrecks ('+solid.length+') do');
+ const onRoad=deco.filter(blocking).filter(o=>kindOf(o)!=='RouteSpawn').filter(o=>{const c=P.blockedCircle(o);return P.pathOverlaps(c.x,c.y,0);}).map(kindOf);info.onRoad=onRoad;ok(!onRoad.length,'no structure footprint lies on the enemy road');
  let sites=0;for(let y=120;y<1040;y+=40)for(let x=120;x<1740;x+=40)if(P.validate('StarCannonTower',x,y,{cost:0}).valid)sites++;
- info.sites=sites;ok(sites>=140,'room for towers between the structures ('+sites+' valid 40 px grid sites; 1-1 has about 265, 1-2 about 161)');
- // the finish: Warden and Astra below the station, the console beside them, off the road, unbuildable
- const st=M.st,dev=M.devicePoint();
- ok(st&&st.ring&&st.con&&st.dishP&&st.crackP&&st.vents.length&&st.dishObj,'the station core, console, dish, crack and vent are found on the map');
- ok(Math.hypot(M.hub.x-end.X,M.hub.y-end.Y)<80&&['Warden','Astra'].every(n=>!P.pathOverlaps(M.actors[n].x,M.actors[n].y,8)),'Warden and Astra stand at the Finish, off the road');
- ok(['Warden','Astra'].every(n=>!P.validate('StarCannonTower',M.actors[n].x,M.actors[n].y,{cost:0}).valid),'no tower can be placed on them');
- ok(dev&&Math.hypot(dev.x-M.hub.cx,dev.foot-M.hub.y)<130&&st.ring.y<M.hub.y,'the console stands beside them, the station towers behind them');
- const bm=S.getObjects('BaseMarker')[0];ok(bm&&bm.isHidden()&&bm.getCenterXInScene()===end.X&&bm.getCenterYInScene()===end.Y,'the Finish marker is the route end (hidden)');
- if(shot('field')){step(90);return{checks,mode};}
- // ------------------------------------------------------------------ 3. a real wave without towers: enemies follow the road, leaks cost Lives, the shield shows them
- const half=cfg.Width/2,dist=(x,y)=>{let d=1e9;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b.X-a.X,dy=b.Y-a.Y,L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a.X)*dx+(y-a.Y)*dy)/L2));d=Math.min(d,Math.hypot(x-a.X-t*dx,y-a.Y-t*dy));}return d;};
- R.pendingWave=true;step(3);ok(V.get('Wave').getAsNumber()===1,'wave 1 starts');
- const lives0=V.get('Lives').getAsNumber();let leaked=0,prevL=lives0,off=0,maxOff=0,focusInWave=0;
- for(let n=0;n<7000&&(V.get('WaveActive').getAsBoolean()||S.getObjects('Enemy').length);n++){step(1,33.3);
-  for(const e of S.getObjects('Enemy')){const d=dist(e.getCenterXInScene(),e.getCenterYInScene());maxOff=Math.max(maxOff,d);if(d>half+6)off++;}
-  if(V.get('WaveActive').getAsBoolean()&&S.__cameraFocus)focusInWave++;
-  const lv=V.get('Lives').getAsNumber();if(lv<prevL)leaked+=prevL-lv;prevL=lv;}
- step(2);info.wave1={leaked,maxOff:+maxOff.toFixed(1),shieldHits:M.stats.shieldHits};
- ok(off===0,'every enemy stays on the road the whole way (max '+maxOff.toFixed(1)+' px from its centre line)');
- ok(leaked>0&&M.stats.shieldHits===leaked&&lives0-V.get('Lives').getAsNumber()===leaked,'each leak costs one Life and flashes the shield once ('+leaked+')');
- const heard=new Map(),eventAt={},texts=new Set();let dishTurned=false,holoMax=0,consoleMax=0,powerMax=0,interfMax=0,crackMax=0,astraAtConsole=false,lastComm=null,steamSeen=0,focusOutside=0;
- const watchComms=()=>{if(M.comm&&M.comm!==lastComm){lastComm=M.comm;heard.set(M.comm.Key,(heard.get(M.comm.Key)||0)+1);if(M.comm.Event)eventAt[M.comm.Event]={wave:V.get('Wave').getAsNumber(),active:V.get('WaveActive').getAsBoolean()};}
-  if(!M.comm)lastComm=null;
-  if(st.dishObj&&Math.abs(st.dishObj.getAngle()-st.dishAngle)>4)dishTurned=true;holoMax=Math.max(holoMax,st.holo);consoleMax=Math.max(consoleMax,st.console);powerMax=Math.max(powerMax,st.power);interfMax=Math.max(interfMax,st.interf);crackMax=Math.max(crackMax,st.crack);
-  for(const t of st.lines)texts.add(shown(t));if(st.puffs.length)steamSeen++;
-  const a=M.actors.Astra;if(Math.hypot(a.x-st.con.x,a.y-st.con.foot)<60)astraAtConsole=true;
-  if(V.get('WaveActive').getAsBoolean()&&S.__cameraFocus&&!M.modal())focusOutside++;};
- // a tower can be bought and built at a roadside site (after the break's comms, which the QA also watches)
- for(let n=0;n<7000&&(M.comm||M.comms.length);n++){step();watchComms();}
- const shop=S.__towerShopUI,card=shop.cards.find(c=>c.item.Type==='StarCannonTower'),cost=card.item.Cost,money0=V.get('Money').getAsNumber();
- let site=null;for(let y=280;y<1000&&!site;y+=20)for(let x=300;x<1600&&!site;x+=20)if(P.validate('StarCannonTower',x,y).valid&&dist(x,y)<110)site={x,y};
- click(card.background.getCenterXInScene(),card.background.getCenterYInScene(),card.background.getLayer());click(site.x,site.y,'');step(3);info.buy={site,towers:P.towers().length,money0,money:V.get('Money').getAsNumber(),cost,sel:V.get('SelectedTower').getAsNumber(),comm:!!M.comm,modal:M.modal(),phase:M.phase,cam:S.getLayer('').getCameraX()+','+S.getLayer('').getCameraY()+','+S.getLayer('').getCameraZoom()};
- ok(P.towers().length===1&&V.get('Money').getAsNumber()===money0-cost,'a Star Cannon is built at a roadside site for its normal price');
- V.get('SelectedTower').setNumber(0);P.stop?.();step(2);
- // ------------------------------------------------------------------ 4. the four station events (in the breaks), then clear the stage
- const clearWave=()=>{const Wm=S.__waveManager;Wm.elapsed+=10000;step();for(const e of S.getObjects('Enemy'))S.__starCannon.deal(null,e,1e9);step();for(const e of S.getObjects('Enemy').slice())if(e.getBehavior('Health').IsDead()&&e.getVariables().get('RewardPaid').getAsBoolean())e.deleteFromScene();for(const n of ['NovaWispDeathVisual','HoundDeathVisual'])for(const e of S.getObjects(n).slice())e.deleteFromScene();step(3);};
- const last=R.level.Waves.length;let shotDone=false;
- for(let loop=0;loop<120&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);clearWave();
-  // the player takes the break: wait until the comms have been read before the next wave (an event never gets cut short)
-  for(let n=0;n<7000&&!R.finished&&!V.get('WaveActive').getAsBoolean();n++){step();watchComms();
-   if(shot('event2')&&st.turn>.9&&!shotDone){return{checks,mode,info};}
-   if(shot('event3')&&st.lines.length>=3&&st.holo>.9){return{checks,mode,info};}
-   if(shot('event4')&&st.power>.9){return{checks,mode,info};}
-   if(n>40&&!M.comm&&!M.comms.length)break;}}
- info.events=eventAt;info.cues=M.stats.cues;info.texts=[...texts];info.repeats=[...heard].filter(([,c])=>c>1).map(([k])=>k);
- info.station={dishTurned,holoMax:+holoMax.toFixed(2),consoleMax:+consoleMax.toFixed(2),powerMax:+powerMax.toFixed(2),interfMax:+interfMax.toFixed(2),crackMax:+crackMax.toFixed(2),astraAtConsole,steamSeen,focusInWave,focusOutside,cameraFocus:M.stats.cameraFocus};
- ok(last===14&&R.finished&&C.save.Completed['1-3'],'native victory on 1-3 (14 waves)');
- ok(['dead_station','first_response','unexpected_match','draws_them_in'].every(e=>M.stats.events?.includes(e)),'all four story events play: the dead station, the first response, the unexpected match, the station draws them in');
- ok(eventAt.dead_station?.wave===1&&eventAt.first_response?.wave===6&&eventAt.unexpected_match?.wave===9&&eventAt.draws_them_in?.wave===13&&Object.values(eventAt).every(e=>!e.active),'events fire in the breaks before waves 2, 7, 10 and 14 (early, middle, 64%, before the final wave), never mid-combat');
- ok(!info.repeats.length&&heard.size===def.Comms.length,'every event line is heard exactly once ('+heard.size+' lines, no repeats)');
- ok(['focus:station','pulse','antenna','cracks','console','holo','consoleOff','stationOn','interference'].every(c=>M.stats.cues.includes(c)),'event cues: the station focus, scanner pulse, the dish turning, the glowing cracks, the console, its hologram, shutdown, the station powering up, interference');
- ok(dishTurned,'the broken dish turns by itself (the decoration rotates a few degrees)');
- ok(holoMax>.9&&consoleMax>.9&&astraAtConsole,'Astra steps up to the console; it activates and shows its hologram');
- ok(['RESONANCE SIGNATURE DETECTED','MATCH CONFIRMED','IDENTITY: UNKNOWN'].every(t=>texts.has(mode==='id'?L.tr(t):t)),'the display reads RESONANCE SIGNATURE DETECTED, MATCH CONFIRMED, IDENTITY: UNKNOWN');
- ok(powerMax>.9&&interfMax>.25,'before the final wave the whole station powers up and the interference starts');
- ok(focusInWave===0&&focusOutside===0&&M.stats.cameraFocus>0,'the camera focus only moves between waves, never during combat');
- ok(steamSeen>0,'the geothermal vent breathes steam');
- // ------------------------------------------------------------------ 5. victory: the console scene, the silent transition, MISSION COMPLETE
- let resultEarly=false;const states=new Set(),watch=()=>{states.add(M.state);if(R.result.visible&&!M.released)resultEarly=true;};
- step(2);watch();ok(M.phase==='cinematic'&&M.stc&&!M.dev&&!M.wisp&&!R.result.visible,'final wave cleared: the station scene plays, the result is held');
- ok(C.save.Story['Mission1-3']===true&&C.save.Story['story_emberfall_01_03']===true&&C.available('1-4'),'first clear unlocks the 1-3 story and "The Broken Frequency"; 1-4 opens');
- const stored=JSON.parse(localStorage.getItem(C.config.StorageKey)||'{}');
- ok(stored.Story?.['Mission1-3']===true&&stored.Story?.['story_emberfall_01_03']===true&&stored.Completed?.['1-3']===true,'the story progress is written to storage (it survives a restart)');
- const A=S.__audio,beats=new Set();let simT=0,minDuck=1,astraNear=false,voiceSeen=false,holoC=0;
- for(let n=0;n<60*200&&M.phase==='cinematic';n++){step();watch();simT+=1/60;if(M.stc)beats.add(M.stc.beat);holoC=Math.max(holoC,st.holo);
-  minDuck=Math.min(minDuck,A.storyDuck??1);const a=M.actors.Astra;if(Math.hypot(a.x-st.con.x,a.y-st.con.foot)<60)astraNear=true;
-  if(M.d.line?.Speaker==='Unknown')voiceSeen=true;
-  if(shot('console')&&M.stc?.beat==='coord'&&st.holo>.9)return{checks,mode,info};
-  if(shot('voice')&&M.stc?.beat==='voice'&&M.stc.beatAge>.6)return{checks,mode,info};}
- info.scene={seconds:+simT.toFixed(1),beats:[...beats],minDuck:+minDuck.toFixed(2),holo:+holoC.toFixed(2)};
- ok(['approach','data','relay','coord','below','voice','freeze','off','look'].every(b=>beats.has(b)),'scene beats: Astra at the console, the data, the relay, the coordinate below, the voice, the freeze, the console off, the look at the canyon floor');
- ok(astraNear&&holoC>.9&&voiceSeen,'Astra reads the console hologram; the UNKNOWN VOICE says "...closer."');
- const voice=def.Cinematic.filter(l=>l.Speaker==='Unknown');ok(voice.length===1&&voice[0].Text===(mode==='id'?'...lebih dekat.':'...closer.'),'the unknown voice has a single line: "...closer."');
- ok(simT>=60&&simT<=160&&minDuck<.2,'the scene runs on its own in '+simT.toFixed(1)+' s; the music ducks under the voice');
- info.after={phase:M.phase,state:M.state,root:M.d.root.visible,result:R.result.visible,tr:!!M.tr};
- ok(M.phase==='transition'&&M.state==='ENDING_TRANSITION'&&!M.d.root.visible&&!R.result.visible,'then the silent ending transition (no dialogue), still before the result');
- let camMax=0,camOnCrack=false,pulsed=false,powerMin=1,smallMax=0,blackMax=0;
- for(let n=0;n<60*15&&M.phase==='transition';n++){step();watch();const cf=S.__cameraFocus;if(cf){camMax=Math.max(camMax,cf.k);if(cf.k>.9&&Math.hypot(cf.x-st.crackP.x,cf.y-st.crackP.y)<2)camOnCrack=true;}
-  if(M.tr?.pulsed)pulsed=true;powerMin=Math.min(powerMin,st.power);smallMax=Math.max(smallMax,st.small);
-  const g=M.spot.geometry?.graphicsData||[];for(const d of g)if(d.fillStyle?.color===0&&d.fillStyle.alpha>blackMax)blackMax=d.fillStyle.alpha;
-  if(shot('transition')&&M.tr?.pulsed&&M.tr.age>5.2)return{checks,mode,info};}
- info.transition={camMax:+camMax.toFixed(2),camOnCrack,pulsed,powerMin:+powerMin.toFixed(2),smallMax:+smallMax.toFixed(2),blackMax:+blackMax.toFixed(2)};
- ok(powerMin<.15&&smallMax>.6,'the station shuts down; one small light stays on beneath the platform');
- ok(camOnCrack&&pulsed,'the camera moves to the glowing crack and a pulse travels deeper underground');
- ok(blackMax>.95,'fade to black');
- ok(M.phase==='clear'&&M.big.text==='MISSION COMPLETE'&&M.small.text==='STAGE 1-3  -  THE BROKEN FREQUENCY'&&!M.stc,'MISSION COMPLETE  /  STAGE 1-3  -  THE BROKEN FREQUENCY');
- if(mode==='id')ok(shown(M.big)==='MISI SELESAI'&&shown(M.small)==='STAGE 1-3  -  FREKUENSI YANG RUSAK','mission complete drawn in Bahasa Indonesia');
- if(shot('clear')){step(30);return{checks,mode};}
- for(let n=0;n<400&&!R.result.visible;n++){step();watch();}
- info.states=[...states];ok(R.result.visible&&!resultEarly&&['STORY_CINEMATIC','ENDING_TRANSITION','STAGE_CLEAR_READY','STAGE_CLEAR_DISPLAYED'].every(x=>states.has(x)),'the normal mission result appears only after the scene and the transition (state order kept)');
- step(3);ok(!S.__cameraFocus,'the camera focus is released under the result');
- // ------------------------------------------------------------------ 6. replay: no intro, the scene plays again, SKIP works, nothing is written twice
+ info.sites=sites;ok(sites>=140,'room for towers between the ruins ('+sites+' valid 40 px grid sites)');
+ // the war aftermath on the open ground
+ const dist=(x,y)=>{let d=1e9;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b.X-a.X,dy=b.Y-a.Y,L2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a.X)*dx+(y-a.Y)*dy)/L2));d=Math.min(d,Math.hypot(x-a.X-t*dx,y-a.Y-t*dy));}return d;};
+ const fires=O.emitters.filter(e=>e.kind==='fire').length,smokes=O.emitters.filter(e=>e.kind==='smoke').length;info.fx={fires,smokes,emitters:O.emitters.length,scars:O.scars.length,groundFires:O.scars.filter(q=>q.fire).length,ash:O.ash.length};
+ ok(fires>=10&&smokes>=8,'the buildings burn: '+fires+' fires and '+smokes+' smoke plumes on the models');
+ ok(O.scars.length>=18&&O.scars.filter(q=>q.fire).length===10&&O.ash.length===90&&O.emitters.filter(e=>e.kind==='column').length===4,'war aftermath: '+O.scars.length+' scorch scars, 10 burning wrecks, falling ash and 4 smoke columns on the horizon');
+ ok(O.scars.every(q=>dist(q.x,q.y)>=60),'no scar or ground fire lies on the road');
+ const scarBuild=O.scars.filter(q=>P.validate('StarCannonTower',q.x,q.y,{cost:0}).valid).length;info.scarBuild=scarBuild;info.scarWhy=O.scars.map(q=>{const v=P.validate('StarCannonTower',q.x,q.y,{cost:0});return v.valid?'ok':(v.reason||JSON.stringify(v).slice(0,60))+'@'+Math.round(q.x)+','+Math.round(q.y);});
+ ok(scarBuild>=5&&info.scarWhy.every(w=>w==='ok'||/^(path|obstacle|rocky-edge)@/.test(w))&&O.ground.zIndex<100,'scars never block: towers stand on '+scarBuild+'/'+O.scars.length+' of them; the others are refused only for the map\'s own reasons (road, a building, the island edge); towers draw over them');
+ // the vessel
+ const ship=O.ship,shipO=byKind('OutpostShip');ok(ship&&shipO.getOpacity()===0&&blocking(shipO)&&ship.sprite.visible&&ship.sprite.texture.width>16&&ship.frames.every(t=>t.width>16),'the evacuation vessel is drawn (idle and 6 ramp frames), its map piece keeps the footprint');
+ ok(Math.hypot(M.hub.x-pts.at(-1).X,M.hub.y-pts.at(-1).Y)<90,'Warden and Astra stand at the end of the road, before the vessel');
+ ok(!O.civs.length,'no survivor appears before the first wave');
+ info.ship={anim:shipO.getAnimationName(),ow:shipO.getWidth(),oh:shipO.getHeight(),sc:shipO.getScale?.(),aabb:shipO.getAABB(),padW:byKind('DecorOutpostPad').getWidth(),pa:cfg.PropAnimations.OutpostShip,z:ship.sprite.zIndex,parent:ship.sprite.parent===shipO.getRendererObject().parent,x:Math.round(ship.sprite.x),y:Math.round(ship.sprite.y),w:Math.round(ship.sprite.width),h:Math.round(ship.sprite.height),alpha:ship.sprite.alpha,visible:ship.sprite.visible,tex:ship.sprite.texture.width,padZ:byKind('DecorOutpostPad').getZOrder(),padRZ:byKind('DecorOutpostPad').getRendererObject().zIndex,shipZ:shipO.getZOrder(),astraZ:M.actors.Astra.zIndex,sortable:ship.sprite.parent?.sortableChildren};
+ if(shot('field')){step(90);return{checks,mode,info};}
+ // ------------------------------------------------------------------ 3. play the 14 waves
+ const kill=(near)=>{for(const e of S.getObjects('Enemy'))if(!near||Math.hypot(e.getCenterXInScene()-M.hub.x,e.getCenterYInScene()-M.hub.y)<near)S.__starCannon.deal(null,e,1e9);step();for(const e of S.getObjects('Enemy').slice())if(e.getBehavior('Health').IsDead()&&e.getVariables().get('RewardPaid').getAsBoolean())e.deleteFromScene();for(const n of ['NovaWispDeathVisual','HoundDeathVisual'])for(const e of S.getObjects(n).slice())e.deleteFromScene();};
+ const lives0=V.get('Lives').getAsNumber(),seen=new Map(),jumps=[];let scared=false,looked=new Set(),waveEndWithRunner=false,enemyIsCiv=false,blockByCiv=false,attemptMax=0,powerMax=0,frames=0;
+ const watch=()=>{for(const c of O.civs){const s=seen.get(c);if(s&&c.state!=='aboard'){const d=Math.hypot(c.x-s.x,c.y-s.y);if(d>12)jumps.push({id:c.id,d:+d.toFixed(1),state:c.state});}seen.set(c,{x:c.x,y:c.y});
+   if(c.state==='run'&&c.mode==='Hit')scared=true;if(c.state==='emerge')looked.add(c.face);}
+  if(O.civs.length&&S.getObjects('Enemy').some(e=>O.civs.some(c=>c.sprite===e.getRendererObject?.())))enemyIsCiv=true;
+  attemptMax=Math.max(attemptMax,O.stats.attempts);powerMax=Math.max(powerMax,O.ship.power);frames++;};
+ for(let wave=1;wave<=14&&!R.finished;wave++){
+  for(let n=0;n<2000&&(M.comm||M.comms.length)&&!V.get('WaveActive').getAsBoolean();n++){step(1,33.3);watch();}
+  R.pendingWave=true;step(3);ok(V.get('Wave').getAsNumber()===wave,'wave '+wave+' starts');
+  for(let n=0;n<4000;n++){step(1,33.3);watch();if(n%10===9)kill(380);if(n%1800===1799)kill();   // the defence holds near the shield; monsters share the road with the survivors
+   if(n>900&&!V.get('WaveActive').getAsBoolean()&&!S.getObjects('Enemy').length)break;
+   if(shot('rescue')&&O.civs.some(c=>c.state==='rescue'))return{checks,mode,info};
+   if(shot('launch')&&O.attempt&&O.attempt.age>1.8)return{checks,mode,info};}
+  if(!R.finished&&O.civs.some(c=>c.state==='run'))waveEndWithRunner=true;
+  // a survivor on a buildable spot never blocks a tower
+  for(const c of O.civs.filter(c=>c.state==='wait')){const v1=P.validate('StarCannonTower',c.x,c.y,{cost:0}).valid,x=c.x;c.x=-9999;c.sprite.x=-9999;const v2=P.validate('StarCannonTower',x,c.y,{cost:0}).valid;c.x=x;if(v1!==v2)blockByCiv=true;}}
+ info.civs=O.civs.map(c=>({id:c.id,type:c.type,state:c.state}));info.rescued=O.stats.rescued;info.jumps=jumps.slice(0,5);info.attempts=O.stats.attempts;info.fails=O.stats.fails;info.scared=scared;
+ ok(O.civs.length===8&&new Set(O.civs.map(c=>c.type)).size===5,'8 survivors left the burning buildings over the battle (5 different people)');
+ ok(O.stats.rescued.length===8&&O.civs.every(c=>['wait','toShelter','rescue'].includes(c.state)),'all 8 reached Astra and were rescued; they wait beside the vessel');
+ ok(!jumps.length,'survivors walk the whole way (no teleport: never more than 12 px in one frame)');
+ ok(looked.size>=2,'survivors look around when they come out ('+[...looked].join(', ')+')');
+ ok(scared,'a survivor flinches when a monster comes close');
+ ok(!enemyIsCiv&&S.getObjects('Enemy').every(e=>!O.civs.some(c=>c.sprite===e.getRendererObject?.())),'survivors are never Enemy objects (never targeted, never counted)');
+ ok(waveEndWithRunner,'a wave can end while a survivor is still running (they never hold or trigger wave completion)');
+ ok(!blockByCiv,'a survivor never blocks tower placement');
+ ok(V.get('Lives').getAsNumber()===lives0,'survivors never cost Lives (Lives '+lives0+' kept)');
+ ok(O.stats.attempts>=2&&O.stats.fails>=2,'the vessel tried to launch '+O.stats.attempts+' times during the battle and failed');
+ // ------------------------------------------------------------------ 4. victory scene
+ ok(R.finished&&C.save.Completed['1-3'],'native victory on 1-3 (14 waves)');
+ step(2);ok(M.phase==='cinematic'&&!M.wisp&&!R.result.visible,'the outpost scene plays (no Nova Wisp), the result is held');
+ ok(C.save.Story['Mission1-3']===true&&C.save.Story['story_emberfall_01_03']===true&&C.available('1-4'),'first clear unlocks the 1-3 story and "The Fallen Outpost"; 1-4 opens');
+ const stored=JSON.parse(localStorage.getItem(C.config.StorageKey)||'{}');ok(stored.Completed?.['1-3']===true&&stored.Story?.['story_emberfall_01_03']===true,'progress is written to storage');
+ let simT=0,thrust=0,quake=0;for(let n=0;n<60*120&&M.phase==='cinematic';n++){step();simT+=1/60;thrust=Math.max(thrust,O.ship.thrust);quake=Math.max(quake,O.quake||0);}
+ info.scene={t:+simT.toFixed(1),beats:O.stats.beats,thrust,quake};
+ ok(['launch','fail','tremor'].every(b=>O.stats.beats?.includes(b))&&thrust>0&&quake>0,'scene beats: the engines ignite, the launch fails in sparks and smoke, the ground shakes again');
+ ok(M.phase==='ending'||M.phase==='clear','then the closing lines');
+ for(let n=0;n<60*60&&M.phase==='ending';n++){if(n%240===0&&M.d.next?.rect)button(M.d.next);step();}
+ info.clear={phase:M.phase,big:M.big.text,small:M.small.text,line:M.d.full?.()};
+ ok(M.phase==='clear'&&M.big.text==='MISSION COMPLETE'&&M.small.text==='EMBER HOLLOW SURVIVORS SECURED','MISSION COMPLETE  /  EMBER HOLLOW SURVIVORS SECURED');
+ if(mode==='id')ok(shown(M.big)==='MISI SELESAI'&&shown(M.small)==='PENYINTAS EMBER HOLLOW AMAN','mission complete drawn in Bahasa Indonesia');
+ for(let n=0;n<400&&!R.result.visible;n++)step();ok(R.result.visible,'the normal result follows');
+ // ------------------------------------------------------------------ 5. replay: no intro, nothing written twice
+ const saveText=()=>JSON.stringify({c:C.save.Completed,s:C.save.Story}),before=saveText();
  button(R.resultButtons[1]);await enter('Levels');S.__levelsUI.chooseLevel('1-3');step();button(S.__levelsUI.launch);await enter('Game Scene');
- R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);const saveText=()=>JSON.stringify({c:C.save.Completed,s:C.save.Story}),before=saveText();
- ok(M.phase==='card'&&!M.startCard&&M.shieldOn&&!V.get('CampaignModal').getAsBoolean(),'replay: short title card instead of the intro, shield already up');
- for(let loop=0;loop<120&&!R.finished;loop++){if(!V.get('WaveActive').getAsBoolean())R.pendingWave=true;step(3);clearWave();}
- step(3);ok(M.phase==='cinematic'&&M.stc&&!R.result.visible,'replay plays the station scene again before the result');
- step(30);ok(M.skip.visible,'SKIP is offered');button(M.skip);step(2);
- ok(M.phase==='clear'&&!M.stc&&M.stats.skipped&&!S.__cameraFocus,'SKIP goes to MISSION COMPLETE and clears the scene effects');
- for(let n=0;n<400&&!R.result.visible;n++)step();ok(R.result.visible&&M.released,'the result follows SKIP (no softlock)');
- ok(saveText()===before,'replays add no reward, completion or duplicate story record');
- // ------------------------------------------------------------------ 7. Archives
+ R=S.__campaignRun;V=S.getVariables();M=S.__missionStory;step(10);
+ ok(M.phase==='card'&&M.shieldOn&&!V.get('CampaignModal').getAsBoolean()&&S.__outpost?.mode==='Rescue','replay: title card instead of the intro; the outpost burns again');
+ ok(saveText()===before,'a replay adds no completion or duplicate story record');
  V.get('IndexOpen').setBoolean(true);step(3);const ix=S.__unitIndex;ix.category='Story';ix.renderKey=null;step(3);
- const entry=id=>ix.entries.find(e=>e.id===id);ok(['Mission1-3','story_emberfall_01_03'].every(id=>entry(id)&&!entry(id).locked),'Archives: the 1-3 story and "The Broken Frequency" are open');
- if(mode!=='id')ok(story.Scenes.story_emberfall_01_03.Lines.at(-1).Text.includes("'Closer.'"),'the archive entry ends on the one word: Closer.');
+ ok(['Mission1-3','story_emberfall_01_03'].every(id=>ix.entries.find(e=>e.id===id&&!e.locked)),'Archives: the 1-3 story and "The Fallen Outpost" are open');
  V.get('IndexOpen').setBoolean(false);step(3);
  if(mode==='id'){const miss=L.report().missing;ok(!miss.some(m=>m.kind!=='text'),'every keyed text has an Indonesian translation');}
  return{checks,mode,info};

@@ -2199,6 +2199,2281 @@
       "exportedAt": "2026-12-07T23:22:38",
       "staleFiles": []
     },
+    "C01_ENV_OUTPOST_BEACON_001": {
+      "assetId": "C01_ENV_OUTPOST_BEACON_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: evacuation beacons and emergency lights (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_BEACON_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_BEACON_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_BEACON_001/C01_ENV_OUTPOST_BEACON_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                118,
+                239,
+                417,
+                382
+              ],
+              "opaqueFraction": 0.0289,
+              "sha256": "4b0889788a302f2b5d4cb4dc9cbabe4de68260799c3218466dcb4b45bf76d57e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "f74997728346530ee45157ba7483e4d6ceba79d0685fe1ed7b3ab773e5a187b1",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:04:53",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_BUNKER_001": {
+      "assetId": "C01_ENV_OUTPOST_BUNKER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: breached perimeter bunker; the road leaves it heading east",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_BUNKER_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_BUNKER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_BUNKER_001/C01_ENV_OUTPOST_BUNKER_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                109,
+                351,
+                733,
+                938
+              ],
+              "opaqueFraction": 0.2146,
+              "sha256": "8e67eea9e1485d985d14d1ab9a86ce09456a4adaad6ef9ad5c4c88a2e1db1ece"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4135d2b2d89e7fade0cdec633f716315d92682eab6000cf10704d1dc8d598a00",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:05:05",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CABLES_001": {
+      "assetId": "C01_ENV_OUTPOST_CABLES_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: downed power poles and cables (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CABLES_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CABLES_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CABLES_001/C01_ENV_OUTPOST_CABLES_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                277,
+                434,
+                400
+              ],
+              "opaqueFraction": 0.0322,
+              "sha256": "e11cc1ddc34054b9410ffe3dd9d372b55177461aa0c999ba0b7b44e213e16c7e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "f5902dfd16e18de9048651644b8cf5b0c3b5da54f07680783a73e42eb6e8444a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:05:11",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_COMMS_001": {
+      "assetId": "C01_ENV_OUTPOST_COMMS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: the outpost's communication array, mast down, dish torn",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_COMMS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_COMMS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_COMMS_001/C01_ENV_OUTPOST_COMMS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                70,
+                186,
+                502,
+                462
+              ],
+              "opaqueFraction": 0.1651,
+              "sha256": "c053c43a1a6ac2d3d523799750ee37d73756a641b54a1190e3c30cfd96a1e873"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6efc41c876053bc00667e72795d190989fa4efd6baefbf5eecfcc3e7a4e1c063",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:05:24",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CONTAINERS_001": {
+      "assetId": "C01_ENV_OUTPOST_CONTAINERS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: stacked cargo containers, the top one crushed",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CONTAINERS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CONTAINERS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CONTAINERS_001/C01_ENV_OUTPOST_CONTAINERS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                119,
+                210,
+                438,
+                431
+              ],
+              "opaqueFraction": 0.202,
+              "sha256": "61f8d834fd049c81bd386f6724128181eca6e3db05623171bcd982962b190cc2"
+            }
+          ]
+        }
+      },
+      "sourceHash": "aa1fce8a1d015fee40bc580e8fbf5d9c2ce56e6a5c62a47f3b883544c67a7466",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:05:31",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CONTROL_001": {
+      "assetId": "C01_ENV_OUTPOST_CONTROL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: launch control tower, windows shattered",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CONTROL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CONTROL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CONTROL_001/C01_ENV_OUTPOST_CONTROL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                168,
+                162,
+                432,
+                472
+              ],
+              "opaqueFraction": 0.1474,
+              "sha256": "dde812cf877ad3059aa957873b542478f0f3b7ed7673f49e12c0884cfa4f9c29"
+            }
+          ]
+        }
+      },
+      "sourceHash": "5a8bb370a1361c691ddfa527ddc3e49a7b08b73c8cf5e8e57a2eaf0656c8cc66",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:05:45",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CRACKS_001": {
+      "assetId": "C01_ENV_OUTPOST_CRACKS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: cracked, heaved paving (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CRACKS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CRACKS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CRACKS_001/C01_ENV_OUTPOST_CRACKS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                88,
+                240,
+                418,
+                428
+              ],
+              "opaqueFraction": 0.1892,
+              "sha256": "3820fb12d23cf96ae5b873a27041c838b8c34320e031e9876aea143ee7fcbab2"
+            }
+          ]
+        }
+      },
+      "sourceHash": "32193cc8f2eb97a664b36349279b175815e289986daae5cfbb1ff5463bb2c7a3",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:06:02",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CRANE_001": {
+      "assetId": "C01_ENV_OUTPOST_CRANE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: toppled cargo crane",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CRANE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CRANE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CRANE_001/C01_ENV_OUTPOST_CRANE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                63,
+                219,
+                509,
+                462
+              ],
+              "opaqueFraction": 0.1144,
+              "sha256": "eb8465c73aa5b26757bd82539a4a0ccd42189aa432c03a994414249e0448c702"
+            }
+          ]
+        }
+      },
+      "sourceHash": "80286425561fac5a0785537a7188429e8ca5fe569acb00a9b0b7e3d345e4394e",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:06:09",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CRATER_001": {
+      "assetId": "C01_ENV_OUTPOST_CRATER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: impact crater (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CRATER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CRATER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_001/C01_ENV_OUTPOST_CRATER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                65,
+                166,
+                465,
+                508
+              ],
+              "opaqueFraction": 0.3453,
+              "sha256": "fd78dfe05f1fe5ac28c91ceff2ac64306c7f34c4fa208c4f811feb64ddae4e64"
+            }
+          ]
+        }
+      },
+      "sourceHash": "a3ca52cc3268e26b5dfd626d36ecf7722f576e5574b7ec07d28156357ed56042",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:20:01",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CRATER_002": {
+      "assetId": "C01_ENV_OUTPOST_CRATER_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: impact crater (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CRATER_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CRATER_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_002/C01_ENV_OUTPOST_CRATER_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                132,
+                220,
+                388,
+                443
+              ],
+              "opaqueFraction": 0.1554,
+              "sha256": "38f97c34e9480d886d02c33c16b8a4aedf161647dfb23696a93e50661a517150"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c0491457485561197291f17423eafc1c2188dd0c7fda60e109737825b23d922f",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:20:17",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_CRATER_003": {
+      "assetId": "C01_ENV_OUTPOST_CRATER_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: crater with a burning fuel slick (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_CRATER_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_CRATER_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_003/C01_ENV_OUTPOST_CRATER_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                100,
+                195,
+                409,
+                460
+              ],
+              "opaqueFraction": 0.2428,
+              "sha256": "c06b4d32a79b5f76925bc91a100ae82ff29ffa571b56456b0436b8112e6da8f0"
+            }
+          ]
+        }
+      },
+      "sourceHash": "8a213ea7aed48a767395191cac58e49839413abf8d6801ed89ae659e701b2805",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:20:31",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_DEBRIS_001": {
+      "assetId": "C01_ENV_OUTPOST_DEBRIS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: scattered building debris and roof tiles (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_DEBRIS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_DEBRIS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_001/C01_ENV_OUTPOST_DEBRIS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                84,
+                210,
+                453,
+                468
+              ],
+              "opaqueFraction": 0.0384,
+              "sha256": "a5e5d87b513247f4a1b443c08ca56df22d270db0631292505e948e441209dff4"
+            }
+          ]
+        }
+      },
+      "sourceHash": "80acec4fc625b5187e0cb1c65b3267f5508cf68625583b1572c76279a92abe72",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:07:19",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_DEBRIS_002": {
+      "assetId": "C01_ENV_OUTPOST_DEBRIS_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: cargo spill and hull plating (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_DEBRIS_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_DEBRIS_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_002/C01_ENV_OUTPOST_DEBRIS_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                148,
+                202,
+                394,
+                427
+              ],
+              "opaqueFraction": 0.0367,
+              "sha256": "53819e52582abe7a4b14921da27a8f6c4d2029cdbaa16baffb724891a61fc165"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4d6fce3744a00ef44fab23f14d4524b9fedebdbf6525edf7fc8f11a563582f4a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:07:24",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_FENCE_001": {
+      "assetId": "C01_ENV_OUTPOST_FENCE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: broken security barrier (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_FENCE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_FENCE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_FENCE_001/C01_ENV_OUTPOST_FENCE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                60,
+                296,
+                479,
+                353
+              ],
+              "opaqueFraction": 0.0211,
+              "sha256": "4455e71a7f34d0031164f9e0705a0094e58ab9fe54ae1048c0239c4366303bec"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6900249e1203173e6e3aef1965f7f9cb97164d6adf8a1acce4456b8994d70482",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:07:30",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_FUEL_001": {
+      "assetId": "C01_ENV_OUTPOST_FUEL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: fuel tank cluster, one tank split and leaking flame",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_FUEL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_FUEL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_FUEL_001/C01_ENV_OUTPOST_FUEL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                103,
+                191,
+                441,
+                421
+              ],
+              "opaqueFraction": 0.1813,
+              "sha256": "916d7a828b466265a632653f96fcd13c54746d09fede9ae63ede7469c16015a9"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ac3aaf1a72bf08d2ef607c64488c6774daa82a97934f86f5ed950a039427672d",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:07:44",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_GATE_001": {
+      "assetId": "C01_ENV_OUTPOST_GATE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: breached perimeter gate of Ember Hollow; the road leaves it heading east",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_GATE_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_GATE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_GATE_001/C01_ENV_OUTPOST_GATE_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                66,
+                317,
+                785,
+                958
+              ],
+              "opaqueFraction": 0.2896,
+              "sha256": "03ee11cbf5ead6a8d4f85a3a4c98690611dbeaaec00d4875422413a8d3954639"
+            }
+          ]
+        }
+      },
+      "sourceHash": "a034c25affb59be3b8def5366877e13f5b908504a593503801cdb06d10954750",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:07:59",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_GATHER_001": {
+      "assetId": "C01_ENV_OUTPOST_GATHER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: civilian waiting area, barriers, blankets and a lamp (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_GATHER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_GATHER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_GATHER_001/C01_ENV_OUTPOST_GATHER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                75,
+                228,
+                468,
+                407
+              ],
+              "opaqueFraction": 0.1157,
+              "sha256": "9c6670456773ad1469764fbf7f53644c509fc8b7a4c8aa484c19f034854e4737"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4968be7e7a1eb667177e87e31eca0da2d73f44cdade2ddadedecf5adc40fedd9",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:08:13",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_GENERATOR_001": {
+      "assetId": "C01_ENV_OUTPOST_GENERATOR_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: damaged power generator, coils exposed and sparking",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_GENERATOR_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_GENERATOR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_GENERATOR_001/C01_ENV_OUTPOST_GENERATOR_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                110,
+                207,
+                451,
+                450
+              ],
+              "opaqueFraction": 0.1627,
+              "sha256": "b0411ebf5a6fb9e147d4b0f651b8ecfadab0967caa511d5b5d20caa63db8080c"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d32199c000bd9a3d360ffc95b1d3b9b48abf0fec9f020eec1322becf001fa0e8",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:08:30",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HALL_001": {
+      "assetId": "C01_ENV_OUTPOST_HALL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: community hall, front standing, back collapsed",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HALL_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HALL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HALL_001/C01_ENV_OUTPOST_HALL_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                185,
+                401,
+                805,
+                893
+              ],
+              "opaqueFraction": 0.1142,
+              "sha256": "577a037fba1eb59f83de4a78105bb6da3eaabd6ef532795e44e6b5ebe903780d"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6910903f858ad36aed0d4f703532cc7318078b3f607320640fd0ad92ce8a666a",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:08:39",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HANGAR_001": {
+      "assetId": "C01_ENV_OUTPOST_HANGAR_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: damaged hangar, one door blown out",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HANGAR_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HANGAR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HANGAR_001/C01_ENV_OUTPOST_HANGAR_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                183,
+                397,
+                871,
+                901
+              ],
+              "opaqueFraction": 0.0963,
+              "sha256": "6e704d0ce33eb76cccc097f1af693e2b14b15e955ffbe4b7cedfb6cd8df5c349"
+            }
+          ]
+        }
+      },
+      "sourceHash": "de3811bc8a3a6b263feef6cd19d7221951afbc8f82f16f8ad0b93aafa98d448b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:16:58",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HAULER_001": {
+      "assetId": "C01_ENV_OUTPOST_HAULER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: burned-out cargo hauler, its cab crushed",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HAULER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HAULER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HAULER_001/C01_ENV_OUTPOST_HAULER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                95,
+                208,
+                506,
+                447
+              ],
+              "opaqueFraction": 0.258,
+              "sha256": "dded01cf2a1d4380d835cad7bb5c88d25e4948d392e799b689a355316c136c4e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "afe098eb530c9fe8dd7c8d65cbaa462fb105e7075e1498d7dc3326d6261675f5",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:08:58",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HOUSE_001": {
+      "assetId": "C01_ENV_OUTPOST_HOUSE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: home reduced to a rubble heap around one standing corner",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HOUSE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HOUSE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HOUSE_001/C01_ENV_OUTPOST_HOUSE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                64,
+                227,
+                394,
+                487
+              ],
+              "opaqueFraction": 0.2163,
+              "sha256": "6d660501823eb1de9777c43489e45c3ba5ae3c3ee9a9a8781d5da851cd21e3c5"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d2036bd4807d7a80ddca52c489736a059ea4d24e2ae5443a09a71490a9ece831",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:09:18",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HOUSE_002": {
+      "assetId": "C01_ENV_OUTPOST_HOUSE_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: home half standing, roof burned through, beams burning",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HOUSE_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HOUSE_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HOUSE_002/C01_ENV_OUTPOST_HOUSE_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                73,
+                154,
+                463,
+                482
+              ],
+              "opaqueFraction": 0.3074,
+              "sha256": "ef0d7706e0175f5fe56b71db282806e67958f198a773efacb8f20f2a8e4bfc87"
+            }
+          ]
+        }
+      },
+      "sourceHash": "791233b0f80166c16c34ceb0bd20bf64277920bce9ebcff1ad58f1dbe6c744ae",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:09:38",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_HOUSE_003": {
+      "assetId": "C01_ENV_OUTPOST_HOUSE_003",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: home burning with its roof still on, fire in every window",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_HOUSE_003",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_HOUSE_003",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_HOUSE_003/C01_ENV_OUTPOST_HOUSE_003_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                122,
+                187,
+                427,
+                455
+              ],
+              "opaqueFraction": 0.2493,
+              "sha256": "fe99f8143f889e3c50fa7a76061ed5a494c770c562d7fa7c51262491461265d7"
+            }
+          ]
+        }
+      },
+      "sourceHash": "56b8fe70a45c28cce639db23fb2d0c142d2d81bc26f8e8271f3c9e9d7ae1b2b0",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:09:55",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_LIGHTS_001": {
+      "assetId": "C01_ENV_OUTPOST_LIGHTS_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: runway lights in a line (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_LIGHTS_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_LIGHTS_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_LIGHTS_001/C01_ENV_OUTPOST_LIGHTS_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                46,
+                316,
+                468,
+                338
+              ],
+              "opaqueFraction": 0.0077,
+              "sha256": "0b91316c4de5aa9a6193a63c64df3a2fd04e582deb1f2cea51d51c89135e267b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "cc7d511f77d5e5ff7ea276278d5f69db427095edd7c8b49d5bea6ec3feb4c086",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:10:08",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_MARKET_001": {
+      "assetId": "C01_ENV_OUTPOST_MARKET_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: collapsed market stalls, awnings torn",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_MARKET_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_MARKET_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_MARKET_001/C01_ENV_OUTPOST_MARKET_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                99,
+                227,
+                465,
+                432
+              ],
+              "opaqueFraction": 0.1633,
+              "sha256": "a416de90cdfbcaf8ce7df84df1724d2ccb194da1f4f0fdb18d3716baffdffaf8"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ed4dc56023e39cadf5de7ae1525a7e2ca5dd87313624683ae9df156feae94e87",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:10:22",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_PAD_001": {
+      "assetId": "C01_ENV_OUTPOST_PAD_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: scorched landing pad (ground level, under the ship)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_PAD_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_PAD_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_PAD_001/C01_ENV_OUTPOST_PAD_001_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                144,
+                332,
+                880,
+                974
+              ],
+              "opaqueFraction": 0.3211,
+              "sha256": "ceb408980df9389ca3f13db70d137c2e3b405d4338a03233842975ac5479e34a"
+            }
+          ]
+        }
+      },
+      "sourceHash": "2e6282ffb10ad21dbb64b9e08f72873715b91a43a2140f4605a484e0bcc6e0fa",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:10:36",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_RADAR_001": {
+      "assetId": "C01_ENV_OUTPOST_RADAR_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-4: tracking radar, dish cracked",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_RADAR_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_RADAR_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_RADAR_001/C01_ENV_OUTPOST_RADAR_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                161,
+                187,
+                444,
+                442
+              ],
+              "opaqueFraction": 0.1447,
+              "sha256": "8978be08e58f7a73def7f6497ecff83830473d6760ef57d4f95bcba562fb2543"
+            }
+          ]
+        }
+      },
+      "sourceHash": "49bed6f9c3997c0a08959e1d895e1ba6c10a755fb208b9755fb2ec956e29fcb8",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:10:53",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_ROVER_001": {
+      "assetId": "C01_ENV_OUTPOST_ROVER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: overturned ground rover",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_ROVER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_ROVER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_ROVER_001/C01_ENV_OUTPOST_ROVER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                142,
+                178,
+                415,
+                428
+              ],
+              "opaqueFraction": 0.1741,
+              "sha256": "1bcdaf4db5d7edbfba2a191e61fdd5a21b4578678de6d92a1068b128419d95bd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c8e7a32326ceef44cfbda05b6d58de4833e8651cb40136b1c66369e8118ba762",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:11:09",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_SHIP_001": {
+      "assetId": "C01_ENV_OUTPOST_SHIP_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3/1-4: damaged evacuation vessel, the ramp on the camera side",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_SHIP_001",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "idle": {
+          "sourceCollection": "Ship_idle",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_idle.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                792
+              ],
+              "opaqueFraction": 0.1923,
+              "sha256": "f428cb38e850c80c4b7f94cd1f9975e7e4af73aa9d7b5b645e8de87ac7cc5f32"
+            }
+          ]
+        },
+        "ramp": {
+          "sourceCollection": "Ship_ramp",
+          "frameCount": 6,
+          "fps": 12,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0001.png",
+              "frame": 1,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                792
+              ],
+              "opaqueFraction": 0.1923,
+              "sha256": "1bd97c0adb087d9919c2b0c08e5f80a59bd6241dbd9e1af8d327b818d43b509e"
+            },
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0002.png",
+              "frame": 2,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                792
+              ],
+              "opaqueFraction": 0.1923,
+              "sha256": "73a588e0ad1fc1274c06a6078fc5422f84281e6cdcd3bc8dfba8d7a611d87080"
+            },
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0003.png",
+              "frame": 3,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                792
+              ],
+              "opaqueFraction": 0.198,
+              "sha256": "3722928d483b697c93d47b38a97e595f889ae8bbad30dbbf23747044a4bdc140"
+            },
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0004.png",
+              "frame": 4,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                832
+              ],
+              "opaqueFraction": 0.2068,
+              "sha256": "34f3f0621903dec117bed775a5fddf947f92671af9aae4cc67cf7b617131beff"
+            },
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0005.png",
+              "frame": 5,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                867
+              ],
+              "opaqueFraction": 0.2103,
+              "sha256": "54d3f15773e99ea196f5293e66c78f13183237922a50cbb5963b29bd6156789c"
+            },
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_ramp_0006.png",
+              "frame": 6,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                124,
+                361,
+                889,
+                869
+              ],
+              "opaqueFraction": 0.2105,
+              "sha256": "bf6e4aad825ebf3fae05095ceeef79a21d7a30e787e56b383cc26e146ddb50ac"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0a5bdc057bf8f0d3b2b4c57d54ae9996aa78d5f9f7bbbeaba01aab205d1d15f2",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:16:50",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_SHRINE_001": {
+      "assetId": "C01_ENV_OUTPOST_SHRINE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: destroyed ancient shrine the settlement was built around",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_SHRINE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_SHRINE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SHRINE_001/C01_ENV_OUTPOST_SHRINE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                81,
+                171,
+                487,
+                484
+              ],
+              "opaqueFraction": 0.3237,
+              "sha256": "4a36148114ee7a8bef5fc3e71725c0a48ab2a11936ebae12e9f5ef42b0f8bd46"
+            }
+          ]
+        }
+      },
+      "sourceHash": "3163a147e8b886b00899b270e0b6adbc335d87c72d4e5d38b2fd89efa267f944",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:12:31",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_SUPPLIES_001": {
+      "assetId": "C01_ENV_OUTPOST_SUPPLIES_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: abandoned supplies, crates, cases and bedrolls (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_SUPPLIES_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_SUPPLIES_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_SUPPLIES_001/C01_ENV_OUTPOST_SUPPLIES_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                133,
+                270,
+                359,
+                423
+              ],
+              "opaqueFraction": 0.0456,
+              "sha256": "4744067f8b46801bce4a2fe733f2836711314ebd6149a8f5d5c7dc1f3f404025"
+            }
+          ]
+        }
+      },
+      "sourceHash": "48dbf2ac7d00c92486a4cc95565bfdac448292a85640449a3591fea4965c9664",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:12:44",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_TANK_001": {
+      "assetId": "C01_ENV_OUTPOST_TANK_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: ruptured coolant tank on legs, smoking",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_TANK_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_TANK_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_TANK_001/C01_ENV_OUTPOST_TANK_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                128,
+                161,
+                434,
+                486
+              ],
+              "opaqueFraction": 0.1966,
+              "sha256": "fb792c45c7ebc0203f40e7740a0ea7f924b11a0e1610d0cbb7498138caf6caaa"
+            }
+          ]
+        }
+      },
+      "sourceHash": "7f65334445b47e51c2cbae2a23d450b223332c3e00f27832b4f8bb4cc0a5d88b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:19:45",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_TOWER_001": {
+      "assetId": "C01_ENV_OUTPOST_TOWER_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: watchtower snapped and leaning on its rubble",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_TOWER_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_TOWER_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_TOWER_001/C01_ENV_OUTPOST_TOWER_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                182,
+                167,
+                504,
+                482
+              ],
+              "opaqueFraction": 0.1861,
+              "sha256": "67917cd95f4560b4b6bc92ca6381b7ac9dd0ca7675098c2140e98373066affd1"
+            }
+          ]
+        }
+      },
+      "sourceHash": "2ebeae542082ea89b6a4921f48afccf0ea166a510869adc290579edf5013faf8",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:13:14",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_TREE_001": {
+      "assetId": "C01_ENV_OUTPOST_TREE_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: burning tree, still standing",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_TREE_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_TREE_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_TREE_001/C01_ENV_OUTPOST_TREE_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                169,
+                197,
+                417,
+                409
+              ],
+              "opaqueFraction": 0.0524,
+              "sha256": "45ddd3daf3eeab058b7abc5ba37427a35fe3e133c66e1b9ab7425677c66057fd"
+            }
+          ]
+        }
+      },
+      "sourceHash": "d87ca80763d01c209f8ba3395baafd8b77cd444f783bf31b4eb9e3ee513664b6",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:13:32",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_TREE_002": {
+      "assetId": "C01_ENV_OUTPOST_TREE_002",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: tree felled across rubble, its roots torn up",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_TREE_002",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_TREE_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_TREE_002/C01_ENV_OUTPOST_TREE_002_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                0,
+                215,
+                476,
+                428
+              ],
+              "opaqueFraction": 0.1382,
+              "sha256": "010898a9b84890b8d1759fdf259a0bec89cfd245e1a72733ee0e8c688fa96a8e"
+            }
+          ]
+        }
+      },
+      "sourceHash": "0d935ca60eaabeed54d6f558f5683cf25fb72484593cb64f1ea2497d4f830d2b",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:13:49",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_WALKWAY_001": {
+      "assetId": "C01_ENV_OUTPOST_WALKWAY_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: broken walkway over a glowing fissure (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_WALKWAY_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_WALKWAY_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_WALKWAY_001/C01_ENV_OUTPOST_WALKWAY_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                64,
+                269,
+                449,
+                382
+              ],
+              "opaqueFraction": 0.085,
+              "sha256": "c1626ce7c5115021604169ba82808a043eaf021927bfe80bb2ef4bfa9b92398b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "954b8db7d27a12aa91dab42a38993f63db1daae4957686ebe63fbb16aeed86aa",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:14:04",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_WALL_001": {
+      "assetId": "C01_ENV_OUTPOST_WALL_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: defensive wall run blown open in the middle",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_WALL_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_WALL_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_WALL_001/C01_ENV_OUTPOST_WALL_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                19,
+                249,
+                512,
+                446
+              ],
+              "opaqueFraction": 0.2346,
+              "sha256": "f3107deb9c3aca9437ae12d2e59d8f0bb616e01137764b49b8072dd20ead7a19"
+            }
+          ]
+        }
+      },
+      "sourceHash": "c1d3d23ded7d6a100e5f1012a61e5353f6ee74e270e3d497d994c50b7c157510",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:14:22",
+      "staleFiles": []
+    },
+    "C01_ENV_OUTPOST_WRECK_001": {
+      "assetId": "C01_ENV_OUTPOST_WRECK_001",
+      "chapterId": "C01",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Stage 1-3: low burning wreckage (ground level)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_OUTPOST_001.blend",
+      "sourceCollection": "C01_ENV_OUTPOST_WRECK_001",
+      "profile": "structure512",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 6.4,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        512,
+        512
+      ],
+      "pivotPixels": [
+        256.0,
+        327.68
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C01_ENV_OUTPOST_WRECK_001",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter01/C01_ENV_OUTPOST_WRECK_001/C01_ENV_OUTPOST_WRECK_001_default.png",
+              "frame": null,
+              "width": 512,
+              "height": 512,
+              "alphaBounds": [
+                165,
+                266,
+                372,
+                410
+              ],
+              "opaqueFraction": 0.0506,
+              "sha256": "95c15669769ddb4d1fe9d5415b599010644b281b117b3fdfed2c0c12e6cef212"
+            }
+          ]
+        }
+      },
+      "sourceHash": "e94ac583f4bb58ac03e2f0e055a6a5f0924e64842c5b59fb3924dc77fa17927c",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-12T03:14:35",
+      "staleFiles": []
+    },
     "C01_ENV_PROLOGUE_ARCH_001": {
       "assetId": "C01_ENV_PROLOGUE_ARCH_001",
       "chapterId": "C01",
@@ -7352,5 +9627,5 @@
       "staleFiles": []
     }
   },
-  "updated": "2026-12-09T01:25:07"
+  "updated": "2026-12-12T03:20:31"
 }

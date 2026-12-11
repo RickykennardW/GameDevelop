@@ -1,0 +1,66 @@
+{
+  "Note": "Ember Hollow, Stage 1-3 THE FALLEN OUTPOST and Stage 1-4 LAST DEPARTURE (user, 2026-12-12). Source of the OutpostConfig scene variable (tools/build-outpost.py), read by tools/outpost-runtime.js. Survivors never touch combat; the 1-4 phases only choose which Chapter 1 enemies the existing wave queue receives and how fast.",
+  "CivilianScale": 1.35,
+  "ShipArt": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001",
+  "Levels": {
+    "1-3": {
+      "Mode": "Rescue",
+      "Ship": "OutpostShip",
+      "Speed": 78,
+      "ScareRadius": 90,
+      "Aftermath": {"Note": "War aftermath of the open ground: scorch scars, burning wreckage (Fires), drifting ash and smoke columns on the horizon. Bounds come from the map surface.", "Count": 24, "Fires": 10, "Tries": 1200, "RoadClear": 60, "Spacing": 72, "Ash": 90, "Columns": 4},
+      "Schedule": [
+        {"Wave": 1, "Delay": 10, "From": "OutpostHouseBurning", "Type": "Courier"},
+        {"Wave": 2, "Delay": 6, "From": "OutpostHouseHalf", "Type": "Elder"},
+        {"Wave": 4, "Delay": 4, "From": "OutpostHall", "Type": "Medic"},
+        {"Wave": 5, "Delay": 8, "From": "OutpostMarket", "Type": "Hauler"},
+        {"Wave": 7, "Delay": 5, "From": "OutpostHouseRubble", "Type": "Miner"},
+        {"Wave": 9, "Delay": 6, "From": "OutpostHall", "Type": "Courier"},
+        {"Wave": 11, "Delay": 4, "From": "OutpostTower", "Type": "Medic"},
+        {"Wave": 12, "Delay": 8, "From": "OutpostComms", "Type": "Miner"}
+      ]
+    },
+    "1-4": {
+      "Mode": "Evacuation",
+      "Ship": "OutpostShip",
+      "Gather": "DecorOutpostGather",
+      "Speed": 70,
+      "Duration": 300,
+      "Civilians": 12,
+      "BoardEvery": 17,
+      "BoardEveryLate": 3,
+      "HaltRadius": 150,
+      "Phases": [
+        {"Name": "First minute", "Interval": 2.9, "Mix": {"VoidHound": 2, "VoidSentinel": 3}, "HealthScale": 0.9, "SpeedScale": 0.92},
+        {"Name": "Second minute", "Interval": 2.6, "Mix": {"VoidHound": 3, "VoidSentinel": 3, "VoidGuard": 1}, "HealthScale": 0.95, "SpeedScale": 0.95},
+        {"Name": "Third minute", "Interval": 2.4, "Mix": {"VoidHound": 2, "VoidSentinel": 3, "VoidGuard": 2, "VoidBrute": 1}, "HealthScale": 1.0, "SpeedScale": 0.97},
+        {"Name": "Fourth minute", "Interval": 2.2, "Mix": {"VoidHound": 3, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "HealthScale": 1.05, "SpeedScale": 1.0},
+        {"Name": "Final minute", "Interval": 2.0, "Mix": {"VoidHound": 3, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "Once": ["VoidGolem"], "HealthScale": 1.1, "SpeedScale": 1.0}
+      ]
+    }
+  },
+  "Sounds": {
+    "Note": "key: [file in assets/audio/story, group, gain, duration, cooldown]. Played through scene.__audio (Master / SFX volume, mute).",
+    "DistantExplosion": ["outpost_explosion", "medium", 0.45, 2.2, 4.0],
+    "MetalCollapse": ["metal_collapse", "medium", 0.45, 2.4, 4.0],
+    "FireFlare": ["fire_flare", "low", 0.4, 1.6, 2.0],
+    "OutpostAlarm": ["outpost_alarm", "medium", 0.3, 2.6, 8.0],
+    "CivilianPanic": ["civilian_panic", "low", 0.4, 1.4, 2.5],
+    "CivilianSteps": ["civilian_steps", "low", 0.35, 1.2, 1.5],
+    "RescueChime": ["rescue_chime", "ui", 0.45, 1.4, 0.4],
+    "SparkCrackle": ["spark_crackle", "low", 0.3, 0.7, 1.2],
+    "EngineFail": ["engine_fail", "high", 0.6, 2.4, 1.0],
+    "Tremor": ["tremor", "high", 0.65, 3.0, 2.0],
+    "EvacAlarm": ["evac_alarm", "medium", 0.4, 2.4, 3.0],
+    "EngineStartup": ["engine_startup", "medium", 0.55, 3.2, 1.0],
+    "BoardingChime": ["boarding_chime", "ui", 0.4, 1.4, 0.8],
+    "BoardingStep": ["boarding_step", "low", 0.4, 1.0, 0.6],
+    "BoardingRegister": ["boarding_register", "ui", 0.4, 0.8, 0.3],
+    "RampMotor": ["ramp_motor", "medium", 0.45, 1.8, 1.0],
+    "ShipInstability": ["ship_instability", "medium", 0.45, 2.2, 3.0],
+    "ThrusterIgnite": ["thruster_ignite", "high", 0.65, 2.0, 1.0],
+    "ShipLiftoff": ["ship_liftoff", "high", 0.7, 5.0, 2.0],
+    "CountdownTick": ["countdown_tick", "ui", 0.35, 0.4, 0.5]
+  },
+  "Ambience": ["outpost_ambience", "spaceport_ambience"]
+}

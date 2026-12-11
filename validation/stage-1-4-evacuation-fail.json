@@ -1,0 +1,66 @@
+{
+  "result": {
+    "checks": [
+      "1-4 is open after 1-3 and its story is sealed",
+      "native transition reaches Game Scene",
+      "first launch plays the 7-line intro titled LAST DEPARTURE",
+      "Last Departure is a survival level: one held wave, no wave sequence",
+      "evacuation mode: 05:00, 12 survivors, five one-minute phases",
+      "every phase uses the existing Chapter 1 roster only",
+      "EVACUATION START; control returns",
+      "the wave counter is hidden",
+      "panel: 05:00  -  MISSION STARTING, EVACUATED 0 / 12, press PLAY",
+      "12 survivors wait at the gathering area",
+      "the vessel waits with its ramp closed",
+      "the gathering area is a ground marking (never blocks)",
+      "the countdown does not run before PLAY",
+      "PLAY starts the evacuation (EVACUATION ACTIVE)",
+      "Lives run out: MISSION FAILED, the vessel does not leave",
+      "the countdown stops when the mission ends and nothing is saved as cleared",
+      "the panel reports the failure"
+    ],
+    "mode": "fail",
+    "info": {
+      "ui0": {
+        "main": "05:00  -  MISSION STARTING",
+        "sub": "EVACUATED 0 / 12     WAITING 12     SHIP READINESS 0%",
+        "note": "PRESS PLAY TO BEGIN THE EVACUATION"
+      },
+      "run": {
+        "spawned": 17,
+        "T": 50.2,
+        "frames": 1129,
+        "state": "EVACUATION ACTIVE",
+        "aboard": 2,
+        "types": {
+          "VoidSentinel": 10,
+          "VoidHound": 7
+        },
+        "spawns": 0,
+        "afterZero": 0,
+        "boardGaps": [
+          19.3
+        ],
+        "jumps": [],
+        "halts": 1,
+        "haltT": null,
+        "pauseOk": null,
+        "maxWave": 1,
+        "states": [
+          "EVACUATION ACTIVE"
+        ],
+        "depart": [],
+        "lives": 0,
+        "phaseSpawns": [
+          17,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

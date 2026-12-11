@@ -31,6 +31,9 @@
       "native victory unlocks only after all configured waves: 1-3",
       "native transition reaches Game Scene",
       "Next Mission loads configured ID 1-4",
+      "survival level: no victory before the evacuation ends 1-4",
+      "survival level: the countdown ran out, every survivor boarded and the vessel left 1-4",
+      "story stage: the result waits for the victory cinematic 1-4",
       "native victory unlocks only after all configured waves: 1-4",
       "native transition reaches Game Scene",
       "Next Mission loads configured ID 1-5",
@@ -127,7 +130,9 @@
         "Mission1-2": true,
         "story_emberfall_01_02": true,
         "Mission1-3": true,
-        "story_emberfall_01_03": true
+        "story_emberfall_01_03": true,
+        "Mission1-4": true,
+        "story_emberfall_01_04": true
       },
       "Version": 1,
       "Completed": {

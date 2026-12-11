@@ -4,211 +4,203 @@
       "Bahasa Indonesia selected",
       "1-3 is open and its story is still sealed",
       "native transition reaches Game Scene",
-      "first launch plays the 17-line intro titled THE BROKEN FREQUENCY",
+      "first launch plays the 8-line intro titled THE FALLEN OUTPOST",
       "the intro is drawn in Bahasa Indonesia",
       "the intro is modal and no wave starts under it",
-      "mission and map are The Broken Frequency (14 waves)",
-      "Astra's scanner pings the station and glitches on \"Much stronger.\"",
-      "the camera eases toward the transmission station while they look at it",
-      "MISSION START  -  THE BROKEN FREQUENCY; the shield is up and control returns",
-      "MISSION START drawn in Bahasa Indonesia",
-      "the banner fades and the camera is back on the full map",
-      "a new winding canyon route: 5134 px, 14 turns, no crossings",
-      "the road climbs north to the Primary Relay Station (Finish)",
-      "every landmark is its own new canyon model (27 distinct, no Stage 1-2 assets)",
-      "the relay station, console, dish, transmission spires, cliffs, obsidian, vent and magma fissure are on the battlefield",
-      "the road leaves the damaged canyon gate (Start); no finish structure (Warden and Astra are the finish)",
-      "every new asset renders with its own texture at gameplay scale",
-      "decorative ground pieces (9) never block; machinery, rocks and the station (18) do",
+      "mission and map are The Fallen Outpost (14 waves, the balanced 1-3 route)",
+      "the outpost runtime runs in Rescue mode",
+      "MISSION START; the shield is up and control returns",
+      "the settlement is built from the outpost models (26 pieces)",
+      "burning and collapsed homes, the hall, wrecked vehicles, generator, comms, burning and felled trees, broken wall, craters and the evacuation vessel are on the map",
+      "the road enters through the breached outpost gate",
+      "every outpost model renders with its texture",
+      "ground pieces (10) never block; buildings and wrecks (16) do",
       "no structure footprint lies on the enemy road",
-      "towers can stand on the decorative platform, walkway, plates and ash (no invisible blockers)",
-      "solid structures keep their footprints (no tower inside the generator, dish, crystals or power core)",
-      "room for towers between the structures (212 valid 40 px grid sites; 1-1 has about 265, 1-2 about 161)",
-      "the station core, console, dish, crack and vent are found on the map",
-      "Warden and Astra stand at the Finish, off the road",
-      "no tower can be placed on them",
-      "the console stands beside them, the station towers behind them",
-      "the Finish marker is the route end (hidden)",
+      "room for towers between the ruins (206 valid 40 px grid sites)",
+      "the buildings burn: 23 fires and 20 smoke plumes on the models",
+      "war aftermath: 24 scorch scars, 10 burning wrecks, falling ash and 4 smoke columns on the horizon",
+      "no scar or ground fire lies on the road",
+      "scars never block: towers stand on 7/24 of them; the others are refused only for the map's own reasons (road, a building, the island edge); towers draw over them",
+      "the evacuation vessel is drawn (idle and 6 ramp frames), its map piece keeps the footprint",
+      "Warden and Astra stand at the end of the road, before the vessel",
+      "no survivor appears before the first wave",
       "wave 1 starts",
-      "every enemy stays on the road the whole way (max 0.0 px from its centre line)",
-      "each leak costs one Life and flashes the shield once (6)",
-      "a Star Cannon is built at a roadside site for its normal price",
+      "wave 2 starts",
+      "wave 3 starts",
+      "wave 4 starts",
+      "wave 5 starts",
+      "wave 6 starts",
+      "wave 7 starts",
+      "wave 8 starts",
+      "wave 9 starts",
+      "wave 10 starts",
+      "wave 11 starts",
+      "wave 12 starts",
+      "wave 13 starts",
+      "wave 14 starts",
+      "8 survivors left the burning buildings over the battle (5 different people)",
+      "all 8 reached Astra and were rescued; they wait beside the vessel",
+      "survivors walk the whole way (no teleport: never more than 12 px in one frame)",
+      "survivors look around when they come out (Left, Right, Down)",
+      "a survivor flinches when a monster comes close",
+      "survivors are never Enemy objects (never targeted, never counted)",
+      "a wave can end while a survivor is still running (they never hold or trigger wave completion)",
+      "a survivor never blocks tower placement",
+      "survivors never cost Lives (Lives 20 kept)",
+      "the vessel tried to launch 20 times during the battle and failed",
       "native victory on 1-3 (14 waves)",
-      "all four story events play: the dead station, the first response, the unexpected match, the station draws them in",
-      "events fire in the breaks before waves 2, 7, 10 and 14 (early, middle, 64%, before the final wave), never mid-combat",
-      "every event line is heard exactly once (39 lines, no repeats)",
-      "event cues: the station focus, scanner pulse, the dish turning, the glowing cracks, the console, its hologram, shutdown, the station powering up, interference",
-      "the broken dish turns by itself (the decoration rotates a few degrees)",
-      "Astra steps up to the console; it activates and shows its hologram",
-      "the display reads RESONANCE SIGNATURE DETECTED, MATCH CONFIRMED, IDENTITY: UNKNOWN",
-      "before the final wave the whole station powers up and the interference starts",
-      "the camera focus only moves between waves, never during combat",
-      "the geothermal vent breathes steam",
-      "final wave cleared: the station scene plays, the result is held",
-      "first clear unlocks the 1-3 story and \"The Broken Frequency\"; 1-4 opens",
-      "the story progress is written to storage (it survives a restart)",
-      "scene beats: Astra at the console, the data, the relay, the coordinate below, the voice, the freeze, the console off, the look at the canyon floor",
-      "Astra reads the console hologram; the UNKNOWN VOICE says \"...closer.\"",
-      "the unknown voice has a single line: \"...closer.\"",
-      "the scene runs on its own in 110.1 s; the music ducks under the voice",
-      "then the silent ending transition (no dialogue), still before the result",
-      "the station shuts down; one small light stays on beneath the platform",
-      "the camera moves to the glowing crack and a pulse travels deeper underground",
-      "fade to black",
-      "MISSION COMPLETE  /  STAGE 1-3  -  THE BROKEN FREQUENCY",
+      "the outpost scene plays (no Nova Wisp), the result is held",
+      "first clear unlocks the 1-3 story and \"The Fallen Outpost\"; 1-4 opens",
+      "progress is written to storage",
+      "scene beats: the engines ignite, the launch fails in sparks and smoke, the ground shakes again",
+      "then the closing lines",
+      "MISSION COMPLETE  /  EMBER HOLLOW SURVIVORS SECURED",
       "mission complete drawn in Bahasa Indonesia",
-      "the normal mission result appears only after the scene and the transition (state order kept)",
-      "the camera focus is released under the result",
+      "the normal result follows",
       "native transition reaches Levels",
       "native transition reaches Game Scene",
-      "replay: short title card instead of the intro, shield already up",
-      "replay plays the station scene again before the result",
-      "SKIP is offered",
-      "SKIP goes to MISSION COMPLETE and clears the scene effects",
-      "the result follows SKIP (no softlock)",
-      "replays add no reward, completion or duplicate story record",
-      "Archives: the 1-3 story and \"The Broken Frequency\" are open",
+      "replay: title card instead of the intro; the outpost burns again",
+      "a replay adds no completion or duplicate story record",
+      "Archives: the 1-3 story and \"The Fallen Outpost\" are open",
       "every keyed text has an Indonesian translation"
     ],
     "mode": "id",
     "info": {
-      "intro": {
-        "scanSeen": true,
-        "focusIntro": 0.55,
-        "glitch": 0.92
-      },
-      "route": {
-        "length": 5134,
-        "points": 235,
-        "turns": 14
-      },
-      "landmarks": 27,
+      "landmarks": 26,
       "badTex": [],
       "onRoad": [],
-      "decorSpots": [
+      "sites": 206,
+      "fx": {
+        "fires": 23,
+        "smokes": 20,
+        "emitters": 68,
+        "scars": 24,
+        "groundFires": 10,
+        "ash": 90
+      },
+      "scarBuild": 7,
+      "scarWhy": [
+        "obstacle@1669,391",
+        "path@1184,896",
+        "ok",
+        "obstacle@1254,123",
+        "ok",
+        "path@1331,728",
+        "path@1122,699",
+        "obstacle@1367,172",
+        "obstacle@1422,293",
+        "rocky-edge@911,1029",
+        "obstacle@907,817",
+        "ok",
+        "ok",
+        "obstacle@721,433",
+        "rocky-edge@736,105",
+        "rocky-edge@1441,1028",
+        "rocky-edge@1744,1007",
+        "path@529,203",
+        "rocky-edge@1235,1034",
+        "obstacle@1287,250",
+        "ok",
+        "ok",
+        "ok",
+        "obstacle@1661,575"
+      ],
+      "civs": [
         {
-          "k": "DecorCanyonPlatform",
-          "ok": true
+          "id": 0,
+          "type": "Courier",
+          "state": "wait"
         },
         {
-          "k": "DecorCanyonWalkway",
-          "ok": true
+          "id": 1,
+          "type": "Elder",
+          "state": "wait"
         },
         {
-          "k": "DecorCanyonPlates",
-          "ok": true
+          "id": 2,
+          "type": "Medic",
+          "state": "wait"
         },
         {
-          "k": "DecorCanyonAsh",
-          "ok": true
+          "id": 3,
+          "type": "Hauler",
+          "state": "wait"
+        },
+        {
+          "id": 4,
+          "type": "Miner",
+          "state": "wait"
+        },
+        {
+          "id": 5,
+          "type": "Courier",
+          "state": "wait"
+        },
+        {
+          "id": 6,
+          "type": "Medic",
+          "state": "wait"
+        },
+        {
+          "id": 7,
+          "type": "Miner",
+          "state": "wait"
         }
       ],
-      "sites": 212,
-      "wave1": {
-        "leaked": 6,
-        "maxOff": 0,
-        "shieldHits": 6
-      },
-      "buy": {
-        "site": {
-          "x": 400,
-          "y": 280
+      "rescued": [
+        {
+          "id": 0,
+          "t": 79
         },
-        "towers": 1,
-        "money0": 640,
-        "money": 340,
-        "cost": 300,
-        "sel": 0,
-        "comm": false,
-        "modal": false,
-        "phase": "",
-        "cam": "1117.3251533742332,576.9452760736198,0.8358974358974359"
-      },
-      "events": {
-        "dead_station": {
-          "wave": 1,
-          "active": false
+        {
+          "id": 1,
+          "t": 167.5
         },
-        "first_response": {
-          "wave": 6,
-          "active": false
+        {
+          "id": 2,
+          "t": 247.9
         },
-        "unexpected_match": {
-          "wave": 9,
-          "active": false
+        {
+          "id": 3,
+          "t": 311.7
         },
-        "draws_them_in": {
-          "wave": 13,
-          "active": false
+        {
+          "id": 4,
+          "t": 430.7
+        },
+        {
+          "id": 5,
+          "t": 576.1
+        },
+        {
+          "id": 6,
+          "t": 687.6
+        },
+        {
+          "id": 7,
+          "t": 739.6
         }
-      },
-      "cues": [
-        "focus:station",
-        "pulse",
-        "antenna",
-        "cracks",
-        "console",
-        "holo",
-        "consoleOff",
-        "stationOn",
-        "interference"
       ],
-      "texts": [
-        "JEJAK RESONANSI TERDETEKSI",
-        "KECOCOKAN TERKONFIRMASI",
-        "IDENTITAS: TIDAK DIKENAL"
-      ],
-      "repeats": [],
-      "station": {
-        "dishTurned": true,
-        "holoMax": 1,
-        "consoleMax": 1,
-        "powerMax": 1,
-        "interfMax": 0.99,
-        "crackMax": 0.99,
-        "astraAtConsole": true,
-        "steamSeen": 11727,
-        "focusInWave": 0,
-        "focusOutside": 0,
-        "cameraFocus": 0.55
-      },
+      "jumps": [],
+      "attempts": 20,
+      "fails": 20,
+      "scared": true,
       "scene": {
-        "seconds": 110.1,
+        "t": 28.6,
         "beats": [
-          "approach",
-          "data",
-          "relay",
-          "coord",
-          "below",
-          "voice",
-          "freeze",
-          "off",
-          "look"
+          "launch",
+          "fail",
+          "tremor"
         ],
-        "minDuck": 0.12,
-        "holo": 1
+        "thrust": 0.7389760000000027,
+        "quake": 1.4
       },
-      "after": {
-        "phase": "transition",
-        "state": "ENDING_TRANSITION",
-        "root": false,
-        "result": false,
-        "tr": true
-      },
-      "transition": {
-        "camMax": 1,
-        "camOnCrack": true,
-        "pulsed": true,
-        "powerMin": 0,
-        "smallMax": 1,
-        "blackMax": 1
-      },
-      "states": [
-        "STORY_CINEMATIC",
-        "ENDING_TRANSITION",
-        "STAGE_CLEAR_READY",
-        "STAGE_CLEAR_DISPLAYED"
-      ]
+      "clear": {
+        "phase": "clear",
+        "big": "MISSION COMPLETE",
+        "small": "EMBER HOLLOW SURVIVORS SECURED",
+        "line": "Mengerti. Tidak ada yang tertinggal."
+      }
     }
   },
   "progress": [],

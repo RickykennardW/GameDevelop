@@ -1,0 +1,117 @@
+{
+  "result": {
+    "checks": [
+      "1-4 is open after 1-3 and its story is sealed",
+      "native transition reaches Game Scene",
+      "first launch plays the 7-line intro titled LAST DEPARTURE",
+      "Last Departure is a survival level: one held wave, no wave sequence",
+      "evacuation mode: 05:00, 12 survivors, five one-minute phases",
+      "every phase uses the existing Chapter 1 roster only",
+      "EVACUATION START; control returns",
+      "the wave counter is hidden",
+      "panel: 05:00  -  MISSION STARTING, EVACUATED 0 / 12, press PLAY",
+      "12 survivors wait at the gathering area",
+      "the vessel waits with its ramp closed",
+      "the gathering area is a ground marking (never blocks)",
+      "the countdown does not run before PLAY",
+      "PLAY starts the evacuation (EVACUATION ACTIVE)",
+      "pause freezes the countdown (70 s before and after 4 s of pause) and it continues afterwards",
+      "the countdown never goes back or resets",
+      "no wave counter and no second wave during the evacuation",
+      "timed spawns use the Chapter 1 roster (VoidSentinel 48, VoidHound 40, VoidGuard 23, VoidBrute 14, VoidGolem 1); one Golem in the final minute",
+      "all five phases spawn, pressure rising (20 / 23 / 25 / 28 / 30)",
+      "spawning stops at 00:00",
+      "boarding halts while monsters threaten the landing zone (the boarding clock stops)",
+      "the ramp opens for boarding",
+      "survivors board one at a time (11 gaps, every one >= 2.5 s: 19.3, 14.4, 17.5, 16.6, 17.2, 20.8, 14, 17.7, 16.7, 16.9, 20.1)",
+      "survivors walk to the ramp and up it (no teleport)",
+      "EVACUATED 12 / 12",
+      "the panel shows the countdown with the state",
+      "departure: the ramp closes, engines at full power, thrusters ignite, the vessel lifts off",
+      "the vessel disappears into the sky",
+      "states: EVACUATION ACTIVE, FINAL EVACUATION, DEPARTURE SEQUENCE, MISSION COMPLETED",
+      "then the mission is complete (Lives 19/20)",
+      "the mission ran its full five minutes first",
+      "the closing scene plays (no Nova Wisp)",
+      "scene beats: they watch the vessel go, the ground shakes beneath them",
+      "MISSION COMPLETE  /  EMBER HOLLOW EVACUATED",
+      "the normal result follows",
+      "the 1-4 story and \"Last Departure\" are recorded"
+    ],
+    "mode": "full",
+    "info": {
+      "ui0": {
+        "main": "05:00  -  MISSION STARTING",
+        "sub": "EVACUATED 0 / 12     WAITING 12     SHIP READINESS 0%",
+        "note": "PRESS PLAY TO BEGIN THE EVACUATION"
+      },
+      "run": {
+        "spawned": 126,
+        "T": 300,
+        "frames": 9148,
+        "state": "DEPARTURE SEQUENCE",
+        "aboard": 12,
+        "types": {
+          "VoidSentinel": 48,
+          "VoidHound": 40,
+          "VoidGuard": 23,
+          "VoidBrute": 14,
+          "VoidGolem": 1
+        },
+        "spawns": 0,
+        "afterZero": 0,
+        "boardGaps": [
+          19.3,
+          14.4,
+          17.5,
+          16.6,
+          17.2,
+          20.8,
+          14,
+          17.7,
+          16.7,
+          16.9,
+          20.1
+        ],
+        "jumps": [],
+        "halts": 1,
+        "haltT": 111.57751499999321,
+        "pauseOk": {
+          "pa": true,
+          "t0": 70,
+          "t1": 70,
+          "resumed": true
+        },
+        "maxWave": 1,
+        "states": [
+          "EVACUATION ACTIVE",
+          "FINAL EVACUATION",
+          "DEPARTURE SEQUENCE"
+        ],
+        "depart": [
+          "closing",
+          "rampClosed",
+          "maxPower",
+          "thrust",
+          "lift"
+        ],
+        "lives": 19,
+        "phaseSpawns": [
+          20,
+          23,
+          25,
+          28,
+          30
+        ],
+        "haltFrames": 35
+      },
+      "clear": {
+        "phase": "clear",
+        "big": "MISSION COMPLETE",
+        "small": "EMBER HOLLOW EVACUATED"
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

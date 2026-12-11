@@ -477,7 +477,7 @@
       "Index": 3,
       "Chapter": 1,
       "Number": 3,
-      "Name": "The Broken Frequency",
+      "Name": "The Fallen Outpost",
       "StartingGold": 600,
       "StartingLives": 20,
       "Intermission": 5,
@@ -693,7 +693,7 @@
       ],
       "ExpectedKillGold": 2388,
       "MapId": "1-3",
-      "MapName": "The Broken Frequency",
+      "MapName": "The Fallen Outpost",
       "EnemyRewards": {
         "Basic": 7,
         "VoidHound": 10,
@@ -702,7 +702,7 @@
         "VoidBrute": 14,
         "VoidGolem": 28
       },
-      "Identity": "Lava Crossing: steady sentinel streams on a short road.",
+      "Identity": "The Fallen Outpost: hold the road through burning Ember Hollow while its survivors run to the shield.",
       "DefaultEnemy": "Basic"
     },
     {
@@ -710,7 +710,7 @@
       "Index": 4,
       "Chapter": 1,
       "Number": 4,
-      "Name": "Furnace Trail",
+      "Name": "Last Departure",
       "StartingGold": 650,
       "StartingLives": 20,
       "Intermission": 5,
@@ -720,226 +720,21 @@
         {
           "Number": 1,
           "Enemies": {
-            "VoidHound": 2,
-            "VoidSentinel": 3
+            "VoidHound": 1,
+            "VoidSentinel": 1
           },
-          "SpawnInterval": 1.8,
+          "SpawnInterval": 2.9,
           "HealthScale": 0.9,
           "SpeedScale": 0.92,
           "Boss": false,
-          "Rhythm": "Build",
-          "ExpectedGold": 44,
-          "CompletionGold": 50
-        },
-        {
-          "Number": 2,
-          "Enemies": {
-            "VoidHound": 2,
-            "VoidSentinel": 5
-          },
-          "SpawnInterval": 1.347,
-          "HealthScale": 0.925,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Build",
-          "ExpectedGold": 60,
-          "CompletionGold": 54
-        },
-        {
-          "Number": 3,
-          "Enemies": {
-            "VoidHound": 3,
-            "VoidSentinel": 6
-          },
-          "SpawnInterval": 1.096,
-          "HealthScale": 1.062,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Armor",
-          "ExpectedGold": 78,
-          "CompletionGold": 58
-        },
-        {
-          "Number": 4,
-          "Enemies": {
-            "VoidHound": 2,
-            "VoidSentinel": 3,
-            "VoidGuard": 1
-          },
-          "SpawnInterval": 1.714,
-          "HealthScale": 1.058,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Recovery",
-          "ExpectedGold": 55,
-          "CompletionGold": 65
-        },
-        {
-          "Number": 5,
-          "Enemies": {
-            "VoidHound": 3,
-            "VoidSentinel": 7,
-            "VoidGuard": 2
-          },
-          "SpawnInterval": 0.893,
-          "HealthScale": 1.0,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Build",
-          "ExpectedGold": 108,
-          "CompletionGold": 68
-        },
-        {
-          "Number": 6,
-          "Enemies": {
-            "VoidHound": 4,
-            "VoidSentinel": 10,
-            "VoidGuard": 4
-          },
-          "SpawnInterval": 0.619,
-          "HealthScale": 1.025,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Pressure",
-          "ExpectedGold": 164,
-          "CompletionGold": 71
-        },
-        {
-          "Number": 7,
-          "Enemies": {
-            "VoidHound": 23,
-            "VoidSentinel": 4
-          },
-          "SpawnInterval": 0.428,
-          "HealthScale": 0.959,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Rush",
-          "ExpectedGold": 262,
-          "CompletionGold": 78
-        },
-        {
-          "Number": 8,
-          "Enemies": {
-            "VoidHound": 3,
-            "VoidSentinel": 7,
-            "VoidGuard": 2
-          },
-          "SpawnInterval": 1.0,
-          "HealthScale": 1.166,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Recovery",
-          "ExpectedGold": 108,
-          "CompletionGold": 83
-        },
-        {
-          "Number": 9,
-          "Enemies": {
-            "VoidHound": 5,
-            "VoidSentinel": 12,
-            "VoidGuard": 4
-          },
-          "SpawnInterval": 0.591,
-          "HealthScale": 1.1,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Build",
-          "ExpectedGold": 190,
-          "CompletionGold": 92
-        },
-        {
-          "Number": 10,
-          "Enemies": {
-            "VoidHound": 5,
-            "VoidSentinel": 14,
-            "VoidGuard": 5
-          },
-          "SpawnInterval": 0.536,
-          "HealthScale": 1.125,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Build",
-          "ExpectedGold": 217,
-          "CompletionGold": 95
-        },
-        {
-          "Number": 11,
-          "Enemies": {
-            "VoidGuard": 20
-          },
-          "SpawnInterval": 0.664,
-          "HealthScale": 1.286,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Armor",
-          "ExpectedGold": 220,
-          "CompletionGold": 95
-        },
-        {
-          "Number": 12,
-          "Enemies": {
-            "VoidHound": 4,
-            "VoidSentinel": 11,
-            "VoidGuard": 4
-          },
-          "SpawnInterval": 0.722,
-          "HealthScale": 1.274,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Recovery",
-          "ExpectedGold": 172,
-          "CompletionGold": 107
-        },
-        {
-          "Number": 13,
-          "Enemies": {
-            "VoidHound": 9,
-            "VoidSentinel": 23,
-            "VoidGuard": 9
-          },
-          "SpawnInterval": 0.344,
-          "HealthScale": 1.249,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Pressure",
-          "ExpectedGold": 373,
-          "CompletionGold": 112
-        },
-        {
-          "Number": 14,
-          "Enemies": {
-            "VoidHound": 9,
-            "VoidSentinel": 24,
-            "VoidGuard": 9
-          },
-          "SpawnInterval": 0.347,
-          "HealthScale": 1.372,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Pressure",
-          "ExpectedGold": 381,
-          "CompletionGold": 116
-        },
-        {
-          "Number": 15,
-          "Enemies": {
-            "VoidHound": 9,
-            "VoidSentinel": 24,
-            "VoidGuard": 9
-          },
-          "SpawnInterval": 0.357,
-          "HealthScale": 1.493,
-          "SpeedScale": 0.92,
-          "Boss": false,
-          "Rhythm": "Pressure",
-          "ExpectedGold": 381,
-          "CompletionGold": 128
+          "Rhythm": "Survival",
+          "ExpectedGold": 18,
+          "CompletionGold": 150
         }
       ],
-      "ExpectedKillGold": 2813,
+      "ExpectedKillGold": 1285,
       "MapId": "1-4",
-      "MapName": "Furnace Trail",
+      "MapName": "Last Departure",
       "EnemyRewards": {
         "VoidHound": 10,
         "VoidSentinel": 8,
@@ -947,8 +742,13 @@
         "VoidBrute": 14,
         "VoidGolem": 28
       },
-      "Identity": "Furnace Trail: the first armor. Guards punish bare cannons.",
-      "DefaultEnemy": "VoidSentinel"
+      "Identity": "Last Departure: five minutes, no waves. Hold the landing pad while the survivors board the evacuation vessel.",
+      "DefaultEnemy": "VoidSentinel",
+      "Survival": {
+        "Duration": 300,
+        "Civilians": 12,
+        "Note": "No waves: tools/outpost-runtime.js feeds this one wave for the whole evacuation (OutpostConfig.Levels.1-4.Phases)."
+      }
     },
     {
       "Id": "1-5",
@@ -9288,154 +9088,288 @@
         "Kind": "Mission",
         "Level": "1-3",
         "Chapter": 1,
-        "Title": "THE BROKEN FREQUENCY",
-        "Subtitle": "Ashen Divide  -  Emberfall",
-        "RecordTitle": "1-3  -  The Broken Frequency",
-        "RecordSummary": "The recovered coordinates lead to an abandoned transmission station in a volcanic canyon. It answers a signal that is not its own.",
+        "Title": "THE FALLEN OUTPOST",
+        "Subtitle": "Ember Hollow  -  Emberfall",
+        "RecordTitle": "1-3  -  The Fallen Outpost",
+        "RecordSummary": "Warden and Astra bring the cave data home to Ember Hollow and find the outpost burning. They hold the road while the survivors run to them.",
         "Category": "Emberfall Chronicles",
         "StartBanner": "MISSION START",
         "StageClear": "MISSION COMPLETE",
-        "Secured": "STAGE 1-3  -  THE BROKEN FREQUENCY",
-        "Finale": "station",
-        "Device": "CanyonConsole",
+        "Secured": "EMBER HOLLOW SURVIVORS SECURED",
+        "Finale": "outpost",
         "HubDistance": 70,
-        "DeviceLens": [
-          0.5,
-          0.42
-        ],
-        "Ambience": "assets/audio/story/canyon_ambience.ogg",
-        "Station": {
-          "Ring": "CanyonStation",
-          "RingLens": [
-            0.5,
-            0.36
-          ],
-          "Console": "CanyonConsole",
-          "ConsoleLens": [
-            0.5,
-            0.42
-          ],
-          "Dish": "CanyonDish",
-          "DishLens": [
-            0.5,
-            0.36
-          ],
-          "Crack": "DecorCanyonFissure",
-          "Vents": [
-            "CanyonVent"
-          ],
-          "Note": "Lens fractions are positions inside the decoration sprite (0..1): the signal core, the console screen, the dish feed."
-        },
+        "Ambience": "assets/audio/story/outpost_ambience.ogg",
         "Lines": [
           {
             "Speaker": "Warden",
             "Expression": "neutral",
-            "Text": "These coordinates better lead somewhere useful.",
+            "Text": "Ember Hollow is just past this ridge. Command needs to see that data.",
             "Key": "story.emberfall_01_03.lines_01"
           },
           {
             "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "They should. The recording pointed directly here.",
+            "Expression": "worried",
+            "Text": "Warden... that smoke. It is coming from the outpost.",
             "Key": "story.emberfall_01_03.lines_02"
           },
           {
             "Speaker": "Warden",
             "Expression": "surprised",
-            "Text": "An old transmission station?",
-            "Look": "station",
+            "Text": "The outpost is on fire!",
             "Key": "story.emberfall_01_03.lines_03"
           },
           {
             "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Looks like it. This place used to connect several communication outposts across Emberfall.",
+            "Expression": "worried",
+            "Text": "The tremor hit here too. But a tremor does not tear walls apart like that.",
             "Key": "story.emberfall_01_03.lines_04"
           },
           {
             "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "So we can finally send our report?",
+            "Expression": "worried",
+            "Text": "Those are claw marks.",
             "Key": "story.emberfall_01_03.lines_05"
           },
           {
             "Speaker": "Astra",
-            "Expression": "teasing",
-            "Text": "That's the plan. Assuming the station still works.",
+            "Expression": "worried",
+            "Text": "There are still people down there. We have to help them!",
             "Key": "story.emberfall_01_03.lines_06"
           },
           {
             "Speaker": "Warden",
             "Expression": "neutral",
-            "Text": "Something wrong?",
-            "Scan": true,
+            "Text": "Then we hold the road. Anyone who reaches us gets out alive.",
+            "ShieldOn": true,
             "Key": "story.emberfall_01_03.lines_07"
           },
           {
             "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "The signal is getting stronger.",
-            "Scan": true,
+            "Expression": "neutral",
+            "Text": "I will guide them into the shield. Go!",
             "Key": "story.emberfall_01_03.lines_08"
-          },
+          }
+        ],
+        "Shield": [],
+        "Comms": [
           {
-            "Speaker": "Warden",
+            "Speaker": "Astra",
             "Expression": "surprised",
-            "Text": "Stronger than at the ruins?",
-            "Scan": true,
-            "Key": "story.emberfall_01_03.lines_09"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Much stronger.",
-            "Scan": true,
-            "Glitch": true,
-            "Key": "story.emberfall_01_03.lines_10"
+            "Text": "Survivors! They are coming out of the houses. Keep the road clear for them!",
+            "BeforeWave": 2,
+            "Key": "story.emberfall_01_03.comms_01"
           },
           {
             "Speaker": "Warden",
             "Expression": "worried",
-            "Text": "Please tell me that's normal.",
-            "Key": "story.emberfall_01_03.lines_11"
+            "Text": "Where are these things coming from?",
+            "BeforeWave": 4,
+            "Key": "story.emberfall_01_03.comms_02"
           },
           {
             "Speaker": "Astra",
             "Expression": "worried",
-            "Text": "...It's not.",
-            "Key": "story.emberfall_01_03.lines_12"
+            "Text": "The ground split open in the tremor. They climbed out of the cracks.",
+            "BeforeWave": 4,
+            "Key": "story.emberfall_01_03.comms_03"
           },
           {
             "Speaker": "Astra",
             "Expression": "neutral",
-            "Text": "I think whatever we're looking for is connected to this station.",
-            "Look": "station",
-            "Key": "story.emberfall_01_03.lines_13"
+            "Text": "There is an evacuation ship on the landing pad. If we can get it running...",
+            "BeforeWave": 6,
+            "Key": "story.emberfall_01_03.comms_04"
           },
           {
             "Speaker": "Warden",
             "Expression": "neutral",
-            "Text": "Then let's get inside, send our report, and get out.",
+            "Text": "One problem at a time.",
+            "BeforeWave": 6,
+            "Key": "story.emberfall_01_03.comms_05"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "Command is not answering. Nobody is.",
+            "BeforeWave": 8,
+            "Key": "story.emberfall_01_03.comms_06"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "worried",
+            "Text": "That ship keeps trying to start.",
+            "BeforeWave": 10,
+            "Key": "story.emberfall_01_03.comms_07"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "Its core is damaged. It cannot lift off like this.",
+            "BeforeWave": 10,
+            "Key": "story.emberfall_01_03.comms_08"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "This is the last of them. Hold on!",
+            "BeforeWave": 14,
+            "Key": "story.emberfall_01_03.comms_09"
+          }
+        ],
+        "Cinematic": [
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "That is everyone we could find.",
+            "Key": "story.emberfall_01_03.cinematic_01"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Then let us get them out of here.",
+            "Beat": "launch",
+            "Key": "story.emberfall_01_03.cinematic_02"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "surprised",
+            "Text": "The engines are igniting... no, no, no!",
+            "Beat": "fail",
+            "Key": "story.emberfall_01_03.cinematic_03"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "worried",
+            "Text": "It is not going anywhere like that.",
+            "Key": "story.emberfall_01_03.cinematic_04"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "The core needs time to charge. Five minutes, maybe.",
+            "Key": "story.emberfall_01_03.cinematic_05"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Then we give it five minutes.",
+            "Key": "story.emberfall_01_03.cinematic_06"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "Warden... the ground is still shaking. Whatever broke this outpost is not finished.",
+            "Beat": "tremor",
+            "Key": "story.emberfall_01_03.cinematic_07"
+          }
+        ],
+        "Ending": [
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Get everyone to the landing pad. We hold until that ship flies.",
+            "Key": "story.emberfall_01_03.ending_01"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "Understood. Nobody gets left behind.",
+            "Key": "story.emberfall_01_03.ending_02"
+          }
+        ]
+      },
+      "story_emberfall_01_03": {
+        "Kind": "Record",
+        "Chapter": 1,
+        "Title": "The Fallen Outpost",
+        "RecordTitle": "The Fallen Outpost",
+        "Category": "Emberfall Chronicles",
+        "RecordSummary": "Warden and Astra returned from the cave to report to Command and found Ember Hollow burning. Creatures had climbed out of the cracks the tremor left behind.",
+        "Lines": [
+          {
+            "Speaker": "FieldLog",
+            "Expression": "",
+            "Text": "Ember Hollow outpost overrun shortly after the tremor. Defences down, Command unreachable.",
+            "Key": "story.story_emberfall_01_03.lines_01"
+          },
+          {
+            "Speaker": "FieldLog",
+            "Expression": "",
+            "Text": "Warden and Astra held the road while survivors escaped the burning homes.",
+            "Key": "story.story_emberfall_01_03.lines_02"
+          },
+          {
+            "Speaker": "FieldLog",
+            "Expression": "",
+            "Text": "The evacuation vessel attempted launch and failed: core damaged, charge estimated at five minutes.",
+            "Key": "story.story_emberfall_01_03.lines_03"
+          },
+          {
+            "Speaker": "FieldLog",
+            "Expression": "",
+            "Text": "Note: the creatures appear to rise from fissures opened by the tremor. Source unknown.",
+            "Key": "story.story_emberfall_01_03.lines_04"
+          }
+        ]
+      },
+      "Mission1-4": {
+        "Kind": "Mission",
+        "Level": "1-4",
+        "Chapter": 1,
+        "Title": "LAST DEPARTURE",
+        "Subtitle": "Ember Hollow Spaceport  -  Emberfall",
+        "RecordTitle": "1-4  -  Last Departure",
+        "RecordSummary": "Five minutes to charge a damaged ship. Warden and Astra hold the landing pad while the survivors of Ember Hollow board.",
+        "Category": "Emberfall Chronicles",
+        "StartBanner": "EVACUATION START",
+        "StageClear": "MISSION COMPLETE",
+        "Secured": "EMBER HOLLOW EVACUATED",
+        "Finale": "outpost",
+        "HubDistance": 70,
+        "Ambience": "assets/audio/story/spaceport_ambience.ogg",
+        "Lines": [
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "Core power at twelve percent. It is charging.",
+            "Key": "story.emberfall_01_04.lines_01"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "How long?",
+            "Key": "story.emberfall_01_04.lines_02"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "Five minutes. The survivors board while it charges.",
+            "Key": "story.emberfall_01_04.lines_03"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "worried",
+            "Text": "And the monsters?",
+            "Key": "story.emberfall_01_04.lines_04"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "They are following the tremors. Straight toward us.",
+            "Key": "story.emberfall_01_04.lines_05"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Then they will have to get through me first.",
             "ShieldOn": true,
-            "Key": "story.emberfall_01_03.lines_14"
+            "Key": "story.emberfall_01_04.lines_06"
           },
           {
             "Speaker": "Astra",
             "Expression": "happy",
-            "Text": "Sounds easy enough.",
-            "Key": "story.emberfall_01_03.lines_15"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Whenever you say that, something usually goes wrong.",
-            "Key": "story.emberfall_01_03.lines_16"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "happy",
-            "Text": "(laughs) Come on, Warden.",
-            "Key": "story.emberfall_01_03.lines_17"
+            "Text": "Boarding starts now!",
+            "Key": "story.emberfall_01_04.lines_07"
           }
         ],
         "Shield": [],
@@ -9443,525 +9377,133 @@
           {
             "Speaker": "Astra",
             "Expression": "neutral",
-            "Text": "There's no power running through the main system.",
-            "BeforeWave": 2,
-            "Cue": "focus:station",
-            "Event": "dead_station",
-            "Key": "story.emberfall_01_03.comms_01"
+            "Text": "First survivors are aboard. Keep them coming!",
+            "Key": "story.emberfall_01_04.comms_01",
+            "At": 45
           },
           {
             "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Can you restart it?",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_02"
+            "Expression": "worried",
+            "Text": "More of them on the road. Faster this time.",
+            "Key": "story.emberfall_01_04.comms_02",
+            "At": 100
           },
           {
             "Speaker": "Astra",
             "Expression": "neutral",
-            "Text": "Maybe. The power conduits look damaged, but the central relay is still intact.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_03"
+            "Text": "Core at fifty percent. Halfway there!",
+            "Key": "story.emberfall_01_04.comms_03",
+            "At": 150
           },
           {
             "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "How long?",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_04"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "A few minutes.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_05"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "happy",
-            "Text": "Take your time. I'll keep watch.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_06"
+            "Expression": "worried",
+            "Text": "They are throwing everything at us!",
+            "Key": "story.emberfall_01_04.comms_04",
+            "At": 200
           },
           {
             "Speaker": "Astra",
             "Expression": "surprised",
-            "Text": "Wait...",
-            "BeforeWave": 2,
-            "Cue": "pulse",
-            "Key": "story.emberfall_01_03.comms_07"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "What now?",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_08"
+            "Text": "Final minute! Engines are warming up!",
+            "Key": "story.emberfall_01_04.comms_05",
+            "At": 240
           },
           {
             "Speaker": "Astra",
             "Expression": "worried",
-            "Text": "The signal is still active. Even without power.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_09"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "That doesn't make sense.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_10"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Exactly.",
-            "BeforeWave": 2,
-            "Key": "story.emberfall_01_03.comms_11"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "Did that thing just move?",
-            "BeforeWave": 7,
-            "Cue": "antenna",
-            "Event": "first_response",
-            "Key": "story.emberfall_01_03.comms_12"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "It shouldn't be able to.",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_13"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "That's reassuring.",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_14"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Something is activating the station remotely.",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_15"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Can you identify the source?",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_16"
+            "Text": "The landing zone is not clear. I cannot board anyone like this!",
+            "Event": "halt",
+            "Key": "story.emberfall_01_04.comms_06"
           },
           {
             "Speaker": "Astra",
             "Expression": "neutral",
-            "Text": "Not yet. But it's definitely not coming from the station itself.",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_17"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Then where?",
-            "BeforeWave": 7,
-            "Key": "story.emberfall_01_03.comms_18"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "I think the station is receiving a transmission from somewhere beneath us.",
-            "BeforeWave": 7,
-            "Cue": "cracks",
-            "Key": "story.emberfall_01_03.comms_19"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "surprised",
-            "Text": "That's strange...",
-            "BeforeWave": 10,
-            "Cue": "console",
-            "Event": "unexpected_match",
-            "Key": "story.emberfall_01_03.comms_20"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "What happened?",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_21"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "I didn't activate anything.",
-            "BeforeWave": 10,
-            "Cue": "holo",
-            "Key": "story.emberfall_01_03.comms_22"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Can you read it?",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_23"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Partially. It's trying to identify something.",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_24"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "Resonance match? Astra, what does that mean?",
-            "BeforeWave": 10,
-            "Display": [
-              "RESONANCE SIGNATURE DETECTED",
-              "MATCH CONFIRMED"
-            ],
-            "Key": "story.emberfall_01_03.comms_25"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "I... don't know.",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_26"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Did you activate the scanner?",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_27"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "No. It was reading something before I even touched it.",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_28"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Maybe we should stop.",
-            "BeforeWave": 10,
-            "Pause": 1.2,
-            "Key": "story.emberfall_01_03.comms_29"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "surprised",
-            "Text": "Wait. There's more.",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_30"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Whatever this system is detecting, it doesn't know what I am.",
-            "BeforeWave": 10,
-            "Display": [
-              "IDENTITY: UNKNOWN"
-            ],
-            "Key": "story.emberfall_01_03.comms_31"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Then why is it responding to you?",
-            "BeforeWave": 10,
-            "Key": "story.emberfall_01_03.comms_32"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "...That's what I'd like to know.",
-            "BeforeWave": 10,
-            "CueEnd": "consoleOff",
-            "Key": "story.emberfall_01_03.comms_33"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "Astra! The entire station is powering up!",
-            "BeforeWave": 14,
-            "Cue": "stationOn",
-            "Event": "draws_them_in",
-            "Key": "story.emberfall_01_03.comms_34"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "surprised",
-            "Text": "I can see that!",
-            "BeforeWave": 14,
-            "Key": "story.emberfall_01_03.comms_35"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Can you shut it down?",
-            "BeforeWave": 14,
-            "Key": "story.emberfall_01_03.comms_36"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Not until I finish tracing the transmission!",
-            "BeforeWave": 14,
-            "Cue": "interference",
-            "Key": "story.emberfall_01_03.comms_37"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "It's attracting them!",
-            "BeforeWave": 14,
-            "Key": "story.emberfall_01_03.comms_38"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Then let's make sure nothing gets close to you!",
-            "BeforeWave": 14,
-            "Key": "story.emberfall_01_03.comms_39"
+            "Text": "All aboard! Clear the pad so it can lift off!",
+            "Event": "all_aboard",
+            "Key": "story.emberfall_01_04.comms_07"
           }
         ],
         "Cinematic": [
           {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Please tell me we're finished.",
-            "Beat": "approach",
-            "Key": "story.emberfall_01_03.cinematic_01"
-          },
-          {
             "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Almost. I managed to recover the transmission data.",
-            "Beat": "data",
-            "Key": "story.emberfall_01_03.cinematic_02"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "And?",
-            "Key": "story.emberfall_01_03.cinematic_03"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "The station isn't generating the signal.",
-            "Key": "story.emberfall_01_03.cinematic_04"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "Then what is it doing?",
-            "Key": "story.emberfall_01_03.cinematic_05"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Repeating it. Like a relay.",
-            "Beat": "relay",
-            "Key": "story.emberfall_01_03.cinematic_06"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "So the actual source is somewhere else.",
-            "Key": "story.emberfall_01_03.cinematic_07"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Exactly.",
-            "Key": "story.emberfall_01_03.cinematic_08"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "surprised",
-            "Text": "Wait... there's another coordinate.",
-            "Beat": "coord",
-            "Key": "story.emberfall_01_03.cinematic_09"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Where does it lead?",
-            "Key": "story.emberfall_01_03.cinematic_10"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Below us.",
-            "Beat": "below",
-            "Key": "story.emberfall_01_03.cinematic_11"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "Below the station?",
-            "Key": "story.emberfall_01_03.cinematic_12"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Much deeper. Beneath the caldera.",
-            "Key": "story.emberfall_01_03.cinematic_13"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "There's nothing down there. At least, nothing on any map I've seen.",
-            "Key": "story.emberfall_01_03.cinematic_14"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Then why is this station receiving a signal from there?",
-            "Key": "story.emberfall_01_03.cinematic_15"
-          },
-          {
-            "Speaker": "Unknown",
-            "Expression": "",
-            "Text": "...closer.",
-            "Beat": "voice",
-            "Key": "story.emberfall_01_03.cinematic_16"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "surprised",
-            "Text": "...Did you hear that?",
-            "Beat": "freeze",
-            "Key": "story.emberfall_01_03.cinematic_17"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "Yes.",
-            "Key": "story.emberfall_01_03.cinematic_18"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "That's the same voice.",
-            "Key": "story.emberfall_01_03.cinematic_19"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "The one from the outpost...",
-            "Key": "story.emberfall_01_03.cinematic_20"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "We're leaving. Now.",
-            "Beat": "off",
-            "Key": "story.emberfall_01_03.cinematic_21"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Wait. I managed to save the coordinates.",
-            "Key": "story.emberfall_01_03.cinematic_22"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "worried",
-            "Text": "Astra.",
-            "Key": "story.emberfall_01_03.cinematic_23"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "I know. I know. We need to report this.",
-            "Key": "story.emberfall_01_03.cinematic_24"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "And we're not going any deeper without knowing what we're dealing with.",
-            "Key": "story.emberfall_01_03.cinematic_25"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "neutral",
-            "Text": "Agreed.",
-            "Key": "story.emberfall_01_03.cinematic_26"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "worried",
-            "Text": "But I think we've finally found where the signal is coming from.",
-            "Beat": "look",
-            "Key": "story.emberfall_01_03.cinematic_27"
-          },
-          {
-            "Speaker": "Warden",
-            "Expression": "neutral",
-            "Text": "Then that's where the answers are.",
-            "Key": "story.emberfall_01_03.cinematic_28"
-          },
-          {
-            "Speaker": "Astra",
-            "Expression": "teasing",
-            "Text": "Or more questions.",
-            "Key": "story.emberfall_01_03.cinematic_29"
-          },
-          {
-            "Speaker": "Warden",
             "Expression": "happy",
-            "Text": "With our luck? Probably both.",
-            "Key": "story.emberfall_01_03.cinematic_30"
+            "Text": "They are clear! The ship made it!",
+            "Beat": "watch",
+            "Key": "story.emberfall_01_04.cinematic_01"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Every one of them. Not bad.",
+            "Key": "story.emberfall_01_04.cinematic_02"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "worried",
+            "Text": "Warden... the signal from the cave. It is here. It is right under us.",
+            "Beat": "quake",
+            "Key": "story.emberfall_01_04.cinematic_03"
+          },
+          {
+            "Speaker": "Warden",
+            "Expression": "worried",
+            "Text": "Then Command never stood a chance.",
+            "Key": "story.emberfall_01_04.cinematic_04"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "Whatever is waiting below Emberfall, it knows we are here.",
+            "Key": "story.emberfall_01_04.cinematic_05"
           }
         ],
-        "Transition": {
-          "Seconds": 9.0,
-          "Note": "No voice: the station shuts down, one small light stays on beneath the platform, the camera moves to the glowing crack, a faint pulse travels deeper underground, fade to black, then MISSION COMPLETE."
-        }
+        "Ending": [
+          {
+            "Speaker": "Warden",
+            "Expression": "neutral",
+            "Text": "Then we go to it. Together.",
+            "Key": "story.emberfall_01_04.ending_01"
+          },
+          {
+            "Speaker": "Astra",
+            "Expression": "neutral",
+            "Text": "Together.",
+            "Key": "story.emberfall_01_04.ending_02"
+          }
+        ]
       },
-      "story_emberfall_01_03": {
+      "story_emberfall_01_04": {
         "Kind": "Record",
         "Chapter": 1,
-        "Title": "The Broken Frequency",
-        "RecordTitle": "The Broken Frequency",
+        "Title": "Last Departure",
+        "RecordTitle": "Last Departure",
         "Category": "Emberfall Chronicles",
-        "RecordSummary": "Warden and Astra followed the recovered coordinates to an abandoned transmission station in Ashen Divide. The station was not the source of the transmission; it was repeating a signal from somewhere beneath the Emberfall caldera.",
+        "RecordSummary": "The survivors of Ember Hollow left aboard the evacuation vessel. Astra traced the cave signal to the ground beneath the spaceport.",
         "Lines": [
           {
             "Speaker": "FieldLog",
             "Expression": "",
-            "Text": "Warden and Astra followed the recovered coordinates to an abandoned transmission station in Ashen Divide.",
-            "Key": "story.story_emberfall_01_03.lines_01"
+            "Text": "Evacuation vessel launched from Ember Hollow spaceport with all registered survivors aboard.",
+            "Key": "story.story_emberfall_01_04.lines_01"
           },
           {
             "Speaker": "FieldLog",
             "Expression": "",
-            "Text": "Although the station appeared inactive, it began responding to Astra's presence. Its systems detected an unknown resonance signature.",
-            "Key": "story.story_emberfall_01_03.lines_02"
+            "Text": "Warden and Astra remained on the ground to hold the landing pad.",
+            "Key": "story.story_emberfall_01_04.lines_02"
           },
           {
             "Speaker": "FieldLog",
             "Expression": "",
-            "Text": "The station was not the source of the mysterious transmission. It was merely repeating a signal originating somewhere beneath the Emberfall caldera.",
-            "Key": "story.story_emberfall_01_03.lines_03"
+            "Text": "The signal first recorded in the cave was detected directly beneath the spaceport.",
+            "Key": "story.story_emberfall_01_04.lines_03"
           },
           {
             "Speaker": "FieldLog",
             "Expression": "",
-            "Text": "Before leaving, Warden and Astra heard the same mysterious voice again. This time, it said only one word. 'Closer.'",
-            "Key": "story.story_emberfall_01_03.lines_04"
+            "Text": "Its source lies somewhere below Emberfall.",
+            "Key": "story.story_emberfall_01_04.lines_04"
           }
         ]
       }
@@ -9975,7 +9517,9 @@
       "Mission1-2",
       "story_emberfall_01_02",
       "Mission1-3",
-      "story_emberfall_01_03"
+      "story_emberfall_01_03",
+      "Mission1-4",
+      "story_emberfall_01_04"
     ],
     "Art": {
       "Sketch": "assets/prologue/story/dream_sketch.png"
@@ -9997,6 +9541,10 @@
       "1-3": [
         "Mission1-3",
         "story_emberfall_01_03"
+      ],
+      "1-4": [
+        "Mission1-4",
+        "story_emberfall_01_04"
       ]
     },
     "Superseded": {

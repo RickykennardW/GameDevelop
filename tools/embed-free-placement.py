@@ -69,7 +69,7 @@ if not any(entry[2]=='creature-runtime.js' for entry in mapping):
     group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
     mapping.append([10,[0,0,len(group['events'])-1],'creature-runtime.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
-for filename in ['enemy-variant-runtime.js']:
+for filename in ['enemy-variant-runtime.js','outpost-runtime.js']:   # outpost: Ember Hollow, Stages 1-3 / 1-4
     # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
     if not any(entry[2]==filename for entry in mapping):
         index=len(scene['events'][0]['events'])

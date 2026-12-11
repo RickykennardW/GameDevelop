@@ -57,7 +57,8 @@ def check_route(m, points, surface, width):
 def structure_hull(asset):
     """Normalised convex hull of an exported structure's solid pixels: the same outline drives the blocked circle."""
     from PIL import Image
-    im = Image.open(ROOT / blender_states()[asset]['default']).convert('RGBA').getchannel('A').resize((128, 128))
+    st = blender_states()[asset]   # a stateful model (the 1-3/1-4 vessel: idle, ramp) uses its first state
+    im = Image.open(ROOT / st.get('default', next(iter(st.values())))).convert('RGBA').getchannel('A').resize((128, 128))
     w, h = im.size; px = im.load()
     pts = sorted({(x / w, y / h) for y in range(h) for x in range(w) if px[x, y] > 200})
     def cross(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
@@ -257,6 +258,10 @@ def blender_states():
     return _MANIFEST
 
 
+def first_state(asset):
+    st = blender_states().get(asset, {}); return 'default' if 'default' in st or not st else next(iter(st))
+
+
 def blender_prop(kit, kind, state):
     asset = read('tools/chapter-maps.json').get('BlenderProps', {}).get(kit, {}).get(kind)
     if not asset: return None
@@ -365,7 +370,7 @@ def compile_maps():
             Badges={b: f'{OUT}/badges/badge_{b}.png' for b in ('gold', 'aether', 'debris', 'refinery_ruin', 'refinery_active')},
             Refinery={} if m.get('Prologue') else refinery_meta(m), Prologue=bool(m.get('Prologue')), Shapes=shapes,
             PropAnimations={**{k: blender_prop(m['Kit'], k, 'intact') or f'Prop_{m["Kit"]}_{k}' for k in KINDS},
-                            **{s[0]: f'{s[1]}_default' for s in m.get('Structures', []) + m.get('Landmarks', [])},
+                            **{s[0]: f'{s[1]}_{first_state(s[1])}' for s in m.get('Structures', []) + m.get('Landmarks', [])},
                             **{scenery_kind(a): f'{a}_default' for a, _ in cfg.get('Scenery', {}).get('Sets', {}).get(m['Kit'], []) if scenery_kind(a) in shapes},
                             **{k: f'C0{m["Chapter"]}_ENV_{k[5:].upper()}_001_default' for k in ('RouteSpawn', 'RouteBase') if k in shapes},
                             **({'RouteBase': m['RouteBase'] + '_default'} if m.get('RouteBase') and 'RouteBase' in shapes else {}),

@@ -1,0 +1,336 @@
+{
+ "method": "numpy synthesis (tools/compose-outpost-audio.py), local Chromium WebCodecs Opus 64k mono; no samples or downloads",
+ "sampleRate": 48000,
+ "assets": [
+  {
+   "id": "outpost_ambience",
+   "file": "assets/audio/story/outpost_ambience.ogg",
+   "bytes": 151563,
+   "sha256": "d86e697c152c3674a68f122a00b393ab68f9d57fd3adcc102f8b4c0ca601e985",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.033491388297245975,
+    "peak": 0.48208314180374146,
+    "loopJump": 0.0009087618673220277,
+    "edgeRMS": 0.028375593864036864
+   }
+  },
+  {
+   "id": "outpost_explosion",
+   "file": "assets/audio/story/outpost_explosion.ogg",
+   "bytes": 21192,
+   "sha256": "3d5b8c0ce912e3b2422304e2ac2a3893e4c56dca052680335fb977936ee05941",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.09778930181577293,
+    "peak": 0.6083870530128479,
+    "loopJump": 0.00280648899206426,
+    "edgeRMS": 0.2126830619580877
+   }
+  },
+  {
+   "id": "metal_collapse",
+   "file": "assets/audio/story/metal_collapse.ogg",
+   "bytes": 23051,
+   "sha256": "7113fbc669439075782ca901228ae59ce103972b32f5c3928c3b17b79ff61562",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.09704389333472141,
+    "peak": 0.6311508417129517,
+    "loopJump": 0.00525348074734211,
+    "edgeRMS": 0.10053567352743142
+   }
+  },
+  {
+   "id": "fire_flare",
+   "file": "assets/audio/story/fire_flare.ogg",
+   "bytes": 15584,
+   "sha256": "f5e58084c2088b87f5ee443aa2132871929576b518518c41815a17baa36c9edb",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.06182993381998261,
+    "peak": 0.5410715341567993,
+    "loopJump": 0.0020919021917507052,
+    "edgeRMS": 0.026282041446464087
+   }
+  },
+  {
+   "id": "outpost_alarm",
+   "file": "assets/audio/story/outpost_alarm.ogg",
+   "bytes": 24898,
+   "sha256": "1d660587d51d1981c28070961f68e156d759bceda599a0666daaa4ca728d907d",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.3796230813084258,
+    "peak": 0.5789608955383301,
+    "loopJump": 0.00031720841070637107,
+    "edgeRMS": 0.19412506129807522
+   }
+  },
+  {
+   "id": "civilian_panic",
+   "file": "assets/audio/story/civilian_panic.ogg",
+   "bytes": 13586,
+   "sha256": "b19059dd87296243d8b275bbaa4ea4e089fa6b537dc00b5823e4b3a4a056ff6c",
+   "decoded": {
+    "duration": 1.4,
+    "samples": 67200,
+    "channels": 1,
+    "rms": 0.19248511962322756,
+    "peak": 0.63504558801651,
+    "loopJump": 0.00026640159194357693,
+    "edgeRMS": 0.028281659288184463
+   }
+  },
+  {
+   "id": "civilian_steps",
+   "file": "assets/audio/story/civilian_steps.ogg",
+   "bytes": 11747,
+   "sha256": "1f5d210703a5692cc4d17ea18544492d5f430526f988d63dd8a0c56dd919d781",
+   "decoded": {
+    "duration": 1.2,
+    "samples": 57600,
+    "channels": 1,
+    "rms": 0.05131883347109022,
+    "peak": 0.6442422866821289,
+    "loopJump": 4.478290020415443e-05,
+    "edgeRMS": 0.0026817231616593257
+   }
+  },
+  {
+   "id": "rescue_chime",
+   "file": "assets/audio/story/rescue_chime.ogg",
+   "bytes": 13575,
+   "sha256": "baafb996206857a36b5a291d0cd081470e35cb175fa2a292c9c6eb104478b1a5",
+   "decoded": {
+    "duration": 1.4,
+    "samples": 67200,
+    "channels": 1,
+    "rms": 0.125780581821857,
+    "peak": 0.6295570731163025,
+    "loopJump": 0.0035451722651487216,
+    "edgeRMS": 0.14114757044739037
+   }
+  },
+  {
+   "id": "spark_crackle",
+   "file": "assets/audio/story/spark_crackle.ogg",
+   "bytes": 7020,
+   "sha256": "3681de14bb46f689d80b03dcafcc46b56b7b52252a1d2ee16100263b101143d0",
+   "decoded": {
+    "duration": 0.7,
+    "samples": 33600,
+    "channels": 1,
+    "rms": 0.04607929466662912,
+    "peak": 0.5566244125366211,
+    "loopJump": 0.0036574802070390433,
+    "edgeRMS": 0.04141409680063142
+   }
+  },
+  {
+   "id": "engine_fail",
+   "file": "assets/audio/story/engine_fail.ogg",
+   "bytes": 23147,
+   "sha256": "f188e7e05e80233f0ad95e3d63a894a23b48426ccf4db687916ed933f60e097d",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.15219071129335973,
+    "peak": 0.5862644910812378,
+    "loopJump": 0.0006841437934781425,
+    "edgeRMS": 0.046200928464586656
+   }
+  },
+  {
+   "id": "tremor",
+   "file": "assets/audio/story/tremor.ogg",
+   "bytes": 28668,
+   "sha256": "c36db50bd8f6a02691c8cf181531d3f1f9bb40f9b44189130183d0b33eae1386",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.10965100282538039,
+    "peak": 0.6143708229064941,
+    "loopJump": 0.0019035707136936253,
+    "edgeRMS": 0.020713676978962987
+   }
+  },
+  {
+   "id": "spaceport_ambience",
+   "file": "assets/audio/story/spaceport_ambience.ogg",
+   "bytes": 151654,
+   "sha256": "f2d11a151796545aa728ad5c72ba7a11e0acbeb9cee5273f2233fd071ce34e51",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.11527052994578658,
+    "peak": 0.49636220932006836,
+    "loopJump": 0.16810833849012852,
+    "edgeRMS": 0.11404981707515537
+   }
+  },
+  {
+   "id": "evac_alarm",
+   "file": "assets/audio/story/evac_alarm.ogg",
+   "bytes": 23059,
+   "sha256": "f862c17ff941767e93296375f9125be7f59257b25f5a1608ef547ce90dd3e519",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.3408951160778413,
+    "peak": 0.5550894737243652,
+    "loopJump": 0.00015695104957558215,
+    "edgeRMS": 0.21029029078201109
+   }
+  },
+  {
+   "id": "engine_startup",
+   "file": "assets/audio/story/engine_startup.ogg",
+   "bytes": 30708,
+   "sha256": "78a6aef7760e28c1aca106fc17fabe6fb08a127b3946da941dec43070db25965",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.18946457209486514,
+    "peak": 0.6455117464065552,
+    "loopJump": 0.0008203093020711094,
+    "edgeRMS": 0.061923040419119196
+   }
+  },
+  {
+   "id": "boarding_chime",
+   "file": "assets/audio/story/boarding_chime.ogg",
+   "bytes": 13658,
+   "sha256": "fec26eeee88206d19aca7a394c6d31d0a69e9d94ae968cc06edcb88062f0406e",
+   "decoded": {
+    "duration": 1.4,
+    "samples": 67200,
+    "channels": 1,
+    "rms": 0.17080371021234772,
+    "peak": 0.6393952369689941,
+    "loopJump": 3.0295312171801925e-05,
+    "edgeRMS": 0.20339296544106542
+   }
+  },
+  {
+   "id": "boarding_step",
+   "file": "assets/audio/story/boarding_step.ogg",
+   "bytes": 9920,
+   "sha256": "7de1e32f0d8423630fb96e344769e310f030c8d54ccd18515b9dad2ae70d79d1",
+   "decoded": {
+    "duration": 1,
+    "samples": 48000,
+    "channels": 1,
+    "rms": 0.09681965268637995,
+    "peak": 0.6399008631706238,
+    "loopJump": 0.0009500507917437062,
+    "edgeRMS": 0.09323830297775416
+   }
+  },
+  {
+   "id": "boarding_register",
+   "file": "assets/audio/story/boarding_register.ogg",
+   "bytes": 8028,
+   "sha256": "e17b7e514eb13a875940592c78dfd1eb1fba9491ffcc4d1f7a7cdfaadd7bd4d4",
+   "decoded": {
+    "duration": 0.8,
+    "samples": 38400,
+    "channels": 1,
+    "rms": 0.17714935334310367,
+    "peak": 0.6390109062194824,
+    "loopJump": 0.0014160584323690273,
+    "edgeRMS": 0.2633780929776877
+   }
+  },
+  {
+   "id": "ramp_motor",
+   "file": "assets/audio/story/ramp_motor.ogg",
+   "bytes": 17399,
+   "sha256": "012183e10dce95343264f818fbe86188e9e5ffc3713316b5b7244756eab2f0f9",
+   "decoded": {
+    "duration": 1.8,
+    "samples": 86400,
+    "channels": 1,
+    "rms": 0.2681625323981061,
+    "peak": 0.6143007874488831,
+    "loopJump": 0.0010441596386954188,
+    "edgeRMS": 0.10109806079579269
+   }
+  },
+  {
+   "id": "ship_instability",
+   "file": "assets/audio/story/ship_instability.ogg",
+   "bytes": 21237,
+   "sha256": "6fac026a3bf89693a66934e2c1eb3da5df2f3397768acb7b7a0a287816933bc2",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.12135330971361794,
+    "peak": 0.4726884961128235,
+    "loopJump": 0.003201734143658541,
+    "edgeRMS": 0.04629752224444787
+   }
+  },
+  {
+   "id": "thruster_ignite",
+   "file": "assets/audio/story/thruster_ignite.ogg",
+   "bytes": 19257,
+   "sha256": "e21d99fef4e3411520e6b7ed9a9da6c52fb799d778ddc1d8532ee9b32b315677",
+   "decoded": {
+    "duration": 2,
+    "samples": 96000,
+    "channels": 1,
+    "rms": 0.14139815461850871,
+    "peak": 0.6504059433937073,
+    "loopJump": 0.0055380068079102784,
+    "edgeRMS": 0.22212133086007294
+   }
+  },
+  {
+   "id": "ship_liftoff",
+   "file": "assets/audio/story/ship_liftoff.ogg",
+   "bytes": 47639,
+   "sha256": "0b347db32fb3bccaf6c4b1e73de7e3fcd9472fbd10be895f5951aaeb37a8f9b4",
+   "decoded": {
+    "duration": 5,
+    "samples": 240000,
+    "channels": 1,
+    "rms": 0.10853426938688136,
+    "peak": 0.6292495727539062,
+    "loopJump": 0.0008689436763233971,
+    "edgeRMS": 0.011752205379206028
+   }
+  },
+  {
+   "id": "countdown_tick",
+   "file": "assets/audio/story/countdown_tick.ogg",
+   "bytes": 4248,
+   "sha256": "828e763efa49f3bb6fd524728e944354d40ea80f5d80f75031f1e2af586b7103",
+   "decoded": {
+    "duration": 0.4,
+    "samples": 19200,
+    "channels": 1,
+    "rms": 0.11882094323225285,
+    "peak": 0.629090428352356,
+    "loopJump": 0.0009103860502364114,
+    "edgeRMS": 0.21654486422142216
+   }
+  }
+ ]
+}

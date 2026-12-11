@@ -56,7 +56,7 @@ if(!M){
  // The non-blocking Refinery talk panel and its buttons own the clicks that land on them.
  M.consumes=()=>!!M.talk&&M.d.root.visible&&M.over(M.d.rect);
  M.say=(phase,lines)=>{M.phase=phase;M.lines=lines;M.i=0;M.age=0;M.lineAge=0;M.d.root.visible=!!lines?.length;if(lines?.length)M.d.set(lines[0]);M.log.push(phase);M.onLine(lines?.[0]);};
- M.onLine=line=>{M.lineAge=0;if(!line)return;if(line.ShieldOn&&!M.shieldOn){M.shieldOn=true;M.shieldFade=0;scene.__audio?.play('ShieldActivate');}if(line.Scan&&!M.scan){M.scan={age:0};scene.__audio?.play('StoryChime');}if(line.Look==='station'&&M.st)M.focusOn(M.st.ring,2.8,1.1);if(line.Glitch&&M.st){M.st.glitch=1;M.st.interf=.8;scene.__audio?.play('SignalCorruption');}if(line.Beat&&(M.wisp||M.dev||M.stc||level.Id==='1-1'))M.beat(line.Beat);};
+ M.onLine=line=>{M.lineAge=0;if(!line)return;if(line.ShieldOn&&!M.shieldOn){M.shieldOn=true;M.shieldFade=0;scene.__audio?.play('ShieldActivate');}if(line.Scan&&!M.scan){M.scan={age:0};scene.__audio?.play('StoryChime');}if(line.Look==='station'&&M.st)M.focusOn(M.st.ring,2.8,1.1);if(line.Glitch&&M.st){M.st.glitch=1;M.st.interf=.8;scene.__audio?.play('SignalCorruption');}if(line.Beat&&def.Finale==='outpost')scene.__outpost?.beat?.(line.Beat);else if(line.Beat&&(M.wisp||M.dev||M.stc||level.Id==='1-1'))M.beat(line.Beat);};
  M.unlock=()=>{for(const id of story.Unlocks?.[level.Id]||[])if(story.Scenes[id])C.storySeen(id);};
  M.audioDuck=v=>{const a=scene.__audio;if(a)a.storyDuckTarget=v;};
  for(const l of [...def.Lines,...(def.Shield||[]),...(def.Refinery||[]),...(def.Cinematic||[]),...(def.Ending||[]),...(def.Comms||[])])kit.portrait(l.Speaker,l.Expression);
@@ -94,6 +94,9 @@ if(!M){
   M.finalWisp={x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:48*scene.__worldStyle.enemy*(scene.__worldStyle.enemyVisualMultiplier||1),dir:e.getVariables().get('Facing').getAsString()};
   return true;
  };
+ // Ember Hollow (def.Finale 'outpost', Stages 1-3 and 1-4): no wisp; the cinematic lines play over the evacuation vessel and
+ // each Beat goes to tools/outpost-runtime.js (1-3: launch / fail / tremor, the failed launch; 1-4: watch / quake, after the lift-off).
+ M.startOutpost=()=>{M.say('cinematic',def.Cinematic);M.stats.cinematic=true;if(M.actors){M.home();M.actors.Astra.face='Up';M.actors.Warden.face='Up';}};
  M.startCinematic=()=>{
   // Prefer the exact combat handoff. The road fallback supports a missing last-known position.
   const fb={x:(end.X+pts[pts.length-2].X)/2,y:(end.Y+pts[pts.length-2].Y)/2,w:46};
@@ -380,7 +383,7 @@ if(run.finished&&!M.released&&!M.victoryStarted&&!defeat&&(run.validVictory?.()?
  M.victoryStarted=true;M.state='FINAL_WAVE_RESOLVED';
  if(M.talk)M.endTalk();M.comms.length=0;M.comm=null;M.c.visible=false;
  if(!['1-1','1-2'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
- if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
+ if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
  M.root.visible=true;
 }
 M.state=M.released?'STAGE_CLEAR_DISPLAYED':M.phase==='approach'?'CHARACTER_APPROACH':M.phase==='cinematic'?'STORY_CINEMATIC':M.phase==='transition'?'ENDING_TRANSITION':M.phase==='ending'?'POST_STAGE_DIALOGUE':M.phase==='clear'?'STAGE_CLEAR_READY':run.finished?'FINAL_WAVE_RESOLVED':'PLAYING';
