@@ -683,13 +683,30 @@ STORY_ID.update({'story.emberfall_01_01.cinematic_01': 'Tunggu... Warden, lihat 
 for _key in ['story.emberfall_01_01.ending_05','story.emberfall_01_01.ending_06']: STORY_ID.pop(_key,None)
 
 # Revised signal-source ending.
-STORY_ID.update({'story.emberfall_01_01.ending_01': 'Apa itu...?', 'story.emberfall_01_01.ending_02': 'Entahlah... Yang pasti, itu pertanda buruk.', 'story.emberfall_01_01.ending_03': 'Warden, tunggu! Ada sinyal energi yang jauh lebih kuat... berasal dari wilayah lebih dalam di Kaldera!', 'story.emberfall_01_01.ending_04': 'Kalau begitu, kita harus menyelidiki sumbernya. Mungkin di sanalah kita bisa menemukan jawaban.', 'story.emberfall_01_01.ending_05': 'Oke! Tapi kali ini, jangan jauh-jauh dariku, ya?'})
-SECTIONS.append(('story', [('NEXT DESTINATION: ASHEN SIGNAL JUNCTION', 'TUJUAN BERIKUTNYA: ASHEN SIGNAL JUNCTION', 'story.signal.next')]))
+STORY_ID.update({
+    'story.emberfall_01_01.ending_01': 'Warden! Alatku mendeteksi sinyal yang jauh lebih kuat dari dalam goa itu!',
+    'story.emberfall_01_01.ending_02': 'Jadi dari sanalah semua ini berasal?',
+    'story.emberfall_01_01.ending_03': 'Mungkin. Kita harus memeriksanya lebih dalam.',
+    'story.emberfall_01_01.ending_04': 'Baiklah. Tetap dekat denganku.',
+    'story.emberfall_01_01.ending_05': 'Selalu!',
+})
 
 for _key in list(STORY_ID):
     if _key.startswith(('story.emberfall_01_02.', 'story.story_emberfall_01_02.')): STORY_ID.pop(_key)
 STORY_ID.update({'story.emberfall_01_02.lines_01': 'Warden, lihat! Sinyalnya semakin kuat! Sepertinya kita sudah dekat!', 'story.emberfall_01_02.lines_02': 'Jadi, ini tempat yang kita cari?', 'story.emberfall_01_02.lines_03': 'Sepertinya begitu! Ayo kita periksa lebih dekat.', 'story.emberfall_01_02.shield_01': 'Ini dia! Sumber sinyal yang kita cari!', 'story.emberfall_01_02.shield_02': 'Kamu bisa mengetahui siapa yang mengirimkannya?', 'story.emberfall_01_02.shield_03': 'Belum. Ada banyak data yang tersimpan di sini. Aku harus mengunduh semuanya terlebih dahulu.', 'story.emberfall_01_02.shield_04': 'Berapa lama?', 'story.emberfall_01_02.shield_05': 'Hmm... cukup lama. Tapi aku bisa mulai sekarang!', 'story.emberfall_01_02.shield_06': 'Sepertinya kita kedatangan tamu.', 'story.emberfall_01_02.shield_07': 'Aku akan mengunduh datanya. Bisa kamu menahan mereka sementara?', 'story.emberfall_01_02.shield_08': 'Tentu. Fokus saja pada datanya. Aku akan menjaga tempat ini.', 'story.emberfall_01_02.shield_09': 'Hehe, aku tahu aku bisa mengandalkanmu!', 'story.emberfall_01_02.cinematic_01': 'Berhasil! Semua datanya sudah tersimpan!', 'story.emberfall_01_02.cinematic_02': 'Bagus. Sekarang kita bisa mencari tahu apa yang sebenarnya terjadi.', 'story.emberfall_01_02.cinematic_03': 'W-Warden?! Apa yang terjadi?!', 'story.emberfall_01_02.cinematic_04': 'Gempa?! Tidak... ini terlalu kuat!', 'story.emberfall_01_02.cinematic_05': 'Warden... lonjakan energi itu berasal dari wilayah yang lebih dalam.', 'story.emberfall_01_02.cinematic_06': 'Jadi sumber gangguannya belum benar-benar kita temukan.', 'story.emberfall_01_02.cinematic_07': 'Sepertinya begitu. Tapi mungkin data yang kita unduh bisa memberi kita petunjuk.', 'story.emberfall_01_02.ending_01': 'Tempat ini sudah tidak aman. Kita harus kembali dan melaporkan semuanya ke Komando.', 'story.emberfall_01_02.ending_02': 'Setuju. Kita juga perlu bantuan untuk menganalisis data sebanyak ini.', 'story.emberfall_01_02.ending_03': 'Ayo pulang. Kita sudah cukup banyak mendapat kejutan hari ini.', 'story.emberfall_01_02.ending_04': 'Hehe... semoga Komando punya kabar yang lebih menyenangkan.', 'story.emberfall_01_02.comms_01': 'Warden, data ini aneh... Sinyalnya tidak seperti teknologi Celestial yang pernah kulihat.', 'story.emberfall_01_02.comms_02': 'Bisa jadi ada hubungannya dengan Nova Wisp kemarin?', 'story.emberfall_01_02.comms_03': 'Mungkin. Aku harus memeriksa datanya setelah unduhan selesai.', 'story.emberfall_01_02.comms_04': 'Warden! Sedikit lagi! Datanya hampir selesai diunduh!', 'story.emberfall_01_02.comms_05': 'Bagus! Tapi Nova Wisp juga semakin banyak!', 'story.emberfall_01_02.comms_06': 'Bertahan sebentar lagi, ya!', 'story.emberfall_01_02.comms_07': 'Serahkan saja kepadaku!', 'story.story_emberfall_01_02.lines_01': 'Astra mengunduh data pemancar di Ashen Signal Junction. Gempa hebat mengguncang fasilitas setelah unduhan selesai. Warden dan Astra kembali ke Komando membawa data misterius.', 'story.story_emberfall_01_02.title': 'GEMPA HEBAT', 'story.story_emberfall_01_02.recordTitle': 'Gempa Hebat', 'story.story_emberfall_01_02.recordSummary': 'Astra mengunduh data pemancar sebelum gempa hebat melanda. Mereka kembali ke Komando dengan data misterius.', 'story.emberfall_01_02.title': 'BISIKAN DI BAWAH ABU', 'story.emberfall_01_02.subtitle': 'Ashen Signal Junction  -  Emberfall', 'story.emberfall_01_02.recordTitle': '1-2  -  Bisikan di Bawah Abu', 'story.emberfall_01_02.recordSummary': 'Unduhan selesai, gempa hebat mengguncang fasilitas. Warden dan Astra kembali ke Komando.', 'story.emberfall_01_02.secured': 'DATA PEMANCAR DIAMANKAN'})
 SECTIONS.append(('story', [('DATA DOWNLOAD — {percent}%', 'UNDUHAN DATA — {percent}%', 'story.download')]))
+STORY_ID.update({
+    'story.emberfall_01_02.lines_01': 'Warden, alatku sudah mencapai batas maksimum. Sinyalnya berasal dari sini!',
+    'story.emberfall_01_02.cinematic_02': 'Bagus. Sekarang kita bisa mencari tahu apa yang terjadi.',
+    'story.emberfall_01_02.cinematic_04': 'Gempa?! Tempat ini tidak aman!',
+    'story.emberfall_01_02.cinematic_05': 'Setidaknya datanya sudah kita dapatkan.',
+    'story.emberfall_01_02.ending_01': 'Kita harus segera keluar dari goa dan melaporkannya ke Komando!',
+    'story.emberfall_01_02.ending_02': 'Setuju! Ayo kembali lewat jalan tadi!',
+})
+for _line in ('cinematic_06','cinematic_07','ending_03','ending_04'):
+    STORY_ID.pop('story.emberfall_01_02.' + _line, None)
+SECTIONS.append(('dev', [('GAME SPEED', 'KECEPATAN GAME', 'dev.speed')]))
+
 
 STORY_ID['story.emberfall_01_02.stageClear']='STAGE SELESAI'
 STORY_ID['story.story_emberfall_01_02.lines_01']=STORY_ID['story.emberfall_01_02.recordSummary']

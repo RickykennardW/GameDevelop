@@ -5,6 +5,46 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  const config=sv.get('DevCheatConfig').toJSObject(),layer=scene.getLayer('DeveloperUI'),root=new PIXI.Container();root.interactive=false;root.interactiveChildren=false;layer.getRenderer().getRendererObject().addChild(root);
  const d=scene.__devCheats={config,root,open:false,disposed:false,scroll:0,down:game.getInputManager().isMouseButtonPressed(0),captured:false,pressed:'',pending:'',path:1,selectedId:0,notice:'Session tools / normal prices apply',noticeAge:0,buttons:[],lastDisplay:1};
  d.enabled=()=>!d.disposed&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPreview?.()===true;
+
+ // The Developer panel requests a gameplay scale. Modal owners retain priority.
+ scene.__resolveSimulationSpeed=()=>{
+  const story=scene.__missionStory;
+  if(d.speed!==null&&!d.enabled())d.speed=null;
+  if(story?.modal()||story?.d?.root.visible||scene.__prologue?.modal?.()||sv.get('GameOver').getAsBoolean())return 1;
+  if(scene.__fusion?.active)return scene.__fusion.config.FusionTimeScale;
+  if(d.speed!==null)return d.speed;
+  return ['ManualFast','AutoFast'].includes(sv.get('WaveMode').getAsString())?2:1;
+ };
+ d.speed=null;
+ d.selectSpeed=value=>{
+  if(!d.enabled()||![1,2,5,10].includes(value))return false;
+  d.speed=value;scene.__audio?.play('UIClick');return true;
+ };
+ const nativeStep=scene.renderAndStep;
+ scene.renderAndStep=function(elapsed,options){
+  const time=this.getTimeManager(),pause=this.__pauseUI;
+  const blocked=()=>pause?.active||pause?.frameBlocked;
+  const speed=this.__resolveSimulationSpeed();
+  if(!blocked())time.setTimeScale(speed);
+  if(speed<5||blocked()||!Number.isFinite(elapsed)||elapsed<=0)return nativeStep.call(this,elapsed,options);
+  // Use regular GDevelop updates for timers, objects, behaviors and events.
+  // Like TimeManager, cap catch-up to the project minimum framerate.
+  let remaining=Math.min(elapsed,1000/game.getMinimalFramerate());
+  while(remaining>1e-7){
+   const nextSpeed=this.__resolveSimulationSpeed();
+   if(!blocked())time.setTimeScale(nextSpeed);
+   const limit=!blocked()&&nextSpeed>=5?1000/(60*nextSpeed):remaining;
+   const part=Math.min(remaining,limit);
+   remaining-=part;
+   const last=remaining<=1e-7;
+   if(nativeStep.call(this,part,last?options:{...options,skipDrawing:true})){
+    if(!last&&!options?.skipDrawing)this.render(options);
+    return true;
+   }
+   if(!last)game.getInputManager().onFrameEnded();
+  }
+  return false;
+ };
  d.testRun=()=>game.__fusionArchive?.beginTest(scene);
  d.obscured=()=>sv.get('GameOver').getAsBoolean()||sv.get('DefeatActive').getAsBoolean()||sv.get('IndexOpen').getAsBoolean()||sv.get('AudioPanelOpen').getAsBoolean()||sv.get('FusionActive').getAsBoolean();
  d.feedback=(message,error=false)=>{d.notice=message;d.error=error;d.noticeAge=config.FeedbackSeconds;};
@@ -76,9 +116,11 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  d.fusionLabel=d.text('FUSION TESTING',10,0x91c6da,true,d.content);d.fusion=d.button('fusion','START TEST FUSION',d.content);d.fusionNote=d.text('Uses real recipes and placement. DEV discoveries reset when you leave this scene.',10,0x999fbb,false,d.content);
  d.encounterLabel=d.text('TEST ENCOUNTERS',10,0x91c6da,true,d.content);
  d.encounters=[['dummy','DUMMY'],['heavy','HIGH HP'],['pack','AOE PACK'],['clearDummy','CLEAR TEST']].map(([id,label])=>d.button(id,label,d.content));
- const contentHeight=812;
+ const contentHeight=884;
  // Story testing: open the final mission for this session only (C.devOpen is in memory; the saved campaign is untouched).
  d.storyLabel=d.text('STORY TESTING',10,0x91c6da,true,d.content);d.finale=d.button('finale','PLAY FINAL MISSION (5-5)',d.content);d.finaleNote=d.text('Session only. Saved progress is not changed.',10,0x999fbb,false,d.content);
+ d.speedLabel=d.text('GAME SPEED',10,0x91c6da,true,d.content);
+ d.speedButtons=[1,2,5,10].map(n=>d.button('speed'+n,n+'×',d.content));
  d.jumpFinal=()=>{if(!d.guard(true))return false;const C=game.__campaign,id=C?.config.Levels.at(-1)?.Id;if(!id)return d.feedback('Campaign unavailable',true),false;C.devOpen=true;const run=scene.__campaignRun;d.close();if(run&&!run.transition)return run.leave(C.config.GameplayScene,id);if(!C.launch(id))return false;gdjs.evtTools.runtimeScene.replaceScene(scene,C.config.GameplayScene,false);return true;};
  d.freshLabel=d.text('PROGRESS RESET',10,0xe3ae9f,true,d.content);d.fresh=d.button('fresh','FRESH START',d.content);d.fresh.danger=true;
  d.dialog=new PIXI.Container();root.addChild(d.dialog);d.dialog.visible=false;d.shade=new PIXI.Graphics();d.dialogFrame=new PIXI.Graphics();d.dialog.addChild(d.shade,d.dialogFrame);d.dialogTitle=d.text('Start a Fresh Game?',18,0xf1ddbd,true,d.dialog);d.dialogBody=d.text('This will erase your current game progress and return you to the beginning. All unlocked content and discoveries will be reset, and the tutorial will play again. This action cannot be undone.',13,0xcdd2e8,false,d.dialog);d.dialogBody.style.wordWrap=true;
@@ -119,6 +161,11 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
   d.encounterLabel.position.set(14,537);d.encounters.forEach((b,i)=>d.place(b,12+(i%2)*(cell+12),558+Math.floor(i/2)*36,cell,28));
   d.freshLabel.position.set(14,663);d.place(d.fresh,12,684,w-24,32);d.rules.moveTo(12,522).lineTo(w-12,522).moveTo(12,649).lineTo(w-12,649).moveTo(12,730).lineTo(w-12,730);
   d.storyLabel.position.set(14,743);d.place(d.finale,12,764,w-24,32);d.finaleNote.position.set(14,800);
+  d.rules.moveTo(12,820).lineTo(w-12,820);
+  d.speedLabel.position.set(14,829);
+  d.speedButtons.forEach((b,i)=>d.place(b,12+i*(w-18)/4,847,(w-44)/4,27));
+  d.speedLabel.__i18nRaw=true;
+  d.speedLabel.text=(game.__i18n?.t('dev.speed')||'GAME SPEED')+'  /  '+(scene.__resolveSimulationSpeed())+'×';
   if(d.maxScroll>0){d.frame.lineStyle(2,0x544866).moveTo(w-5,50).lineTo(w-5,h-50);const len=Math.max(20,bodyH*bodyH/contentHeight),sy=48+d.scroll/d.maxScroll*(bodyH-len);d.frame.lineStyle(2,0x9d8fbb).moveTo(w-5,sy).lineTo(w-5,sy+len);}
   d.dialog.visible=!!d.confirming;
   if(d.confirming){
@@ -130,7 +177,7 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
   const x=gdjs.evtTools.input.getCursorX(scene,'DeveloperUI',0),y=gdjs.evtTools.input.getCursorY(scene,'DeveloperUI',0),g=d.g;
   if(d.confirming){for(const b of [d.cancelReset,d.confirmReset])if(d.contains(b.r,x/g.unit,y/g.unit))return b.id;return'dialog';}
   if(d.contains(g.button,x,y))return'toggle';if(!d.open||!d.contains(g.panel,x,y))return'';const px=(x-g.panel.x)/g.unit,py=(y-g.panel.y)/g.unit;if(d.contains(d.exit.r,px,py))return'close';
-  if(d.contains(g.body,x,y)){for(const b of [...d.presets,d.add,d.set,...d.paths,d.max,d.fusion,...d.encounters,d.fresh,d.finale])if(d.contains(b.r,px,py-48+d.scroll))return b.id;}return'panel';
+  if(d.contains(g.body,x,y)){for(const b of [...d.presets,d.add,d.set,...d.paths,d.max,d.fusion,...d.encounters,d.fresh,d.finale,...d.speedButtons])if(d.contains(b.r,px,py-48+d.scroll))return b.id;}return'panel';
  };
  d.pre=()=>{
   if(d.disposed)return;sv.get('DevUIConsumesClick').setBoolean(false);sv.get('DevGoldInputFocused').setBoolean(false);root.visible=d.enabled()&&!d.obscured();const down=game.getInputManager().isMouseButtonPressed(0);d.pending='';
@@ -145,8 +192,8 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
   if(!down)d.captured=false;d.down=down;d.hover=hit;
  };
  d.after=()=>{
-  if(d.disposed)return;if(!d.enabled()||d.obscured()){d.close();root.visible=false;return;}root.visible=true;const action=d.pending;d.pending='';if(action==='fresh')d.askFresh();else if(action==='cancelReset')d.cancelFresh();else if(action==='confirmReset'){d.freshStart();if(d.resetting)return;}else if(!d.confirming){if(action==='toggle')d.toggle();else if(action==='close')d.close();else if(action.startsWith('gold'))d.addGold(action.slice(4));else if(action==='add')d.addGold(d.input?.value);else if(action==='set')d.setGold(d.input?.value);else if(action==='path1'||action==='path2')d.setPath(Number(action.at(-1)));else if(action==='max')d.maxSelected();else if(action==='fusion')d.startFusion();else if(action==='clearDummy')d.clearDummies();else if(action==='finale')d.jumpFinal();else if(['dummy','heavy','pack'].includes(action))d.spawn(action);}
-  d.layout();for(const b of d.buttons)d.paint(b,d.hover===b.id,b.id==='path'+d.path);const tm=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,tm.getElapsedTime()/Math.max(.001,tm.getTimeScale())/1000));d.noticeAge=Math.max(0,d.noticeAge-dt);if(d.noticeAge===0){d.notice='Session tools / normal prices apply';d.error=false;}
+  if(d.disposed)return;if(!d.enabled()||d.obscured()){d.close();root.visible=false;return;}root.visible=true;const action=d.pending;d.pending='';if(action==='fresh')d.askFresh();else if(action==='cancelReset')d.cancelFresh();else if(action==='confirmReset'){d.freshStart();if(d.resetting)return;}else if(!d.confirming){if(action==='toggle')d.toggle();else if(action==='close')d.close();else if(action.startsWith('gold'))d.addGold(action.slice(4));else if(action==='add')d.addGold(d.input?.value);else if(action==='set')d.setGold(d.input?.value);else if(action==='path1'||action==='path2')d.setPath(Number(action.at(-1)));else if(action==='max')d.maxSelected();else if(action==='fusion')d.startFusion();else if(action==='clearDummy')d.clearDummies();else if(action==='finale')d.jumpFinal();else if(action.startsWith('speed'))d.selectSpeed(Number(action.slice(5)));else if(['dummy','heavy','pack'].includes(action))d.spawn(action);}
+  d.layout();for(const b of d.buttons)d.paint(b,d.hover===b.id,b.id==='path'+d.path||b.id==='speed'+(d.speed??scene.__resolveSimulationSpeed()));const tm=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,tm.getElapsedTime()/Math.max(.001,tm.getTimeScale())/1000));d.noticeAge=Math.max(0,d.noticeAge-dt);if(d.noticeAge===0){d.notice='Session tools / normal prices apply';d.error=false;}
  };
  d.dispose=()=>{if(d.disposed)return;d.close();d.disposed=true;d.input?.remove();if(d.keyGuard)for(const name of ['keydown','keyup','keypress'])window.removeEventListener(name,d.keyGuard,true);d.body.mask=null;const texts=[];const visit=n=>{if(n instanceof PIXI.Text)texts.push(n);else for(const c of n.children||[])visit(c);};visit(root);for(const text of texts)text.destroy({texture:true,baseTexture:true});root.destroy({children:true,texture:false,baseTexture:false});};
  // Prepend input gating even when DEV is enabled after the audio owner exists.

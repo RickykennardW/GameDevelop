@@ -1,0 +1,74 @@
+{
+  "result": {
+    "checks": [
+      "Native DEV panel opens",
+      "Native DEV speed button selects 10\u00d7",
+      "10\u00d7 selection leaves cave walking and clock at 1\u00d7",
+      "Opening Skip recovers selected 10\u00d7 and leaves download at zero",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 1\u00d7",
+      "Scene, tower cooldown and boss clock share the 1\u00d7 scale",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 2\u00d7",
+      "Scene, tower cooldown and boss clock share the 2\u00d7 scale",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 5\u00d7",
+      "Scene, tower cooldown and boss clock share the 5\u00d7 scale",
+      "Fast gameplay uses bounded engine updates",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 10\u00d7",
+      "Scene, tower cooldown and boss clock share the 10\u00d7 scale",
+      "Fast gameplay uses bounded engine updates",
+      "Legal Star Cannon site near the incoming lane",
+      "Tower purchase uses native shop at 10\u00d7",
+      "10\u00d7 moves enemies and real projectiles, advances attacks, and lands collision damage",
+      "10\u00d7 visits each native wave slot exactly once",
+      "Escape freezes the native simulation clock",
+      "Escape restores selected 10\u00d7",
+      "10\u00d7 Golem cast applies exactly one release and schedules its native cooldown",
+      "Golem status effect applies in the 10\u00d7 simulation",
+      "10\u00d7 simulation expires the status and restores base armor",
+      "Disabling DEV removes accelerated speed without saving a preference or progression"
+    ],
+    "samples": [
+      {
+        "speed": 1,
+        "clock": 199.99999999999818,
+        "tower": 199.9999999999993,
+        "boss": 199.9999999999993,
+        "totalSteps": 12,
+        "maxDelta": 16.666666666666668
+      },
+      {
+        "speed": 2,
+        "clock": 400.0000000000018,
+        "tower": 399.9999999999986,
+        "boss": 399.9999999999986,
+        "totalSteps": 12,
+        "maxDelta": 33.333333333333336
+      },
+      {
+        "speed": 5,
+        "clock": 1000.0000000000173,
+        "tower": 999.9999999999969,
+        "boss": 999.9999999999969,
+        "totalSteps": 60,
+        "maxDelta": 16.666666666666668
+      },
+      {
+        "speed": 10,
+        "clock": 2000.0000000000136,
+        "tower": 1999.999999999993,
+        "boss": 1999.999999999993,
+        "totalSteps": 120,
+        "maxDelta": 16.666666666666668
+      }
+    ],
+    "spawned": 4,
+    "enemyTravel": 466.14290133333805,
+    "projectileTravel": 624.0155999999997,
+    "damage": 250
+  },
+  "progress": [],
+  "consoleErrors": []
+}

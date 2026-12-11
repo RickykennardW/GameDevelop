@@ -86,28 +86,67 @@
 
  ok(R.finished&&!C.save.Completed['1-1']&&!C.available('1-2'),'progress waits for cinematic');
  ok(M.phase==='cinematic'&&M.i===0&&M.wisp,'first dialogue starts at the Finish');
- const initial=Object.values(M.actors).map(a=>[a.x,a.y]);
+ const wisp=M.wisp,highlight=wisp.highlight;
+ let highlightDestroyed=false;
+ const destroy=highlight.destroy.bind(highlight);
+ highlight.destroy=()=>{highlightDestroyed=true;destroy();};
+ const noDark=()=>!M.spot.geometry.graphicsData.length&&!M.shade.geometry.graphicsData.length;
+ step(4);
+ ok(noDark()&&wisp.rim.filters[0]===highlight&&wisp.body.texture.valid&&wisp.body.tint===0xffffff&&wisp.rim.alpha>.65,'Only the colored Nova Wisp receives the white alpha outline; no screen overlay');
+ const strength=wisp.rim.alpha;
+ step(24);
+ ok(Math.abs(wisp.rim.alpha-strength)>.01&&wisp.dust.geometry.graphicsData.length===7&&S.__cameraFocus.subjects.includes(wisp),'The outline pulses, seven motes follow the Wisp and the camera includes it');
+ const lightingShot=()=>{
+  M.d.finishTyping();step(3);
+  const screen=S.getLayer('').convertInverseCoords(wisp.x,wisp.y,0,[0,0]);
+  const [x,y]=screen,r=M.d.rect,view=S.__towerShopUI.gameArea;
+  ok(x>0&&x<view.right&&y>0&&y<view.bottom&&(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h),'The Wisp is visible outside the dialogue panel');
+  return{checks,mode,screen,dialogue:r};
+ };
+ if(mode==='shot-highlight')return lightingShot();
+ const atCave=()=>M.cave.departed&&Object.values(M.actors).every(a=>
+  a.caveAlpha===0&&!a.sprite.visible&&!a.path.length&&Math.hypot(a.x-M.cave.inside.x,a.y-M.cave.inside.y)<.01);
+ const checkSkip=()=>{step(180);ok(highlightDestroyed&&wisp.c.destroyed&&atCave()&&!S.__cameraFocus&&R.result.visible,'Skip applies both hidden cave anchors and cancels movement and camera');};
  const waitMotion=()=>{for(let n=0;n<2400&&(M.phase==='approach'||Object.values(M.actors).some(a=>a.path?.length));n++)step();};
  const frozen=JSON.stringify([V.get('Money').getAsNumber(),V.get('Lives').getAsNumber(),R.killCount]);
  for(let i=0;i<def.Cinematic.length;i++){
   waitMotion();ok(M.i===i&&M.phase==='cinematic','line order '+i);
-  step(360);ok(M.i===i&&!R.result.visible,'manual dialogue '+i);
+  if(i===6){
+   step(10);
+   ok(noDark()&&wisp.corruption>0&&wisp.corruption<1&&wisp.rim.alpha>0&&wisp.red.alpha>0,'White light cross-fades locally into the violet/red corruption');
+  }
+  step(360);ok(M.i===i&&!R.result.visible&&noDark(),'manual dialogue without a screen overlay '+i);
+  if(i===8){
+   ok(wisp.rim.alpha===0&&wisp.body.tint!==0xffffff&&wisp.red.alpha>0,'Corruption fully replaces the white highlight');
+   if(mode==='shot-corruption')return lightingShot();
+  }
   if(M.d.typing())button(M.d.next);
   if(i===8)ok(M.d.name.text==='???'&&M.d.full()===(mode==='id'?'Aku menemukanmu.':'I found you.'),'one anonymous message');
-  if(mode==='skip'&&i===8){button(M.d.skip);step(3);ok(M.released&&R.result.visible&&C.available('1-2')&&!M.wisp,'Skip cleans and commits');return{checks,mode};}
+  if(mode==='skip'&&i===8){button(M.d.skip);step(3);ok(M.released&&R.result.visible&&C.available('1-2')&&!M.wisp,'Skip cleans and commits');checkSkip();return{checks,mode};}
   button(M.d.next);
  }
  ok(M.phase==='dissolve'&&!R.result.visible,'challenge followed by Wisp rupture');
  for(let n=0;n<300&&M.phase==='dissolve';n++)step();
- ok(M.phase==='ending'&&!M.wisp,'particles finish before aftermath');
+ ok(M.phase==='ending'&&!M.wisp&&highlightDestroyed&&wisp.c.destroyed,'Particle breakup and local filter clean up before aftermath');
  for(let i=0;i<def.Ending.length;i++){waitMotion();step(360);ok(M.i===i&&M.phase==='ending','manual aftermath '+i);
- if(i===2){ok(M.detector&&M.detectorAge>0&&S.__cameraFocus.zoom>1.27,'Astra detector pulses and camera focuses');if(mode==='shot'){step();return{checks,mode};}
- if(mode==='skip-detector'){button(M.d.skip);step(3);ok(M.released&&!M.detector&&!M.source&&!S.__cameraFocus&&R.result.visible,'Skip clears detector, camera and cinematic before result');return{checks,mode};}}
- if(i===3)ok(M.lookSource,'Warden investigates the signal');
+ if(i===0){ok(M.detector&&M.detectorAge>0&&S.__cameraFocus.cave,'Astra detector pulses and camera follows');if(mode==='shot'){step();return{checks,mode};}
+ if(mode==='skip-detector'){button(M.d.skip);step(3);ok(M.released&&!M.detector&&!M.source&&!S.__cameraFocus&&R.result.visible,'Skip clears detector, camera and cinematic before result');checkSkip();return{checks,mode};}}
+ if(i===1)ok(M.lookSource,'Warden investigates the signal');
 if(M.d.typing())button(M.d.next);button(M.d.next);}
- let fade=false,vista=false;
- for(let n=0;n<2400&&!M.released;n++){step();fade||=M.phase==='fade';vista||=!!M.vista?.visible;}
- step(3);ok(vista&&fade&&M.released&&R.result.visible&&C.available('1-2'),'signal-source panorama, exit walk and fade complete before result');
+ let fade=false,leader=false;
+ for(let n=0;n<2400&&!M.released;n++){
+  step();
+  if(mode==='shot-door'&&M.actors.Warden.caveAlpha===0){step();return{checks,mode};}
+  if(mode==='skip-walk'&&n===100||mode==='skip-door'&&M.actors.Warden.caveCrossing){
+   button(M.skip);checkSkip();return{checks,mode};
+  }
+  leader||=M.actors.Warden.caveAlpha===0&&M.actors.Astra.caveAlpha!==0;
+  fade||=M.phase==='fade'&&M.shade.geometry.graphicsData.some(s=>s.fillStyle?.alpha===1);
+ }
+ step(3);
+ const spawn=S.getObjects('SpawnMarker')[0];
+ ok(M.cave.mouth.x===spawn.getCenterXInScene()&&M.cave.mouth.y===spawn.getCenterYInScene(),'Cave mouth is the original Enemy Spawn');
+ ok(atCave()&&leader&&fade&&!M.destination&&M.released&&R.result.visible&&C.available('1-2'),'Warden enters first, then Astra; black fade precedes result without destination overlay');
  ok(C.save.Story['Mission1-1']&&C.save.Story.story_emberfall_01_01,'story records saved at completion');
  ok(frozen===JSON.stringify([V.get('Money').getAsNumber(),V.get('Lives').getAsNumber(),R.killCount]),'no extra combat rewards or Life changes');
  ok(def.Cinematic.filter(l=>l.Speaker==='UnknownSignal').length===1,'villain speaks once');

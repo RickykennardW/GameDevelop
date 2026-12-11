@@ -15,6 +15,12 @@
  for(let chapter=start;chapter<=(onlyMission?start:5);chapter++)for(const mission of onlyMission?[onlyMission]:[1,3,5]){
   if(chapter===1&&mission===1)continue; // Dedicated two-strategy 15-wave test.
   const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-'+mission);step(3);button(U.launch);await enter('Game Scene');await wait(100);
+  if(S.__campaignRun.level.Id==='1-2'){
+   const story=S.__missionStory;
+   if(story.skip.visible)button(story.skip);
+   else if(story.d.root.visible)button(story.d.skip);
+   step(4);ok(story.junction.ready,'Native Stage 1-2 intro Skip releases combat');
+  }
   const R=S.__campaignRun,V=S.getVariables(),P=S.__freePlacement,shop=S.__towerShopUI,star=S.__starCannon,bloom=S.__nebulaBloom,get=n=>S.getObjects(n),num=k=>V.get(k).getAsNumber();
   const types=['StarCannonTower','NebulaBloomTower'],initial=num('Money'),rows=[],purchases=[];
   let spent=0,killGold=0,clearGold=0,observed=0;

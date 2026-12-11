@@ -1,0 +1,66 @@
+{
+  "result": {
+    "checks": [
+      "Native DEV panel opens",
+      "Native DEV speed button selects 10\u00d7",
+      "10\u00d7 selection leaves cave walking and clock at 1\u00d7",
+      "Opening Skip recovers selected 10\u00d7 and leaves download at zero",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 1\u00d7",
+      "Scene, tower cooldown and boss clock share the 1\u00d7 scale",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 2\u00d7",
+      "Scene, tower cooldown and boss clock share the 2\u00d7 scale",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 5\u00d7",
+      "Scene, tower cooldown and boss clock share the 5\u00d7 scale",
+      "Fast gameplay uses bounded engine updates",
+      "Native DEV panel opens",
+      "Native DEV speed button selects 10\u00d7",
+      "Scene, tower cooldown and boss clock share the 10\u00d7 scale",
+      "Fast gameplay uses bounded engine updates",
+      "15 nominal host seconds produce 150 native gameplay seconds",
+      "Native timer holds while paused at 10\u00d7",
+      "Native gameplay timer reaches 300 seconds after pause and resume"
+    ],
+    "samples": [
+      {
+        "speed": 1,
+        "clock": 199.99999999999818,
+        "tower": 199.9999999999993,
+        "boss": 199.9999999999993,
+        "totalSteps": 12,
+        "maxDelta": 16.666666666666668
+      },
+      {
+        "speed": 2,
+        "clock": 400.0000000000018,
+        "tower": 399.9999999999986,
+        "boss": 399.9999999999986,
+        "totalSteps": 12,
+        "maxDelta": 33.333333333333336
+      },
+      {
+        "speed": 5,
+        "clock": 1000.0000000000173,
+        "tower": 999.9999999999969,
+        "boss": 999.9999999999969,
+        "totalSteps": 60,
+        "maxDelta": 16.666666666666668
+      },
+      {
+        "speed": 10,
+        "clock": 2000.0000000000136,
+        "tower": 1999.999999999993,
+        "boss": 1999.999999999993,
+        "totalSteps": 120,
+        "maxDelta": 16.666666666666668
+      }
+    ],
+    "gameplaySeconds": 300.0000000000005,
+    "nominalHostSeconds": 30,
+    "fixtureTimer": true
+  },
+  "progress": [],
+  "consoleErrors": []
+}

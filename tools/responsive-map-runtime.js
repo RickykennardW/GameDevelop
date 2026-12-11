@@ -31,7 +31,7 @@ const syncWaveControl = () => {
   if (boolean("GameOver") || number("Lives") <= 0) variables.get("WaveMode").setString("Waiting");
   else if (!autoMode() && finished) variables.get("WaveMode").setString("Waiting");
   else if (mode() === "Waiting" && boolean("WaveActive")) variables.get("WaveMode").setString("Manual");
-  const scale = scene.__fusion?.active ? scene.__fusion.config.FusionTimeScale : fastMode() ? 2 : 1;
+  const scale = scene.__resolveSimulationSpeed?.() ?? (scene.__fusion?.active ? scene.__fusion.config.FusionTimeScale : fastMode() ? 2 : 1);
   const time = scene.getTimeManager();
   if (time.getTimeScale() !== scale) time.setTimeScale(scale);
 };
@@ -157,11 +157,43 @@ const zoom = Math.max(0.001,Math.min((mapFrame.right-mapFrame.left)/(bounds.righ
 {
  // Story camera focus (campaign-story-runtime, Stage 1-3): scene.__cameraFocus={x,y,zoom,k} eases the fixed framing
  // toward a world point (k 0..1). Absent or k 0 leaves the framing exactly as before.
- const cf=scene.__cameraFocus,k=cf&&cf.k>0?Math.min(1,cf.k):0,z=zoom*(1+((cf?.zoom||1)-1)*k);
- const fx=(bounds.left+bounds.right)/2-((mapFrame.left+mapFrame.right)/2-width/2)/zoom,fy=(bounds.top+bounds.bottom)/2-((mapFrame.top+mapFrame.bottom)/2-height/2)/zoom;
- // the focus point lands in the middle of the map frame
- const tx=k?cf.x-((mapFrame.left+mapFrame.right)/2-width/2)/z:fx,ty=k?cf.y-((mapFrame.top+mapFrame.bottom)/2-height/2)/z:fy;
- map.setCameraZoom(z,0);map.setCameraX(k?fx+(tx-fx)*k:fx,0);map.setCameraY(k?fy+(ty-fy)*k:fy,0);
+
+ const cf=scene.__cameraFocus,k=cf&&cf.k>0?Math.min(1,cf.k):0;
+ const frameW=mapFrame.right-mapFrame.left,frameH=mapFrame.bottom-mapFrame.top;
+ const midX=(mapFrame.left+mapFrame.right)/2,midY=(mapFrame.top+mapFrame.bottom)/2;
+ const placed=(x,y,z)=>{map.setCameraZoom(z,0);map.setCameraX(x-(midX-width/2)/z,0);map.setCameraY(y-(midY-height/2)/z,0);};
+ if(cf?.cave&&k){
+  // Use the actual authored picture during the cave scenes. The gameplay
+  // camera still fits the original cliff bounds with its existing margins.
+  const image=scene.__chapterMap?.config.ImageRect;
+  const b=image?{left:image.x,top:image.y,right:image.x+image.w,bottom:image.y+image.h}:bounds;
+  const cover=Math.max(frameW/(b.right-b.left),frameH/(b.bottom-b.top));
+  const subjects=cf.subjects||[];
+  const xs=subjects.map(a=>a.x),ys=subjects.map(a=>a.y);
+  const roomX=Math.max(1,Math.max(...xs)-Math.min(...xs)+120);
+  const roomY=Math.max(1,Math.max(...ys)-Math.min(...ys)+180);
+  const usableH=frameH*(cf.dialogue?.78:1);
+  const target=Math.max(zoom,Math.min(zoom*1.7,cover*1.1,frameW/roomX,usableH/roomY));
+  const z=zoom+(target-zoom)*k;
+  const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+  const axis=(aim,lo,hi,span,subjects,padStart,padEnd)=>{
+   const half=span/2;
+   if(hi-lo<=span)return (lo+hi)/2;
+   const edgeLo=lo+half,edgeHi=hi-half;
+   const fitLo=Math.max(edgeLo,Math.max(...subjects)-half+padEnd);
+   const fitHi=Math.min(edgeHi,Math.min(...subjects)+half-padStart);
+   return fitLo<=fitHi?clamp(aim,fitLo,fitHi):clamp(aim,edgeLo,edgeHi);
+  };
+  const mapX=(b.left+b.right)/2,mapY=(b.top+b.bottom)/2;
+  placed(axis(mapX+(cf.x-mapX)*k,b.left,b.right,frameW/z,xs,36/z,36/z),
+   axis(mapY+(cf.y-mapY)*k,b.top,b.bottom,frameH/z,ys,70/z,(cf.dialogue?frameH*.22:36)/z),z);
+ }else{
+  // Preserve other mission directors and ordinary gameplay framing.
+  const z=zoom*(1+((cf?.zoom||1)-1)*k),dx=midX-width/2,dy=midY-height/2;
+  const fx=(bounds.left+bounds.right)/2-dx/zoom,fy=(bounds.top+bounds.bottom)/2-dy/zoom;
+  const tx=k?cf.x-dx/z:fx,ty=k?cf.y-dy/z:fy;
+  map.setCameraZoom(z,0);map.setCameraX(fx+(tx-fx)*k,0);map.setCameraY(fy+(ty-fy)*k,0);
+ }
 }
 // The original grass texture tiles naturally across ALL visible gameplay pixels.
 const ground = first("Ground_Map");
@@ -170,7 +202,7 @@ ground.setPosition(min[0],min[1]);ground.setWidth(max[0]-min[0]);ground.setHeigh
 if (!ui.mapMask) {
   const container=map.getRenderer().getRendererObject();ui.mapMask=new PIXI.Graphics();container.addChild(ui.mapMask);container.mask=ui.mapMask;
 }
-const maskKey=[width,height,gameAreaRight,zoom,map.getCameraX(),map.getCameraY()].join(",");
+const maskKey=[width,height,gameAreaRight,map.getCameraZoom(),map.getCameraX(),map.getCameraY()].join(",");
 if(ui.mapMaskKey!==maskKey){ui.mapMask.clear().beginFill(0xffffff).drawRect(min[0],min[1],max[0]-min[0],max[1]-min[1]).endFill();ui.mapMaskKey=maskKey;}
 ui.gameArea={left:0,top:0,right:gameAreaRight,bottom:height,sidebarX:sidebarScreenX,gap:mapSidebarGap,margin:sidebarMargin,frame:mapFrame};
 
