@@ -1,4 +1,4 @@
-"""Draw the Stage 1-3 Command portrait on the story portraits' 64-pixel grid."""
+"""Draw Command's shared portrait on the story portraits' 64-pixel grid."""
 from pathlib import Path
 import runpy
 
@@ -89,5 +89,5 @@ portrait.rect(48, 32, 49, 34, light_blue)
 portrait.set(49, 35, (141, 205, 219))
 portrait.set(47, 36, ink)
 portrait.outline(ink)
-portrait.image(4).save(ROOT / "assets/prologue/portraits/command_city.png")
+portrait.image(4).save(ROOT / "assets/prologue/portraits/command_portrait.png")
 

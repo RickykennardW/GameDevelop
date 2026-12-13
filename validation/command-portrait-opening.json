@@ -1,0 +1,50 @@
+{
+  "result": {
+    "checks": [
+      "Command asset renders as a friendly world sprite",
+      "Docked vessel uses loaded ship art",
+      "Opening starts at lower left and locks wave input",
+      "Play click during dialogue leaves wave and dialogue unchanged",
+      "Multiple existing civilian sprites run in view while the city remains enemy-free",
+      "Localized opening dialogue is displayed",
+      "Camera follows a continuous walk from the city edge",
+      "Guards reach the boarding area before they speak to Command",
+      "Command meets the guards and opens the dock briefing",
+      "Stage 1-3 briefing displays the shared Command portrait",
+      "All civilian routes finish near the assembly area while dialogue is held",
+      "Holding dialogue does not advance the briefing or release gameplay",
+      "Shield is active before defense control returns",
+      "Manual Next displays the six revised lines in order",
+      "Opening civilians maintain spacing around one another",
+      "Opening civilians leave and Stage 1-3 waits for Play",
+      "Native Play spawns Nova Wisp and Void Hound after opening",
+      "Every observed opening frame has zero live enemies and no enemy preview"
+    ],
+    "info": {
+      "ship": [
+        1024,
+        420,
+        450,
+        447
+      ],
+      "phase": "",
+      "shot": "play",
+      "wave": 1,
+      "elapsed": 9.083334999999995,
+      "done": false,
+      "spawned": [
+        "Basic",
+        "Basic",
+        "Basic",
+        "Basic",
+        "Basic",
+        "VoidHound"
+      ],
+      "openingFrames": 332,
+      "visibleMovingCivilians": 4,
+      "minimumCivilianGap": 37.396292924949016
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

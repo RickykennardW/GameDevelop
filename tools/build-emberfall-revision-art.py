@@ -64,7 +64,6 @@ for row, direction in enumerate(('Down', 'Left', 'Right', 'Up')):
         for i in range(4):
             sheet.alpha_composite(officer(direction, pose, i).image(2), ((group*4+i)*64, row*80))
 sheet.save(dest / 'command_sheet.png')
-officer('Down', 'radio', 1).image(4).crop((20,16,109,120)).save(ROOT / 'assets/prologue/portraits/command_radio.png')
 
 # Glottal harmonics with a single wordless pitch contour, plus filtered breath.
 def cue(name, pitch, duration, drop, harmonics, noise):

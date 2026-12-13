@@ -53,6 +53,64 @@
   for(let n=0;n<100&&V.get('WaveActive').getAsBoolean();n++){clear();step(1,33.333);}
  };
  const runUntil=(condition,n=1400)=>{for(let i=0;i<n&&!condition();i++)step(1,50);watch();return condition();};
+ const shared=mode.includes('shared');
+ const kit=G.__storyKit,commandPath='assets/prologue/portraits/command_portrait.png';
+ const sharedTexture=()=>kit.tex(commandPath);
+ const verifyPortrait=(dialogue,message)=>{
+  const texture=sharedTexture();
+  ok(dialogue.line?.Speaker==='Command'&&dialogue.portrait.visible&&texture?.valid&&texture.width===256&&texture.height===256&&dialogue.portrait.texture===texture,message);
+ };
+ const verifyLanguage=dialogue=>{
+  const language=G.__i18n.lang,labels={},copy={};
+  for(const lang of ['id','en']){
+   G.__i18n.set(lang);G.__i18n.refresh(dialogue.root);step(3);
+   labels[lang]=dialogue.name._text;copy[lang]=dialogue.full();
+   verifyPortrait(dialogue,'Same loaded Command texture after switch to '+lang);
+  }
+  ok(labels.id==='KOMANDO'&&labels.en==='COMMAND'&&copy.id!==copy.en,'EN/ID refreshes name and text without changing the portrait');
+  G.__i18n.set(language);G.__i18n.refresh(dialogue.root);step(3);
+ };
+ const heard=new Set();
+ const observeRadio=()=>{
+  if(!M.c.visible||M.comm?.Speaker!=='Command')return;
+  if(!M.cPortrait.visible||M.cPortrait.texture!==sharedTexture()||!M.cPortrait.texture.valid)throw Error('Command radio showed a different portrait');
+  heard.add(M.comm.Event||M.comm.At);
+ };
+ const verifyReadAndReplay=async()=>{
+  afterStep=()=>{};
+  const id='Mission1-'+stage;
+  ok(C.save.Story[id]&&C.save.Completed['1-'+stage],'Mission Story Record and completion were saved');
+  const reader=kit.reader(S,id);
+  V.get('IndexOpen').setBoolean(true);S.__unitIndex.reader=reader;step(4);
+  for(let i=0;i<reader.lines.length&&reader.d.line.Speaker!=='Command';i++){
+   reader.d.finishTyping();button(reader.d.next);
+  }
+  verifyPortrait(reader.d,'Galactic Archives reader uses the shared Command portrait');
+  button(reader.d.skip);V.get('IndexOpen').setBoolean(false);step(4);
+  ok(reader.closed,'Story Record Close still works');
+  const enter=async name=>{
+   const previous=S;
+   for(let i=0;i<500;i++){
+    step();const current=stack.getCurrentScene();
+    if(current!==previous&&current?.getName()===name){S=current;step(10);return;}
+    await wait(5);
+   }
+   throw Error('Replay transition did not enter '+name);
+  };
+  R.leave('Levels');await enter('Levels');
+  const levels=S.__levelsUI;levels.chooseChapter(1);levels.chooseLevel('1-'+stage);step(3);
+  button(levels.launch);await enter('Game Scene');
+  await wait(150);step(4);
+  const story=S.__missionStory,plan=S.__outpost.plan;
+  if(stage===3){
+   for(let i=0;i<2;i++){story.d.finishTyping();button(story.d.next);}
+   for(let i=0;i<600&&plan.phase!=='cityBriefing';i++)step(1,50);
+   step(2);
+  }
+  verifyPortrait(story.d,'Replay through Chapter Selection uses the same Command portrait');
+  button(story.d.skip);step(3);
+  ok(plan.ready&&!story.d.root.visible&&C.save.Story[id],'Replay Skip keeps the story save and releases gameplay');
+ };
  if(stage===2){
   ok(runUntil(()=>M.phase==='intro'),'Native opening walk reaches investigation');
   while(M.phase==='intro'||M.phase==='shield')next();
@@ -135,10 +193,8 @@
   ok(runUntil(()=>P.phase==='cityBriefing'),'Guards reach the boarding area before they speak to Command');
   ok(M.lines[0].Speaker==='Command'&&O.command.sprite.visible,'Command meets the guards and opens the dock briefing');
   step(2);
-  const portrait=M.d.portrait.texture;
-  const kit=G.__storyKit;
-  ok(M.d.line.Expression==='city'&&portrait===kit.portrait('Command','city')&&portrait!==kit.portrait('Command','neutral')&&portrait.width===256&&portrait.height===256,
-   'Stage 1-3 renders the new Command portrait at the Astra and Warden source dimensions');
+  verifyPortrait(M.d,'Stage 1-3 briefing displays the shared Command portrait');
+  if(shared)verifyLanguage(M.d);
   if(mode.includes('shot')){
    for(let i=0;i<12&&M.d.line.Speaker!=='Command';i++)next();
    M.d.finishTyping();step(2,16.667,true);return{checks,info};
@@ -156,11 +212,13 @@
   ok(speakers.join()===['Astra','Warden','Command','Command','Warden','Astra'].join(),'Manual Next displays the six revised lines in order');
   ok(minimumGap>=28,'Opening civilians maintain spacing around one another');
   if(mode.includes('opening')){checkFirstWave();return{checks,info};}
-  afterStep=()=>{};
+  afterStep=shared?observeRadio:()=>{};
   const houses=new Map();
   for(let wave=1;wave<=R.level.Waves.length;wave++){
    finishWave();
    if(wave===1||wave===7||wave===11)for(let i=0;i<280&&!P.houses[Math.floor(wave/5)]?.used;i++)step(1,50);
+   const event={1:'first',7:'middle',11:'last'}[wave];
+   if(shared&&event)ok(runUntil(()=>heard.has(event),450),'Stage 1-3 '+event+' inspection radio renders the shared portrait');
    for(const h of P.houses)if(h.used&&!houses.has(h.id))houses.set(h.id,num('Wave'));
   }
   watch();ok(R.finished&&!R.result.visible&&!C.available('1-4'),'Native combat clear holds the result and progression');
@@ -169,13 +227,25 @@
   ok(P.events.size===3&&['first','middle','last'].every(k=>P.events.has(k)),'Each inspection milestone queues its comms once');
   ok(!P.recoveredRoute&&P.houses.every(h=>h.used)&&O.civs.length===12&&O.civs.every(c=>c.state==='wait'&&c.origin)&&P.fleet.length===0,'12 civilians depart inspected houses and gather without boarding, including a fast combat clear');
   ok(M.lines.some(l=>l.Speaker==='Command'&&/five minutes|lima menit/i.test(l.Text)),'Generator setup dialogue explains the five minutes');
+  if(shared){
+   const lastCommand=M.lines.findLastIndex(l=>l.Speaker==='Command');
+   step(2);
+   for(let i=0;i<=lastCommand;i++){
+    ok(M.i===i,'Stage 1-3 ending Next advances exactly one line');
+    if(M.d.line.Speaker==='Command')verifyPortrait(M.d,'Stage 1-3 ending Command line '+(i+1)+' displays the shared portrait');
+    if(i<lastCommand)next();
+   }
+  }
   if(mode.includes('skip'))button(M.d.skip);
   else{while(M.phase==='cinematic')next();runUntil(()=>M.released);}
   step(3);ok(R.result.visible&&C.available('1-4')&&C.save.EmberfallGeneratorPrepared,'Ending commits the generator flag, Story Records and progression');
+  if(shared){info.radio=[...heard];await verifyReadAndReplay();}
   return{checks,info};
  }
  for(let i=0;i<120&&P.fleet.some(v=>v.sprite.texture===PIXI.Texture.EMPTY);i++){await wait(20);step();}
  ok(O.L.Duration===300&&P.fleet.length===5&&P.fleet.every(v=>v.sprite.texture!==PIXI.Texture.EMPTY&&v.sprite.texture.valid)&&O.uiMain&&num('Wave')===0,'Five textured ships and a 300-second survival timeline initialize before combat');
+ if(shared){verifyPortrait(M.d,'Stage 1-4 briefing displays the shared Command portrait');verifyLanguage(M.d);afterStep=observeRadio;}
+ if(mode.includes('briefing-shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info};}
  while(M.phase==='intro')next();
  step(4);
  ok(O.started&&O.T>0&&O.T<1&&S.getObjects('WaveText').every(o=>o.isHidden()),'Opening starts the timer from 05:00 with no wave counter');
@@ -220,6 +290,10 @@
  ok(R.finished&&P.commandAboard&&O.aboard===O.L.Civilians&&O.departed&&!P.boardingRecovery,'All passengers and Command have departed before Jack, while victory remains hidden');
  ok(P.departures.length===5&&P.departures.every((v,i)=>v.id===i+1&&Math.abs(v.elapsed-v.at)<.07),'Each threshold schedules exactly one departure at 60/120/180/240/300 simulation seconds');
  ok(!C.available('1-5')&&!R.result.visible&&M.phase==='cinematic'&&S.getTimeManager().getTimeScale()===1,'Cutscene owns normal speed and end-of-stage unlock');
+ if(shared){
+  info.radio=[...heard];
+  ok([60,120,180,240,300].every(time=>heard.has(time)),'All five Stage 1-4 radio calls display the same Command portrait, including the final departure');
+ }
  if(mode.includes('skip')&&!mode.includes('late-skip')){
   button(M.d.skip);step(4);
   ok(M.released&&P.closed&&P.personal.x>S.__chapterMap.config.Surface.right&&C.available('1-5')&&!S.__cameraFocus,'Skip resolves private vessel, portal, and campaign progression');return{checks,info,speeds};
@@ -238,6 +312,7 @@
  next();next();
  ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack.sprite.visible&&P.rift===1&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
  ok(M.d.full()===(mode.includes('-id')?'Aku menemukanmu.':'I found you.')&&M.def.Cinematic.filter(l=>l.Speaker==='Jack').length===1,'Jack has one localized dialogue line');
+ if(shared){step(2);ok(M.d.portrait.texture===kit.portrait('Jack','neutral')&&M.d.portrait.texture!==sharedTexture(),'Stage 1-4 finale switches to Jack’s own portrait after Command departs');}
  await checkVocal('EmberJack');
  if(mode.includes('shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info,speeds,shots:P.shots};}
  next();ok(M.d.full()==='!!!','Shared shocked reaction stays one line');next();
@@ -250,6 +325,7 @@
  ok(runUntil(()=>P.personal.knocked)&&P.personal.impact,'Fireball hits the private ship');
  ok(runUntil(()=>P.closed)&&P.personal.x>S.__chapterMap.config.Surface.right&&!P.personal.sprite.visible&&!P.jack.sprite.visible,'Ship exits right and Jack returns before the portal finishes closing');
  ok(runUntil(()=>M.released)&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text.includes('THE RIFT COMMANDER'),'Fade and Mission Complete unlock 1-5 after the cinematic');
+ if(shared)await verifyReadAndReplay();
  return{checks,info,speeds,shots:P.shots,frames};
 })()
 

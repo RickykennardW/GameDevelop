@@ -1,0 +1,84 @@
+{
+  "result": {
+    "checks": [
+      "Command asset renders as a friendly world sprite",
+      "Docked vessel uses loaded ship art",
+      "Opening starts at lower left and locks wave input",
+      "Play click during dialogue leaves wave and dialogue unchanged",
+      "Multiple existing civilian sprites run in view while the city remains enemy-free",
+      "Localized opening dialogue is displayed",
+      "Camera follows a continuous walk from the city edge",
+      "Guards reach the boarding area before they speak to Command",
+      "Command meets the guards and opens the dock briefing",
+      "Stage 1-3 briefing displays the shared Command portrait",
+      "Same loaded Command texture after switch to id",
+      "Same loaded Command texture after switch to en",
+      "EN/ID refreshes name and text without changing the portrait",
+      "Shield is active before defense control returns",
+      "Manual Next displays the six revised lines in order",
+      "Opening civilians maintain spacing around one another",
+      "Stage 1-3 first inspection radio renders the shared portrait",
+      "Stage 1-3 middle inspection radio renders the shared portrait",
+      "Stage 1-3 last inspection radio renders the shared portrait",
+      "Native combat clear holds the result and progression",
+      "Command returns to the ship before the ending dialogue",
+      "Each inspection milestone queues its comms once",
+      "12 civilians depart inspected houses and gather without boarding, including a fast combat clear",
+      "Generator setup dialogue explains the five minutes",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Command line 1 displays the shared portrait",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Command line 4 displays the shared portrait",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Command line 6 displays the shared portrait",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Next advances exactly one line",
+      "Stage 1-3 ending Command line 9 displays the shared portrait",
+      "Ending commits the generator flag, Story Records and progression",
+      "Mission Story Record and completion were saved",
+      "Galactic Archives reader uses the shared Command portrait",
+      "Story Record Close still works",
+      "Replay through Chapter Selection uses the same Command portrait",
+      "Replay Skip keeps the story save and releases gameplay"
+    ],
+    "info": {
+      "ship": [
+        1024,
+        420,
+        450,
+        447
+      ],
+      "phase": "cinematic",
+      "shot": "cityFinal",
+      "wave": 14,
+      "elapsed": 38.51666699999995,
+      "done": true,
+      "houses": [
+        [
+          "OutpostHouseBurning",
+          1
+        ],
+        [
+          "OutpostHouseHalf",
+          7
+        ],
+        [
+          "OutpostHouseRubble",
+          11
+        ]
+      ],
+      "recovered": false,
+      "radio": [
+        "first",
+        "middle",
+        "last"
+      ]
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}
