@@ -1,0 +1,45 @@
+{
+  "result": {
+    "checks": [
+      "Command asset renders as a friendly world sprite",
+      "Opening starts at lower left and locks wave input",
+      "Camera follows a continuous walk from the city edge",
+      "Guards reach the boarding area before they speak to Command",
+      "Command explains the attack in the dock dialogue",
+      "Native audio unlocked",
+      "Native audio plays EmberCommand",
+      "Shield is active before defense control returns",
+      "Native combat clear holds the result and progression",
+      "Command returns to the ship before the ending dialogue",
+      "Each inspection milestone queues its comms once",
+      "12 civilians depart inspected houses and gather without boarding, including a fast combat clear",
+      "Generator setup dialogue explains the five minutes",
+      "Ending commits the generator flag, Story Records and progression"
+    ],
+    "info": {
+      "phase": "cinematic",
+      "shot": "cityFinal",
+      "wave": 14,
+      "elapsed": 22.899921000000084,
+      "done": true,
+      "vocal": true,
+      "houses": [
+        [
+          "OutpostHouseBurning",
+          1
+        ],
+        [
+          "OutpostHouseHalf",
+          7
+        ],
+        [
+          "OutpostHouseRubble",
+          11
+        ]
+      ],
+      "recovered": false
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

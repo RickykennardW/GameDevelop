@@ -1,0 +1,111 @@
+{
+  "result": {
+    "resizeSequence": [
+      {
+        "checks": [
+          "Command asset renders as a friendly world sprite",
+          "Opening starts at lower left and locks wave input",
+          "Camera follows a continuous walk from the city edge",
+          "City walking camera keeps Warden and Astra in the gameplay viewport"
+        ],
+        "feet": [
+          [
+            255.74490398226357,
+            437.68490651217445
+          ],
+          [
+            189.33669684740795,
+            448.7761474676153
+          ]
+        ],
+        "viewport": [
+          1280,
+          720
+        ]
+      },
+      {
+        "checks": [
+          "City walking camera keeps Warden and Astra in the gameplay viewport"
+        ],
+        "feet": [
+          [
+            203.99730216330244,
+            324.5879969592006
+          ],
+          [
+            153.28266784991166,
+            330.92732624837475
+          ]
+        ],
+        "viewport": [
+          640,
+          360
+        ]
+      },
+      {
+        "checks": [
+          "City walking camera keeps Warden and Astra in the gameplay viewport"
+        ],
+        "feet": [
+          [
+            431.4101864679217,
+            654.7889432005564
+          ],
+          [
+            325.91555732124175,
+            667.9757718438922
+          ]
+        ],
+        "viewport": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "checks": [
+          "City walking camera keeps Warden and Astra in the gameplay viewport"
+        ],
+        "feet": [
+          [
+            303.53740246227676,
+            431.6754377472857
+          ],
+          [
+            234.55897467739464,
+            440.29774122039635
+          ]
+        ],
+        "viewport": [
+          1280,
+          720
+        ]
+      }
+    ],
+    "windowMinimize": {
+      "minimized": "minimized",
+      "hidden": true,
+      "restored": "normal",
+      "afterRestore": {
+        "checks": [
+          "City walking camera keeps Warden and Astra in the gameplay viewport"
+        ],
+        "feet": [
+          [
+            319.4587684540668,
+            429.6830660649447
+          ],
+          [
+            250.47967592035997,
+            438.3054526316585
+          ]
+        ],
+        "viewport": [
+          1280,
+          720
+        ]
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

@@ -5,7 +5,7 @@
 // is no second movement, damage or death system. Each one is an invisible logical hitbox with a drawn rig: Idle, Move, Hit,
 // Death and (elites) Skill frames in four directions, a chapter-coloured arrival, hit flash and cast effect.
 // Elites cast the same Void Fortification as the Void Golem (VoidGolemConfig.Skill) under their chapter's own name and colours.
-// NOVA WISP LIMIT: Nova Wisp may only appear in CreatureConfig.NovaWispLevels (Prologue, 1-1 to 1-3). Every spawn path ends in
+// NOVA WISP LIMIT: Nova Wisp may only appear in CreatureConfig.NovaWispLevels. Every spawn path ends in
 // __novaWisp.ensure, which turns an unclaimed enemy into a Nova Wisp, so that one call is guarded here for every later level.
 const scene=runtimeScene,sv=scene.getVariables();
 let cr=scene.__creatures;

@@ -2391,7 +2391,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Fallen Outpost"
+                  "value": "City Under Siege"
                 },
                 {
                   "name": "StartingGold",
@@ -3396,7 +3396,7 @@
                 {
                   "name": "Identity",
                   "type": "string",
-                  "value": "The Fallen Outpost: hold the road through burning Ember Hollow while its survivors run to the shield."
+                  "value": "Defend Ember Hollow while Command gathers the civilians."
                 },
                 {
                   "name": "DefaultEnemy",
@@ -3482,7 +3482,7 @@
                               "value": 1
                             },
                             {
-                              "name": "VoidSentinel",
+                              "name": "Basic",
                               "type": "number",
                               "value": 1
                             }
@@ -3530,7 +3530,7 @@
                 {
                   "name": "ExpectedKillGold",
                   "type": "number",
-                  "value": 1285
+                  "value": 1260
                 },
                 {
                   "name": "MapId",
@@ -3570,6 +3570,11 @@
                       "name": "VoidGolem",
                       "type": "number",
                       "value": 28
+                    },
+                    {
+                      "name": "Basic",
+                      "type": "number",
+                      "value": 10
                     }
                   ]
                 },
@@ -3581,7 +3586,7 @@
                 {
                   "name": "DefaultEnemy",
                   "type": "string",
-                  "value": "VoidSentinel"
+                  "value": "Basic"
                 },
                 {
                   "name": "Survival",
@@ -37473,6 +37478,107 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Command",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "value": "COMMAND"
+                    },
+                    {
+                      "name": "Title",
+                      "type": "string",
+                      "value": "Celestial Defense Command"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "#b3d5ff"
+                    },
+                    {
+                      "name": "Sheet",
+                      "type": "string",
+                      "value": "assets/prologue/characters/command_sheet.png"
+                    },
+                    {
+                      "name": "Portraits",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "neutral",
+                          "type": "string",
+                          "value": "assets/prologue/portraits/command_radio.png"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Jack",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "value": "JACK"
+                    },
+                    {
+                      "name": "Title",
+                      "type": "string",
+                      "value": "The Rift Commander"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "#ffac97"
+                    },
+                    {
+                      "name": "Portraits",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "neutral",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait.png"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Wardens",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "value": "WARDEN & ASTRA"
+                    },
+                    {
+                      "name": "Title",
+                      "type": "string",
+                      "value": ""
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "#ddc9ff"
+                    },
+                    {
+                      "name": "Portraits",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "surprised",
+                          "type": "string",
+                          "value": "assets/prologue/portraits/astra_surprised.png"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -40668,7 +40774,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "happy"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
@@ -40694,32 +40800,6 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Good. Now we can find out what happened."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_02"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "2",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
                               "value": "Astra"
                             },
                             {
@@ -40735,7 +40815,7 @@
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_03"
+                              "value": "story.emberfall_01_02.cinematic_02"
                             },
                             {
                               "name": "Beat",
@@ -40745,7 +40825,7 @@
                           ]
                         },
                         {
-                          "name": "3",
+                          "name": "2",
                           "type": "structure",
                           "children": [
                             {
@@ -40756,22 +40836,27 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "An earthquake?! This place is not safe!"
+                              "value": "An earthquake?! We need to get out of here now!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_04"
+                              "value": "story.emberfall_01_02.cinematic_03"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "steady"
                             }
                           ]
                         },
                         {
-                          "name": "4",
+                          "name": "3",
                           "type": "structure",
                           "children": [
                             {
@@ -40782,7 +40867,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
@@ -40792,7 +40877,7 @@
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_02.cinematic_05"
+                              "value": "story.emberfall_01_02.cinematic_04"
                             },
                             {
                               "name": "Beat",
@@ -40824,17 +40909,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "We need to leave the cave now and report this to Command!"
+                              "value": "We need to go back and report this to Command!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_02.ending_01"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "return"
                             }
                           ]
                         },
@@ -40855,7 +40935,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Agreed! Let us go back the way we came!"
+                              "value": "Agreed! Let's go out the way we came!"
                             },
                             {
                               "name": "Key",
@@ -40969,22 +41049,22 @@
                     {
                       "name": "Title",
                       "type": "string",
-                      "value": "THE FALLEN OUTPOST"
+                      "value": "CITY UNDER SIEGE"
                     },
                     {
                       "name": "Subtitle",
                       "type": "string",
-                      "value": "Ember Hollow  -  Emberfall"
+                      "value": "Emberfall Residential District"
                     },
                     {
                       "name": "RecordTitle",
                       "type": "string",
-                      "value": "1-3  -  The Fallen Outpost"
+                      "value": "1-3  -  City Under Siege"
                     },
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "Warden and Astra bring the cave data home to Ember Hollow and find the outpost burning. They hold the road while the survivors run to them."
+                      "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                     },
                     {
                       "name": "Category",
@@ -41032,22 +41112,27 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "surprised"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Ember Hollow is just past this ridge. Command needs to see that data."
+                              "value": "Warden... what happened to this city?!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.lines_01"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "city"
                             }
                           ]
                         },
@@ -41058,17 +41143,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Warden"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... that smoke. It is coming from the outpost."
+                              "value": "We need to find out. Now."
                             },
                             {
                               "name": "Key",
@@ -41089,12 +41174,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The outpost is on fire!"
+                              "value": "Command! What exactly happened?!"
                             },
                             {
                               "name": "Key",
@@ -41110,17 +41195,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The tremor hit here too. But a tremor does not tear walls apart like that."
+                              "value": "We're under attack by creatures of unknown origin! The city isn't safe anymore!"
                             },
                             {
                               "name": "Key",
@@ -41136,17 +41221,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Those are claw marks."
+                              "value": "Nova Wisps...? Even the training creatures are attacking?"
                             },
                             {
                               "name": "Key",
@@ -41162,17 +41247,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "There are still people down there. We have to help them!"
+                              "value": "That's right! They lost control and started attacking civilians. We need your help!"
                             },
                             {
                               "name": "Key",
@@ -41198,12 +41283,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then we hold the road. Anyone who reaches us gets out alive."
-                            },
-                            {
-                              "name": "ShieldOn",
-                              "type": "boolean",
-                              "value": true
+                              "value": "What do you need us to do?"
                             },
                             {
                               "name": "Key",
@@ -41219,6 +41299,63 @@
                             {
                               "name": "Speaker",
                               "type": "string",
+                              "value": "Command"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Hold back those monsters! I'll check the houses and gather the civilians for evacuation!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_03.lines_08"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "orders"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Understood! We'll defend this area!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_03.lines_09"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "9",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
                               "value": "Astra"
                             },
                             {
@@ -41229,12 +41366,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "I will guide them into the shield. Go!"
+                              "value": "Leave the defense to us!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_03.lines_08"
+                              "value": "story.emberfall_01_03.lines_10"
                             }
                           ]
                         }
@@ -41256,27 +41393,27 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Survivors! They are coming out of the houses. Keep the road clear for them!"
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 2
+                              "value": "First house checked! Some civilians are heading to the assembly point!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.comms_01"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "first"
                             }
                           ]
                         },
@@ -41292,22 +41429,22 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Where are these things coming from?"
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 4
+                              "value": "Understood! We'll keep the route safe!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.comms_02"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "first"
                             }
                           ]
                         },
@@ -41318,27 +41455,27 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The ground split open in the tremor. They climbed out of the cracks."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 4
+                              "value": "I still have houses to check! Keep the monsters away from the civilians!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.comms_03"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "middle"
                             }
                           ]
                         },
@@ -41359,17 +41496,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "There is an evacuation ship on the landing pad. If we can get it running..."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 6
+                              "value": "Don't worry! We can still hold them!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.comms_04"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "middle"
                             }
                           ]
                         },
@@ -41380,7 +41517,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -41390,17 +41527,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "One problem at a time."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 6
+                              "value": "The last house is clear! All civilians are heading toward the ship!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.comms_05"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "last"
                             }
                           ]
                         },
@@ -41411,100 +41548,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Command is not answering. Nobody is."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 8
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.comms_06"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
                               "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "That ship keeps trying to start."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 10
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.comms_07"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "7",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Its core is damaged. It cannot lift off like this."
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 10
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.comms_08"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "8",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
@@ -41514,17 +41558,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "This is the last of them. Hold on!"
-                            },
-                            {
-                              "name": "BeforeWave",
-                              "type": "number",
-                              "value": 14
+                              "value": "Good! Make sure nobody is left behind!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_03.comms_09"
+                              "value": "story.emberfall_01_03.comms_06"
+                            },
+                            {
+                              "name": "Event",
+                              "type": "string",
+                              "value": "last"
                             }
                           ]
                         }
@@ -41541,7 +41585,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -41551,7 +41595,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "That is everyone we could find."
+                              "value": "All the houses are clear. We got the civilians together!"
                             },
                             {
                               "name": "Key",
@@ -41567,7 +41611,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
@@ -41577,12 +41621,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then let us get them out of here."
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "launch"
+                              "value": "Thank goodness... they're finally safe."
                             },
                             {
                               "name": "Key",
@@ -41598,22 +41637,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Warden"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The engines are igniting... no, no, no!"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "fail"
+                              "value": "Then we need to get them out of here now."
                             },
                             {
                               "name": "Key",
@@ -41629,53 +41663,32 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "It is not going anywhere like that."
+                              "value": "I'll prepare the evacuation ships. But there's a problem..."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.cinematic_04"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "generator"
                             }
                           ]
                         },
                         {
                           "name": "4",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "The core needs time to charge. Five minutes, maybe."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.cinematic_05"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
                           "type": "structure",
                           "children": [
                             {
@@ -41691,7 +41704,33 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then we give it five minutes."
+                              "value": "What problem?"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_03.cinematic_05"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "5",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Command"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "It takes five minutes to start the generator. The energy will draw in more monsters!"
                             },
                             {
                               "name": "Key",
@@ -41712,17 +41751,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "surprised"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... the ground is still shaking. Whatever broke this outpost is not finished."
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "tremor"
+                              "value": "Five minutes?! The next attack could be even bigger!"
                             },
                             {
                               "name": "Key",
@@ -41730,15 +41764,9 @@
                               "value": "story.emberfall_01_03.cinematic_07"
                             }
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Ending",
-                      "type": "array",
-                      "children": [
+                        },
                         {
-                          "name": "0",
+                          "name": "7",
                           "type": "structure",
                           "children": [
                             {
@@ -41754,23 +41782,23 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Get everyone to the landing pad. We hold until that ship flies."
+                              "value": "We'll hold them off. You focus on the ships."
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_03.ending_01"
+                              "value": "story.emberfall_01_03.cinematic_08"
                             }
                           ]
                         },
                         {
-                          "name": "1",
+                          "name": "8",
                           "type": "structure",
                           "children": [
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -41780,16 +41808,21 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Understood. Nobody gets left behind."
+                              "value": "All right. I'm counting on you!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_03.ending_02"
+                              "value": "story.emberfall_01_03.cinematic_09"
                             }
                           ]
                         }
                       ]
+                    },
+                    {
+                      "name": "Ending",
+                      "type": "array",
+                      "children": []
                     }
                   ]
                 },
@@ -41810,12 +41843,12 @@
                     {
                       "name": "Title",
                       "type": "string",
-                      "value": "The Fallen Outpost"
+                      "value": "City Under Siege"
                     },
                     {
                       "name": "RecordTitle",
                       "type": "string",
-                      "value": "The Fallen Outpost"
+                      "value": "City Under Siege"
                     },
                     {
                       "name": "Category",
@@ -41825,7 +41858,7 @@
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "Warden and Astra returned from the cave to report to Command and found Ember Hollow burning. Creatures had climbed out of the cracks the tremor left behind."
+                      "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                     },
                     {
                       "name": "Lines",
@@ -41848,7 +41881,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Ember Hollow outpost overrun shortly after the tremor. Defences down, Command unreachable."
+                              "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                             },
                             {
                               "name": "Key",
@@ -41976,7 +42009,7 @@
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "Five minutes to charge a damaged ship. Warden and Astra hold the landing pad while the survivors of Ember Hollow board."
+                      "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                     },
                     {
                       "name": "Category",
@@ -42024,7 +42057,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -42034,7 +42067,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Core power at twelve percent. It is charging."
+                              "value": "The generator is coming online! We need five minutes to launch all the ships!"
                             },
                             {
                               "name": "Key",
@@ -42050,7 +42083,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
@@ -42060,7 +42093,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "How long?"
+                              "value": "The energy is getting stronger... it's bound to attract monsters!"
                             },
                             {
                               "name": "Key",
@@ -42076,7 +42109,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Warden"
                             },
                             {
                               "name": "Expression",
@@ -42086,7 +42119,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Five minutes. The survivors board while it charges."
+                              "value": "Then we hold until the last ship is away!"
                             },
                             {
                               "name": "Key",
@@ -42102,53 +42135,32 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "And the monsters?"
+                              "value": "I'll handle evacuation. Don't let them reach this area!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_04.lines_04"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "orders"
                             }
                           ]
                         },
                         {
                           "name": "4",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "They are following the tremors. Straight toward us."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_04.lines_05"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
                           "type": "structure",
                           "children": [
                             {
@@ -42164,22 +42176,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then they will have to get through me first."
-                            },
-                            {
-                              "name": "ShieldOn",
-                              "type": "boolean",
-                              "value": true
+                              "value": "Understood!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_04.lines_06"
+                              "value": "story.emberfall_01_04.lines_05"
                             }
                           ]
                         },
                         {
-                          "name": "6",
+                          "name": "5",
                           "type": "structure",
                           "children": [
                             {
@@ -42190,17 +42197,17 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "happy"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Boarding starts now!"
+                              "value": "Five minutes. We can do this!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_04.lines_07"
+                              "value": "story.emberfall_01_04.lines_06"
                             }
                           ]
                         }
@@ -42222,7 +42229,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -42232,7 +42239,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "First survivors are aboard. Keep them coming!"
+                              "value": "The first ship is away! Four to go!"
                             },
                             {
                               "name": "Key",
@@ -42242,7 +42249,7 @@
                             {
                               "name": "At",
                               "type": "number",
-                              "value": 45
+                              "value": 60
                             }
                           ]
                         },
@@ -42253,17 +42260,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "More of them on the road. Faster this time."
+                              "value": "Second ship away! Hold your positions!"
                             },
                             {
                               "name": "Key",
@@ -42273,7 +42280,7 @@
                             {
                               "name": "At",
                               "type": "number",
-                              "value": 100
+                              "value": 120
                             }
                           ]
                         },
@@ -42284,7 +42291,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -42294,7 +42301,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Core at fifty percent. Halfway there!"
+                              "value": "Third ship away! We're past the halfway point!"
                             },
                             {
                               "name": "Key",
@@ -42304,7 +42311,7 @@
                             {
                               "name": "At",
                               "type": "number",
-                              "value": 150
+                              "value": 180
                             }
                           ]
                         },
@@ -42315,17 +42322,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "They are throwing everything at us!"
+                              "value": "Only one ship left! I'll make sure everyone boards!"
                             },
                             {
                               "name": "Key",
@@ -42335,7 +42342,7 @@
                             {
                               "name": "At",
                               "type": "number",
-                              "value": 200
+                              "value": 240
                             }
                           ]
                         },
@@ -42346,69 +42353,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "surprised"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Final minute! Engines are warming up!"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_04.comms_05"
-                            },
-                            {
-                              "name": "At",
-                              "type": "number",
-                              "value": 240
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "worried"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "The landing zone is not clear. I cannot board anyone like this!"
-                            },
-                            {
-                              "name": "Event",
-                              "type": "string",
-                              "value": "halt"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_04.comms_06"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
@@ -42418,17 +42363,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "All aboard! Clear the pad so it can lift off!"
-                            },
-                            {
-                              "name": "Event",
-                              "type": "string",
-                              "value": "all_aboard"
+                              "value": "All civilians are ready! I'll leave on the last ship!"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_04.comms_07"
+                              "value": "story.emberfall_01_04.comms_05"
+                            },
+                            {
+                              "name": "At",
+                              "type": "number",
+                              "value": 300
                             }
                           ]
                         }
@@ -42450,17 +42395,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "happy"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "They are clear! The ship made it!"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "watch"
+                              "value": "We did it, Warden... all the civilians are safe!"
                             },
                             {
                               "name": "Key",
@@ -42486,7 +42426,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Every one of them. Not bad."
+                              "value": "Yes. Now it's our turn."
                             },
                             {
                               "name": "Key",
@@ -42507,17 +42447,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... the signal from the cave. It is here. It is right under us."
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "quake"
+                              "value": "Finally... we can get out of here."
                             },
                             {
                               "name": "Key",
@@ -42538,12 +42473,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then Command never stood a chance."
+                              "value": "Let's go home."
                             },
                             {
                               "name": "Key",
@@ -42559,7 +42494,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Jack"
                             },
                             {
                               "name": "Expression",
@@ -42569,12 +42504,48 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Whatever is waiting below Emberfall, it knows we are here."
+                              "value": "I found you."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_04.cinematic_05"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "jack"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "5",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Wardens"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "!!!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_04.cinematic_06"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "reaction"
                             }
                           ]
                         }
@@ -42583,60 +42554,7 @@
                     {
                       "name": "Ending",
                       "type": "array",
-                      "children": [
-                        {
-                          "name": "0",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Then we go to it. Together."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_04.ending_01"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "1",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Astra"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Together."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_04.ending_02"
-                            }
-                          ]
-                        }
-                      ]
+                      "children": []
                     }
                   ]
                 },
@@ -42672,7 +42590,7 @@
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "The survivors of Ember Hollow left aboard the evacuation vessel. Astra traced the cave signal to the ground beneath the spaceport."
+                      "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                     },
                     {
                       "name": "Lines",
@@ -42695,7 +42613,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Evacuation vessel launched from Ember Hollow spaceport with all registered survivors aboard."
+                              "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                             },
                             {
                               "name": "Key",

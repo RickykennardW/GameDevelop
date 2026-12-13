@@ -15,11 +15,13 @@
  for(let chapter=start;chapter<=(onlyMission?start:5);chapter++)for(const mission of onlyMission?[onlyMission]:[1,3,5]){
   if(chapter===1&&mission===1)continue; // Dedicated two-strategy 15-wave test.
   const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-'+mission);step(3);button(U.launch);await enter('Game Scene');await wait(100);
-  if(S.__campaignRun.level.Id==='1-2'){
+  const levelId=S.__campaignRun.level.Id;
+  if(['1-2','1-3','1-4'].includes(levelId)){
    const story=S.__missionStory;
    if(story.skip.visible)button(story.skip);
    else if(story.d.root.visible)button(story.d.skip);
-   step(4);ok(story.junction.ready,'Native Stage 1-2 intro Skip releases combat');
+   step(4);
+   ok(!story.modal(),'Native '+levelId+' intro Skip releases combat');
   }
   const R=S.__campaignRun,V=S.getVariables(),P=S.__freePlacement,shop=S.__towerShopUI,star=S.__starCannon,bloom=S.__nebulaBloom,get=n=>S.getObjects(n),num=k=>V.get(k).getAsNumber();
   const types=['StarCannonTower','NebulaBloomTower'],initial=num('Money'),rows=[],purchases=[];
@@ -79,12 +81,15 @@
    }close();
   };
   for(const spec of R.level.Waves){
-   invest(spec.Number);const before=num('Money'),beforeKills=killGold,beforeLives=num('Lives');R.pendingWave=true;step(2);
+   invest(spec.Number);const before=num('Money'),beforeKills=killGold,beforeLives=num('Lives'),spentBefore=spent;R.pendingWave=true;step(2);
    ok(num('Wave')===spec.Number,'Native authored wave '+R.level.Id+'/'+spec.Number);
    let elapsed=0;
-   for(let k=0;k<9000&&num('LastRewardedWave')<spec.Number&&!V.get('GameOver').getAsBoolean();k++){step(1,80,false);elapsed+=S.getTimeManager().getElapsedTime()/1000;if(k%600===0)await wait(1);}
+   for(let k=0;k<9000&&num('LastRewardedWave')<spec.Number&&!V.get('GameOver').getAsBoolean();k++){
+    if(R.level.Survival&&k>0&&k%300===0)invest(Math.floor(S.__outpost.T/25)+1);
+    step(1,80,false);elapsed+=S.getTimeManager().getElapsedTime()/1000;if(k%600===0)await wait(1);
+   }
    const completed=num('LastRewardedWave')===spec.Number,bonus=completed?(spec.CompletionGold||0):0;clearGold+=bonus;
-   ok(num('Money')===before+killGold-beforeKills+bonus,'Native reward reconciliation '+R.level.Id+'/'+spec.Number);
+   ok(num('Money')===before+killGold-beforeKills+bonus-(spent-spentBefore),'Native reward reconciliation '+R.level.Id+'/'+spec.Number);
    rows.push({wave:spec.Number,lives:num('Lives'),leaks:beforeLives-num('Lives'),bank:num('Money'),spent,elapsed,completed});
    if(num('Lives')<=0)break;
    ok(completed,'Authored wave terminates '+R.level.Id+'/'+spec.Number);

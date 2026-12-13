@@ -16404,6 +16404,62 @@
         "preloadAsSound": true,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/audio/story/ember_command.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "assets/audio/story/ember_command.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/audio/story/ember_warden.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "assets/audio/story/ember_warden.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/audio/story/ember_astra.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "assets/audio/story/ember_astra.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/audio/story/ember_jack.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "assets/audio/story/ember_jack.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/prologue/characters/command_sheet.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/prologue/characters/command_sheet.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/prologue/portraits/command_radio.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/prologue/portraits/command_radio.png",
+        "userAdded": true,
+        "smoothed": false
       }
     ]
   },
@@ -28618,6 +28674,27 @@
                 {
                   "name": "K",
                   "type": "string",
+                  "value": "story.city_siege"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "City Under Siege"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "Kota dalam Kepungan"
+                }
+              ]
+            },
+            {
+              "name": "580",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
                   "value": "story.click_space"
                 },
                 {
@@ -28633,7 +28710,49 @@
               ]
             },
             {
-              "name": "580",
+              "name": "581",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.command"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "COMMAND"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "KOMANDO"
+                }
+              ]
+            },
+            {
+              "name": "582",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.command_comms"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "COMMAND  -  COMMS"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "KOMANDO  -  KOMUNIKASI"
+                }
+              ]
+            },
+            {
+              "name": "583",
               "type": "structure",
               "children": [
                 {
@@ -28654,7 +28773,7 @@
               ]
             },
             {
-              "name": "581",
+              "name": "584",
               "type": "structure",
               "children": [
                 {
@@ -28675,7 +28794,7 @@
               ]
             },
             {
-              "name": "582",
+              "name": "585",
               "type": "structure",
               "children": [
                 {
@@ -28696,7 +28815,7 @@
               ]
             },
             {
-              "name": "583",
+              "name": "586",
               "type": "structure",
               "children": [
                 {
@@ -28717,7 +28836,7 @@
               ]
             },
             {
-              "name": "584",
+              "name": "587",
               "type": "structure",
               "children": [
                 {
@@ -28738,7 +28857,7 @@
               ]
             },
             {
-              "name": "585",
+              "name": "588",
               "type": "structure",
               "children": [
                 {
@@ -28759,7 +28878,7 @@
               ]
             },
             {
-              "name": "586",
+              "name": "589",
               "type": "structure",
               "children": [
                 {
@@ -28780,7 +28899,7 @@
               ]
             },
             {
-              "name": "587",
+              "name": "590",
               "type": "structure",
               "children": [
                 {
@@ -28801,7 +28920,7 @@
               ]
             },
             {
-              "name": "588",
+              "name": "591",
               "type": "structure",
               "children": [
                 {
@@ -28822,7 +28941,7 @@
               ]
             },
             {
-              "name": "589",
+              "name": "592",
               "type": "structure",
               "children": [
                 {
@@ -28843,7 +28962,7 @@
               ]
             },
             {
-              "name": "590",
+              "name": "593",
               "type": "structure",
               "children": [
                 {
@@ -28864,7 +28983,7 @@
               ]
             },
             {
-              "name": "591",
+              "name": "594",
               "type": "structure",
               "children": [
                 {
@@ -28885,7 +29004,7 @@
               ]
             },
             {
-              "name": "592",
+              "name": "595",
               "type": "structure",
               "children": [
                 {
@@ -28906,7 +29025,7 @@
               ]
             },
             {
-              "name": "593",
+              "name": "596",
               "type": "structure",
               "children": [
                 {
@@ -28927,7 +29046,7 @@
               ]
             },
             {
-              "name": "594",
+              "name": "597",
               "type": "structure",
               "children": [
                 {
@@ -28948,7 +29067,7 @@
               ]
             },
             {
-              "name": "595",
+              "name": "598",
               "type": "structure",
               "children": [
                 {
@@ -28969,7 +29088,7 @@
               ]
             },
             {
-              "name": "596",
+              "name": "599",
               "type": "structure",
               "children": [
                 {
@@ -28990,7 +29109,7 @@
               ]
             },
             {
-              "name": "597",
+              "name": "600",
               "type": "structure",
               "children": [
                 {
@@ -29011,7 +29130,7 @@
               ]
             },
             {
-              "name": "598",
+              "name": "601",
               "type": "structure",
               "children": [
                 {
@@ -29032,7 +29151,7 @@
               ]
             },
             {
-              "name": "599",
+              "name": "602",
               "type": "structure",
               "children": [
                 {
@@ -29053,7 +29172,7 @@
               ]
             },
             {
-              "name": "600",
+              "name": "603",
               "type": "structure",
               "children": [
                 {
@@ -29074,7 +29193,7 @@
               ]
             },
             {
-              "name": "601",
+              "name": "604",
               "type": "structure",
               "children": [
                 {
@@ -29095,7 +29214,7 @@
               ]
             },
             {
-              "name": "602",
+              "name": "605",
               "type": "structure",
               "children": [
                 {
@@ -29116,7 +29235,7 @@
               ]
             },
             {
-              "name": "603",
+              "name": "606",
               "type": "structure",
               "children": [
                 {
@@ -29137,7 +29256,7 @@
               ]
             },
             {
-              "name": "604",
+              "name": "607",
               "type": "structure",
               "children": [
                 {
@@ -29158,7 +29277,7 @@
               ]
             },
             {
-              "name": "605",
+              "name": "608",
               "type": "structure",
               "children": [
                 {
@@ -29179,7 +29298,7 @@
               ]
             },
             {
-              "name": "606",
+              "name": "609",
               "type": "structure",
               "children": [
                 {
@@ -29200,7 +29319,7 @@
               ]
             },
             {
-              "name": "607",
+              "name": "610",
               "type": "structure",
               "children": [
                 {
@@ -29221,7 +29340,7 @@
               ]
             },
             {
-              "name": "608",
+              "name": "611",
               "type": "structure",
               "children": [
                 {
@@ -29242,7 +29361,7 @@
               ]
             },
             {
-              "name": "609",
+              "name": "612",
               "type": "structure",
               "children": [
                 {
@@ -29263,7 +29382,7 @@
               ]
             },
             {
-              "name": "610",
+              "name": "613",
               "type": "structure",
               "children": [
                 {
@@ -29284,7 +29403,7 @@
               ]
             },
             {
-              "name": "611",
+              "name": "614",
               "type": "structure",
               "children": [
                 {
@@ -29305,7 +29424,7 @@
               ]
             },
             {
-              "name": "612",
+              "name": "615",
               "type": "structure",
               "children": [
                 {
@@ -29326,7 +29445,7 @@
               ]
             },
             {
-              "name": "613",
+              "name": "616",
               "type": "structure",
               "children": [
                 {
@@ -29347,7 +29466,7 @@
               ]
             },
             {
-              "name": "614",
+              "name": "617",
               "type": "structure",
               "children": [
                 {
@@ -29368,7 +29487,7 @@
               ]
             },
             {
-              "name": "615",
+              "name": "618",
               "type": "structure",
               "children": [
                 {
@@ -29389,7 +29508,7 @@
               ]
             },
             {
-              "name": "616",
+              "name": "619",
               "type": "structure",
               "children": [
                 {
@@ -29410,7 +29529,7 @@
               ]
             },
             {
-              "name": "617",
+              "name": "620",
               "type": "structure",
               "children": [
                 {
@@ -29431,7 +29550,7 @@
               ]
             },
             {
-              "name": "618",
+              "name": "621",
               "type": "structure",
               "children": [
                 {
@@ -29452,7 +29571,7 @@
               ]
             },
             {
-              "name": "619",
+              "name": "622",
               "type": "structure",
               "children": [
                 {
@@ -29473,7 +29592,7 @@
               ]
             },
             {
-              "name": "620",
+              "name": "623",
               "type": "structure",
               "children": [
                 {
@@ -29494,7 +29613,7 @@
               ]
             },
             {
-              "name": "621",
+              "name": "624",
               "type": "structure",
               "children": [
                 {
@@ -29515,7 +29634,7 @@
               ]
             },
             {
-              "name": "622",
+              "name": "625",
               "type": "structure",
               "children": [
                 {
@@ -29536,7 +29655,7 @@
               ]
             },
             {
-              "name": "623",
+              "name": "626",
               "type": "structure",
               "children": [
                 {
@@ -29557,7 +29676,7 @@
               ]
             },
             {
-              "name": "624",
+              "name": "627",
               "type": "structure",
               "children": [
                 {
@@ -29578,7 +29697,7 @@
               ]
             },
             {
-              "name": "625",
+              "name": "628",
               "type": "structure",
               "children": [
                 {
@@ -29599,7 +29718,7 @@
               ]
             },
             {
-              "name": "626",
+              "name": "629",
               "type": "structure",
               "children": [
                 {
@@ -29620,7 +29739,7 @@
               ]
             },
             {
-              "name": "627",
+              "name": "630",
               "type": "structure",
               "children": [
                 {
@@ -29641,7 +29760,7 @@
               ]
             },
             {
-              "name": "628",
+              "name": "631",
               "type": "structure",
               "children": [
                 {
@@ -29662,7 +29781,7 @@
               ]
             },
             {
-              "name": "629",
+              "name": "632",
               "type": "structure",
               "children": [
                 {
@@ -29683,7 +29802,7 @@
               ]
             },
             {
-              "name": "630",
+              "name": "633",
               "type": "structure",
               "children": [
                 {
@@ -29704,7 +29823,7 @@
               ]
             },
             {
-              "name": "631",
+              "name": "634",
               "type": "structure",
               "children": [
                 {
@@ -29725,7 +29844,7 @@
               ]
             },
             {
-              "name": "632",
+              "name": "635",
               "type": "structure",
               "children": [
                 {
@@ -29746,7 +29865,7 @@
               ]
             },
             {
-              "name": "633",
+              "name": "636",
               "type": "structure",
               "children": [
                 {
@@ -29767,34 +29886,13 @@
               ]
             },
             {
-              "name": "634",
+              "name": "637",
               "type": "structure",
               "children": [
                 {
                   "name": "K",
                   "type": "string",
                   "value": "story.emberfall_01_02.cinematic_02"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "Good. Now we can find out what happened."
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Bagus. Sekarang kita bisa mencari tahu apa yang terjadi."
-                }
-              ]
-            },
-            {
-              "name": "635",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_02.cinematic_03"
                 },
                 {
                   "name": "E",
@@ -29809,34 +29907,34 @@
               ]
             },
             {
-              "name": "636",
+              "name": "638",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.emberfall_01_02.cinematic_03"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "An earthquake?! We need to get out of here now!"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "Gempa?! Kita harus segera keluar dari sini!"
+                }
+              ]
+            },
+            {
+              "name": "639",
               "type": "structure",
               "children": [
                 {
                   "name": "K",
                   "type": "string",
                   "value": "story.emberfall_01_02.cinematic_04"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "An earthquake?! This place is not safe!"
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Gempa?! Tempat ini tidak aman!"
-                }
-              ]
-            },
-            {
-              "name": "637",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_02.cinematic_05"
                 },
                 {
                   "name": "E",
@@ -29851,7 +29949,7 @@
               ]
             },
             {
-              "name": "638",
+              "name": "640",
               "type": "structure",
               "children": [
                 {
@@ -29872,7 +29970,7 @@
               ]
             },
             {
-              "name": "639",
+              "name": "641",
               "type": "structure",
               "children": [
                 {
@@ -29893,7 +29991,7 @@
               ]
             },
             {
-              "name": "640",
+              "name": "642",
               "type": "structure",
               "children": [
                 {
@@ -29914,7 +30012,7 @@
               ]
             },
             {
-              "name": "641",
+              "name": "643",
               "type": "structure",
               "children": [
                 {
@@ -29935,7 +30033,7 @@
               ]
             },
             {
-              "name": "642",
+              "name": "644",
               "type": "structure",
               "children": [
                 {
@@ -29956,7 +30054,7 @@
               ]
             },
             {
-              "name": "643",
+              "name": "645",
               "type": "structure",
               "children": [
                 {
@@ -29977,7 +30075,7 @@
               ]
             },
             {
-              "name": "644",
+              "name": "646",
               "type": "structure",
               "children": [
                 {
@@ -29998,7 +30096,7 @@
               ]
             },
             {
-              "name": "645",
+              "name": "647",
               "type": "structure",
               "children": [
                 {
@@ -30009,17 +30107,17 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "We need to leave the cave now and report this to Command!"
+                  "value": "We need to go back and report this to Command!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kita harus segera keluar dari goa dan melaporkannya ke Komando!"
+                  "value": "Kita harus kembali dan melaporkan ini ke Komando!"
                 }
               ]
             },
             {
-              "name": "646",
+              "name": "648",
               "type": "structure",
               "children": [
                 {
@@ -30030,17 +30128,17 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Agreed! Let us go back the way we came!"
+                  "value": "Agreed! Let's go out the way we came!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Setuju! Ayo kembali lewat jalan tadi!"
+                  "value": "Setuju! Ayo keluar lewat jalan tadi!"
                 }
               ]
             },
             {
-              "name": "647",
+              "name": "649",
               "type": "structure",
               "children": [
                 {
@@ -30061,7 +30159,7 @@
               ]
             },
             {
-              "name": "648",
+              "name": "650",
               "type": "structure",
               "children": [
                 {
@@ -30082,7 +30180,7 @@
               ]
             },
             {
-              "name": "649",
+              "name": "651",
               "type": "structure",
               "children": [
                 {
@@ -30103,7 +30201,7 @@
               ]
             },
             {
-              "name": "650",
+              "name": "652",
               "type": "structure",
               "children": [
                 {
@@ -30124,7 +30222,7 @@
               ]
             },
             {
-              "name": "651",
+              "name": "653",
               "type": "structure",
               "children": [
                 {
@@ -30145,7 +30243,7 @@
               ]
             },
             {
-              "name": "652",
+              "name": "654",
               "type": "structure",
               "children": [
                 {
@@ -30166,7 +30264,7 @@
               ]
             },
             {
-              "name": "653",
+              "name": "655",
               "type": "structure",
               "children": [
                 {
@@ -30187,7 +30285,7 @@
               ]
             },
             {
-              "name": "654",
+              "name": "656",
               "type": "structure",
               "children": [
                 {
@@ -30208,7 +30306,7 @@
               ]
             },
             {
-              "name": "655",
+              "name": "657",
               "type": "structure",
               "children": [
                 {
@@ -30229,7 +30327,7 @@
               ]
             },
             {
-              "name": "656",
+              "name": "658",
               "type": "structure",
               "children": [
                 {
@@ -30250,7 +30348,7 @@
               ]
             },
             {
-              "name": "657",
+              "name": "659",
               "type": "structure",
               "children": [
                 {
@@ -30271,7 +30369,7 @@
               ]
             },
             {
-              "name": "658",
+              "name": "660",
               "type": "structure",
               "children": [
                 {
@@ -30292,7 +30390,7 @@
               ]
             },
             {
-              "name": "659",
+              "name": "661",
               "type": "structure",
               "children": [
                 {
@@ -30313,7 +30411,7 @@
               ]
             },
             {
-              "name": "660",
+              "name": "662",
               "type": "structure",
               "children": [
                 {
@@ -30334,7 +30432,7 @@
               ]
             },
             {
-              "name": "661",
+              "name": "663",
               "type": "structure",
               "children": [
                 {
@@ -30355,7 +30453,7 @@
               ]
             },
             {
-              "name": "662",
+              "name": "664",
               "type": "structure",
               "children": [
                 {
@@ -30376,7 +30474,7 @@
               ]
             },
             {
-              "name": "663",
+              "name": "665",
               "type": "structure",
               "children": [
                 {
@@ -30397,7 +30495,7 @@
               ]
             },
             {
-              "name": "664",
+              "name": "666",
               "type": "structure",
               "children": [
                 {
@@ -30418,7 +30516,7 @@
               ]
             },
             {
-              "name": "665",
+              "name": "667",
               "type": "structure",
               "children": [
                 {
@@ -30429,54 +30527,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "That is everyone we could find."
+                  "value": "All the houses are clear. We got the civilians together!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Itu semua orang yang bisa kita temukan."
-                }
-              ]
-            },
-            {
-              "name": "666",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_02"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "Then let us get them out of here."
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Kalau begitu ayo bawa mereka keluar dari sini."
-                }
-              ]
-            },
-            {
-              "name": "667",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_03"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "The engines are igniting... no, no, no!"
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Mesinnya menyala... tidak, tidak, tidak!"
+                  "value": "Semua rumah sudah diperiksa. Warga berhasil kita kumpulkan!"
                 }
               ]
             },
@@ -30487,17 +30543,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_04"
+                  "value": "story.emberfall_01_03.cinematic_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "It is not going anywhere like that."
+                  "value": "Thank goodness... they're finally safe."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kapal itu tidak akan ke mana-mana seperti itu."
+                  "value": "Syukurlah... akhirnya mereka aman."
                 }
               ]
             },
@@ -30508,17 +30564,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_05"
+                  "value": "story.emberfall_01_03.cinematic_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The core needs time to charge. Five minutes, maybe."
+                  "value": "Then we need to get them out of here now."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Intinya butuh waktu untuk mengisi daya. Mungkin lima menit."
+                  "value": "Kalau begitu, kita harus segera membawa mereka pergi."
                 }
               ]
             },
@@ -30529,17 +30585,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_06"
+                  "value": "story.emberfall_01_03.cinematic_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Then we give it five minutes."
+                  "value": "I'll prepare the evacuation ships. But there's a problem..."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kalau begitu kita beri lima menit."
+                  "value": "Aku akan menyiapkan kapal-kapal evakuasi. Tapi ada masalah..."
                 }
               ]
             },
@@ -30550,17 +30606,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.cinematic_07"
+                  "value": "story.emberfall_01_03.cinematic_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Warden... the ground is still shaking. Whatever broke this outpost is not finished."
+                  "value": "What problem?"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Warden... tanahnya masih berguncang. Apa pun yang menghancurkan pos ini belum selesai."
+                  "value": "Masalah apa?"
                 }
               ]
             },
@@ -30571,17 +30627,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_01"
+                  "value": "story.emberfall_01_03.cinematic_06"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Survivors! They are coming out of the houses. Keep the road clear for them!"
+                  "value": "It takes five minutes to start the generator. The energy will draw in more monsters!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Penyintas! Mereka keluar dari rumah-rumah. Jaga jalannya tetap aman untuk mereka!"
+                  "value": "Mengaktifkan generator membutuhkan lima menit. Energi yang dihasilkan juga akan menarik lebih banyak monster!"
                 }
               ]
             },
@@ -30592,17 +30648,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_02"
+                  "value": "story.emberfall_01_03.cinematic_07"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Where are these things coming from?"
+                  "value": "Five minutes?! The next attack could be even bigger!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Dari mana makhluk-makhluk ini datang?"
+                  "value": "Lima menit?! Berarti serangan berikutnya bisa jauh lebih besar!"
                 }
               ]
             },
@@ -30613,17 +30669,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_03"
+                  "value": "story.emberfall_01_03.cinematic_08"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The ground split open in the tremor. They climbed out of the cracks."
+                  "value": "We'll hold them off. You focus on the ships."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Tanahnya terbelah saat gempa. Mereka memanjat keluar dari retakan itu."
+                  "value": "Kita akan menahannya. Kau fokus siapkan kapal-kapal itu."
                 }
               ]
             },
@@ -30634,17 +30690,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_04"
+                  "value": "story.emberfall_01_03.cinematic_09"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "There is an evacuation ship on the landing pad. If we can get it running..."
+                  "value": "All right. I'm counting on you!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Ada kapal evakuasi di landasan. Kalau kita bisa menyalakannya..."
+                  "value": "Baik. Aku mengandalkan kalian!"
                 }
               ]
             },
@@ -30655,17 +30711,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_05"
+                  "value": "story.emberfall_01_03.comms_01"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "One problem at a time."
+                  "value": "First house checked! Some civilians are heading to the assembly point!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Satu masalah dulu."
+                  "value": "Rumah pertama sudah diperiksa! Beberapa warga sedang menuju titik berkumpul!"
                 }
               ]
             },
@@ -30676,17 +30732,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_06"
+                  "value": "story.emberfall_01_03.comms_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Command is not answering. Nobody is."
+                  "value": "Understood! We'll keep the route safe!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Komando tidak menjawab. Tidak ada yang menjawab."
+                  "value": "Dimengerti! Kami akan menjaga jalurnya!"
                 }
               ]
             },
@@ -30697,17 +30753,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_07"
+                  "value": "story.emberfall_01_03.comms_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "That ship keeps trying to start."
+                  "value": "I still have houses to check! Keep the monsters away from the civilians!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kapal itu terus mencoba menyala."
+                  "value": "Masih ada beberapa rumah yang harus kuperiksa! Jangan biarkan monster mendekati warga!"
                 }
               ]
             },
@@ -30718,17 +30774,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_08"
+                  "value": "story.emberfall_01_03.comms_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Its core is damaged. It cannot lift off like this."
+                  "value": "Don't worry! We can still hold them!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Intinya rusak. Kapal itu tidak bisa lepas landas seperti ini."
+                  "value": "Tenang! Kami masih bisa menahan mereka!"
                 }
               ]
             },
@@ -30739,17 +30795,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.comms_09"
+                  "value": "story.emberfall_01_03.comms_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "This is the last of them. Hold on!"
+                  "value": "The last house is clear! All civilians are heading toward the ship!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Ini yang terakhir. Bertahanlah!"
+                  "value": "Rumah terakhir sudah diperiksa! Semua warga sedang menuju kapal!"
                 }
               ]
             },
@@ -30760,17 +30816,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.ending_01"
+                  "value": "story.emberfall_01_03.comms_06"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Get everyone to the landing pad. We hold until that ship flies."
+                  "value": "Good! Make sure nobody is left behind!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Bawa semua orang ke landasan. Kita bertahan sampai kapal itu terbang."
+                  "value": "Bagus! Pastikan tidak ada yang tertinggal!"
                 }
               ]
             },
@@ -30781,17 +30837,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.ending_02"
+                  "value": "story.emberfall_01_03.lines_01"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Understood. Nobody gets left behind."
+                  "value": "Warden... what happened to this city?!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Mengerti. Tidak ada yang tertinggal."
+                  "value": "Warden... apa yang terjadi pada kota ini?!"
                 }
               ]
             },
@@ -30802,17 +30858,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_01"
+                  "value": "story.emberfall_01_03.lines_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Ember Hollow is just past this ridge. Command needs to see that data."
+                  "value": "We need to find out. Now."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Ember Hollow tepat di balik punggung bukit ini. Komando harus melihat data itu."
+                  "value": "Kita harus segera mencari tahu."
                 }
               ]
             },
@@ -30823,17 +30879,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_02"
+                  "value": "story.emberfall_01_03.lines_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Warden... that smoke. It is coming from the outpost."
+                  "value": "Command! What exactly happened?!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Warden... asap itu. Asalnya dari pos."
+                  "value": "Komando! Apa yang sebenarnya terjadi?!"
                 }
               ]
             },
@@ -30844,17 +30900,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_03"
+                  "value": "story.emberfall_01_03.lines_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The outpost is on fire!"
+                  "value": "We're under attack by creatures of unknown origin! The city isn't safe anymore!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Posnya terbakar!"
+                  "value": "Kami diserang makhluk-makhluk yang tidak diketahui asalnya! Kota ini sudah tidak aman!"
                 }
               ]
             },
@@ -30865,17 +30921,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_04"
+                  "value": "story.emberfall_01_03.lines_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The tremor hit here too. But a tremor does not tear walls apart like that."
+                  "value": "Nova Wisps...? Even the training creatures are attacking?"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Gempanya juga sampai ke sini. Tapi gempa tidak merobek dinding seperti itu."
+                  "value": "Nova Wisp...? Bahkan makhluk latihan itu ikut menyerang?"
                 }
               ]
             },
@@ -30886,17 +30942,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_05"
+                  "value": "story.emberfall_01_03.lines_06"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Those are claw marks."
+                  "value": "That's right! They lost control and started attacking civilians. We need your help!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Itu bekas cakar."
+                  "value": "Benar! Mereka kehilangan kendali dan mulai menyerang warga. Kami membutuhkan bantuan kalian!"
                 }
               ]
             },
@@ -30907,17 +30963,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_06"
+                  "value": "story.emberfall_01_03.lines_07"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "There are still people down there. We have to help them!"
+                  "value": "What do you need us to do?"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Masih ada orang di bawah sana. Kita harus menolong mereka!"
+                  "value": "Apa yang harus kami lakukan?"
                 }
               ]
             },
@@ -30928,17 +30984,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_07"
+                  "value": "story.emberfall_01_03.lines_08"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Then we hold the road. Anyone who reaches us gets out alive."
+                  "value": "Hold back those monsters! I'll check the houses and gather the civilians for evacuation!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kalau begitu kita tahan jalannya. Siapa pun yang sampai ke kita akan selamat."
+                  "value": "Tahan monster-monster itu! Aku akan memeriksa rumah-rumah dan mengumpulkan warga agar mereka bisa dievakuasi!"
                 }
               ]
             },
@@ -30949,17 +31005,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.lines_08"
+                  "value": "story.emberfall_01_03.lines_09"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "I will guide them into the shield. Go!"
+                  "value": "Understood! We'll defend this area!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Aku akan menuntun mereka masuk ke perisai. Pergi!"
+                  "value": "Dimengerti! Kami akan menjaga area ini!"
                 }
               ]
             },
@@ -30970,17 +31026,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.recordSummary"
+                  "value": "story.emberfall_01_03.lines_10"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Warden and Astra bring the cave data home to Ember Hollow and find the outpost burning. They hold the road while the survivors run to them."
+                  "value": "Leave the defense to us!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Warden dan Astra membawa data gua pulang ke Ember Hollow dan mendapati pos itu terbakar. Mereka menahan jalan sementara para penyintas berlari ke arah mereka."
+                  "value": "Serahkan pertahanannya kepada kami!"
                 }
               ]
             },
@@ -30991,22 +31047,43 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_03.recordTitle"
+                  "value": "story.emberfall_01_03.recordSummary"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "1-3  -  The Fallen Outpost"
+                  "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "1-3  -  Pos yang Runtuh"
+                  "value": "Komando memeriksa rumah-rumah dan mengumpulkan warga. Generator membutuhkan lima menit."
                 }
               ]
             },
             {
               "name": "693",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.emberfall_01_03.recordTitle"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "1-3  -  City Under Siege"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "1-3  -  Kota dalam Kepungan"
+                }
+              ]
+            },
+            {
+              "name": "694",
               "type": "structure",
               "children": [
                 {
@@ -31027,7 +31104,7 @@
               ]
             },
             {
-              "name": "694",
+              "name": "695",
               "type": "structure",
               "children": [
                 {
@@ -31048,7 +31125,7 @@
               ]
             },
             {
-              "name": "695",
+              "name": "696",
               "type": "structure",
               "children": [
                 {
@@ -31059,33 +31136,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Ember Hollow  -  Emberfall"
+                  "value": "Emberfall Residential District"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Ember Hollow  -  Emberfall"
-                }
-              ]
-            },
-            {
-              "name": "696",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_03.title"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "THE FALLEN OUTPOST"
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "POS YANG RUNTUH"
+                  "value": "Distrik Permukiman Emberfall"
                 }
               ]
             },
@@ -31096,17 +31152,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.cinematic_01"
+                  "value": "story.emberfall_01_03.title"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "They are clear! The ship made it!"
+                  "value": "CITY UNDER SIEGE"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Mereka berhasil! Kapalnya selamat!"
+                  "value": "KOTA DALAM KEPUNGAN"
                 }
               ]
             },
@@ -31117,17 +31173,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.cinematic_02"
+                  "value": "story.emberfall_01_04.cinematic_01"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Every one of them. Not bad."
+                  "value": "We did it, Warden... all the civilians are safe!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Semuanya. Lumayan juga."
+                  "value": "Kita berhasil, Warden... semua warga sudah selamat!"
                 }
               ]
             },
@@ -31138,17 +31194,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.cinematic_03"
+                  "value": "story.emberfall_01_04.cinematic_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Warden... the signal from the cave. It is here. It is right under us."
+                  "value": "Yes. Now it's our turn."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Warden... sinyal dari gua itu. Ada di sini. Tepat di bawah kita."
+                  "value": "Ya. Sekarang giliran kita."
                 }
               ]
             },
@@ -31159,17 +31215,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.cinematic_04"
+                  "value": "story.emberfall_01_04.cinematic_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Then Command never stood a chance."
+                  "value": "Finally... we can get out of here."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Jadi Komando memang tidak pernah punya kesempatan."
+                  "value": "Akhirnya... kita bisa pergi dari sini."
                 }
               ]
             },
@@ -31180,17 +31236,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.cinematic_05"
+                  "value": "story.emberfall_01_04.cinematic_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Whatever is waiting below Emberfall, it knows we are here."
+                  "value": "Let's go home."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Apa pun yang menunggu di bawah Emberfall, ia tahu kita ada di sini."
+                  "value": "Ayo pulang."
                 }
               ]
             },
@@ -31201,17 +31257,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_01"
+                  "value": "story.emberfall_01_04.cinematic_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "First survivors are aboard. Keep them coming!"
+                  "value": "I found you."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Penyintas pertama sudah naik. Terus bawa mereka!"
+                  "value": "Aku menemukanmu."
                 }
               ]
             },
@@ -31222,17 +31278,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_02"
+                  "value": "story.emberfall_01_04.cinematic_06"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "More of them on the road. Faster this time."
+                  "value": "!!!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Lebih banyak lagi di jalan. Kali ini lebih cepat."
+                  "value": "!!!"
                 }
               ]
             },
@@ -31243,17 +31299,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_03"
+                  "value": "story.emberfall_01_04.comms_01"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Core at fifty percent. Halfway there!"
+                  "value": "The first ship is away! Four to go!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Inti lima puluh persen. Sudah setengah jalan!"
+                  "value": "Kapal pertama berhasil lepas landas! Empat kapal lagi!"
                 }
               ]
             },
@@ -31264,17 +31320,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_04"
+                  "value": "story.emberfall_01_04.comms_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "They are throwing everything at us!"
+                  "value": "Second ship away! Hold your positions!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Mereka mengerahkan semuanya!"
+                  "value": "Kapal kedua sudah berangkat! Pertahankan posisi kalian!"
                 }
               ]
             },
@@ -31285,17 +31341,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_05"
+                  "value": "story.emberfall_01_04.comms_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Final minute! Engines are warming up!"
+                  "value": "Third ship away! We're past the halfway point!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Menit terakhir! Mesin mulai memanas!"
+                  "value": "Kapal ketiga berhasil pergi! Kita sudah melewati setengah waktu!"
                 }
               ]
             },
@@ -31306,17 +31362,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_06"
+                  "value": "story.emberfall_01_04.comms_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The landing zone is not clear. I cannot board anyone like this!"
+                  "value": "Only one ship left! I'll make sure everyone boards!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Zona pendaratan belum aman. Aku tidak bisa menaikkan siapa pun seperti ini!"
+                  "value": "Tinggal satu kapal terakhir! Aku akan memastikan semua warga naik!"
                 }
               ]
             },
@@ -31327,17 +31383,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.comms_07"
+                  "value": "story.emberfall_01_04.comms_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "All aboard! Clear the pad so it can lift off!"
+                  "value": "All civilians are ready! I'll leave on the last ship!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Semua sudah naik! Bersihkan landasan supaya kapal bisa lepas landas!"
+                  "value": "Seluruh warga sudah siap! Aku akan berangkat bersama kapal terakhir!"
                 }
               ]
             },
@@ -31348,17 +31404,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.ending_01"
+                  "value": "story.emberfall_01_04.lines_01"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Then we go to it. Together."
+                  "value": "The generator is coming online! We need five minutes to launch all the ships!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kalau begitu kita datangi. Bersama."
+                  "value": "Generator mulai aktif! Kita membutuhkan lima menit sampai seluruh kapal bisa berangkat!"
                 }
               ]
             },
@@ -31369,17 +31425,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.ending_02"
+                  "value": "story.emberfall_01_04.lines_02"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Together."
+                  "value": "The energy is getting stronger... it's bound to attract monsters!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Bersama."
+                  "value": "Energinya semakin kuat... ini pasti menarik perhatian monster!"
                 }
               ]
             },
@@ -31390,17 +31446,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.lines_01"
+                  "value": "story.emberfall_01_04.lines_03"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Core power at twelve percent. It is charging."
+                  "value": "Then we hold until the last ship is away!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Daya inti dua belas persen. Sedang mengisi."
+                  "value": "Kalau begitu, kita harus bertahan sampai kapal terakhir pergi!"
                 }
               ]
             },
@@ -31411,17 +31467,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.lines_02"
+                  "value": "story.emberfall_01_04.lines_04"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "How long?"
+                  "value": "I'll handle evacuation. Don't let them reach this area!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Berapa lama?"
+                  "value": "Aku akan mengatur evakuasinya. Jangan biarkan mereka mencapai area ini!"
                 }
               ]
             },
@@ -31432,17 +31488,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.lines_03"
+                  "value": "story.emberfall_01_04.lines_05"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Five minutes. The survivors board while it charges."
+                  "value": "Understood!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Lima menit. Para penyintas naik selama kapal mengisi daya."
+                  "value": "Dimengerti!"
                 }
               ]
             },
@@ -31453,17 +31509,17 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.lines_04"
+                  "value": "story.emberfall_01_04.lines_06"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "And the monsters?"
+                  "value": "Five minutes. We can do this!"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Lalu monster-monsternya?"
+                  "value": "Lima menit. Kita pasti bisa!"
                 }
               ]
             },
@@ -31474,85 +31530,22 @@
                 {
                   "name": "K",
                   "type": "string",
-                  "value": "story.emberfall_01_04.lines_05"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "They are following the tremors. Straight toward us."
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Mereka mengikuti guncangan. Langsung ke arah kita."
-                }
-              ]
-            },
-            {
-              "name": "716",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_04.lines_06"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "Then they will have to get through me first."
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Kalau begitu mereka harus melewatiku dulu."
-                }
-              ]
-            },
-            {
-              "name": "717",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "story.emberfall_01_04.lines_07"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "Boarding starts now!"
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "Naik kapal dimulai sekarang!"
-                }
-              ]
-            },
-            {
-              "name": "718",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
                   "value": "story.emberfall_01_04.recordSummary"
                 },
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Five minutes to charge a damaged ship. Warden and Astra hold the landing pad while the survivors of Ember Hollow board."
+                  "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Lima menit untuk mengisi daya kapal yang rusak. Warden dan Astra menjaga landasan sementara para penyintas Ember Hollow naik ke kapal."
+                  "value": "Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift."
                 }
               ]
             },
             {
-              "name": "719",
+              "name": "716",
               "type": "structure",
               "children": [
                 {
@@ -31573,7 +31566,7 @@
               ]
             },
             {
-              "name": "720",
+              "name": "717",
               "type": "structure",
               "children": [
                 {
@@ -31594,7 +31587,7 @@
               ]
             },
             {
-              "name": "721",
+              "name": "718",
               "type": "structure",
               "children": [
                 {
@@ -31615,7 +31608,7 @@
               ]
             },
             {
-              "name": "722",
+              "name": "719",
               "type": "structure",
               "children": [
                 {
@@ -31636,7 +31629,7 @@
               ]
             },
             {
-              "name": "723",
+              "name": "720",
               "type": "structure",
               "children": [
                 {
@@ -31657,7 +31650,28 @@
               ]
             },
             {
-              "name": "724",
+              "name": "721",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.emberfall_next_command"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "NEXT STAGE 1-5 — THE RIFT COMMANDER"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "STAGE BERIKUTNYA 1-5 — KOMANDAN RIFT"
+                }
+              ]
+            },
+            {
+              "name": "722",
               "type": "structure",
               "children": [
                 {
@@ -31678,7 +31692,7 @@
               ]
             },
             {
-              "name": "725",
+              "name": "723",
               "type": "structure",
               "children": [
                 {
@@ -31699,7 +31713,7 @@
               ]
             },
             {
-              "name": "726",
+              "name": "724",
               "type": "structure",
               "children": [
                 {
@@ -31720,7 +31734,7 @@
               ]
             },
             {
-              "name": "727",
+              "name": "725",
               "type": "structure",
               "children": [
                 {
@@ -31741,7 +31755,7 @@
               ]
             },
             {
-              "name": "728",
+              "name": "726",
               "type": "structure",
               "children": [
                 {
@@ -31762,7 +31776,7 @@
               ]
             },
             {
-              "name": "729",
+              "name": "727",
               "type": "structure",
               "children": [
                 {
@@ -31783,7 +31797,7 @@
               ]
             },
             {
-              "name": "730",
+              "name": "728",
               "type": "structure",
               "children": [
                 {
@@ -31804,7 +31818,7 @@
               ]
             },
             {
-              "name": "731",
+              "name": "729",
               "type": "structure",
               "children": [
                 {
@@ -31825,7 +31839,7 @@
               ]
             },
             {
-              "name": "732",
+              "name": "730",
               "type": "structure",
               "children": [
                 {
@@ -31846,7 +31860,7 @@
               ]
             },
             {
-              "name": "733",
+              "name": "731",
               "type": "structure",
               "children": [
                 {
@@ -31867,7 +31881,7 @@
               ]
             },
             {
-              "name": "734",
+              "name": "732",
               "type": "structure",
               "children": [
                 {
@@ -31888,7 +31902,7 @@
               ]
             },
             {
-              "name": "735",
+              "name": "733",
               "type": "structure",
               "children": [
                 {
@@ -31909,7 +31923,7 @@
               ]
             },
             {
-              "name": "736",
+              "name": "734",
               "type": "structure",
               "children": [
                 {
@@ -31930,7 +31944,7 @@
               ]
             },
             {
-              "name": "737",
+              "name": "735",
               "type": "structure",
               "children": [
                 {
@@ -31951,7 +31965,7 @@
               ]
             },
             {
-              "name": "738",
+              "name": "736",
               "type": "structure",
               "children": [
                 {
@@ -31972,7 +31986,7 @@
               ]
             },
             {
-              "name": "739",
+              "name": "737",
               "type": "structure",
               "children": [
                 {
@@ -31993,7 +32007,7 @@
               ]
             },
             {
-              "name": "740",
+              "name": "738",
               "type": "structure",
               "children": [
                 {
@@ -32014,7 +32028,7 @@
               ]
             },
             {
-              "name": "741",
+              "name": "739",
               "type": "structure",
               "children": [
                 {
@@ -32035,7 +32049,7 @@
               ]
             },
             {
-              "name": "742",
+              "name": "740",
               "type": "structure",
               "children": [
                 {
@@ -32056,7 +32070,7 @@
               ]
             },
             {
-              "name": "743",
+              "name": "741",
               "type": "structure",
               "children": [
                 {
@@ -32077,7 +32091,7 @@
               ]
             },
             {
-              "name": "744",
+              "name": "742",
               "type": "structure",
               "children": [
                 {
@@ -32098,7 +32112,7 @@
               ]
             },
             {
-              "name": "745",
+              "name": "743",
               "type": "structure",
               "children": [
                 {
@@ -32119,7 +32133,7 @@
               ]
             },
             {
-              "name": "746",
+              "name": "744",
               "type": "structure",
               "children": [
                 {
@@ -32140,7 +32154,7 @@
               ]
             },
             {
-              "name": "747",
+              "name": "745",
               "type": "structure",
               "children": [
                 {
@@ -32161,7 +32175,7 @@
               ]
             },
             {
-              "name": "748",
+              "name": "746",
               "type": "structure",
               "children": [
                 {
@@ -32182,7 +32196,7 @@
               ]
             },
             {
-              "name": "749",
+              "name": "747",
               "type": "structure",
               "children": [
                 {
@@ -32203,7 +32217,7 @@
               ]
             },
             {
-              "name": "750",
+              "name": "748",
               "type": "structure",
               "children": [
                 {
@@ -32224,7 +32238,7 @@
               ]
             },
             {
-              "name": "751",
+              "name": "749",
               "type": "structure",
               "children": [
                 {
@@ -32245,7 +32259,7 @@
               ]
             },
             {
-              "name": "752",
+              "name": "750",
               "type": "structure",
               "children": [
                 {
@@ -32266,7 +32280,7 @@
               ]
             },
             {
-              "name": "753",
+              "name": "751",
               "type": "structure",
               "children": [
                 {
@@ -32287,7 +32301,7 @@
               ]
             },
             {
-              "name": "754",
+              "name": "752",
               "type": "structure",
               "children": [
                 {
@@ -32308,7 +32322,7 @@
               ]
             },
             {
-              "name": "755",
+              "name": "753",
               "type": "structure",
               "children": [
                 {
@@ -32329,7 +32343,7 @@
               ]
             },
             {
-              "name": "756",
+              "name": "754",
               "type": "structure",
               "children": [
                 {
@@ -32350,7 +32364,7 @@
               ]
             },
             {
-              "name": "757",
+              "name": "755",
               "type": "structure",
               "children": [
                 {
@@ -32371,7 +32385,7 @@
               ]
             },
             {
-              "name": "758",
+              "name": "756",
               "type": "structure",
               "children": [
                 {
@@ -32392,7 +32406,7 @@
               ]
             },
             {
-              "name": "759",
+              "name": "757",
               "type": "structure",
               "children": [
                 {
@@ -32413,7 +32427,7 @@
               ]
             },
             {
-              "name": "760",
+              "name": "758",
               "type": "structure",
               "children": [
                 {
@@ -32434,7 +32448,7 @@
               ]
             },
             {
-              "name": "761",
+              "name": "759",
               "type": "structure",
               "children": [
                 {
@@ -32455,7 +32469,7 @@
               ]
             },
             {
-              "name": "762",
+              "name": "760",
               "type": "structure",
               "children": [
                 {
@@ -32476,7 +32490,7 @@
               ]
             },
             {
-              "name": "763",
+              "name": "761",
               "type": "structure",
               "children": [
                 {
@@ -32497,7 +32511,7 @@
               ]
             },
             {
-              "name": "764",
+              "name": "762",
               "type": "structure",
               "children": [
                 {
@@ -32518,7 +32532,7 @@
               ]
             },
             {
-              "name": "765",
+              "name": "763",
               "type": "structure",
               "children": [
                 {
@@ -32539,7 +32553,7 @@
               ]
             },
             {
-              "name": "766",
+              "name": "764",
               "type": "structure",
               "children": [
                 {
@@ -32560,7 +32574,7 @@
               ]
             },
             {
-              "name": "767",
+              "name": "765",
               "type": "structure",
               "children": [
                 {
@@ -32581,7 +32595,7 @@
               ]
             },
             {
-              "name": "768",
+              "name": "766",
               "type": "structure",
               "children": [
                 {
@@ -32602,7 +32616,28 @@
               ]
             },
             {
-              "name": "769",
+              "name": "767",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.speaker.command.title"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "Celestial Defense Command"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "Komando Pertahanan Celestial"
+                }
+              ]
+            },
+            {
+              "name": "768",
               "type": "structure",
               "children": [
                 {
@@ -32619,6 +32654,27 @@
                   "name": "I",
                   "type": "string",
                   "value": "Komando Pertahanan Selestial"
+                }
+              ]
+            },
+            {
+              "name": "769",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
+                  "value": "story.speaker.jack.title"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "The Rift Commander"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "Komandan Rift"
                 }
               ]
             },
@@ -32907,12 +32963,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Ember Hollow outpost overrun shortly after the tremor. Defences down, Command unreachable."
+                  "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Pos Ember Hollow diserbu tak lama setelah gempa. Pertahanan lumpuh, Komando tidak dapat dihubungi."
+                  "value": "Komando memeriksa rumah-rumah dan mengumpulkan warga. Generator membutuhkan lima menit."
                 }
               ]
             },
@@ -32991,12 +33047,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Warden and Astra returned from the cave to report to Command and found Ember Hollow burning. Creatures had climbed out of the cracks the tremor left behind."
+                  "value": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Warden dan Astra kembali dari gua untuk melapor ke Komando dan mendapati Ember Hollow terbakar. Makhluk-makhluk telah memanjat keluar dari retakan yang ditinggalkan gempa."
+                  "value": "Komando memeriksa rumah-rumah dan mengumpulkan warga. Generator membutuhkan lima menit."
                 }
               ]
             },
@@ -33012,12 +33068,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The Fallen Outpost"
+                  "value": "City Under Siege"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Pos yang Runtuh"
+                  "value": "Kota dalam Kepungan"
                 }
               ]
             },
@@ -33033,12 +33089,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The Fallen Outpost"
+                  "value": "City Under Siege"
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Pos yang Runtuh"
+                  "value": "Kota dalam Kepungan"
                 }
               ]
             },
@@ -33054,12 +33110,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "Evacuation vessel launched from Ember Hollow spaceport with all registered survivors aboard."
+                  "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Kapal evakuasi meluncur dari bandar antariksa Ember Hollow dengan semua penyintas terdaftar di dalamnya."
+                  "value": "Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift."
                 }
               ]
             },
@@ -33138,12 +33194,12 @@
                 {
                   "name": "E",
                   "type": "string",
-                  "value": "The survivors of Ember Hollow left aboard the evacuation vessel. Astra traced the cave signal to the ground beneath the spaceport."
+                  "value": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift."
                 },
                 {
                   "name": "I",
                   "type": "string",
-                  "value": "Para penyintas Ember Hollow pergi dengan kapal evakuasi. Astra melacak sinyal gua sampai ke tanah di bawah bandar antariksa."
+                  "value": "Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift."
                 }
               ]
             },
@@ -33301,6 +33357,27 @@
                 {
                   "name": "K",
                   "type": "string",
+                  "value": "story.wardens"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "WARDEN & ASTRA"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "WARDEN & ASTRA"
+                }
+              ]
+            },
+            {
+              "name": "803",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
                   "value": "tower.10_faster_aim_and_charge"
                 },
                 {
@@ -33316,7 +33393,7 @@
               ]
             },
             {
-              "name": "803",
+              "name": "804",
               "type": "structure",
               "children": [
                 {
@@ -33337,7 +33414,7 @@
               ]
             },
             {
-              "name": "804",
+              "name": "805",
               "type": "structure",
               "children": [
                 {
@@ -33358,7 +33435,7 @@
               ]
             },
             {
-              "name": "805",
+              "name": "806",
               "type": "structure",
               "children": [
                 {
@@ -33379,7 +33456,7 @@
               ]
             },
             {
-              "name": "806",
+              "name": "807",
               "type": "structure",
               "children": [
                 {
@@ -33400,7 +33477,7 @@
               ]
             },
             {
-              "name": "807",
+              "name": "808",
               "type": "structure",
               "children": [
                 {
@@ -33421,7 +33498,7 @@
               ]
             },
             {
-              "name": "808",
+              "name": "809",
               "type": "structure",
               "children": [
                 {
@@ -33442,7 +33519,7 @@
               ]
             },
             {
-              "name": "809",
+              "name": "810",
               "type": "structure",
               "children": [
                 {
@@ -33463,7 +33540,7 @@
               ]
             },
             {
-              "name": "810",
+              "name": "811",
               "type": "structure",
               "children": [
                 {
@@ -33484,7 +33561,7 @@
               ]
             },
             {
-              "name": "811",
+              "name": "812",
               "type": "structure",
               "children": [
                 {
@@ -33505,7 +33582,7 @@
               ]
             },
             {
-              "name": "812",
+              "name": "813",
               "type": "structure",
               "children": [
                 {
@@ -33526,7 +33603,7 @@
               ]
             },
             {
-              "name": "813",
+              "name": "814",
               "type": "structure",
               "children": [
                 {
@@ -33547,7 +33624,7 @@
               ]
             },
             {
-              "name": "814",
+              "name": "815",
               "type": "structure",
               "children": [
                 {
@@ -33568,7 +33645,7 @@
               ]
             },
             {
-              "name": "815",
+              "name": "816",
               "type": "structure",
               "children": [
                 {
@@ -33589,7 +33666,7 @@
               ]
             },
             {
-              "name": "816",
+              "name": "817",
               "type": "structure",
               "children": [
                 {
@@ -33610,7 +33687,7 @@
               ]
             },
             {
-              "name": "817",
+              "name": "818",
               "type": "structure",
               "children": [
                 {
@@ -33631,7 +33708,7 @@
               ]
             },
             {
-              "name": "818",
+              "name": "819",
               "type": "structure",
               "children": [
                 {
@@ -33652,7 +33729,7 @@
               ]
             },
             {
-              "name": "819",
+              "name": "820",
               "type": "structure",
               "children": [
                 {
@@ -33673,7 +33750,7 @@
               ]
             },
             {
-              "name": "820",
+              "name": "821",
               "type": "structure",
               "children": [
                 {
@@ -33694,7 +33771,7 @@
               ]
             },
             {
-              "name": "821",
+              "name": "822",
               "type": "structure",
               "children": [
                 {
@@ -33715,7 +33792,7 @@
               ]
             },
             {
-              "name": "822",
+              "name": "823",
               "type": "structure",
               "children": [
                 {
@@ -33736,7 +33813,7 @@
               ]
             },
             {
-              "name": "823",
+              "name": "824",
               "type": "structure",
               "children": [
                 {
@@ -33757,7 +33834,7 @@
               ]
             },
             {
-              "name": "824",
+              "name": "825",
               "type": "structure",
               "children": [
                 {
@@ -33778,7 +33855,7 @@
               ]
             },
             {
-              "name": "825",
+              "name": "826",
               "type": "structure",
               "children": [
                 {
@@ -33799,7 +33876,7 @@
               ]
             },
             {
-              "name": "826",
+              "name": "827",
               "type": "structure",
               "children": [
                 {
@@ -33820,7 +33897,7 @@
               ]
             },
             {
-              "name": "827",
+              "name": "828",
               "type": "structure",
               "children": [
                 {
@@ -33841,7 +33918,7 @@
               ]
             },
             {
-              "name": "828",
+              "name": "829",
               "type": "structure",
               "children": [
                 {
@@ -33862,7 +33939,7 @@
               ]
             },
             {
-              "name": "829",
+              "name": "830",
               "type": "structure",
               "children": [
                 {
@@ -33883,7 +33960,7 @@
               ]
             },
             {
-              "name": "830",
+              "name": "831",
               "type": "structure",
               "children": [
                 {
@@ -33904,7 +33981,7 @@
               ]
             },
             {
-              "name": "831",
+              "name": "832",
               "type": "structure",
               "children": [
                 {
@@ -33925,7 +34002,7 @@
               ]
             },
             {
-              "name": "832",
+              "name": "833",
               "type": "structure",
               "children": [
                 {
@@ -33946,7 +34023,7 @@
               ]
             },
             {
-              "name": "833",
+              "name": "834",
               "type": "structure",
               "children": [
                 {
@@ -33967,7 +34044,7 @@
               ]
             },
             {
-              "name": "834",
+              "name": "835",
               "type": "structure",
               "children": [
                 {
@@ -33988,7 +34065,7 @@
               ]
             },
             {
-              "name": "835",
+              "name": "836",
               "type": "structure",
               "children": [
                 {
@@ -34009,7 +34086,7 @@
               ]
             },
             {
-              "name": "836",
+              "name": "837",
               "type": "structure",
               "children": [
                 {
@@ -34030,7 +34107,7 @@
               ]
             },
             {
-              "name": "837",
+              "name": "838",
               "type": "structure",
               "children": [
                 {
@@ -34051,7 +34128,7 @@
               ]
             },
             {
-              "name": "838",
+              "name": "839",
               "type": "structure",
               "children": [
                 {
@@ -34072,7 +34149,7 @@
               ]
             },
             {
-              "name": "839",
+              "name": "840",
               "type": "structure",
               "children": [
                 {
@@ -34093,7 +34170,7 @@
               ]
             },
             {
-              "name": "840",
+              "name": "841",
               "type": "structure",
               "children": [
                 {
@@ -34114,7 +34191,7 @@
               ]
             },
             {
-              "name": "841",
+              "name": "842",
               "type": "structure",
               "children": [
                 {
@@ -34135,7 +34212,7 @@
               ]
             },
             {
-              "name": "842",
+              "name": "843",
               "type": "structure",
               "children": [
                 {
@@ -34156,7 +34233,7 @@
               ]
             },
             {
-              "name": "843",
+              "name": "844",
               "type": "structure",
               "children": [
                 {
@@ -34177,7 +34254,7 @@
               ]
             },
             {
-              "name": "844",
+              "name": "845",
               "type": "structure",
               "children": [
                 {
@@ -34198,7 +34275,7 @@
               ]
             },
             {
-              "name": "845",
+              "name": "846",
               "type": "structure",
               "children": [
                 {
@@ -34219,7 +34296,7 @@
               ]
             },
             {
-              "name": "846",
+              "name": "847",
               "type": "structure",
               "children": [
                 {
@@ -34240,7 +34317,7 @@
               ]
             },
             {
-              "name": "847",
+              "name": "848",
               "type": "structure",
               "children": [
                 {
@@ -34261,7 +34338,7 @@
               ]
             },
             {
-              "name": "848",
+              "name": "849",
               "type": "structure",
               "children": [
                 {
@@ -34282,7 +34359,7 @@
               ]
             },
             {
-              "name": "849",
+              "name": "850",
               "type": "structure",
               "children": [
                 {
@@ -34303,7 +34380,7 @@
               ]
             },
             {
-              "name": "850",
+              "name": "851",
               "type": "structure",
               "children": [
                 {
@@ -34324,7 +34401,7 @@
               ]
             },
             {
-              "name": "851",
+              "name": "852",
               "type": "structure",
               "children": [
                 {
@@ -34345,7 +34422,7 @@
               ]
             },
             {
-              "name": "852",
+              "name": "853",
               "type": "structure",
               "children": [
                 {
@@ -34366,7 +34443,7 @@
               ]
             },
             {
-              "name": "853",
+              "name": "854",
               "type": "structure",
               "children": [
                 {
@@ -34387,7 +34464,7 @@
               ]
             },
             {
-              "name": "854",
+              "name": "855",
               "type": "structure",
               "children": [
                 {
@@ -34408,7 +34485,7 @@
               ]
             },
             {
-              "name": "855",
+              "name": "856",
               "type": "structure",
               "children": [
                 {
@@ -34429,7 +34506,7 @@
               ]
             },
             {
-              "name": "856",
+              "name": "857",
               "type": "structure",
               "children": [
                 {
@@ -34450,7 +34527,7 @@
               ]
             },
             {
-              "name": "857",
+              "name": "858",
               "type": "structure",
               "children": [
                 {
@@ -34471,7 +34548,7 @@
               ]
             },
             {
-              "name": "858",
+              "name": "859",
               "type": "structure",
               "children": [
                 {
@@ -34492,7 +34569,7 @@
               ]
             },
             {
-              "name": "859",
+              "name": "860",
               "type": "structure",
               "children": [
                 {
@@ -34513,7 +34590,7 @@
               ]
             },
             {
-              "name": "860",
+              "name": "861",
               "type": "structure",
               "children": [
                 {
@@ -34534,7 +34611,7 @@
               ]
             },
             {
-              "name": "861",
+              "name": "862",
               "type": "structure",
               "children": [
                 {
@@ -34555,7 +34632,7 @@
               ]
             },
             {
-              "name": "862",
+              "name": "863",
               "type": "structure",
               "children": [
                 {
@@ -34576,7 +34653,7 @@
               ]
             },
             {
-              "name": "863",
+              "name": "864",
               "type": "structure",
               "children": [
                 {
@@ -34597,7 +34674,7 @@
               ]
             },
             {
-              "name": "864",
+              "name": "865",
               "type": "structure",
               "children": [
                 {
@@ -34618,7 +34695,7 @@
               ]
             },
             {
-              "name": "865",
+              "name": "866",
               "type": "structure",
               "children": [
                 {
@@ -34639,7 +34716,7 @@
               ]
             },
             {
-              "name": "866",
+              "name": "867",
               "type": "structure",
               "children": [
                 {
@@ -34660,7 +34737,7 @@
               ]
             },
             {
-              "name": "867",
+              "name": "868",
               "type": "structure",
               "children": [
                 {
@@ -34681,7 +34758,7 @@
               ]
             },
             {
-              "name": "868",
+              "name": "869",
               "type": "structure",
               "children": [
                 {
@@ -34702,7 +34779,7 @@
               ]
             },
             {
-              "name": "869",
+              "name": "870",
               "type": "structure",
               "children": [
                 {
@@ -34723,7 +34800,7 @@
               ]
             },
             {
-              "name": "870",
+              "name": "871",
               "type": "structure",
               "children": [
                 {
@@ -34744,7 +34821,7 @@
               ]
             },
             {
-              "name": "871",
+              "name": "872",
               "type": "structure",
               "children": [
                 {
@@ -34765,7 +34842,7 @@
               ]
             },
             {
-              "name": "872",
+              "name": "873",
               "type": "structure",
               "children": [
                 {
@@ -34786,7 +34863,7 @@
               ]
             },
             {
-              "name": "873",
+              "name": "874",
               "type": "structure",
               "children": [
                 {
@@ -34807,7 +34884,7 @@
               ]
             },
             {
-              "name": "874",
+              "name": "875",
               "type": "structure",
               "children": [
                 {
@@ -34828,7 +34905,7 @@
               ]
             },
             {
-              "name": "875",
+              "name": "876",
               "type": "structure",
               "children": [
                 {
@@ -34849,7 +34926,7 @@
               ]
             },
             {
-              "name": "876",
+              "name": "877",
               "type": "structure",
               "children": [
                 {
@@ -34870,7 +34947,7 @@
               ]
             },
             {
-              "name": "877",
+              "name": "878",
               "type": "structure",
               "children": [
                 {
@@ -34891,7 +34968,7 @@
               ]
             },
             {
-              "name": "878",
+              "name": "879",
               "type": "structure",
               "children": [
                 {
@@ -34912,7 +34989,7 @@
               ]
             },
             {
-              "name": "879",
+              "name": "880",
               "type": "structure",
               "children": [
                 {
@@ -34933,7 +35010,7 @@
               ]
             },
             {
-              "name": "880",
+              "name": "881",
               "type": "structure",
               "children": [
                 {
@@ -34954,7 +35031,7 @@
               ]
             },
             {
-              "name": "881",
+              "name": "882",
               "type": "structure",
               "children": [
                 {
@@ -34975,7 +35052,7 @@
               ]
             },
             {
-              "name": "882",
+              "name": "883",
               "type": "structure",
               "children": [
                 {
@@ -34996,7 +35073,7 @@
               ]
             },
             {
-              "name": "883",
+              "name": "884",
               "type": "structure",
               "children": [
                 {
@@ -35017,7 +35094,7 @@
               ]
             },
             {
-              "name": "884",
+              "name": "885",
               "type": "structure",
               "children": [
                 {
@@ -35038,7 +35115,7 @@
               ]
             },
             {
-              "name": "885",
+              "name": "886",
               "type": "structure",
               "children": [
                 {
@@ -35059,7 +35136,7 @@
               ]
             },
             {
-              "name": "886",
+              "name": "887",
               "type": "structure",
               "children": [
                 {
@@ -35080,7 +35157,7 @@
               ]
             },
             {
-              "name": "887",
+              "name": "888",
               "type": "structure",
               "children": [
                 {
@@ -35101,7 +35178,7 @@
               ]
             },
             {
-              "name": "888",
+              "name": "889",
               "type": "structure",
               "children": [
                 {
@@ -35122,7 +35199,7 @@
               ]
             },
             {
-              "name": "889",
+              "name": "890",
               "type": "structure",
               "children": [
                 {
@@ -35143,7 +35220,7 @@
               ]
             },
             {
-              "name": "890",
+              "name": "891",
               "type": "structure",
               "children": [
                 {
@@ -35164,7 +35241,7 @@
               ]
             },
             {
-              "name": "891",
+              "name": "892",
               "type": "structure",
               "children": [
                 {
@@ -35185,7 +35262,7 @@
               ]
             },
             {
-              "name": "892",
+              "name": "893",
               "type": "structure",
               "children": [
                 {
@@ -35206,7 +35283,7 @@
               ]
             },
             {
-              "name": "893",
+              "name": "894",
               "type": "structure",
               "children": [
                 {
@@ -35227,7 +35304,7 @@
               ]
             },
             {
-              "name": "894",
+              "name": "895",
               "type": "structure",
               "children": [
                 {
@@ -35248,7 +35325,7 @@
               ]
             },
             {
-              "name": "895",
+              "name": "896",
               "type": "structure",
               "children": [
                 {
@@ -35269,7 +35346,7 @@
               ]
             },
             {
-              "name": "896",
+              "name": "897",
               "type": "structure",
               "children": [
                 {
@@ -35290,7 +35367,7 @@
               ]
             },
             {
-              "name": "897",
+              "name": "898",
               "type": "structure",
               "children": [
                 {
@@ -35311,7 +35388,7 @@
               ]
             },
             {
-              "name": "898",
+              "name": "899",
               "type": "structure",
               "children": [
                 {
@@ -35332,7 +35409,7 @@
               ]
             },
             {
-              "name": "899",
+              "name": "900",
               "type": "structure",
               "children": [
                 {
@@ -35353,7 +35430,7 @@
               ]
             },
             {
-              "name": "900",
+              "name": "901",
               "type": "structure",
               "children": [
                 {
@@ -35374,7 +35451,7 @@
               ]
             },
             {
-              "name": "901",
+              "name": "902",
               "type": "structure",
               "children": [
                 {
@@ -35395,7 +35472,7 @@
               ]
             },
             {
-              "name": "902",
+              "name": "903",
               "type": "structure",
               "children": [
                 {
@@ -35416,7 +35493,7 @@
               ]
             },
             {
-              "name": "903",
+              "name": "904",
               "type": "structure",
               "children": [
                 {
@@ -35437,7 +35514,7 @@
               ]
             },
             {
-              "name": "904",
+              "name": "905",
               "type": "structure",
               "children": [
                 {
@@ -35458,7 +35535,7 @@
               ]
             },
             {
-              "name": "905",
+              "name": "906",
               "type": "structure",
               "children": [
                 {
@@ -35479,7 +35556,7 @@
               ]
             },
             {
-              "name": "906",
+              "name": "907",
               "type": "structure",
               "children": [
                 {
@@ -35500,7 +35577,7 @@
               ]
             },
             {
-              "name": "907",
+              "name": "908",
               "type": "structure",
               "children": [
                 {
@@ -35521,7 +35598,7 @@
               ]
             },
             {
-              "name": "908",
+              "name": "909",
               "type": "structure",
               "children": [
                 {
@@ -35542,7 +35619,7 @@
               ]
             },
             {
-              "name": "909",
+              "name": "910",
               "type": "structure",
               "children": [
                 {
@@ -35563,7 +35640,7 @@
               ]
             },
             {
-              "name": "910",
+              "name": "911",
               "type": "structure",
               "children": [
                 {
@@ -35584,7 +35661,7 @@
               ]
             },
             {
-              "name": "911",
+              "name": "912",
               "type": "structure",
               "children": [
                 {
@@ -35605,7 +35682,7 @@
               ]
             },
             {
-              "name": "912",
+              "name": "913",
               "type": "structure",
               "children": [
                 {
@@ -35626,7 +35703,7 @@
               ]
             },
             {
-              "name": "913",
+              "name": "914",
               "type": "structure",
               "children": [
                 {
@@ -35647,7 +35724,7 @@
               ]
             },
             {
-              "name": "914",
+              "name": "915",
               "type": "structure",
               "children": [
                 {
@@ -35668,7 +35745,7 @@
               ]
             },
             {
-              "name": "915",
+              "name": "916",
               "type": "structure",
               "children": [
                 {
@@ -35689,7 +35766,7 @@
               ]
             },
             {
-              "name": "916",
+              "name": "917",
               "type": "structure",
               "children": [
                 {
@@ -35710,7 +35787,7 @@
               ]
             },
             {
-              "name": "917",
+              "name": "918",
               "type": "structure",
               "children": [
                 {
@@ -35731,7 +35808,7 @@
               ]
             },
             {
-              "name": "918",
+              "name": "919",
               "type": "structure",
               "children": [
                 {
@@ -35752,7 +35829,7 @@
               ]
             },
             {
-              "name": "919",
+              "name": "920",
               "type": "structure",
               "children": [
                 {
@@ -35773,7 +35850,7 @@
               ]
             },
             {
-              "name": "920",
+              "name": "921",
               "type": "structure",
               "children": [
                 {
@@ -35794,7 +35871,7 @@
               ]
             },
             {
-              "name": "921",
+              "name": "922",
               "type": "structure",
               "children": [
                 {
@@ -35815,7 +35892,7 @@
               ]
             },
             {
-              "name": "922",
+              "name": "923",
               "type": "structure",
               "children": [
                 {
@@ -35836,7 +35913,7 @@
               ]
             },
             {
-              "name": "923",
+              "name": "924",
               "type": "structure",
               "children": [
                 {
@@ -35857,7 +35934,7 @@
               ]
             },
             {
-              "name": "924",
+              "name": "925",
               "type": "structure",
               "children": [
                 {

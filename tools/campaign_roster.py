@@ -1,6 +1,6 @@
 """Chapter rosters for the campaign waves (user, 2026-12-11). Idempotent; used by build-creatures.py and build-campaign-balance.py.
 
-1. Nova Wisp ('Basic') may only appear in the Prologue, 1-1, 1-2 and 1-3 ("Nova Wisp's last playable appearance is Chapter 1-3").
+1. Nova Wisp ('Basic') may only appear in the Prologue and Stages 1-1 through 1-4.
    From 1-4 on its share of a Chapter 1 wave goes to the other Chapter 1 scout, the Void Sentinel, at equal wave threat:
    a Sentinel is worth 1.237 Wisps in the balance model, so fewer bodies arrive over the same spawn time, and the change in
    kill Gold moves into the wave clear Gold. Mission Gold, wave length and wave threat stay what they were.

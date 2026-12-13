@@ -185,8 +185,8 @@ const zoom = Math.max(0.001,Math.min((mapFrame.right-mapFrame.left)/(bounds.righ
    return fitLo<=fitHi?clamp(aim,fitLo,fitHi):clamp(aim,edgeLo,edgeHi);
   };
   const mapX=(b.left+b.right)/2,mapY=(b.top+b.bottom)/2;
-  placed(axis(mapX+(cf.x-mapX)*k,b.left,b.right,frameW/z,xs,36/z,36/z),
-   axis(mapY+(cf.y-mapY)*k,b.top,b.bottom,frameH/z,ys,70/z,(cf.dialogue?frameH*.22:36)/z),z);
+  placed(axis(mapX+(cf.x-mapX)*k,b.left,b.right,frameW/z,xs,36/z,36/z)+(cf.shakeX||0)/z,
+   axis(mapY+(cf.y-mapY)*k,b.top,b.bottom,frameH/z,ys,70/z,(cf.dialogue?frameH*.22:36)/z)+(cf.shakeY||0)/z,z);
  }else{
   // Preserve other mission directors and ordinary gameplay framing.
   const z=zoom*(1+((cf?.zoom||1)-1)*k),dx=midX-width/2,dy=midY-height/2;

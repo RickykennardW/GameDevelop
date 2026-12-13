@@ -1,0 +1,31 @@
+{
+  "result": {
+    "checks": [
+      "Native scene transition Game Scene",
+      "Chapter 1 map carries Emberfall refinery data",
+      "Exactly one refinery site on 1-2 (1)",
+      "Site starts as a restorable ruin (category C)",
+      "Refinery displayed at its gameplay scale (208 px)",
+      "Blocker circle sits on the plinth footprint (r 74.0)",
+      "Refinery is in the blocker list used by tower and Fusion placement",
+      "Tower placement on the refinery is rejected (centre obstacle, rim obstacle)",
+      "Refinery footprint does not touch the enemy route",
+      "Refineries are not sold in the Tower Shop",
+      "Clicking the ruin selects it and opens the panel",
+      "Ruin panel offers Restore and Clear",
+      "Panel shows no combat statistics",
+      "button ClearRuin present",
+      "Unaffordable Clear: no change, existing denial cue and NOT ENOUGH GOLD notice",
+      "button ClearRuin present",
+      "Clear charges its cost exactly once",
+      "Ruin removed, blocker released, panel closed",
+      "Cleared foundation is buildable",
+      "Clear plays its cue and leaves the rubble decal",
+      "A cleared site cannot be restored"
+    ],
+    "mode": "clear",
+    "money": 880
+  },
+  "progress": [],
+  "consoleErrors": []
+}

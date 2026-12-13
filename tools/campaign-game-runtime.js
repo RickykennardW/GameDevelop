@@ -26,7 +26,7 @@ if(!r){
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
  // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
- r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!level.Survival||!!scene.__outpost?.ready?.());
+ r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.());
  r.spawned=(enemy,type,index)=>{
   const spec=(level.Survival&&scene.__outpost?.spawnSpec?.())||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
@@ -68,7 +68,7 @@ if(!r){
   if(sv.get('CampaignCombatPaused').getAsBoolean()){scene.getObjects('MoneyText')[0]?.setString(String(sv.get('Money').getAsNumber()));scene.getObjects('LivesText')[0]?.setString(String(sv.get('Lives').getAsNumber()));}
   if(sv.get('DefeatActive').getAsBoolean()){r.bossUI.visible=false;r.result.visible=false;r.bossRing.clear();return;}
   if(!sv.get('CampaignCombatPaused').getAsBoolean()){r.now+=dt;r.bossTick(dt);}
-  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
+  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
   const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
   r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();
   if(r.bossUI.visible){
@@ -112,6 +112,7 @@ if(!r){
    fit(r.bossHealth,bw-8*s,font(10,8),font(8,6));
    r.bossPortrait.position.set(ox,oy);r.bossPortrait.scale.set(orad*2.15/r.bossPortrait.texture.height);r.bossPortrait.tint=F.flash>.3?0xffc4c4:0xffffff;r.bossMask.clear().beginFill(0xffffff).drawCircle(ox,oy,orad).endFill();r.bossPortrait.mask=r.bossMask;r.bossUI.addChild(r.bossPortrait);
   }
+  if(level.Id==='1-4')r.resultButtons[0].text.text='NEXT STAGE 1-5 — THE RIFT COMMANDER';
   const allowed=[];
   if(r.result.visible){
    r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();r.resultTitle.text=level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':level.Boss?'BOSS DEFEATED':'MISSION COMPLETE';r.resultTitle.position.set(W/2,H/2-133*s);r.resultTitle.style.fontSize=font(32,18);r.resultInfo.text=level.Id+'  /  '+level.Name;r.resultInfo.position.set(W/2,H/2-85*s);r.resultInfo.style.fontSize=font(16,11);r.resultProgress.text=sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';r.resultProgress.position.set(W/2,H/2-48*s);r.resultProgress.style.fontSize=font(12,9);r.resultButtons.forEach((b,i)=>{r.place(b,W/2,H/2+(20+72*i)*s,300*s,Math.max(48*s,28/display),font(14,10));b.visible=i!==0||level.Index<C.config.Levels.length&&C.chapterVisible(C.config.Levels[level.Index].Chapter);b.enabled=i!==0||C.available(C.config.Levels[level.Index]?.Id);if(b.visible)allowed.push(b);});

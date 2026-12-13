@@ -4,7 +4,7 @@ if (state && sv.get("WaveActive").getAsBoolean() && !sv.get("GameOver").getAsBoo
   const interval=sv.get("SpawnInterval").getAsNumber();
   while (state.index<state.queue.length && state.elapsed>=interval) {
     state.elapsed-=interval;
-    // Nova Wisp never spawns after Stage 1-3, whatever filled this queue (tools/creature-runtime.js).
+    // Respect the authored Nova Wisp stage list for this queue.
     const type=runtimeScene.__creatures?.spawnType(state.queue[state.index++])??state.queue[state.index-1];state.queue[state.index-1]=type;
     const stats=sv.get("EnemyTypes").getChild(type).toJSObject();
     const enemy=runtimeScene.createObject("Enemy"), vars=enemy.getVariables();

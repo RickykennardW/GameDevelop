@@ -52,6 +52,31 @@
       "Portraits": {
         "neutral": "assets/prologue/portraits/unknown_signal.png"
       }
+    },
+    "Command": {
+      "Name": "COMMAND",
+      "Title": "Celestial Defense Command",
+      "Color": "#b3d5ff",
+      "Sheet": "assets/prologue/characters/command_sheet.png",
+      "Portraits": {
+        "neutral": "assets/prologue/portraits/command_radio.png"
+      }
+    },
+    "Jack": {
+      "Name": "JACK",
+      "Title": "The Rift Commander",
+      "Color": "#ffac97",
+      "Portraits": {
+        "neutral": "assets/enemies/jack/Jack_Portrait.png"
+      }
+    },
+    "Wardens": {
+      "Name": "WARDEN & ASTRA",
+      "Title": "",
+      "Color": "#ddc9ff",
+      "Portraits": {
+        "surprised": "assets/prologue/portraits/astra_surprised.png"
+      }
     }
   },
   "Scenes": {
@@ -791,35 +816,30 @@
       "Cinematic": [
         {
           "Speaker": "Astra",
-          "Expression": "happy",
+          "Expression": "neutral",
           "Text": "We did it! All the data is saved!",
           "Key": "story.emberfall_01_02.cinematic_01",
           "Beat": "saved"
         },
         {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "Good. Now we can find out what happened.",
-          "Key": "story.emberfall_01_02.cinematic_02"
-        },
-        {
           "Speaker": "Astra",
           "Expression": "surprised",
           "Text": "W-Warden?! What's happening?!",
-          "Key": "story.emberfall_01_02.cinematic_03",
+          "Key": "story.emberfall_01_02.cinematic_02",
           "Beat": "tremor"
         },
         {
           "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "An earthquake?! This place is not safe!",
-          "Key": "story.emberfall_01_02.cinematic_04"
+          "Expression": "neutral",
+          "Text": "An earthquake?! We need to get out of here now!",
+          "Key": "story.emberfall_01_02.cinematic_03",
+          "Beat": "steady"
         },
         {
           "Speaker": "Astra",
-          "Expression": "worried",
+          "Expression": "neutral",
           "Text": "At least we got the data.",
-          "Key": "story.emberfall_01_02.cinematic_05",
+          "Key": "story.emberfall_01_02.cinematic_04",
           "Beat": "close"
         }
       ],
@@ -827,14 +847,13 @@
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "We need to leave the cave now and report this to Command!",
-          "Key": "story.emberfall_01_02.ending_01",
-          "Beat": "return"
+          "Text": "We need to go back and report this to Command!",
+          "Key": "story.emberfall_01_02.ending_01"
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "Agreed! Let us go back the way we came!",
+          "Text": "Agreed! Let's go out the way we came!",
           "Key": "story.emberfall_01_02.ending_02"
         }
       ],
@@ -862,10 +881,10 @@
       "Kind": "Mission",
       "Level": "1-3",
       "Chapter": 1,
-      "Title": "THE FALLEN OUTPOST",
-      "Subtitle": "Ember Hollow  -  Emberfall",
-      "RecordTitle": "1-3  -  The Fallen Outpost",
-      "RecordSummary": "Warden and Astra bring the cave data home to Ember Hollow and find the outpost burning. They hold the road while the survivors run to them.",
+      "Title": "CITY UNDER SIEGE",
+      "Subtitle": "Emberfall Residential District",
+      "RecordTitle": "1-3  -  City Under Siege",
+      "RecordSummary": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes.",
       "Category": "Emberfall Chronicles",
       "StartBanner": "MISSION START",
       "StageClear": "MISSION COMPLETE",
@@ -875,195 +894,184 @@
       "Ambience": "assets/audio/story/outpost_ambience.ogg",
       "Lines": [
         {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "Ember Hollow is just past this ridge. Command needs to see that data.",
-          "Key": "story.emberfall_01_03.lines_01"
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Warden... what happened to this city?!",
+          "Key": "story.emberfall_01_03.lines_01",
+          "Beat": "city"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "Warden... that smoke. It is coming from the outpost.",
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "We need to find out. Now.",
           "Key": "story.emberfall_01_03.lines_02"
         },
         {
           "Speaker": "Warden",
-          "Expression": "surprised",
-          "Text": "The outpost is on fire!",
+          "Expression": "neutral",
+          "Text": "Command! What exactly happened?!",
           "Key": "story.emberfall_01_03.lines_03"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "The tremor hit here too. But a tremor does not tear walls apart like that.",
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "We're under attack by creatures of unknown origin! The city isn't safe anymore!",
           "Key": "story.emberfall_01_03.lines_04"
         },
         {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "Those are claw marks.",
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Nova Wisps...? Even the training creatures are attacking?",
           "Key": "story.emberfall_01_03.lines_05"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "There are still people down there. We have to help them!",
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "That's right! They lost control and started attacking civilians. We need your help!",
           "Key": "story.emberfall_01_03.lines_06"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Then we hold the road. Anyone who reaches us gets out alive.",
-          "ShieldOn": true,
+          "Text": "What do you need us to do?",
           "Key": "story.emberfall_01_03.lines_07"
+        },
+        {
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "Hold back those monsters! I'll check the houses and gather the civilians for evacuation!",
+          "Key": "story.emberfall_01_03.lines_08",
+          "Beat": "orders"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Understood! We'll defend this area!",
+          "Key": "story.emberfall_01_03.lines_09"
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "I will guide them into the shield. Go!",
-          "Key": "story.emberfall_01_03.lines_08"
+          "Text": "Leave the defense to us!",
+          "Key": "story.emberfall_01_03.lines_10"
         }
       ],
       "Shield": [],
       "Comms": [
         {
-          "Speaker": "Astra",
-          "Expression": "surprised",
-          "Text": "Survivors! They are coming out of the houses. Keep the road clear for them!",
-          "BeforeWave": 2,
-          "Key": "story.emberfall_01_03.comms_01"
-        },
-        {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "Where are these things coming from?",
-          "BeforeWave": 4,
-          "Key": "story.emberfall_01_03.comms_02"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "The ground split open in the tremor. They climbed out of the cracks.",
-          "BeforeWave": 4,
-          "Key": "story.emberfall_01_03.comms_03"
-        },
-        {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "There is an evacuation ship on the landing pad. If we can get it running...",
-          "BeforeWave": 6,
-          "Key": "story.emberfall_01_03.comms_04"
+          "Text": "First house checked! Some civilians are heading to the assembly point!",
+          "Key": "story.emberfall_01_03.comms_01",
+          "Event": "first"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "One problem at a time.",
-          "BeforeWave": 6,
-          "Key": "story.emberfall_01_03.comms_05"
+          "Text": "Understood! We'll keep the route safe!",
+          "Key": "story.emberfall_01_03.comms_02",
+          "Event": "first"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "Command is not answering. Nobody is.",
-          "BeforeWave": 8,
-          "Key": "story.emberfall_01_03.comms_06"
-        },
-        {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "That ship keeps trying to start.",
-          "BeforeWave": 10,
-          "Key": "story.emberfall_01_03.comms_07"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "Its core is damaged. It cannot lift off like this.",
-          "BeforeWave": 10,
-          "Key": "story.emberfall_01_03.comms_08"
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "I still have houses to check! Keep the monsters away from the civilians!",
+          "Key": "story.emberfall_01_03.comms_03",
+          "Event": "middle"
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "This is the last of them. Hold on!",
-          "BeforeWave": 14,
-          "Key": "story.emberfall_01_03.comms_09"
+          "Text": "Don't worry! We can still hold them!",
+          "Key": "story.emberfall_01_03.comms_04",
+          "Event": "middle"
+        },
+        {
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "The last house is clear! All civilians are heading toward the ship!",
+          "Key": "story.emberfall_01_03.comms_05",
+          "Event": "last"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Good! Make sure nobody is left behind!",
+          "Key": "story.emberfall_01_03.comms_06",
+          "Event": "last"
         }
       ],
       "Cinematic": [
         {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "That is everyone we could find.",
+          "Text": "All the houses are clear. We got the civilians together!",
           "Key": "story.emberfall_01_03.cinematic_01"
         },
         {
-          "Speaker": "Warden",
+          "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "Then let us get them out of here.",
-          "Beat": "launch",
+          "Text": "Thank goodness... they're finally safe.",
           "Key": "story.emberfall_01_03.cinematic_02"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "surprised",
-          "Text": "The engines are igniting... no, no, no!",
-          "Beat": "fail",
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then we need to get them out of here now.",
           "Key": "story.emberfall_01_03.cinematic_03"
         },
         {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "It is not going anywhere like that.",
-          "Key": "story.emberfall_01_03.cinematic_04"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "The core needs time to charge. Five minutes, maybe.",
-          "Key": "story.emberfall_01_03.cinematic_05"
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "I'll prepare the evacuation ships. But there's a problem...",
+          "Key": "story.emberfall_01_03.cinematic_04",
+          "Beat": "generator"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Then we give it five minutes.",
+          "Text": "What problem?",
+          "Key": "story.emberfall_01_03.cinematic_05"
+        },
+        {
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "It takes five minutes to start the generator. The energy will draw in more monsters!",
           "Key": "story.emberfall_01_03.cinematic_06"
         },
         {
           "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "Warden... the ground is still shaking. Whatever broke this outpost is not finished.",
-          "Beat": "tremor",
+          "Expression": "surprised",
+          "Text": "Five minutes?! The next attack could be even bigger!",
           "Key": "story.emberfall_01_03.cinematic_07"
-        }
-      ],
-      "Ending": [
+        },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Get everyone to the landing pad. We hold until that ship flies.",
-          "Key": "story.emberfall_01_03.ending_01"
+          "Text": "We'll hold them off. You focus on the ships.",
+          "Key": "story.emberfall_01_03.cinematic_08"
         },
         {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "Understood. Nobody gets left behind.",
-          "Key": "story.emberfall_01_03.ending_02"
+          "Text": "All right. I'm counting on you!",
+          "Key": "story.emberfall_01_03.cinematic_09"
         }
-      ]
+      ],
+      "Ending": []
     },
     "story_emberfall_01_03": {
       "Kind": "Record",
       "Chapter": 1,
-      "Title": "The Fallen Outpost",
-      "RecordTitle": "The Fallen Outpost",
+      "Title": "City Under Siege",
+      "RecordTitle": "City Under Siege",
       "Category": "Emberfall Chronicles",
-      "RecordSummary": "Warden and Astra returned from the cave to report to Command and found Ember Hollow burning. Creatures had climbed out of the cracks the tremor left behind.",
+      "RecordSummary": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes.",
       "Lines": [
         {
           "Speaker": "FieldLog",
           "Expression": "",
-          "Text": "Ember Hollow outpost overrun shortly after the tremor. Defences down, Command unreachable.",
+          "Text": "Command checks the houses while the defenders hold the road. The civilians gather and the generator needs five minutes.",
           "Key": "story.story_emberfall_01_03.lines_01"
         },
         {
@@ -1093,7 +1101,7 @@
       "Title": "LAST DEPARTURE",
       "Subtitle": "Ember Hollow Spaceport  -  Emberfall",
       "RecordTitle": "1-4  -  Last Departure",
-      "RecordSummary": "Five minutes to charge a damaged ship. Warden and Astra hold the landing pad while the survivors of Ember Hollow board.",
+      "RecordSummary": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift.",
       "Category": "Emberfall Chronicles",
       "StartBanner": "EVACUATION START",
       "StageClear": "MISSION COMPLETE",
@@ -1103,149 +1111,122 @@
       "Ambience": "assets/audio/story/spaceport_ambience.ogg",
       "Lines": [
         {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "Core power at twelve percent. It is charging.",
+          "Text": "The generator is coming online! We need five minutes to launch all the ships!",
           "Key": "story.emberfall_01_04.lines_01"
         },
         {
-          "Speaker": "Warden",
+          "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "How long?",
+          "Text": "The energy is getting stronger... it's bound to attract monsters!",
           "Key": "story.emberfall_01_04.lines_02"
         },
         {
-          "Speaker": "Astra",
+          "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Five minutes. The survivors board while it charges.",
+          "Text": "Then we hold until the last ship is away!",
           "Key": "story.emberfall_01_04.lines_03"
         },
         {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "And the monsters?",
-          "Key": "story.emberfall_01_04.lines_04"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "They are following the tremors. Straight toward us.",
-          "Key": "story.emberfall_01_04.lines_05"
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "I'll handle evacuation. Don't let them reach this area!",
+          "Key": "story.emberfall_01_04.lines_04",
+          "Beat": "orders"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Then they will have to get through me first.",
-          "ShieldOn": true,
-          "Key": "story.emberfall_01_04.lines_06"
+          "Text": "Understood!",
+          "Key": "story.emberfall_01_04.lines_05"
         },
         {
           "Speaker": "Astra",
-          "Expression": "happy",
-          "Text": "Boarding starts now!",
-          "Key": "story.emberfall_01_04.lines_07"
+          "Expression": "neutral",
+          "Text": "Five minutes. We can do this!",
+          "Key": "story.emberfall_01_04.lines_06"
         }
       ],
       "Shield": [],
       "Comms": [
         {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "First survivors are aboard. Keep them coming!",
+          "Text": "The first ship is away! Four to go!",
           "Key": "story.emberfall_01_04.comms_01",
-          "At": 45
+          "At": 60
         },
         {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "More of them on the road. Faster this time.",
-          "Key": "story.emberfall_01_04.comms_02",
-          "At": 100
-        },
-        {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "Core at fifty percent. Halfway there!",
+          "Text": "Second ship away! Hold your positions!",
+          "Key": "story.emberfall_01_04.comms_02",
+          "At": 120
+        },
+        {
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "Third ship away! We're past the halfway point!",
           "Key": "story.emberfall_01_04.comms_03",
-          "At": 150
+          "At": 180
         },
         {
-          "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "They are throwing everything at us!",
+          "Speaker": "Command",
+          "Expression": "neutral",
+          "Text": "Only one ship left! I'll make sure everyone boards!",
           "Key": "story.emberfall_01_04.comms_04",
-          "At": 200
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "surprised",
-          "Text": "Final minute! Engines are warming up!",
-          "Key": "story.emberfall_01_04.comms_05",
           "At": 240
         },
         {
-          "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "The landing zone is not clear. I cannot board anyone like this!",
-          "Event": "halt",
-          "Key": "story.emberfall_01_04.comms_06"
-        },
-        {
-          "Speaker": "Astra",
+          "Speaker": "Command",
           "Expression": "neutral",
-          "Text": "All aboard! Clear the pad so it can lift off!",
-          "Event": "all_aboard",
-          "Key": "story.emberfall_01_04.comms_07"
+          "Text": "All civilians are ready! I'll leave on the last ship!",
+          "Key": "story.emberfall_01_04.comms_05",
+          "At": 300
         }
       ],
       "Cinematic": [
         {
           "Speaker": "Astra",
-          "Expression": "happy",
-          "Text": "They are clear! The ship made it!",
-          "Beat": "watch",
+          "Expression": "neutral",
+          "Text": "We did it, Warden... all the civilians are safe!",
           "Key": "story.emberfall_01_04.cinematic_01"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Every one of them. Not bad.",
+          "Text": "Yes. Now it's our turn.",
           "Key": "story.emberfall_01_04.cinematic_02"
         },
         {
           "Speaker": "Astra",
-          "Expression": "worried",
-          "Text": "Warden... the signal from the cave. It is here. It is right under us.",
-          "Beat": "quake",
+          "Expression": "neutral",
+          "Text": "Finally... we can get out of here.",
           "Key": "story.emberfall_01_04.cinematic_03"
         },
         {
           "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "Then Command never stood a chance.",
+          "Expression": "neutral",
+          "Text": "Let's go home.",
           "Key": "story.emberfall_01_04.cinematic_04"
         },
         {
-          "Speaker": "Astra",
+          "Speaker": "Jack",
           "Expression": "neutral",
-          "Text": "Whatever is waiting below Emberfall, it knows we are here.",
-          "Key": "story.emberfall_01_04.cinematic_05"
-        }
-      ],
-      "Ending": [
-        {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "Then we go to it. Together.",
-          "Key": "story.emberfall_01_04.ending_01"
+          "Text": "I found you.",
+          "Key": "story.emberfall_01_04.cinematic_05",
+          "Beat": "jack"
         },
         {
-          "Speaker": "Astra",
-          "Expression": "neutral",
-          "Text": "Together.",
-          "Key": "story.emberfall_01_04.ending_02"
+          "Speaker": "Wardens",
+          "Expression": "surprised",
+          "Text": "!!!",
+          "Key": "story.emberfall_01_04.cinematic_06",
+          "Beat": "reaction"
         }
-      ]
+      ],
+      "Ending": []
     },
     "story_emberfall_01_04": {
       "Kind": "Record",
@@ -1253,12 +1234,12 @@
       "Title": "Last Departure",
       "RecordTitle": "Last Departure",
       "Category": "Emberfall Chronicles",
-      "RecordSummary": "The survivors of Ember Hollow left aboard the evacuation vessel. Astra traced the cave signal to the ground beneath the spaceport.",
+      "RecordSummary": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift.",
       "Lines": [
         {
           "Speaker": "FieldLog",
           "Expression": "",
-          "Text": "Evacuation vessel launched from Ember Hollow spaceport with all registered survivors aboard.",
+          "Text": "Five ships carry the civilians to safety. Jack knocks the defenders’ personal ship beyond the city, then returns through the Rift.",
           "Key": "story.story_emberfall_01_04.lines_01"
         },
         {

@@ -1,0 +1,27 @@
+{
+  "result": {
+    "checks": [
+      "Command asset renders as a friendly world sprite",
+      "Docked vessel uses loaded ship art",
+      "Opening starts at lower left and locks wave input",
+      "Camera follows a continuous walk from the city edge",
+      "Guards reach the boarding area before they speak to Command",
+      "Command explains the attack in the dock dialogue"
+    ],
+    "info": {
+      "ship": [
+        1024,
+        420,
+        450,
+        447
+      ],
+      "phase": "intro",
+      "shot": "cityBriefing",
+      "wave": 0,
+      "elapsed": 0,
+      "done": false
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

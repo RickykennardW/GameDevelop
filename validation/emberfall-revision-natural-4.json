@@ -1,0 +1,118 @@
+{
+  "result": {
+    "checks": [
+      "Native transition Game Scene",
+      "Native 1-4 intro Skip releases combat",
+      "Paid placement 1-4 StarCannonTower",
+      "Paid placement 1-4 StarCannonTower",
+      "Native authored wave 1-4/1",
+      "Paid upgrade 1-4 Star Compression",
+      "Paid upgrade 1-4 Astral Accelerator",
+      "Paid upgrade 1-4 Star Compression",
+      "Paid upgrade 1-4 Astral Accelerator",
+      "Paid upgrade 1-4 Rapid Starflow",
+      "Paid upgrade 1-4 Rapid Starflow",
+      "Native reward reconciliation 1-4/1",
+      "Authored wave terminates 1-4/1",
+      "Native transition Levels"
+    ],
+    "results": [
+      {
+        "mission": "1-4",
+        "chapter": 1,
+        "strategy": "mixed-area",
+        "won": true,
+        "startingGold": 650,
+        "spent": 1700,
+        "killGold": 1260,
+        "clearGold": 150,
+        "finalGold": 360,
+        "lives": 20,
+        "observed": 126,
+        "rows": [
+          {
+            "wave": 1,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 360,
+            "spent": 1700,
+            "elapsed": 306.0500000000353,
+            "completed": true
+          }
+        ],
+        "purchases": [
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "site": [
+              1240,
+              602
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "site": [
+              600,
+              434
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 150
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 130
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 150
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 130
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 2,
+            "cost": 270
+          },
+          {
+            "wave": 2,
+            "type": "StarCannonTower",
+            "path": 2,
+            "tier": 2,
+            "cost": 270
+          }
+        ],
+        "fixtureGold": 0,
+        "fixtureDamage": 0
+      }
+    ],
+    "naturalCombat": true,
+    "allPurchasesUseActualPrices": true,
+    "saveUnlockFixture": true,
+    "notHumanWinRateStudy": true
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"mission\":\"1-4\",\"chapter\":1,\"strategy\":\"mixed-area\",\"won\":true,\"startingGold\":650,\"spent\":1700,\"killGold\":1260,\"clearGold\":150,\"finalGold\":360,\"lives\":20,\"observed\":126,\"fixtureGold\":0,\"fixtureDamage\":0}"
+  ],
+  "consoleErrors": []
+}

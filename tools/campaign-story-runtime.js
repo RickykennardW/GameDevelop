@@ -96,7 +96,8 @@ if(!M){
  };
  // Ember Hollow (def.Finale 'outpost', Stages 1-3 and 1-4): no wisp; the cinematic lines play over the evacuation vessel and
  // each Beat goes to tools/outpost-runtime.js (1-3: launch / fail / tremor, the failed launch; 1-4: watch / quake, after the lift-off).
- M.startOutpost=()=>{M.say('cinematic',def.Cinematic);M.stats.cinematic=true;if(M.actors){M.home();M.actors.Astra.face='Up';M.actors.Warden.face='Up';}};
+ M.outpostNavigation=()=>calderaWalkable(scene,{x:-10000,y:-10000});
+ M.followOutpost=(dt,subjects)=>followCaveActors(scene,M,dt,null,0,subjects);
  M.startCinematic=()=>{
   // Prefer the exact combat handoff. The road fallback supports a missing last-known position.
   const fb={x:(end.X+pts[pts.length-2].X)/2,y:(end.Y+pts[pts.length-2].Y)/2,w:46};
@@ -299,7 +300,7 @@ if(M.field){
     if(mv<=step){a.x=q.x;a.y=q.y;a.path.shift();}else{a.x+=dx*step/mv;a.y+=dy*step/mv;}
    }
   }
-  if(!['1-1','1-2'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
+  if(!['1-1','1-2','1-3','1-4'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
   a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);
   a.sprite.alpha=a.caveAlpha??1;a.sprite.visible=a.sprite.alpha>0;
   a.shadow.clear().beginFill(0x000000,.28*(a.caveAlpha??1)).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
@@ -382,7 +383,7 @@ if(M.comm&&!held){
 if(run.finished&&!M.released&&!M.victoryStarted&&!defeat&&(run.validVictory?.()??true)){   // FINAL_WAVE_RESOLVED only on a verified victory (every wave started, none alive, Lives left)
  M.victoryStarted=true;M.state='FINAL_WAVE_RESOLVED';
  if(M.talk)M.endTalk();M.comms.length=0;M.comm=null;M.c.visible=false;
- if(!['1-1','1-2'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
+ if(!['1-1','1-2','1-3','1-4'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
  if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
  M.root.visible=true;
 }
@@ -567,7 +568,7 @@ if(run.level.Id==='1-1'){
   const mouth=M.cave?.mouth;if(mouth)for(const a of Object.values(M.actors))a.face=calderaFacing(mouth.x-a.x,mouth.y-a.y);
  }
 }
-M.shade.clear();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
+M.shade.clear();const outpost=scene.__outpost?.plan;if(['fade','gatherRecovery','boardRecovery'].includes(outpost?.phase))M.shade.beginFill(0x000000,Math.min(1,outpost.age/(outpost.phase==='fade'?1.2:.58))).drawRect(0,0,W,H).endFill();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
 const panelW=Math.min(860*s,mapW-32*s,awayRight?Math.max(480*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),panelH=Math.max(150*s,110/display),px=awayRight?mapW-panelW-16*s:(mapW-panelW)/2,py=H-panelH-22*s;
 if(M.phase==='card'||M.phase==='intro'||M.phase==='shield'){
  const a=M.phase==='card'?Math.max(0,Math.min(1,M.age/.4,(3.4-M.age)/.6)):Math.min(1,M.age/.4);
@@ -599,20 +600,21 @@ if(story){
  }
  buttons.push(d.next,d.skip,{id:'story_panel',hit:(x,y)=>x>=d.rect.x&&x<d.rect.x+d.rect.w&&y>=d.rect.y&&y<d.rect.y+d.rect.h});}
 else if(talking){const tw=Math.min(620*s,mapW-32*s,awayRight?Math.max(420*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),th=Math.max(128*s,96/display);d.update(real);d.layout(awayRight?mapW-tw-14*s:14*s,H-th-14*s,tw,th,s,display,true);buttons.push(d.next,d.skip,{id:'story_panel',hit:(x,y)=>x>=d.rect.x&&x<d.rect.x+d.rect.w&&y>=d.rect.y&&y<d.rect.y+d.rect.h});}
-M.skip.visible=run.level.Id==='1-2'?['junctionWalk','junctionExit','junctionFade'].includes(M.phase):run.level.Id==='1-1'?['approach','dissolve','depart','fade'].includes(M.phase):M.phase==='cinematic'||M.phase==='ending'||M.phase==='transition';M.skip.container.visible=M.skip.visible;if(M.skip.visible){u.place(M.skip,mapW-90*s,48*s,140*s,Math.max(32*s,22/display),f(12,9));buttons.push(M.skip);}
+M.skip.visible=M.phase==='outpostAction'||(run.level.Id==='1-2'?['junctionWalk','junctionExit','junctionFade'].includes(M.phase):run.level.Id==='1-1'?['approach','dissolve','depart','fade'].includes(M.phase):M.phase==='cinematic'||M.phase==='ending'||M.phase==='transition');M.skip.container.visible=M.skip.visible;if(M.skip.visible){u.place(M.skip,mapW-90*s,48*s,140*s,Math.max(32*s,22/display),f(12,9));buttons.push(M.skip);}
 if(M.phase==='clear'&&run.level.Id==='1-1'){u.place(M.skip,W/2,H*.42+102*s,140*s,Math.max(32*s,22/display),f(12,9));M.skip.text.text='NEXT';M.skip.visible=true;buttons.push(M.skip);}else{M.skip.text.text='SKIP';if(M.phase==='clear')buttons.push({id:'story_clear',hit:()=>true});}
 const act=buttons.length?u.input(buttons):'';if(d.root.visible)d.paint(u.hover);if(M.skip.visible)u.paint(M.skip,u.hover===M.skip.id);
 const heldKey=gdjs.evtTools.input.isKeyPressed(scene,'Space')||gdjs.evtTools.input.isKeyPressed(scene,'Return');
 const key=(story||M.phase==='clear')&&!M.keyHeld&&(gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'));
 M.keyHeld=heldKey;
-if(M.junction&&(act==='story_skip'||act==='story_scene_skip'))M.junction.skip();
+if(scene.__outpost?.plan&&(act==='story_skip'||act==='story_scene_skip'))scene.__outpost.skip();
+else if(M.junction&&(act==='story_skip'||act==='story_scene_skip'))M.junction.skip();
 else if(run.level.Id==='1-1'&&M.victoryStarted&&(act==='story_skip'||act==='story_scene_skip')&&M.phase!=='clear'){
  M.stats.skipped=true;finishCaveDeparture(M);M.release();
 }
 else if(M.phase==='clear'&&(act==='story_scene_skip'||key||act==='story_clear'))M.release();
 else if(act==='story_scene_skip'){M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}
 else if(story){
- const auto=!['1-1','1-2'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
+ const auto=!['1-1','1-2','1-3','1-4'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
  if(act==='story_skip'){if(M.phase==='intro'||M.phase==='shield'){M.shieldOn=true;M.afterIntro();M.d.root.visible=false;M.startRefinery();}else{M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}}
  else if(act==='story_next'||act==='story_panel'||key||auto){
  if(['1-1','1-2'].includes(run.level.Id)&&Object.values(M.actors).some(a=>a.path?.length))return;
@@ -765,10 +767,9 @@ function finishCaveDeparture(M){
  M.cave.departed=true;
 }
 
-function followCaveActors(scene,M,dt,subject=null,shake=0){
- const actors=Object.values(M.actors);
+function followCaveActors(scene,M,dt,subject=null,shake=0,actors=Object.values(M.actors)){
  const subjects=actors.filter(a=>a.caveAlpha!==0);
- if(!subjects.length)subjects.push(M.cave.mouth);
+ if(!subjects.length)subjects.push(M.cave?.mouth||M.hub);
  if(subject)subjects.push(subject);
  const x=(Math.min(...subjects.map(a=>a.x))+Math.max(...subjects.map(a=>a.x)))/2;
  const y=(Math.min(...subjects.map(a=>a.y))+Math.max(...subjects.map(a=>a.y)))/2-28;
@@ -776,7 +777,7 @@ function followCaveActors(scene,M,dt,subject=null,shake=0){
  const ease=1-Math.exp(-dt*5);
  camera.x+=(x-camera.x)*ease;camera.y+=(y-camera.y)*ease;
  camera.k+=(1-camera.k)*ease;
- scene.__cameraFocus={x:camera.x+Math.sin(M.age*93)*shake*10,y:camera.y+Math.cos(M.age*79)*shake*7,
+ scene.__cameraFocus={x:camera.x,y:camera.y,shakeX:Math.sin((M.junction?.age||M.age)*83)*shake*18,shakeY:Math.cos((M.junction?.age||M.age)*71)*shake*13,
   k:camera.k,subjects,cave:true,dialogue:M.d.root.visible};
 }
 
@@ -823,14 +824,20 @@ function configureSignalJunction(M,scene,run,kit,C){
   const audio=scene.__audio;
   if(J.cue==='scanner'||J.cue==='panel')audio?.play('ScannerDetection');
   if(J.cue==='spawn'){J.spawnCue=1;audio?.play('StoryChime');}
-  if(J.cue==='tremor'){
-   J.shake=1;J.tremor=true;audio?.play('CoreRupture');audio?.play('CoreInstability');
+  if(J.cue==='saved'){
+   J.quakeAge=0;J.tremor=true;J.dataClosed=true;
+   audio?.play('Tremor');
   }
+  if(J.cue==='steady'&&J.quakeAge<2.6){
+   J.quakeAge=Math.max(1.25,J.quakeAge);Warden.hop=.24;Astra.hop=.36;
+   Warden.face=calderaFacing(Astra.x-Warden.x,Astra.y-Warden.y);
+  }
+  if(M.phase==='cinematic'||M.phase==='ending')audio?.play('Ember'+line.Speaker);
   if(J.cue==='close')J.dataClosed=true;
  };
  const stopEffects=()=>{
-  J.shake=0;J.spawnCue=0;J.cue='';J.fx.clear();M.caveCamera=null;scene.__cameraFocus=null;
-  for(const voice of scene.__audio?.voices||[])if(['CoreRupture','CoreInstability','ScannerDetection','SignalTransmission'].includes(voice.key)){
+  J.shake=0;J.quakeAge=null;J.spawnCue=0;J.cue='';J.fx.clear();M.caveCamera=null;scene.__cameraFocus=null;
+  for(const voice of scene.__audio?.voices||[])if(['CoreRupture','CoreInstability','ScannerDetection','SignalTransmission','Tremor','MetalCollapse','EmberWarden','EmberAstra'].includes(voice.key)){
    voice.sound?.stop();voice.end=scene.__audio.now;
   }
  };
@@ -884,12 +891,18 @@ function configureSignalJunction(M,scene,run,kit,C){
    if(cave.departed){M.phase='junctionFade';J.fade=0;}
   }
   if(M.phase==='junctionFade'){J.fade+=dt;if(J.fade>=1.35)M.release();}
-  J.shake=Math.max(0,J.shake-dt*1.4);
+  if(J.quakeAge!=null){
+   const previous=J.quakeAge;J.quakeAge+=dt;
+   const age=J.quakeAge;
+   if(previous<.52&&age>=.52){scene.__audio?.play('MetalCollapse');Warden.hop=.35;Astra.hop=.64;}
+   J.shake=age<.76?age/.76:Math.max(0,1-(age-.76)/2.1);
+   if(age>=2.86)J.quakeAge=null;
+  }
   if(M.modal()&&!M.released)followCaveActors(scene,M,dt,null,J.shake);
   const g=J.fx.clear(),pulse=.5+.5*Math.sin(J.age*(2+J.percent/15));
   if(!M.released){
    g.beginFill(0x9a55ff,.12+pulse*.14).drawCircle(point.x,point.y,25+pulse*10).endFill();
-   if(J.started&&!J.dataClosed||['data','panel','scanner','saved'].includes(J.cue)){
+   if(J.started&&!J.dataClosed||['data','panel','scanner'].includes(J.cue)){
     g.lineStyle(1,0xb99aff,.8).beginFill(0x121329,.7).drawRoundedRect(point.x-42,point.y-82,84,48,4).endFill();
     for(let i=0;i<6;i++)g.lineStyle(1,0xb99aff,.5).moveTo(point.x-34,point.y-72+i*6).lineTo(point.x-34+(Math.sin(J.age*2+i)+1)*25,point.y-72+i*6);
    }
@@ -898,7 +911,13 @@ function configureSignalJunction(M,scene,run,kit,C){
     for(let i=0;i<4;i++)g.beginFill(0x9b67ff,.4*J.spawnCue).drawCircle(cave.mouth.x+i*18,cave.mouth.y+Math.sin(J.age+i)*16,4).endFill();
    }
    if(J.shake>0){
-    g.lineStyle(3,0xb76dff,.6*J.shake).moveTo(point.x-80,point.y+25).lineTo(point.x-25,point.y+45).lineTo(point.x+5,point.y+31).lineTo(point.x+80,point.y+60);
+    for(const sign of [-1,1]){
+     const flicker=.5+.5*Math.sin(J.age*19+sign);
+     g.lineStyle(3,0xb76dff,(.40+.45*flicker)*J.shake)
+      .moveTo(point.x+sign*18,point.y+17).lineTo(point.x+sign*43,point.y+43)
+      .lineTo(point.x+sign*65,point.y+39).lineTo(point.x+sign*113,point.y+63);
+     g.lineStyle(0).beginFill(0xccb3a9,.19*J.shake).drawEllipse(point.x+sign*62,point.y+52,14+15*flicker,8).endFill();
+    }
     for(let i=0;i<12;i++){
      const t=(J.age*.9+i/12)%1;
      g.beginFill(i%2?0x4d3b51:0xac79ff,.7*(1-t)*J.shake).drawCircle(point.x+Math.sin(i*17)*60,point.y-65+t*100,2+i%3).endFill();
