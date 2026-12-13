@@ -37511,6 +37511,11 @@
                           "name": "neutral",
                           "type": "string",
                           "value": "assets/prologue/portraits/command_radio.png"
+                        },
+                        {
+                          "name": "city",
+                          "type": "string",
+                          "value": "assets/prologue/portraits/command_city.png"
                         }
                       ]
                     }
@@ -41122,7 +41127,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... what happened to this city?!"
+                              "value": "Warden... the city is in chaos..."
                             },
                             {
                               "name": "Key",
@@ -41153,7 +41158,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "We need to find out. Now."
+                              "value": "We need to find out what happened."
                             },
                             {
                               "name": "Key",
@@ -41169,17 +41174,17 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Warden"
+                              "value": "Command"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Command! What exactly happened?!"
+                              "value": "Thank goodness you’re here. The city was attacked by creatures of unknown origin."
                             },
                             {
                               "name": "Key",
@@ -41200,17 +41205,22 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "We're under attack by creatures of unknown origin! The city isn't safe anymore!"
+                              "value": "We need your help holding off the monsters so I can evacuate the civilians."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_03.lines_04"
+                            },
+                            {
+                              "name": "Beat",
+                              "type": "string",
+                              "value": "orders"
                             }
                           ]
                         },
@@ -41221,7 +41231,7 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Astra"
+                              "value": "Warden"
                             },
                             {
                               "name": "Expression",
@@ -41231,7 +41241,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Nova Wisps...? Even the training creatures are attacking?"
+                              "value": "Understood."
                             },
                             {
                               "name": "Key",
@@ -41247,115 +41257,6 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Command"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "That's right! They lost control and started attacking civilians. We need your help!"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.lines_06"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "What do you need us to do?"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.lines_07"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "7",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Command"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Hold back those monsters! I'll check the houses and gather the civilians for evacuation!"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.lines_08"
-                            },
-                            {
-                              "name": "Beat",
-                              "type": "string",
-                              "value": "orders"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "8",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Warden"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "Understood! We'll defend this area!"
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_03.lines_09"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "9",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
                               "value": "Astra"
                             },
                             {
@@ -41366,12 +41267,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Leave the defense to us!"
+                              "value": "We’ll hold them off."
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_03.lines_10"
+                              "value": "story.emberfall_01_03.lines_06"
                             }
                           ]
                         }
@@ -41398,7 +41299,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41460,7 +41361,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41522,7 +41423,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41590,7 +41491,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41668,7 +41569,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41725,7 +41626,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",
@@ -41803,7 +41704,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "city"
                             },
                             {
                               "name": "Text",

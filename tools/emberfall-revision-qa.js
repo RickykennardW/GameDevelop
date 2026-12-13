@@ -2,15 +2,17 @@
 (async()=>{
  const G=testGame,I=G.getInputManager(),stack=G.getSceneStack(),mode=globalThis.BALANCE_MODE||'3';
  const stage=Number(mode[0]),checks=[],info={},wait=ms=>new Promise(r=>setTimeout(r,ms));
- let S=stack.getCurrentScene();G.pause(true);
+ let S=stack.getCurrentScene(),afterStep=()=>{};G.pause(true);
  const ok=(v,m)=>{if(!v)throw Error(m+' '+JSON.stringify(info));checks.push(m);};
  const step=(n=1,ms=16.667,render=false)=>{
-  for(let i=0;i<n;i++){stack.step(ms,render?undefined:{skipDrawing:true});I.onFrameEnded();}
+  for(let i=0;i<n;i++){stack.step(ms,render?undefined:{skipDrawing:true});I.onFrameEnded();afterStep();}
  };
- const button=b=>{
-  const {x,y,w,h}=b.rect;I.onMouseMove(...S.getLayer('CampaignUI').convertInverseCoords(x+w/2,y+h/2,0,[0,0]));step();
+ const click=(x,y,layer)=>{
+  I.onMouseMove(...S.getLayer(layer).convertInverseCoords(x,y,0,[0,0]));step();
   I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);step(2);
  };
+ const button=b=>{const {x,y,w,h}=b.rect;click(x+w/2,y+h/2,'CampaignUI');};
+ const play=()=>{const o=S.getObjects('ShopPlayButton')[0];click(o.getCenterXInScene(),o.getCenterYInScene(),o.getLayer());};
  const key=code=>{I.onKeyPressed(code);step();I.onKeyReleased(code);step(3);};
  const framing=()=>{
   step(8);const Q=S.__missionStory,world=S.getLayer(''),right=S.__towerShopUI.gameArea.right;
@@ -82,24 +84,79 @@
   const crew=Object.values(M.actors);
   ok(crew.every(a=>a.x<420&&a.y>730)&&M.phase==='intro'&&!R.canStart(1),'Opening starts at lower left and locks wave input');
   const original=crew.map(a=>({x:a.x,y:a.y}));
+  const movingCivilians=new Set(),locations=new Map(),speakers=[],spawned=[];
+  let frames=0,minimumGap=Infinity;
+  const world=S.getLayer(''),nav=M.outpostNavigation();
+  afterStep=()=>{
+   if(P.ready)return;
+   if(num('Wave')||S.getObjects('Enemy').length||P.raiders)throw Error('Monster or wave entered the Stage 1-3 opening');
+   frames++;
+   const visible=P.preview.filter(c=>c.sprite.visible&&c.sprite.texture!==PIXI.Texture.EMPTY);
+   for(const [i,c] of visible.entries()){
+    const [x,y]=world.convertInverseCoords(c.x,c.y,0,[0,0]);
+    const prior=locations.get(c);
+    if(prior&&Math.hypot(c.x-prior.x,c.y-prior.y)>28&&x>0&&x<S.__towerShopUI.gameArea.right&&y>0&&y<G.getGameResolutionHeight()*.75)movingCivilians.add(c);
+    if(!prior)locations.set(c,{x:c.x,y:c.y});
+    if(!nav.safe(c.x,c.y))throw Error('Visible civilian entered a blocked footprint');
+    for(const other of visible.slice(i+1))minimumGap=Math.min(minimumGap,Math.hypot(c.x-other.x,c.y-other.y));
+   }
+  };
+  const checkFirstWave=()=>{
+   ok(!P.preview.some(c=>c.sprite.visible)&&num('Wave')===0,'Opening civilians leave and Stage 1-3 waits for Play');
+   const nativeSpawn=R.spawned;
+   R.spawned=(enemy,type,index)=>{nativeSpawn(enemy,type,index);spawned.push(type);};
+   play();
+   ok(runUntil(()=>spawned.includes('Basic')&&spawned.includes('VoidHound'),650),'Native Play spawns Nova Wisp and Void Hound after opening');
+   info.spawned=spawned;info.openingFrames=frames;info.visibleMovingCivilians=movingCivilians.size;
+   if(Number.isFinite(minimumGap))info.minimumCivilianGap=minimumGap;
+   ok(frames>0,'Every observed opening frame has zero live enemies and no enemy preview');
+  };
+  play();
+  ok(num('Wave')===0&&M.phase==='intro','Play click during dialogue leaves wave and dialogue unchanged');
   if(mode.includes('open-skip')){
-   button(M.d.skip);ok(P.ready&&crew.every(a=>Math.hypot(a.x-a.hx,a.y-a.hy)<60)&&!S.__cameraFocus,'Opening Skip restores both guard positions and camera');return{checks,info};
+   button(M.d.skip);ok(P.ready&&crew.every(a=>Math.hypot(a.x-a.hx,a.y-a.hy)<60)&&nav.safe(O.command.x,O.command.y)&&!S.__cameraFocus,'Opening Skip restores guard and Command positions and camera');
+   checkFirstWave();return{checks,info};
   }
-  next();next();
+  step(50,33.333);
+  ok(movingCivilians.size>=2,'Multiple existing civilian sprites run in view while the city remains enemy-free');
+  ok(M.d.full()===(mode.includes('-id')?'Warden... kota ini kacau sekali...':'Warden... the city is in chaos...'),'Localized opening dialogue is displayed');
+  if(mode.includes('arrival-shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info};}
+  speakers.push(M.d.line.Speaker);next();speakers.push(M.d.line.Speaker);
+  if(mode.includes('warden-shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info};}
+  next();
   step(30,33.333);
   ok(P.phase==='cityWalk'&&S.__cameraFocus.subjects.length===2&&crew.some((a,i)=>Math.hypot(a.x-original[i].x,a.y-original[i].y)>50),'Camera follows a continuous walk from the city edge');
+  if(mode.includes('move-skip')){
+   button(M.skip);
+   ok(P.ready&&crew.every(a=>Math.hypot(a.x-a.hx,a.y-a.hy)<60)&&nav.safe(O.command.x,O.command.y)&&!S.__cameraFocus,'Skip during the walk restores guard and Command positions and camera');
+   checkFirstWave();return{checks,info};
+  }
   if(mode.includes('resize'))return framing();
   ok(runUntil(()=>P.phase==='cityBriefing'),'Guards reach the boarding area before they speak to Command');
-  ok(M.lines.some(l=>l.Speaker==='Command'),'Command explains the attack in the dock dialogue');
+  ok(M.lines[0].Speaker==='Command'&&O.command.sprite.visible,'Command meets the guards and opens the dock briefing');
+  step(2);
+  const portrait=M.d.portrait.texture;
+  const kit=G.__storyKit;
+  ok(M.d.line.Expression==='city'&&portrait===kit.portrait('Command','city')&&portrait!==kit.portrait('Command','neutral')&&portrait.width===256&&portrait.height===256,
+   'Stage 1-3 renders the new Command portrait at the Astra and Warden source dimensions');
   if(mode.includes('shot')){
    for(let i=0;i<12&&M.d.line.Speaker!=='Command';i++)next();
    M.d.finishTyping();step(2,16.667,true);return{checks,info};
   }
+  if(mode.includes('audio')){await checkVocal('EmberCommand');info.vocal=true;}
+  if(mode.includes('opening')){
+   ok(runUntil(()=>P.preview.every(c=>c.arrived>=.45),400),'All civilian routes finish near the assembly area while dialogue is held');
+   ok(P.phase==='cityBriefing'&&M.d.line.Speaker==='Command','Holding dialogue does not advance the briefing or release gameplay');
+  }
   while(M.phase==='intro'){
-   if(M.d.line.Speaker==='Command'&&!info.vocal){await checkVocal('EmberCommand');info.vocal=true;}
+   speakers.push(M.d.line.Speaker);
    next();
   }
   ok(P.ready&&M.shieldOn&&R.canStart(1),'Shield is active before defense control returns');
+  ok(speakers.join()===['Astra','Warden','Command','Command','Warden','Astra'].join(),'Manual Next displays the six revised lines in order');
+  ok(minimumGap>=28,'Opening civilians maintain spacing around one another');
+  if(mode.includes('opening')){checkFirstWave();return{checks,info};}
+  afterStep=()=>{};
   const houses=new Map();
   for(let wave=1;wave<=R.level.Waves.length;wave++){
    finishWave();

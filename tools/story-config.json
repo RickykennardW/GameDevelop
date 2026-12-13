@@ -59,7 +59,8 @@
       "Color": "#b3d5ff",
       "Sheet": "assets/prologue/characters/command_sheet.png",
       "Portraits": {
-        "neutral": "assets/prologue/portraits/command_radio.png"
+        "neutral": "assets/prologue/portraits/command_radio.png",
+        "city": "assets/prologue/portraits/command_city.png"
       }
     },
     "Jack": {
@@ -896,71 +897,47 @@
         {
           "Speaker": "Astra",
           "Expression": "surprised",
-          "Text": "Warden... what happened to this city?!",
+          "Text": "Warden... the city is in chaos...",
           "Key": "story.emberfall_01_03.lines_01",
           "Beat": "city"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "We need to find out. Now.",
+          "Text": "We need to find out what happened.",
           "Key": "story.emberfall_01_03.lines_02"
         },
         {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "Command! What exactly happened?!",
+          "Speaker": "Command",
+          "Expression": "city",
+          "Text": "Thank goodness you’re here. The city was attacked by creatures of unknown origin.",
           "Key": "story.emberfall_01_03.lines_03"
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
-          "Text": "We're under attack by creatures of unknown origin! The city isn't safe anymore!",
-          "Key": "story.emberfall_01_03.lines_04"
-        },
-        {
-          "Speaker": "Astra",
-          "Expression": "neutral",
-          "Text": "Nova Wisps...? Even the training creatures are attacking?",
-          "Key": "story.emberfall_01_03.lines_05"
-        },
-        {
-          "Speaker": "Command",
-          "Expression": "neutral",
-          "Text": "That's right! They lost control and started attacking civilians. We need your help!",
-          "Key": "story.emberfall_01_03.lines_06"
-        },
-        {
-          "Speaker": "Warden",
-          "Expression": "neutral",
-          "Text": "What do you need us to do?",
-          "Key": "story.emberfall_01_03.lines_07"
-        },
-        {
-          "Speaker": "Command",
-          "Expression": "neutral",
-          "Text": "Hold back those monsters! I'll check the houses and gather the civilians for evacuation!",
-          "Key": "story.emberfall_01_03.lines_08",
+          "Expression": "city",
+          "Text": "We need your help holding off the monsters so I can evacuate the civilians.",
+          "Key": "story.emberfall_01_03.lines_04",
           "Beat": "orders"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Understood! We'll defend this area!",
-          "Key": "story.emberfall_01_03.lines_09"
+          "Text": "Understood.",
+          "Key": "story.emberfall_01_03.lines_05"
         },
         {
           "Speaker": "Astra",
           "Expression": "neutral",
-          "Text": "Leave the defense to us!",
-          "Key": "story.emberfall_01_03.lines_10"
+          "Text": "We’ll hold them off.",
+          "Key": "story.emberfall_01_03.lines_06"
         }
       ],
       "Shield": [],
       "Comms": [
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "First house checked! Some civilians are heading to the assembly point!",
           "Key": "story.emberfall_01_03.comms_01",
           "Event": "first"
@@ -974,7 +951,7 @@
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "I still have houses to check! Keep the monsters away from the civilians!",
           "Key": "story.emberfall_01_03.comms_03",
           "Event": "middle"
@@ -988,7 +965,7 @@
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "The last house is clear! All civilians are heading toward the ship!",
           "Key": "story.emberfall_01_03.comms_05",
           "Event": "last"
@@ -1004,7 +981,7 @@
       "Cinematic": [
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "All the houses are clear. We got the civilians together!",
           "Key": "story.emberfall_01_03.cinematic_01"
         },
@@ -1022,7 +999,7 @@
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "I'll prepare the evacuation ships. But there's a problem...",
           "Key": "story.emberfall_01_03.cinematic_04",
           "Beat": "generator"
@@ -1035,7 +1012,7 @@
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "It takes five minutes to start the generator. The energy will draw in more monsters!",
           "Key": "story.emberfall_01_03.cinematic_06"
         },
@@ -1053,7 +1030,7 @@
         },
         {
           "Speaker": "Command",
-          "Expression": "neutral",
+          "Expression": "city",
           "Text": "All right. I'm counting on you!",
           "Key": "story.emberfall_01_03.cinematic_09"
         }

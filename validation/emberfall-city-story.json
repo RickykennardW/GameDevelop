@@ -1,0 +1,58 @@
+{
+  "result": {
+    "checks": [
+      "Command asset renders as a friendly world sprite",
+      "Docked vessel uses loaded ship art",
+      "Opening starts at lower left and locks wave input",
+      "Play click during dialogue leaves wave and dialogue unchanged",
+      "Multiple existing civilian sprites run in view while the city remains enemy-free",
+      "Localized opening dialogue is displayed",
+      "Camera follows a continuous walk from the city edge",
+      "Guards reach the boarding area before they speak to Command",
+      "Command meets the guards and opens the dock briefing",
+      "Stage 1-3 renders the new Command portrait at the Astra and Warden source dimensions",
+      "Native audio unlocked",
+      "Native audio plays EmberCommand",
+      "Shield is active before defense control returns",
+      "Manual Next displays the six revised lines in order",
+      "Opening civilians maintain spacing around one another",
+      "Native combat clear holds the result and progression",
+      "Command returns to the ship before the ending dialogue",
+      "Each inspection milestone queues its comms once",
+      "12 civilians depart inspected houses and gather without boarding, including a fast combat clear",
+      "Generator setup dialogue explains the five minutes",
+      "Ending commits the generator flag, Story Records and progression"
+    ],
+    "info": {
+      "ship": [
+        1024,
+        420,
+        450,
+        447
+      ],
+      "phase": "cinematic",
+      "shot": "cityFinal",
+      "wave": 14,
+      "elapsed": 20.61666700000016,
+      "done": true,
+      "vocal": true,
+      "houses": [
+        [
+          "OutpostHouseBurning",
+          1
+        ],
+        [
+          "OutpostHouseHalf",
+          7
+        ],
+        [
+          "OutpostHouseRubble",
+          11
+        ]
+      ],
+      "recovered": false
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}
