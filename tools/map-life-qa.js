@@ -22,17 +22,19 @@
   ok(meta.Id===id,'Launched '+id);
   const kinds=S.getObjects('Ground_Decoration').map(o=>o.getVariables().get('Kind').getAsString());
   // 2026-12-05 "no rocks" still holds for mineable veins/debris; since 2026-12-07 (user) the map also carries its own
-  // chapter's permanent scenery and the spawn/bastion route-end structures.
-  const authored=/^(Decor)?Outpost/,allowed=k=>authored.test(k)||k==='Refinery'||k==='RouteSpawn'||k==='RouteBase'||k.startsWith('Scenery_C0'+chapter+'_');
+  // chapter's permanent scenery and the spawn/bastion route-end structures; since 2026-12-15 Chapters 2-5 are authored environments.
+  const anims=meta.PropAnimations,authored={test:k=>/^(Decor)?Outpost/.test(k)||chapter>1&&(anims[k]||'').startsWith('C0'+chapter+'_ENV_')},allowed=k=>authored.test(k)||k==='Refinery'||k==='RouteSpawn'||k==='RouteBase'||k.startsWith('Scenery_C0'+chapter+'_');
   ok(kinds.every(allowed)&&kinds.filter(k=>k==='Refinery').length>=1,'No mineable rocks on '+id+': only Refinery sites, chapter scenery and route ends ('+kinds.length+' props)');
   ok(!!L&&L.kit===meta.Kit&&meta.Life.Open.length>=6,'Living layer built for '+meta.Kit+' with '+meta.Life.Open.length+' open spots');
-  if(L.kind!=='Open')ok(L.spots.length>=6,L.kind+' spots found: '+L.spots.length);
+  // Chapters 2-5: water, vents and arcs come from the authored scenery (tools/map-ambience-runtime.js); baked spots are optional.
+  const amb=S.__mapAmbience;ok(chapter===1||!!amb&&amb.stats.emitters>=20,'Authored scenery is alive ('+(amb?.stats.emitters||0)+' anchors)');
+  if(L.kind!=='Open'&&chapter===1)ok(L.spots.length>=6,L.kind+' spots found: '+L.spots.length);
   ok([...L.spots,...L.open.map(([x,y])=>({x,y}))].every(q=>!P.pathOverlaps(q.x,q.y,8)),'No life spot sits on the enemy route');
   const start=L.critters.map(c=>[c.x,c.y]);let spawned=0,maxLive=0,cost=0;
   const before={motes:L.motes.length,rings:L.rings.length,arcs:L.arcs.length};
   for(let f=0;f<360;f++){const n0=L.motes.length+L.rings.length+L.arcs.length,t0=performance.now();step();cost+=performance.now()-t0;
    const n1=L.motes.length+L.rings.length+L.arcs.length;spawned+=Math.max(0,n1-n0);maxLive=Math.max(maxLive,n1);if(f%60===0)await wait(1);}
-  ok(L.kind==='Open'||spawned>=8,'Features come alive over 6 s ('+spawned+' effects, at most '+maxLive+' live)');
+  ok(L.kind==='Open'||spawned>=8||chapter>1&&amb.stats.maxParticles>=20,'Features come alive over 6 s ('+spawned+' effects, at most '+maxLive+' live)');
   ok(maxLive<220,'Effect count stays bounded ('+maxLive+')');
   const moved=L.critters.filter((c,i)=>Math.hypot(c.x-start[i][0],c.y-start[i][1])>4).length;
   ok(L.critters.length>=2&&moved>=1,'Creatures wander ('+moved+'/'+L.critters.length+' moved)');

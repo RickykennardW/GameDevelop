@@ -148,7 +148,8 @@ def route_end_structures(m, points, placed):
     if m.get('RouteBase') == 'none':   # 1-1 (2026-12-08): no finish structure; Warden and Astra in the Celestial Defense Shield mark the finish (campaign-story-runtime)
         base = None
     if base and base in blender_states():
-        size = m.get('RouteBaseSize', E['BaseSize']); out.append(('RouteBase', points[-1][0], points[-1][1], size, size * .26)); shapes['RouteBase'] = structure_hull(base)
+        size = m.get('RouteBaseSize', E['BaseSize']); bx, by = m.get('RouteBaseShift', (0, 0))   # moves only the finish building, never the route end
+        out.append(('RouteBase', points[-1][0] + bx, points[-1][1] + by, size, size * .26)); shapes['RouteBase'] = structure_hull(base)
     for kind, x, y, size, _ in out:   # never on a Refinery foundation
         for k, px, py, _, rad in placed:
             if k == 'Refinery': assert math.hypot(px - x, py - y) > rad + size * .22, (m['Id'], kind, 'route end structure on a Refinery site')
@@ -432,7 +433,11 @@ LIFE_MASKS = {
 }
 
 
-CHAPTER_KIT = {'emberwood': 'emberfall'}   # map-specific terrain kits (TerrainKit) -> their chapter kit
+CHAPTER_KIT = {'emberwood': 'emberfall', **{k: kit for kit, names in {
+    'tidelands': ('tideflats', 'tidelab', 'tidecity', 'tidetemple', 'tidepalace'),
+    'verdant': ('grovegate', 'grovetown', 'grovegarden', 'groveblight', 'grovethrone'),
+    'frostvoid': ('frosttown', 'frostpit', 'frostcity', 'frostdome', 'frostkeep'),
+    'nexus': ('nexusgate', 'nexuscity', 'nexusrings', 'nexusheart', 'nexusthrone')}.items() for k in names}}   # map-specific terrain kits (TerrainKit) -> their chapter kit
 
 
 def life_meta(m, job):
@@ -556,13 +561,13 @@ def build():
                    + '" width="1280" height="720"/><rect width="1280" height="720" fill="#050b14" opacity=".35"/></svg>\n')
         (ROOT / f'assets/ui/campaign/chapter_{kit["Chapter"]}.svg').write_text(svg, encoding='utf-8')
     # Campaign links: each mission selects its own map.
-    by_id = {m['Id']: m for m in maps}
+    by_id = {m['Id']: m for m in maps}; titles = {m['Id']: m.get('MissionName', m['Name']) for m in cfg['Maps']}   # story dialogue names the missions
     for ch in campaign['Chapters']:
         kit = next(k for k in kits.values() if k['Chapter'] == ch['Id'])
         ch.update(Name=kit['Name'], ShortName=kit['ShortName'], Description=kit['Description'], MapId=f'{ch["Id"]}-1', Status='IMPLEMENTED')
     for lv in campaign['Levels']:
         m = by_id[lv['Id']]; lv['MapId'] = m['Id']; lv['MapName'] = m['Name']
-        if not lv.get('Boss'): lv['Name'] = m.get('MissionName', m['Name'])
+        if not lv.get('Boss'): lv['Name'] = titles[lv['Id']]
     campaign.update(ChapterCapacity=8, ReleasedChapters=5, FutureChapters=cfg['FutureChapters'])
     levels['variables'] = [v for v in levels['variables'] if v['name'] != 'CampaignConfig'] + [var('CampaignConfig', campaign)]
     # Drop registrations of the retired chapter art that nothing references any more (files stay on disk).

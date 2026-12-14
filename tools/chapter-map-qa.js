@@ -22,12 +22,15 @@
   ok(S.__worldStyle.enemyVisualMultiplier===.9&&P.config('StarCannonTower').Radius===46&&P.config('NebulaBloomTower').Radius===68,'Render-only enemy reduction retains both tower footprints '+chapter);
   const kindOf=o=>o.getVariables().get('Kind').getAsString(),routeEnd=k=>k==='RouteSpawn'||k==='RouteBase';
   ok(get('Ground_Decoration').length===meta.Decorations.length&&P.blockers.filter(b=>b.owner.getName()==='Ground_Decoration'&&!routeEnd(kindOf(b.owner))).every(b=>b.poly?b.poly.every(q=>!P.pathOverlaps(q[0],q[1],0)):!P.pathOverlaps(b.x,b.y,b.r)),'All actual blocking props clear the selected route (route-end structures excepted) '+chapter);
-  // Chapter scenery (2026-12-07): a few permanent props, one model each, outline colliders, never clearable.
-  const scenery=get('Ground_Decoration').filter(o=>kindOf(o).startsWith('Scenery_C0'+chapter+'_'));
-  ok(scenery.length>=2&&scenery.length<=5&&new Set(scenery.map(kindOf)).size===scenery.length&&scenery.every(o=>meta.Shapes[kindOf(o)]&&P.blockedCircle(o).poly),'Chapter '+chapter+' scenery: 2-5 distinct own-chapter models with outline colliders');
+  // Chapter scenery: Chapter 1 keeps a few permanent props (2026-12-07); Chapters 2-5 are fully authored environments (2026-12-15):
+  // own-chapter models only, outline colliders on everything standing, no collider on flat Decor pieces, never clearable.
+  const anims=meta.PropAnimations,scenery=get('Ground_Decoration').filter(o=>chapter===1?kindOf(o).startsWith('Scenery_C01_'):!routeEnd(kindOf(o))&&kindOf(o)!=='Refinery'),flat=scenery.filter(o=>kindOf(o).startsWith('Decor')),solid=scenery.filter(o=>!kindOf(o).startsWith('Decor'));
+  if(chapter===1)ok(scenery.length>=2&&scenery.length<=5&&new Set(scenery.map(kindOf)).size===scenery.length&&scenery.every(o=>meta.Shapes[kindOf(o)]&&P.blockedCircle(o).poly),'Chapter 1 scenery: 2-5 distinct own-chapter models with outline colliders');
+  else{ok(solid.length>=12&&new Set(scenery.map(o=>anims[kindOf(o)])).size>=10&&scenery.every(o=>(anims[kindOf(o)]||'').startsWith('C0'+chapter+'_ENV_')),'Chapter '+chapter+' environment: '+scenery.length+' pieces, at least ten different models, all from its own library');
+   ok(solid.every(o=>P.blockers.some(b=>b.owner===o&&b.poly))&&flat.every(o=>!P.blockers.some(b=>b.owner===o)),'Standing pieces block with their outline, '+flat.length+' flat pieces never block '+chapter);
+   const A=S.__mapAmbience;ok(A&&A.stats.emitters>=20&&A.roots.every(r=>!r.interactiveChildren||!r.interactive),'Living scenery runs from '+(A?.stats.emitters)+' anchors and takes no input '+chapter);}
   S.__obstaclePanel?.classify?.();
-  ok(scenery.every(o=>o.getVariables().get('EnvironmentCategory').getAsString()==='PermanentEnvironment'),'Scenery is permanent (no Clear offer) '+chapter);
-  ok(!get('Ground_Decoration').some(o=>/^Scenery_C0[1-5]_/.test(kindOf(o))&&!kindOf(o).startsWith('Scenery_C0'+chapter+'_')),'No scenery from another chapter on a chapter '+chapter+' map');
+  ok(solid.every(o=>o.getVariables().get('EnvironmentCategory').getAsString()==='PermanentEnvironment'),'Scenery is permanent (no Clear offer) '+chapter);
   // Route ends: the road runs out of the chapter spawn and ends inside the chapter bastion; portal markers are hidden blockers.
   const spawnS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteSpawn'),baseS=get('Ground_Decoration').find(o=>kindOf(o)==='RouteBase');
   const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[i],[bx,by]=poly[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)c=!c;}return c;};

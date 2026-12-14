@@ -286,3 +286,95 @@ backup branch atau perubahan Git history. Folder `.idea/` milik pengguna dibiark
   `CAMPAIGN_LEVEL_REFERENCE.md`: prosedur continuous review dan referensi terbaru.
 - `validation/chapter-*.json` dan lima PNG: hasil pemeriksaan/preview, tanpa salinan
   JSON project atau asset untuk pemulihan.
+
+# Environment overhaul, Chapters 2–5 (2026-12-15)
+
+All twenty maps 2-1 to 5-5 are now authored environments. Routes, waypoints, waves, stats, rewards, refinery sites, bosses and
+Chapter 1 are unchanged. Mission titles also stay, because the story dialogue names them; the new place names are stored as `MapName`.
+
+## 1. Chapter 1 benchmark
+Chapter 1 sets the standard through authored landmarks with their own outline collider, flat detail that never blocks, a finish that
+belongs to the place, ground and paving made for the map, and scenery that moves. Chapters 2–5 had one recoloured ground per chapter,
+3–5 generic props and one shared finish.
+
+## 2. The twenty maps
+| Map | Place | What it tells |
+| --- | --- | --- |
+| 2-1 | Flooded Coastal Settlement (mission: Reef Outpost) | a fishing village under the returning tide. Homes in floodwater around a broken pier, a stranded skiff, nets and the warning bell; finish is the harbour light. Route unchanged. |
+| 2-2 | Abyssal Research Facility (mission: Coral Loop) | a drowned deep-sea laboratory. Containment chambers, a live turbine, the extraction rig over its vein, ruptured pipes, dead and flickering consoles, the lost bathysphere; finish is the observation dome. Route unchanged. |
+| 2-3 | Sunken City (mission: Deep Trench) | the drowned capital. A colossus broken to head and hand, the split rotunda, tower ruins, a collapsed causeway bridge, an aqueduct that still runs; finish is the city gate. Route unchanged. |
+| 2-4 | Tidal Sanctuary (mission: Tide Terrace) | a temple of the tides. Nacre shrines, monolith rings, chimes and lit water channels, with one tide engine split by violet corruption; finish is the ring altar. Route unchanged. |
+| 2-5 | Queen's Drowned Palace (mission: Leviathan Approach) | the court of the Drowned Sovereign. The tide throne over the crossing, her fallen crown in its pool, royal statues, coral-grown palace walls, fountain and lit spires; finish is the palace. Route unchanged. |
+| 3-1 | Ancient Forest Entrance (mission: Grove Entrance) | the first gates of the Aethergrove. Leaning ancient gateway, antlered guardians, waystones along an overgrown path, giant aether trees and surfacing roots. Route unchanged. |
+| 3-2 | Forgotten Settlement (mission: Blooming Pass) | a town the forest took back. Round homes with roots through their doors, the house an aether tree grew inside, a dry street with its well, root walls, an old arbour and kitchen gardens still in flower. Route unchanged. |
+| 3-3 | Garden of the Ancients (mission: Rooted Bend) | the botanical sanctuary of the star builders. Glasshouse, seed orrery, colossal night blooms, tended star-flower beds and a ruined pergola walk; open centre kept for scenes. Route unchanged. |
+| 3-4 | Corrupted Sanctuary (mission: Ancient Gardens) | a sanctuary the blight has eaten. The heart hangs in its root cage between torn pillars; breathing pods, thorn roots, toothed pitcher plants and violet rifts. Route unchanged. |
+| 3-5 | King's Living Throne (mission: Arboreal Heart) | the court of the Rooted King. A throne woven of living roots, kings fused into the bark, thorn walls, violet crystal outcrops and royal standards. Route unchanged. |
+| 4-1 | Frozen Settlement (mission: Frostgate Descent) | a town stopped in one night. Iced homes with a lamp still lit, a house burst open by ice, a packed sled that never left, supper on the table, a cracked district heater. Route unchanged. |
+| 4-2 | Glacial Excavation (mission: Glacier Rim) | an abandoned glacier dig. The auger froze in its bore; a broken gantry still holds its block of ice, an ancient energy core sits in its cradle, carts lie off buried rails. Scenery only, no mining economy. Route unchanged. |
+| 4-3 | City Beneath the Ice (mission: Shattered Floe) | a capital seen through clear ice. Bell towers caught in shells of ice, sages breaking the surface, temple domes with lit windows below, streets still paved under the floe. Route unchanged. |
+| 4-4 | The Frozen Observatory (mission: Frozen Reliquary) | an observatory frozen on its last star. Great telescope, seized armillary sphere, lens arrays, cracked relay dials, a toppled dish full of snow. Route unchanged. |
+| 4-5 | Ace's Executioner Citadel (mission: Heart of Winter) | the citadel of the Executioner. Giant axes in split ice, hooded royal statues, the judgement dais and its chains, ramparts with red cloth, cold-fire braziers, a celestial engine frozen around a spire of ice. Route unchanged. |
+| 5-1 | Shattered Gateway (mission: Nexus Approach) | the broken threshold of the Nexus. A colossal ring gate with a third blown away, bent portals that still flicker, anchor pylons with turning stars, stairs into empty air and islets adrift. Route unchanged. |
+| 5-2 | Astral Civilization (mission: Rift Bend) | the empty city of the star builders. Homes lifted off their footings, needle towers broken in three, light wells in the plaza, a wrecked star barge beside its road. Route unchanged. |
+| 5-3 | Fractured Observatory (mission: Convergence Path) | the observatory of the Nexus, shaken apart. The great orbital mechanism still turns with its outer ring cracked open, star clockwork lies exposed, a cracked lens, model moons knocked from their tracks. Route unchanged. |
+| 5-4 | Heart of the Nexus (mission: Orbital Crossing) | the engine room of reality, close to failing. Split eclipse reactor, overload coils, a turbine grinding its housing, torn conduits and a regulator with every dial in the red. Route unchanged. |
+| 5-5 | Joker's Final Throne (mission: The Final Nexus) | the last court. The final throne under a broken sun, a colossal crown split on the marble, a dealt hand of card monuments, Card Archon obelisks, the court orrery and royal standards. Route unchanged. |
+
+## 3–6. Libraries, terrain, structures, landmarks
+- 162 new Blender models, none shared between chapters: Tidelands 45, Aethergrove 37, Frostvoid 40, Nexus 40. Five finishes per chapter.
+- Twenty ground/paving kits in `level_terrain.py`, one per map. Loose ground around models fades into the terrain.
+- Every map has 21–26 pieces from at least ten different models and its own finish building.
+
+## 7. Animation
+`tools/map-ambience-runtime.js` draws it from anchors modelled in Blender (`tools/ambience/chapterN.json`): ripples, bubbles, lamps,
+steam, swaying plants, drifting snow, sparks, turning rings and floating cards. Pooled, capped at 170 live particles, frozen by pause.
+Cosmetic only: no effect on enemies, towers or projectiles.
+
+## 8. Sound
+24 synthesised files in `assets/audio/ambience/`: one quiet bed per chapter and accents chosen per map. Channels 1079 and 1080. Follows
+Master, SFX and mute; steps back for dialogue, warnings and bosses; the soundtrack is untouched.
+
+## 9. Sources and builders
+`ArtSource/Blender/Environment/Chapter02..05/*.blend` from `ArtSource/Blender/Tools/procedural/{chapter_kit,tidelands_structures,
+aethergrove_structures,frostvoid_structures,nexus_structures}.py`. Order after a model change:
+```powershell
+python ArtSource/Tools/BlenderPipeline/run_export.py --changed
+python tools/feather-shadow-edges.py
+python tools/build-chapter-maps.py
+python tools/build-map-ambience.py
+python tools/embed-free-placement.py
+```
+
+## 10. Colliders and placement
+Standing pieces block with the outline of their picture; flat `Decor*` pieces never block; the road stays clear. The largest Fusion has
+at least 53 legal sites on every map. Openings of 3-5 and 4-5 were cleared again after the King and Ace tests showed less room there.
+
+## 11. Performance (Edge, 1920×1080, development computer)
+| Map | Enemies | Towers + Fusions | Median frame | 95% of frames under | Scenery share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2-2 | 55 | 12 + 3 | 4.9 ms | 6.0 ms | 0.05 ms |
+| 3-4 | 58 | 12 + 2 | 3.9 ms | 6.1 ms | 0.04 ms |
+| 4-5 | 53 | 12 + 3 | 3.8 ms | 4.7 ms | 0.04 ms |
+| 5-4 | 59 | 12 + 3 | 4.0 ms | 5.9 ms | 0.04 ms |
+
+Measured at 2× speed. Window sizes 1024×768, 1920×1080 and 1280×720 and one 5 s frame gap hold. New sprites add 162 MB of decoded
+textures; the whole game now holds about 2 GB because GDevelop preloads every scene image.
+
+## 12. Screenshots
+Live gameplay captures of all twenty maps, before and after, were delivered with the task. They are not stored in the repository.
+
+## 13. Tests run on the final build
+- `tools/map-environment-qa.js` (new): 550 checks over all twenty maps, plus 48 checks with `--mode=stress --gesture`.
+- `chapter-map-qa` 130, `map-life-qa` 60, `spawn-gate-qa` 125, `campaign-qa` 117, Fusion 20, refinery 43 + 21, pause 52.
+- Bosses: Jack 53, Queen 46, King 48, Ace 71, Joker 97, also in Indonesian. Story 1-1 and 1-2, prologue, archive, creatures pass.
+- `check-chapter1-lock.py` and `check-nova-lock.py` pass.
+- `chapter-map-qa` and `map-life-qa` were updated to expect authored scenery instead of 3–5 props.
+
+## 14. Remaining issues
+- Three tests fail on Chapter 1 expectations; the code they test was not changed here: `campaign-boss-qa` (boss bar of 1-5),
+  `hit-feedback-qa` (damage trail on Jack's bar), `creatures-qa --mode=nova` (1-4 now has one wave).
+- `validate-chapter-maps.py` stops in `validate-environment.py`, which expects 13 scene events; the committed scene already had 26.
+- `assets/audio/story/canyon_ambience.ogg` is registered but unused.
+- The test browser could not decode `cosmic_defense.ogg` (soundtrack, unchanged).
+- Not tested: low-end hardware, an exported build, a person listening to the sound mix.

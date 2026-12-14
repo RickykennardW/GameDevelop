@@ -5247,7 +5247,7 @@
  },
  {
   "id": "2-1",
-  "kit": "tidelands",
+  "kit": "tideflats",
   "seed": 201,
   "surface": [
    72,
@@ -6323,33 +6323,165 @@
   "pads": [
    [
     "Refinery",
-    1592.0,
-    694.0,
+    1592,
+    694,
     62
    ],
    [
-    "Scenery_C02_ENV_PROP_CRYSTAL_001",
-    116.0,
-    1044.0,
-    28.7
+    "TideHouseA",
+    700,
+    335,
+    80.7
    ],
    [
-    "Scenery_C02_ENV_PROP_SHELL_001",
-    124.0,
-    396.0,
-    29.4
+    "TideHouseFallen",
+    1100,
+    335,
+    82.5
    ],
    [
-    "Scenery_C02_ENV_PROP_CORAL_001",
-    1100.0,
-    356.0,
-    30.5
+    "TideStore",
+    705,
+    690,
+    82.5
    ],
    [
-    "Scenery_C02_ENV_PROP_TIDEPOOL_001",
-    500.0,
-    780.0,
-    27.5
+    "TideHouseB",
+    1300,
+    815,
+    75.0
+   ],
+   [
+    "TideBell",
+    905,
+    450,
+    56.4
+   ],
+   [
+    "TideBoat",
+    1100,
+    690,
+    71.4
+   ],
+   [
+    "TideNets",
+    500,
+    460,
+    60.0
+   ],
+   [
+    "TideLamp",
+    1310,
+    440,
+    48.6
+   ],
+   [
+    "TideLamp",
+    905,
+    815,
+    46.8
+   ],
+   [
+    "TideKelp",
+    120,
+    720,
+    58.5
+   ],
+   [
+    "TideKelp",
+    1500,
+    330,
+    56.4
+   ],
+   [
+    "TideCoral",
+    320,
+    680,
+    60.0
+   ],
+   [
+    "TideKelp",
+    1018,
+    1020,
+    52.5
+   ],
+   [
+    "TideFan",
+    330,
+    370,
+    52.5
+   ],
+   [
+    "TideNets",
+    700,
+    1010,
+    48.6
+   ],
+   [
+    "DecorTidePier",
+    505,
+    815,
+    71.4
+   ],
+   [
+    "DecorTidePool",
+    1310,
+    485,
+    65.4
+   ],
+   [
+    "DecorTideUrns",
+    820,
+    395,
+    35.7
+   ],
+   [
+    "DecorTideUrns",
+    1000,
+    745,
+    33.6
+   ],
+   [
+    "DecorTideBed",
+    126,
+    330,
+    56.4
+   ],
+   [
+    "DecorTideBed",
+    1448,
+    700,
+    51.6
+   ],
+   [
+    "DecorTideRubble",
+    1200,
+    420,
+    45.0
+   ],
+   [
+    "DecorTidePool",
+    330,
+    1010,
+    56.4
+   ],
+   [
+    "DecorTideBed",
+    1120,
+    248,
+    33.0
+   ],
+   [
+    "DecorTideRubble",
+    574,
+    739,
+    41.4
+   ],
+   [
+    "DecorTidePier",
+    1500,
+    1010,
+    56.4
    ]
   ],
   "out": "assets/map/campaign/tidelands/level_2-1.png",
@@ -6357,7 +6489,7 @@
  },
  {
   "id": "2-2",
-  "kit": "tidelands",
+  "kit": "tidelab",
   "seed": 202,
   "surface": [
    72,
@@ -7669,33 +7801,141 @@
   "pads": [
    [
     "Refinery",
-    542.0,
-    334.0,
+    542,
+    334,
     62
    ],
    [
-    "Scenery_C02_ENV_PROP_CRYSTAL_001",
-    1748.0,
-    92.0,
-    23.0
+    "LabChamber",
+    925,
+    290,
+    81.0
    ],
    [
-    "Scenery_C02_ENV_PROP_STACK_001",
-    116.0,
-    1036.0,
-    24.7
+    "LabPipes",
+    1260,
+    272,
+    69.3
    ],
    [
-    "Scenery_C02_ENV_PROP_SHELL_001",
-    1740.0,
-    1044.0,
-    23.6
+    "LabTurbine",
+    820,
+    880,
+    75.0
    ],
    [
-    "Scenery_C02_ENV_PROP_RIBS_001",
-    1516.0,
-    316.0,
-    26.5
+    "LabExtractor",
+    1546,
+    728,
+    64.5
+   ],
+   [
+    "LabSub",
+    1187,
+    889,
+    75.0
+   ],
+   [
+    "LabConsole",
+    880,
+    690,
+    63.6
+   ],
+   [
+    "LabChamber",
+    310,
+    772,
+    57.0
+   ],
+   [
+    "LabPipes",
+    520,
+    880,
+    67.5
+   ],
+   [
+    "LabConsole",
+    1300,
+    480,
+    61.8
+   ],
+   [
+    "LabConduit",
+    820,
+    480,
+    75.0
+   ],
+   [
+    "LabExtractor",
+    525,
+    620,
+    69.3
+   ],
+   [
+    "TideKelp",
+    108,
+    620,
+    52.5
+   ],
+   [
+    "TideKelp",
+    1730,
+    700,
+    48.6
+   ],
+   [
+    "TideKelp",
+    300,
+    880,
+    48.6
+   ],
+   [
+    "TideFan",
+    1556,
+    890,
+    45.0
+   ],
+   [
+    "DecorTideRubble",
+    1150,
+    690,
+    46.8
+   ],
+   [
+    "DecorTidePool",
+    1320,
+    690,
+    52.5
+   ],
+   [
+    "DecorTideBed",
+    700,
+    275,
+    45.0
+   ],
+   [
+    "DecorTideBed",
+    118,
+    900,
+    41.4
+   ],
+   [
+    "DecorTideRubble",
+    1000,
+    880,
+    41.4
+   ],
+   [
+    "DecorTidePool",
+    1556,
+    400,
+    48.6
+   ],
+   [
+    "DecorTideBed",
+    1730,
+    350,
+    33.6
    ]
   ],
   "out": "assets/map/campaign/tidelands/level_2-2.png",
@@ -7703,7 +7943,7 @@
  },
  {
   "id": "2-3",
-  "kit": "tidelands",
+  "kit": "tidecity",
   "seed": 203,
   "surface": [
    72,
@@ -8771,39 +9011,165 @@
   "pads": [
    [
     "Refinery",
-    412.0,
-    384.0,
+    412,
+    384,
     62
    ],
    [
     "Refinery",
-    432.0,
-    774.0,
+    432,
+    774,
     62
    ],
    [
-    "Scenery_C02_ENV_PROP_SHELL_001",
-    1732.0,
-    92.0,
-    29.4
+    "CityColossus",
+    1623,
+    310,
+    112.5
    ],
    [
-    "Scenery_C02_ENV_PROP_RIBS_001",
-    1716.0,
-    700.0,
-    33.1
+    "CityRotunda",
+    1615,
+    650,
+    93.6
    ],
    [
-    "Scenery_C02_ENV_PROP_CORAL_001",
-    1716.0,
-    276.0,
-    38.1
+    "CityBridge",
+    900,
+    876,
+    76.8
    ],
    [
-    "Scenery_C02_ENV_PROP_TIDEPOOL_001",
-    1724.0,
-    468.0,
-    34.4
+    "CityColonnade",
+    800,
+    272,
+    71.4
+   ],
+   [
+    "CityAqueduct",
+    1120,
+    272,
+    75.0
+   ],
+   [
+    "CityTower",
+    726,
+    616,
+    60.0
+   ],
+   [
+    "CityTower",
+    1335,
+    391,
+    55.5
+   ],
+   [
+    "CityColonnade",
+    1260,
+    876,
+    69.3
+   ],
+   [
+    "CityRuin",
+    970,
+    697,
+    51.0
+   ],
+   [
+    "TideKelp",
+    410,
+    580,
+    56.4
+   ],
+   [
+    "TideKelp",
+    1345,
+    270,
+    48.6
+   ],
+   [
+    "TideFan",
+    116,
+    600,
+    45.0
+   ],
+   [
+    "TideLamp",
+    560,
+    272,
+    43.2
+   ],
+   [
+    "TideCoral",
+    756,
+    465,
+    46.8
+   ],
+   [
+    "TideLamp",
+    1080,
+    441,
+    41.4
+   ],
+   [
+    "TideKelp",
+    110,
+    320,
+    45.0
+   ],
+   [
+    "DecorTideMosaic",
+    1620,
+    470,
+    67.5
+   ],
+   [
+    "DecorTideRubble",
+    1500,
+    850,
+    52.5
+   ],
+   [
+    "DecorTidePool",
+    620,
+    876,
+    56.4
+   ],
+   [
+    "DecorTideRubble",
+    960,
+    272,
+    41.4
+   ],
+   [
+    "DecorTideMosaic",
+    1140,
+    655,
+    36.0
+   ],
+   [
+    "DecorTideBed",
+    120,
+    880,
+    45.0
+   ],
+   [
+    "DecorTideRubble",
+    1345,
+    640,
+    41.4
+   ],
+   [
+    "DecorTideUrns",
+    320,
+    580,
+    33.6
+   ],
+   [
+    "DecorTideBed",
+    1720,
+    820,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/tidelands/level_2-3.png",
@@ -8811,7 +9177,7 @@
  },
  {
   "id": "2-4",
-  "kit": "tidelands",
+  "kit": "tidetemple",
   "seed": 204,
   "surface": [
    72,
@@ -9863,45 +10229,153 @@
   "pads": [
    [
     "Refinery",
-    852.0,
-    444.0,
+    852,
+    444,
     62
    ],
    [
     "Refinery",
-    1502.0,
-    734.0,
+    1502,
+    734,
     62
    ],
    [
-    "Scenery_C02_ENV_PROP_CORAL_001",
-    1716.0,
-    668.0,
-    38.1
+    "TempleMonoliths",
+    1120,
+    345,
+    90.0
    ],
    [
-    "Scenery_C02_ENV_PROP_CRYSTAL_001",
-    1580.0,
-    548.0,
-    28.7
+    "TempleShrine",
+    660,
+    300,
+    78.6
    ],
    [
-    "Scenery_C02_ENV_PROP_TIDEPOOL_001",
-    1324.0,
-    780.0,
-    27.5
+    "TempleEngine",
+    1250,
+    800,
+    93.6
    ],
    [
-    "Scenery_C02_ENV_PROP_STACK_001",
-    1012.0,
-    372.0,
-    24.7
+    "TempleChime",
+    350,
+    540,
+    75.0
    ],
    [
-    "Scenery_C02_ENV_PROP_SHELL_001",
-    388.0,
-    788.0,
-    23.6
+    "TempleMonoliths",
+    360,
+    810,
+    78.6
+   ],
+   [
+    "TempleShrine",
+    1540,
+    480,
+    67.5
+   ],
+   [
+    "TempleChime",
+    1370,
+    290,
+    61.8
+   ],
+   [
+    "TempleConduit",
+    600,
+    855,
+    71.4
+   ],
+   [
+    "TideLamp",
+    950,
+    290,
+    45.0
+   ],
+   [
+    "TideLamp",
+    700,
+    520,
+    45.0
+   ],
+   [
+    "TideCoral",
+    1040,
+    560,
+    52.5
+   ],
+   [
+    "TideLamp",
+    1060,
+    830,
+    45.0
+   ],
+   [
+    "TideCoral",
+    116,
+    600,
+    36.0
+   ],
+   [
+    "TideFan",
+    1725,
+    560,
+    45.0
+   ],
+   [
+    "TideKelp",
+    110,
+    850,
+    45.0
+   ],
+   [
+    "DecorTempleChannel",
+    890,
+    242,
+    72.3
+   ],
+   [
+    "DecorTempleChannel",
+    1326,
+    650,
+    75.0
+   ],
+   [
+    "DecorTempleChannel",
+    360,
+    925,
+    67.5
+   ],
+   [
+    "DecorTideMosaic",
+    660,
+    430,
+    60.0
+   ],
+   [
+    "DecorTideMosaic",
+    1640,
+    610,
+    48.6
+   ],
+   [
+    "DecorTideBed",
+    360,
+    670,
+    45.0
+   ],
+   [
+    "DecorTideRubble",
+    1430,
+    880,
+    48.6
+   ],
+   [
+    "DecorTidePool",
+    850,
+    920,
+    45.0
    ]
   ],
   "out": "assets/map/campaign/tidelands/level_2-4.png",
@@ -9909,7 +10383,7 @@
  },
  {
   "id": "2-5",
-  "kit": "tidelands",
+  "kit": "tidepalace",
   "seed": 205,
   "surface": [
    72,
@@ -11077,45 +11551,141 @@
   "pads": [
    [
     "Refinery",
-    1582.0,
-    584.0,
+    1582,
+    584,
     62
    ],
    [
     "Refinery",
-    442.0,
-    584.0,
+    442,
+    584,
     62
    ],
    [
-    "Scenery_C02_ENV_PROP_CRYSTAL_001",
-    1740.0,
-    500.0,
-    28.7
+    "PalaceThrone",
+    930,
+    345,
+    97.5
    ],
    [
-    "Scenery_C02_ENV_PROP_STACK_001",
-    916.0,
-    356.0,
-    24.7
+    "PalaceCrown",
+    925,
+    845,
+    95.7
    ],
    [
-    "Scenery_C02_ENV_PROP_SHELL_001",
-    1740.0,
-    660.0,
-    23.6
+    "PalaceStatue",
+    690,
+    290,
+    75.0
    ],
    [
-    "Scenery_C02_ENV_PROP_RIBS_001",
-    924.0,
-    796.0,
-    26.5
+    "PalaceStatue",
+    1160,
+    290,
+    75.0
    ],
    [
-    "Scenery_C02_ENV_PROP_TIDEPOOL_001",
-    1068.0,
-    324.0,
-    27.5
+    "PalaceFountain",
+    1340,
+    590,
+    71.4
+   ],
+   [
+    "PalaceWall",
+    420,
+    275,
+    69.3
+   ],
+   [
+    "PalaceWall",
+    1430,
+    268,
+    69.3
+   ],
+   [
+    "PalaceSpire",
+    590,
+    590,
+    71.4
+   ],
+   [
+    "PalaceWall",
+    1440,
+    900,
+    63.6
+   ],
+   [
+    "TideCoral",
+    126,
+    590,
+    48.6
+   ],
+   [
+    "TideKelp",
+    330,
+    470,
+    45.0
+   ],
+   [
+    "TideFan",
+    1733,
+    860,
+    41.4
+   ],
+   [
+    "TideLamp",
+    430,
+    890,
+    45.0
+   ],
+   [
+    "DecorTideMosaic",
+    925,
+    456,
+    56.4
+   ],
+   [
+    "DecorTideMosaic",
+    925,
+    690,
+    48.3
+   ],
+   [
+    "DecorTempleChannel",
+    1146,
+    366,
+    36.0
+   ],
+   [
+    "DecorTideBed",
+    330,
+    690,
+    45.0
+   ],
+   [
+    "DecorTidePool",
+    1470,
+    470,
+    48.6
+   ],
+   [
+    "DecorTideUrns",
+    1060,
+    250,
+    31.8
+   ],
+   [
+    "DecorTideBed",
+    1470,
+    690,
+    45.0
+   ],
+   [
+    "DecorTideRubble",
+    126,
+    400,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/tidelands/level_2-5.png",
@@ -11123,7 +11693,7 @@
  },
  {
   "id": "3-1",
-  "kit": "verdant",
+  "kit": "grovegate",
   "seed": 301,
   "surface": [
    72,
@@ -12259,39 +12829,159 @@
   "pads": [
    [
     "Refinery",
-    752.0,
-    784.0,
+    752,
+    784,
     62
    ],
    [
     "Refinery",
-    1162.0,
-    844.0,
+    1162,
+    844,
     62
    ],
    [
-    "Scenery_C03_ENV_PROP_TREE_001",
-    1732.0,
-    532.0,
-    36.8
+    "GroveGate",
+    910,
+    560,
+    78.0
    ],
    [
-    "Scenery_C03_ENV_PROP_MENHIR_001",
-    116.0,
-    788.0,
-    30.5
+    "GroveGuardian",
+    420,
+    585,
+    75.0
    ],
    [
-    "Scenery_C03_ENV_PROP_FLORA_001",
-    1732.0,
-    1044.0,
-    30.4
+    "GroveTreeA",
+    1564,
+    582,
+    65.4
    ],
    [
-    "Scenery_C03_ENV_PROP_BOULDER_001",
-    1724.0,
-    100.0,
-    31.0
+    "GroveTreeB",
+    500,
+    344,
+    77.1
+   ],
+   [
+    "GroveGuardian",
+    1430,
+    330,
+    71.4
+   ],
+   [
+    "GroveRoots",
+    1276,
+    330,
+    67.5
+   ],
+   [
+    "GroveTreeA",
+    430,
+    840,
+    77.1
+   ],
+   [
+    "GroveLog",
+    1430,
+    820,
+    75.0
+   ],
+   [
+    "GroveTreeC",
+    1054,
+    379,
+    51.0
+   ],
+   [
+    "GroveWaystone",
+    770,
+    290,
+    52.5
+   ],
+   [
+    "GroveWaystone",
+    1230,
+    570,
+    48.6
+   ],
+   [
+    "GroveTreeB",
+    1703,
+    505,
+    57.0
+   ],
+   [
+    "GroveFlowers",
+    118,
+    420,
+    48.6
+   ],
+   [
+    "GroveFungi",
+    620,
+    560,
+    45.0
+   ],
+   [
+    "GroveTreeC",
+    132,
+    700,
+    51.3
+   ],
+   [
+    "GroveFlowers",
+    1567,
+    829,
+    45.0
+   ],
+   [
+    "DecorGroveStones",
+    682,
+    500,
+    56.4
+   ],
+   [
+    "DecorGroveFerns",
+    300,
+    360,
+    52.5
+   ],
+   [
+    "DecorGroveFerns",
+    1172,
+    330,
+    48.6
+   ],
+   [
+    "DecorGroveStones",
+    1150,
+    560,
+    48.6
+   ],
+   [
+    "DecorGroveFerns",
+    600,
+    790,
+    48.6
+   ],
+   [
+    "DecorGroveRubble",
+    1300,
+    810,
+    48.6
+   ],
+   [
+    "DecorGroveFerns",
+    1477,
+    568,
+    36.0
+   ],
+   [
+    "DecorGroveFerns",
+    250,
+    820,
+    45.0
    ]
   ],
   "out": "assets/map/campaign/verdant/level_3-1.png",
@@ -12299,7 +12989,7 @@
  },
  {
   "id": "3-2",
-  "kit": "verdant",
+  "kit": "grovetown",
   "seed": 302,
   "surface": [
    72,
@@ -13315,39 +14005,159 @@
   "pads": [
    [
     "Refinery",
-    952.0,
-    574.0,
+    952,
+    574,
     62
    ],
    [
     "Refinery",
-    1452.0,
-    574.0,
+    1452,
+    574,
     62
    ],
    [
-    "Scenery_C03_ENV_PROP_RUIN_001",
-    132.0,
-    108.0,
-    35.5
+    "TownHouseA",
+    680,
+    580,
+    82.5
    ],
    [
-    "Scenery_C03_ENV_PROP_FLORA_001",
-    116.0,
-    284.0,
-    30.4
+    "TownHouseB",
+    1210,
+    604,
+    75.9
    ],
    [
-    "Scenery_C03_ENV_PROP_BOULDER_001",
-    276.0,
-    772.0,
-    31.0
+    "TownWell",
+    670,
+    290,
+    56.4
    ],
    [
-    "Scenery_C03_ENV_PROP_STUMP_001",
-    1228.0,
-    100.0,
-    27.0
+    "TownHouseA",
+    1230,
+    285,
+    63.6
+   ],
+   [
+    "TownRootWall",
+    480,
+    580,
+    67.5
+   ],
+   [
+    "TownHouseB",
+    950,
+    870,
+    67.5
+   ],
+   [
+    "TownWell",
+    1510,
+    880,
+    56.4
+   ],
+   [
+    "TownRootWall",
+    670,
+    880,
+    63.6
+   ],
+   [
+    "TownRootWall",
+    1230,
+    875,
+    63.6
+   ],
+   [
+    "GroveTreeA",
+    1520,
+    320,
+    67.5
+   ],
+   [
+    "TownArbour",
+    170,
+    320,
+    67.5
+   ],
+   [
+    "GroveTreeC",
+    338,
+    760,
+    67.5
+   ],
+   [
+    "GroveTreeA",
+    147,
+    777,
+    71.4
+   ],
+   [
+    "GroveTreeC",
+    950,
+    304,
+    56.4
+   ],
+   [
+    "TownGarden",
+    1732,
+    400,
+    33.0
+   ],
+   [
+    "TownGarden",
+    1560,
+    700,
+    45.0
+   ],
+   [
+    "DecorGroveStones",
+    818,
+    560,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    1090,
+    630,
+    48.6
+   ],
+   [
+    "DecorGroveRubble",
+    1560,
+    450,
+    45.0
+   ],
+   [
+    "DecorGroveFerns",
+    330,
+    880,
+    45.0
+   ],
+   [
+    "DecorGroveStones",
+    507,
+    681,
+    41.4
+   ],
+   [
+    "DecorGroveFerns",
+    430,
+    320,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    1323,
+    657,
+    33.0
+   ],
+   [
+    "DecorGroveFerns",
+    1731,
+    800,
+    37.5
    ]
   ],
   "out": "assets/map/campaign/verdant/level_3-2.png",
@@ -13355,7 +14165,7 @@
  },
  {
   "id": "3-3",
-  "kit": "verdant",
+  "kit": "grovegarden",
   "seed": 303,
   "surface": [
    72,
@@ -14487,39 +15297,159 @@
   "pads": [
    [
     "Refinery",
-    912.0,
-    444.0,
+    912,
+    444,
     62
    ],
    [
     "Refinery",
-    422.0,
-    724.0,
+    422,
+    724,
     62
    ],
    [
-    "Scenery_C03_ENV_PROP_BOULDER_001",
-    380.0,
-    556.0,
-    24.8
+    "GardenGlasshouse",
+    425,
+    515,
+    91.8
    ],
    [
-    "Scenery_C03_ENV_PROP_STUMP_001",
-    772.0,
-    348.0,
-    21.6
+    "GardenOrrery",
+    915,
+    655,
+    84.3
    ],
    [
-    "Scenery_C03_ENV_PROP_TREE_001",
-    1060.0,
-    340.0,
-    29.4
+    "GardenBloom",
+    1320,
+    560,
+    86.4
    ],
    [
-    "Scenery_C03_ENV_PROP_MENHIR_001",
-    1300.0,
-    820.0,
-    24.4
+    "GardenPergola",
+    800,
+    275,
+    71.4
+   ],
+   [
+    "GardenPlanter",
+    420,
+    275,
+    63.6
+   ],
+   [
+    "GardenPergola",
+    700,
+    885,
+    67.5
+   ],
+   [
+    "GardenPlanter",
+    1100,
+    885,
+    63.6
+   ],
+   [
+    "GardenBloom",
+    1551,
+    520,
+    63.6
+   ],
+   [
+    "GardenPlanter",
+    1250,
+    275,
+    63.6
+   ],
+   [
+    "GardenGlasshouse",
+    1387,
+    871,
+    69.3
+   ],
+   [
+    "GardenBloom",
+    420,
+    885,
+    61.8
+   ],
+   [
+    "GroveTreeB",
+    1540,
+    320,
+    63.6
+   ],
+   [
+    "GroveTreeA",
+    118,
+    620,
+    40.2
+   ],
+   [
+    "GroveFlowers",
+    1060,
+    390,
+    45.0
+   ],
+   [
+    "GroveFlowers",
+    760,
+    540,
+    45.0
+   ],
+   [
+    "GroveWaystone",
+    1740,
+    560,
+    41.4
+   ],
+   [
+    "DecorGroveStones",
+    1030,
+    275,
+    56.4
+   ],
+   [
+    "DecorGroveStones",
+    923,
+    850,
+    36.0
+   ],
+   [
+    "DecorGroveStones",
+    1320,
+    720,
+    52.5
+   ],
+   [
+    "DecorGroveFerns",
+    320,
+    620,
+    45.0
+   ],
+   [
+    "DecorGroveFerns",
+    1060,
+    620,
+    41.4
+   ],
+   [
+    "DecorGroveStones",
+    883,
+    907,
+    41.7
+   ],
+   [
+    "DecorGroveFerns",
+    1560,
+    760,
+    45.0
+   ],
+   [
+    "DecorGroveFerns",
+    600,
+    275,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/verdant/level_3-3.png",
@@ -14527,7 +15457,7 @@
  },
  {
   "id": "3-4",
-  "kit": "verdant",
+  "kit": "groveblight",
   "seed": 304,
   "surface": [
    72,
@@ -15575,45 +16505,159 @@
   "pads": [
    [
     "Refinery",
-    272.0,
-    874.0,
+    272,
+    874,
     62
    ],
    [
     "Refinery",
-    1622.0,
-    634.0,
+    1622,
+    634,
     62
    ],
    [
-    "Scenery_C03_ENV_PROP_TREE_001",
-    124.0,
-    1036.0,
-    36.8
+    "BlightHeart",
+    1232,
+    850,
+    97.5
    ],
    [
-    "Scenery_C03_ENV_PROP_MENHIR_001",
-    372.0,
-    1028.0,
-    30.5
+    "BlightFracture",
+    720,
+    330,
+    82.5
    ],
    [
-    "Scenery_C03_ENV_PROP_RUIN_001",
-    476.0,
-    884.0,
-    35.5
+    "BlightMaw",
+    395,
+    520,
+    60.0
    ],
    [
-    "Scenery_C03_ENV_PROP_FLORA_001",
-    1276.0,
-    1044.0,
-    30.4
+    "BlightPods",
+    540,
+    850,
+    78.6
    ],
    [
-    "Scenery_C03_ENV_PROP_BOULDER_001",
-    1724.0,
-    100.0,
-    31.0
+    "BlightThorns",
+    1040,
+    330,
+    78.6
+   ],
+   [
+    "BlightFracture",
+    900,
+    790,
+    71.4
+   ],
+   [
+    "BlightPods",
+    1360,
+    330,
+    71.4
+   ],
+   [
+    "BlightMaw",
+    1480,
+    680,
+    67.5
+   ],
+   [
+    "BlightThorns",
+    1658,
+    330,
+    71.4
+   ],
+   [
+    "BlightMaw",
+    120,
+    560,
+    48.6
+   ],
+   [
+    "BlightPods",
+    480,
+    260,
+    41.4
+   ],
+   [
+    "BlightThorns",
+    1050,
+    530,
+    63.6
+   ],
+   [
+    "GroveRoots",
+    570,
+    740,
+    60.0
+   ],
+   [
+    "GroveFungi",
+    1500,
+    920,
+    48.6
+   ],
+   [
+    "GroveGuardian",
+    270,
+    320,
+    45.0
+   ],
+   [
+    "BlightPods",
+    134,
+    800,
+    52.5
+   ],
+   [
+    "GroveLog",
+    136,
+    960,
+    48.6
+   ],
+   [
+    "DecorGroveRubble",
+    720,
+    430,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    480,
+    960,
+    52.5
+   ],
+   [
+    "DecorGroveStones",
+    1360,
+    430,
+    45.0
+   ],
+   [
+    "DecorGroveRubble",
+    1380,
+    980,
+    48.6
+   ],
+   [
+    "DecorGroveRubble",
+    1200,
+    960,
+    45.0
+   ],
+   [
+    "DecorGroveStones",
+    1700,
+    480,
+    48.6
+   ],
+   [
+    "DecorGroveRubble",
+    880,
+    640,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/verdant/level_3-4.png",
@@ -15621,7 +16665,7 @@
  },
  {
   "id": "3-5",
-  "kit": "verdant",
+  "kit": "grovethrone",
   "seed": 305,
   "surface": [
    72,
@@ -16701,45 +17745,165 @@
   "pads": [
    [
     "Refinery",
-    472.0,
-    594.0,
+    472,
+    594,
     62
    ],
    [
     "Refinery",
-    912.0,
-    594.0,
+    912,
+    594,
     62
    ],
    [
-    "Scenery_C03_ENV_PROP_RUIN_001",
-    132.0,
-    108.0,
-    35.5
+    "KingThrone",
+    1230,
+    590,
+    108.6
    ],
    [
-    "Scenery_C03_ENV_PROP_FLORA_001",
-    316.0,
-    116.0,
-    30.4
+    "KingStatue",
+    1060,
+    500,
+    63.6
    ],
    [
-    "Scenery_C03_ENV_PROP_BOULDER_001",
-    492.0,
-    100.0,
-    31.0
+    "KingStatue",
+    420,
+    260,
+    78.6
    ],
    [
-    "Scenery_C03_ENV_PROP_STUMP_001",
-    116.0,
-    284.0,
+    "KingStandard",
+    1453,
+    417,
+    42.0
+   ],
+   [
+    "KingThornWall",
+    900,
+    275,
+    75.0
+   ],
+   [
+    "KingViolet",
+    1250,
+    275,
+    67.5
+   ],
+   [
+    "KingThornWall",
+    950,
+    900,
+    75.0
+   ],
+   [
+    "KingStandard",
+    610,
+    255,
+    48.6
+   ],
+   [
+    "KingStatue",
+    1540,
+    470,
+    63.6
+   ],
+   [
+    "KingViolet",
+    1280,
+    900,
+    63.6
+   ],
+   [
+    "KingThornWall",
+    1440,
+    275,
+    63.6
+   ],
+   [
+    "GroveRoots",
+    200,
+    260,
+    78.6
+   ],
+   [
+    "KingViolet",
+    140,
+    590,
+    56.4
+   ],
+   [
+    "GroveTreeB",
+    152,
+    800,
+    51.0
+   ],
+   [
+    "KingViolet",
+    1732,
+    700,
+    45.0
+   ],
+   [
+    "KingThornWall",
+    1534,
+    671,
+    45.0
+   ],
+   [
+    "GroveRoots",
+    1086,
+    275,
+    56.4
+   ],
+   [
+    "DecorGroveStones",
+    1217,
+    711,
+    52.5
+   ],
+   [
+    "DecorGroveStones",
+    772,
+    600,
     27.0
    ],
    [
-    "Scenery_C03_ENV_PROP_TREE_001",
-    868.0,
-    1036.0,
-    36.8
+    "DecorGroveFerns",
+    368,
+    480,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    800,
+    700,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    1120,
+    890,
+    48.6
+   ],
+   [
+    "DecorGroveFerns",
+    570,
+    700,
+    41.4
+   ],
+   [
+    "DecorGroveRubble",
+    1448,
+    314,
+    36.0
+   ],
+   [
+    "DecorGroveStones",
+    261,
+    370,
+    33.0
    ]
   ],
   "out": "assets/map/campaign/verdant/level_3-5.png",
@@ -16747,7 +17911,7 @@
  },
  {
   "id": "4-1",
-  "kit": "frostvoid",
+  "kit": "frosttown",
   "seed": 401,
   "surface": [
    72,
@@ -17891,39 +19055,165 @@
   "pads": [
    [
     "Refinery",
-    242.0,
-    234.0,
+    242,
+    234,
     62
    ],
    [
     "Refinery",
-    1612.0,
-    694.0,
+    1612,
+    694,
     62
    ],
    [
-    "Scenery_C04_ENV_PROP_ICE_001",
-    124.0,
-    380.0,
-    31.6
+    "FrostHouseA",
+    200,
+    520,
+    88.2
    ],
    [
-    "Scenery_C04_ENV_PROP_GLACIER_001",
-    1724.0,
-    540.0,
-    33.6
+    "FrostHouseB",
+    1640,
+    420,
+    88.2
    ],
    [
-    "Scenery_C04_ENV_PROP_RUIN_001",
-    116.0,
-    556.0,
-    32.9
+    "FrostSled",
+    180,
+    740,
+    63.6
    ],
    [
-    "Scenery_C04_ENV_PROP_CRYSTAL_001",
-    116.0,
-    108.0,
-    24.3
+    "FrostGenerator",
+    1583,
+    863,
+    63.6
+   ],
+   [
+    "FrostCamp",
+    490,
+    541,
+    39.0
+   ],
+   [
+    "FrostCamp",
+    850,
+    620,
+    39.0
+   ],
+   [
+    "FrostGenerator",
+    1070,
+    599,
+    39.0
+   ],
+   [
+    "FrostCamp",
+    1290,
+    609,
+    39.0
+   ],
+   [
+    "FrostHouseA",
+    527,
+    321,
+    48.3
+   ],
+   [
+    "FrostHouseB",
+    966,
+    312,
+    39.0
+   ],
+   [
+    "FrostLamp",
+    301,
+    650,
+    36.0
+   ],
+   [
+    "FrostLamp",
+    1401,
+    470,
+    36.0
+   ],
+   [
+    "FrostLamp",
+    788,
+    850,
+    41.4
+   ],
+   [
+    "FrostTree",
+    1727,
+    249,
+    52.5
+   ],
+   [
+    "FrostTree",
+    105,
+    845,
+    48.6
+   ],
+   [
+    "FrostLamp",
+    1228,
+    840,
+    41.4
+   ],
+   [
+    "FrostTree",
+    780,
+    250,
+    45.0
+   ],
+   [
+    "DecorFrostClutter",
+    340,
+    400,
+    41.4
+   ],
+   [
+    "DecorFrostClutter",
+    576,
+    780,
+    37.5
+   ],
+   [
+    "DecorFrostDrift",
+    1647,
+    551,
+    52.5
+   ],
+   [
+    "DecorFrostDrift",
+    200,
+    630,
+    48.6
+   ],
+   [
+    "DecorFrostCracks",
+    1050,
+    740,
+    36.0
+   ],
+   [
+    "DecorFrostClutter",
+    971,
+    450,
+    30.0
+   ],
+   [
+    "DecorFrostRubble",
+    1480,
+    830,
+    45.0
+   ],
+   [
+    "DecorFrostDrift",
+    1204,
+    349,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/frostvoid/level_4-1.png",
@@ -17931,7 +19221,7 @@
  },
  {
   "id": "4-2",
-  "kit": "frostvoid",
+  "kit": "frostpit",
   "seed": 402,
   "surface": [
    72,
@@ -19051,39 +20341,165 @@
   "pads": [
    [
     "Refinery",
-    952.0,
-    584.0,
+    952,
+    584,
     62
    ],
    [
     "Refinery",
-    1082.0,
-    224.0,
+    1082,
+    224,
     62
    ],
    [
-    "Scenery_C04_ENV_PROP_RUIN_001",
-    932.0,
-    108.0,
-    32.9
+    "MineAuger",
+    940,
+    360,
+    101.4
    ],
    [
-    "Scenery_C04_ENV_PROP_CRYSTAL_001",
-    900.0,
-    268.0,
-    24.3
+    "MineCrane",
+    940,
+    840,
+    93.6
    ],
    [
-    "Scenery_C04_ENV_PROP_TREE_001",
-    124.0,
-    1044.0,
-    50.7
+    "MineCore",
+    1110,
+    700,
+    75.0
    ],
    [
-    "Scenery_C04_ENV_PROP_SLAB_001",
-    1220.0,
-    108.0,
-    26.2
+    "MineCart",
+    790,
+    700,
+    67.5
+   ],
+   [
+    "MineAuger",
+    790,
+    250,
+    67.5
+   ],
+   [
+    "MineCore",
+    1310,
+    220,
+    71.4
+   ],
+   [
+    "MineCart",
+    320,
+    930,
+    71.4
+   ],
+   [
+    "MineCrane",
+    1490,
+    240,
+    67.5
+   ],
+   [
+    "MineCart",
+    480,
+    415,
+    45.0
+   ],
+   [
+    "MinePylon",
+    385,
+    595,
+    45.0
+   ],
+   [
+    "MinePylon",
+    790,
+    470,
+    56.4
+   ],
+   [
+    "MinePylon",
+    1110,
+    400,
+    56.4
+   ],
+   [
+    "MineSpikes",
+    110,
+    480,
+    45.0
+   ],
+   [
+    "MineCart",
+    1480,
+    750,
+    45.0
+   ],
+   [
+    "MineBoulder",
+    118,
+    900,
+    52.5
+   ],
+   [
+    "MineSpikes",
+    1740,
+    580,
+    41.4
+   ],
+   [
+    "MineBoulder",
+    1430,
+    415,
+    41.4
+   ],
+   [
+    "DecorMinePit",
+    950,
+    730,
+    63.6
+   ],
+   [
+    "DecorMinePit",
+    400,
+    745,
+    48.6
+   ],
+   [
+    "DecorMinePit",
+    1490,
+    580,
+    48.6
+   ],
+   [
+    "DecorFrostRubble",
+    780,
+    880,
+    48.6
+   ],
+   [
+    "DecorFrostClutter",
+    1110,
+    860,
+    41.4
+   ],
+   [
+    "DecorFrostRubble",
+    380,
+    250,
+    45.0
+   ],
+   [
+    "DecorFrostRubble",
+    1110,
+    500,
+    41.4
+   ],
+   [
+    "DecorFrostRubble",
+    110,
+    700,
+    37.5
    ]
   ],
   "out": "assets/map/campaign/frostvoid/level_4-2.png",
@@ -19091,7 +20507,7 @@
  },
  {
   "id": "4-3",
-  "kit": "frostvoid",
+  "kit": "frostcity",
   "seed": 403,
   "surface": [
    72,
@@ -19987,39 +21403,159 @@
   "pads": [
    [
     "Refinery",
-    272.0,
-    874.0,
+    272,
+    874,
     62
    ],
    [
     "Refinery",
-    1112.0,
-    884.0,
+    1112,
+    884,
     62
    ],
    [
-    "Scenery_C04_ENV_PROP_TREE_001",
-    124.0,
-    1044.0,
-    50.7
+    "CityIceTower",
+    730,
+    400,
+    90.0
    ],
    [
-    "Scenery_C04_ENV_PROP_SLAB_001",
-    340.0,
-    1036.0,
-    26.2
+    "CityIceStatue",
+    1130,
+    400,
+    75.0
    ],
    [
-    "Scenery_C04_ENV_PROP_ICE_001",
-    124.0,
-    764.0,
-    31.6
+    "CityIceDome",
+    182,
+    470,
+    75.9
    ],
    [
-    "Scenery_C04_ENV_PROP_GLACIER_001",
-    124.0,
-    460.0,
-    33.6
+    "CityArch",
+    1290,
+    960,
+    82.5
+   ],
+   [
+    "CityIceDome",
+    530,
+    600,
+    75.0
+   ],
+   [
+    "CityIceTower",
+    930,
+    620,
+    78.6
+   ],
+   [
+    "CityArch",
+    520,
+    220,
+    71.4
+   ],
+   [
+    "CityIceStatue",
+    1330,
+    600,
+    67.5
+   ],
+   [
+    "CityIceDome",
+    1338,
+    240,
+    71.4
+   ],
+   [
+    "CityIceTower",
+    1517,
+    809,
+    71.4
+   ],
+   [
+    "CityIceStatue",
+    160,
+    690,
+    71.4
+   ],
+   [
+    "CityIceDome",
+    940,
+    930,
+    60.0
+   ],
+   [
+    "FrostSpikes",
+    1730,
+    600,
+    45.0
+   ],
+   [
+    "FrostSpikes",
+    520,
+    960,
+    52.5
+   ],
+   [
+    "CityArch",
+    1500,
+    400,
+    56.4
+   ],
+   [
+    "FrostLamp",
+    940,
+    270,
+    38.4
+   ],
+   [
+    "DecorCityStreet",
+    686,
+    512,
+    51.0
+   ],
+   [
+    "DecorCityStreet",
+    1100,
+    503,
+    45.0
+   ],
+   [
+    "DecorCityStreet",
+    314,
+    721,
+    48.3
+   ],
+   [
+    "DecorCityStreet",
+    970,
+    710,
+    45.0
+   ],
+   [
+    "DecorFrostCracks",
+    1340,
+    680,
+    52.5
+   ],
+   [
+    "DecorFrostDrift",
+    300,
+    400,
+    52.5
+   ],
+   [
+    "DecorFrostCracks",
+    1085,
+    1015,
+    45.0
+   ],
+   [
+    "DecorFrostRubble",
+    127,
+    317,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/frostvoid/level_4-3.png",
@@ -20027,7 +21563,7 @@
  },
  {
   "id": "4-4",
-  "kit": "frostvoid",
+  "kit": "frostdome",
   "seed": 432,
   "surface": [
    72,
@@ -21363,45 +22899,153 @@
   "pads": [
    [
     "Refinery",
-    192.0,
-    954.0,
+    192,
+    954,
     62
    ],
    [
     "Refinery",
-    572.0,
-    964.0,
+    572,
+    964,
     62
    ],
    [
-    "Scenery_C04_ENV_PROP_ICE_001",
-    932.0,
-    1028.0,
-    31.6
+    "ObsTelescope",
+    1050,
+    1009,
+    78.6
    ],
    [
-    "Scenery_C04_ENV_PROP_GLACIER_001",
-    1292.0,
-    1028.0,
-    33.6
+    "ObsArmillary",
+    800,
+    1009,
+    71.4
    ],
    [
-    "Scenery_C04_ENV_PROP_RUIN_001",
-    116.0,
-    404.0,
-    32.9
+    "ObsLens",
+    150,
+    330,
+    56.4
    ],
    [
-    "Scenery_C04_ENV_PROP_CRYSTAL_001",
-    116.0,
-    572.0,
-    24.3
+    "ObsDish",
+    1385,
+    1000,
+    71.4
    ],
    [
-    "Scenery_C04_ENV_PROP_SLAB_001",
-    116.0,
-    724.0,
-    26.2
+    "ObsRelay",
+    390,
+    420,
+    48.0
+   ],
+   [
+    "ObsArmillary",
+    562,
+    640,
+    49.5
+   ],
+   [
+    "ObsRelay",
+    750,
+    400,
+    48.0
+   ],
+   [
+    "ObsTelescope",
+    922,
+    640,
+    49.5
+   ],
+   [
+    "ObsGenerator",
+    1110,
+    400,
+    48.0
+   ],
+   [
+    "ObsArmillary",
+    1282,
+    640,
+    49.5
+   ],
+   [
+    "ObsDish",
+    1470,
+    420,
+    48.6
+   ],
+   [
+    "ObsDish",
+    390,
+    680,
+    46.8
+   ],
+   [
+    "ObsLens",
+    750,
+    690,
+    46.8
+   ],
+   [
+    "ObsTelescope",
+    1102,
+    690,
+    48.0
+   ],
+   [
+    "FrostPylon",
+    1470,
+    690,
+    48.0
+   ],
+   [
+    "DecorFrostCracks",
+    390,
+    240,
+    41.4
+   ],
+   [
+    "DecorFrostDrift",
+    570,
+    420,
+    41.4
+   ],
+   [
+    "DecorFrostCracks",
+    930,
+    440,
+    41.4
+   ],
+   [
+    "DecorFrostDrift",
+    1290,
+    440,
+    41.4
+   ],
+   [
+    "DecorFrostCracks",
+    1220,
+    1000,
+    45.0
+   ],
+   [
+    "DecorFrostRubble",
+    340,
+    990,
+    45.0
+   ],
+   [
+    "DecorFrostDrift",
+    750,
+    230,
+    37.5
+   ],
+   [
+    "DecorFrostRubble",
+    1110,
+    240,
+    37.5
    ]
   ],
   "out": "assets/map/campaign/frostvoid/level_4-4.png",
@@ -21409,7 +23053,7 @@
  },
  {
   "id": "4-5",
-  "kit": "frostvoid",
+  "kit": "frostkeep",
   "seed": 405,
   "surface": [
    72,
@@ -22537,45 +24181,159 @@
   "pads": [
    [
     "Refinery",
-    272.0,
-    704.0,
+    272,
+    704,
     62
    ],
    [
     "Refinery",
-    1072.0,
-    574.0,
+    1072,
+    574,
     62
    ],
    [
-    "Scenery_C04_ENV_PROP_RUIN_001",
-    116.0,
-    804.0,
-    32.9
+    "KeepAxe",
+    1480,
+    330,
+    90.0
    ],
    [
-    "Scenery_C04_ENV_PROP_CRYSTAL_001",
-    116.0,
-    1044.0,
-    24.3
+    "KeepBlock",
+    740,
+    743,
+    69.0
    ],
    [
-    "Scenery_C04_ENV_PROP_SLAB_001",
-    116.0,
-    620.0,
-    26.2
+    "KeepStatue",
+    900,
+    300,
+    71.4
    ],
    [
-    "Scenery_C04_ENV_PROP_TREE_001",
-    1468.0,
-    788.0,
-    40.5
+    "KeepStatue",
+    1230,
+    300,
+    71.4
    ],
    [
-    "Scenery_C04_ENV_PROP_ICE_001",
-    1468.0,
-    364.0,
-    25.2
+    "KeepSpire",
+    1520,
+    790,
+    90.0
+   ],
+   [
+    "KeepRampart",
+    1185,
+    900,
+    78.6
+   ],
+   [
+    "KeepRampart",
+    690,
+    285,
+    71.4
+   ],
+   [
+    "KeepBrazier",
+    877,
+    592,
+    48.6
+   ],
+   [
+    "KeepBrazier",
+    1260,
+    575,
+    48.6
+   ],
+   [
+    "KeepAxe",
+    480,
+    600,
+    67.5
+   ],
+   [
+    "KeepRampart",
+    850,
+    890,
+    67.5
+   ],
+   [
+    "KeepStatue",
+    118,
+    640,
+    56.4
+   ],
+   [
+    "KeepBrazier",
+    1385,
+    455,
+    48.6
+   ],
+   [
+    "FrostSpikes",
+    160,
+    880,
+    63.6
+   ],
+   [
+    "FrostSpikes",
+    1732,
+    560,
+    45.0
+   ],
+   [
+    "KeepSpire",
+    1041,
+    277,
+    36.0
+   ],
+   [
+    "KeepBrazier",
+    1540,
+    560,
+    48.6
+   ],
+   [
+    "DecorFrostRubble",
+    1360,
+    810,
+    48.6
+   ],
+   [
+    "DecorFrostCracks",
+    1060,
+    700,
+    48.6
+   ],
+   [
+    "DecorFrostRubble",
+    760,
+    330,
+    41.4
+   ],
+   [
+    "DecorFrostCracks",
+    1520,
+    440,
+    52.5
+   ],
+   [
+    "DecorFrostDrift",
+    586,
+    839,
+    48.6
+   ],
+   [
+    "DecorFrostDrift",
+    1380,
+    900,
+    45.0
+   ],
+   [
+    "DecorFrostRubble",
+    110,
+    540,
+    37.5
    ]
   ],
   "out": "assets/map/campaign/frostvoid/level_4-5.png",
@@ -22583,7 +24341,7 @@
  },
  {
   "id": "5-1",
-  "kit": "nexus",
+  "kit": "nexusgate",
   "seed": 501,
   "surface": [
    72,
@@ -23699,39 +25457,153 @@
   "pads": [
    [
     "Refinery",
-    1652.0,
-    554.0,
+    1652,
+    554,
     62
    ],
    [
     "Refinery",
-    302.0,
-    804.0,
+    302,
+    804,
     62
    ],
    [
-    "Scenery_C05_ENV_PROP_SPIRE_001",
-    1732.0,
-    1052.0,
-    33.9
+    "GateRing",
+    918,
+    344,
+    76.5
    ],
    [
-    "Scenery_C05_ENV_PROP_OBELISK_001",
-    116.0,
-    740.0,
-    25.1
+    "GatePortal",
+    500,
+    550,
+    71.4
    ],
    [
-    "Scenery_C05_ENV_PROP_GEAR_001",
-    1732.0,
-    108.0,
-    25.8
+    "GatePylon",
+    1280,
+    300,
+    65.7
    ],
    [
-    "Scenery_C05_ENV_PROP_ORB_001",
-    100.0,
-    380.0,
-    24.7
+    "GatePylon",
+    560,
+    300,
+    65.7
+   ],
+   [
+    "GateStairs",
+    1200,
+    555,
+    71.4
+   ],
+   [
+    "GatePortal",
+    1350,
+    805,
+    71.4
+   ],
+   [
+    "GateRing",
+    910,
+    835,
+    67.5
+   ],
+   [
+    "GateStairs",
+    560,
+    805,
+    67.5
+   ],
+   [
+    "GateIslet",
+    850,
+    550,
+    56.4
+   ],
+   [
+    "GateColumn",
+    1480,
+    300,
+    60.0
+   ],
+   [
+    "GateColumn",
+    305,
+    315,
+    60.0
+   ],
+   [
+    "GateCrystal",
+    1430,
+    550,
+    56.4
+   ],
+   [
+    "GatePylon",
+    1120,
+    805,
+    60.0
+   ],
+   [
+    "GateCrystal",
+    1740,
+    300,
+    45.0
+   ],
+   [
+    "GateColumn",
+    115,
+    600,
+    39.0
+   ],
+   [
+    "GateCrystal",
+    720,
+    550,
+    45.0
+   ],
+   [
+    "DecorNexFissure",
+    720,
+    300,
+    56.4
+   ],
+   [
+    "DecorNexFissure",
+    1020,
+    550,
+    60.0
+   ],
+   [
+    "DecorNexSeal",
+    330,
+    550,
+    56.4
+   ],
+   [
+    "DecorNexRubble",
+    1110,
+    300,
+    48.6
+   ],
+   [
+    "DecorNexRubble",
+    1520,
+    805,
+    48.6
+   ],
+   [
+    "DecorNexFissure",
+    720,
+    805,
+    48.6
+   ],
+   [
+    "DecorNexRubble",
+    1732,
+    800,
+    35.4
    ]
   ],
   "out": "assets/map/campaign/nexus/level_5-1.png",
@@ -23739,7 +25611,7 @@
  },
  {
   "id": "5-2",
-  "kit": "nexus",
+  "kit": "nexuscity",
   "seed": 502,
   "surface": [
    72,
@@ -24791,39 +26663,147 @@
   "pads": [
    [
     "Refinery",
-    342.0,
-    394.0,
+    342,
+    394,
     62
    ],
    [
     "Refinery",
-    762.0,
-    394.0,
+    762,
+    394,
     62
    ],
    [
-    "Scenery_C05_ENV_PROP_ORB_001",
-    108.0,
-    436.0,
-    30.9
+    "CityNexTower",
+    560,
+    360,
+    84.3
    ],
    [
-    "Scenery_C05_ENV_PROP_RUIN_001",
-    1724.0,
-    772.0,
-    36.0
+    "CityNexHouse",
+    960,
+    400,
+    82.5
    ],
    [
-    "Scenery_C05_ENV_PROP_ORRERY_001",
-    516.0,
-    372.0,
-    26.2
+    "CityNexWell",
+    900,
+    800,
+    90.0
    ],
    [
-    "Scenery_C05_ENV_PROP_SPIRE_001",
-    940.0,
-    372.0,
-    27.2
+    "CityNexHouse",
+    600,
+    800,
+    80.7
+   ],
+   [
+    "CityNexBarge",
+    1240,
+    800,
+    86.4
+   ],
+   [
+    "CityNexTower",
+    1440,
+    810,
+    75.0
+   ],
+   [
+    "CityNexHouse",
+    420,
+    815,
+    67.5
+   ],
+   [
+    "CityNexStatue",
+    1060,
+    740,
+    56.4
+   ],
+   [
+    "CityNexStatue",
+    760,
+    740,
+    56.4
+   ],
+   [
+    "CityNexTower",
+    136,
+    420,
+    67.5
+   ],
+   [
+    "CityNexWell",
+    126,
+    800,
+    48.6
+   ],
+   [
+    "NexLamp",
+    960,
+    540,
+    41.4
+   ],
+   [
+    "NexLamp",
+    560,
+    520,
+    45.0
+   ],
+   [
+    "NexCrystal",
+    1400,
+    395,
+    33.6
+   ],
+   [
+    "CityNexHouse",
+    136,
+    620,
+    56.4
+   ],
+   [
+    "DecorNexSeal",
+    900,
+    694,
+    33.0
+   ],
+   [
+    "DecorNexRubble",
+    1100,
+    880,
+    48.6
+   ],
+   [
+    "DecorNexSeal",
+    760,
+    880,
+    48.6
+   ],
+   [
+    "DecorNexRubble",
+    430,
+    520,
+    45.0
+   ],
+   [
+    "DecorNexRubble",
+    947,
+    281,
+    41.4
+   ],
+   [
+    "DecorNexRubble",
+    1500,
+    720,
+    41.4
+   ],
+   [
+    "DecorNexFissure",
+    1340,
+    880,
+    48.6
    ]
   ],
   "out": "assets/map/campaign/nexus/level_5-2.png",
@@ -24831,7 +26811,7 @@
  },
  {
   "id": "5-3",
-  "kit": "nexus",
+  "kit": "nexusrings",
   "seed": 503,
   "surface": [
    72,
@@ -25811,39 +27791,153 @@
   "pads": [
    [
     "Refinery",
-    292.0,
-    854.0,
+    292,
+    854,
     62
    ],
    [
     "Refinery",
-    1552.0,
-    854.0,
+    1552,
+    854,
     62
    ],
    [
-    "Scenery_C05_ENV_PROP_ORRERY_001",
-    1732.0,
-    1028.0,
-    32.7
+    "RingOrbital",
+    924,
+    480,
+    112.5
    ],
    [
-    "Scenery_C05_ENV_PROP_SPIRE_001",
-    132.0,
-    1052.0,
-    33.9
+    "RingMechanism",
+    612,
+    945,
+    66.0
    ],
    [
-    "Scenery_C05_ENV_PROP_OBELISK_001",
-    308.0,
-    1036.0,
-    31.4
+    "RingLens",
+    1253,
+    916,
+    63.0
    ],
    [
-    "Scenery_C05_ENV_PROP_GEAR_001",
-    1524.0,
-    1036.0,
-    32.2
+    "RingMoons",
+    924,
+    800,
+    82.5
+   ],
+   [
+    "RingLens",
+    924,
+    250,
+    67.5
+   ],
+   [
+    "RingMechanism",
+    505,
+    430,
+    46.8
+   ],
+   [
+    "RingMoons",
+    1330,
+    415,
+    46.8
+   ],
+   [
+    "RingOrbital",
+    146,
+    499,
+    60.0
+   ],
+   [
+    "RingOrbital",
+    1711,
+    480,
+    48.6
+   ],
+   [
+    "RingMoons",
+    472,
+    900,
+    63.6
+   ],
+   [
+    "RingMechanism",
+    1388,
+    920,
+    67.5
+   ],
+   [
+    "NexCrystal",
+    128,
+    720,
+    52.5
+   ],
+   [
+    "NexCrystal",
+    1730,
+    700,
+    48.6
+   ],
+   [
+    "NexColumn",
+    300,
+    650,
+    56.4
+   ],
+   [
+    "NexColumn",
+    1560,
+    650,
+    56.4
+   ],
+   [
+    "NexLamp",
+    400,
+    245,
+    33.6
+   ],
+   [
+    "DecorNexSeal",
+    924,
+    660,
+    63.6
+   ],
+   [
+    "DecorNexSeal",
+    500,
+    590,
+    41.4
+   ],
+   [
+    "DecorNexSeal",
+    1350,
+    590,
+    41.4
+   ],
+   [
+    "DecorNexFissure",
+    743,
+    967,
+    48.6
+   ],
+   [
+    "DecorNexRubble",
+    1120,
+    960,
+    45.0
+   ],
+   [
+    "DecorNexRubble",
+    120,
+    960,
+    45.0
+   ],
+   [
+    "DecorNexRubble",
+    1727,
+    960,
+    37.5
    ]
   ],
   "out": "assets/map/campaign/nexus/level_5-3.png",
@@ -25851,7 +27945,7 @@
  },
  {
   "id": "5-4",
-  "kit": "nexus",
+  "kit": "nexusheart",
   "seed": 504,
   "surface": [
    72,
@@ -26935,51 +29029,165 @@
   "pads": [
    [
     "Refinery",
-    762.0,
-    584.0,
+    762,
+    584,
     62
    ],
    [
     "Refinery",
-    1152.0,
-    584.0,
+    1152,
+    584,
     62
    ],
    [
     "Refinery",
-    242.0,
-    234.0,
+    242,
+    234,
     62
    ],
    [
-    "Scenery_C05_ENV_PROP_OBELISK_001",
-    388.0,
-    116.0,
-    31.4
+    "HeartReactor",
+    955,
+    560,
+    84.3
    ],
    [
-    "Scenery_C05_ENV_PROP_GEAR_001",
-    724.0,
-    1036.0,
-    32.2
+    "HeartCoil",
+    760,
+    275,
+    71.4
    ],
    [
-    "Scenery_C05_ENV_PROP_ORB_001",
-    108.0,
-    108.0,
-    30.9
+    "HeartTurbine",
+    1115,
+    290,
+    75.0
    ],
    [
-    "Scenery_C05_ENV_PROP_RUIN_001",
-    908.0,
-    1036.0,
-    36.0
+    "HeartRegulator",
+    400,
+    560,
+    67.5
    ],
    [
-    "Scenery_C05_ENV_PROP_ORRERY_001",
-    1092.0,
-    1028.0,
-    32.7
+    "HeartCoil",
+    1310,
+    590,
+    54.6
+   ],
+   [
+    "HeartTurbine",
+    860,
+    900,
+    75.0
+   ],
+   [
+    "HeartReactor",
+    1185,
+    915,
+    75.0
+   ],
+   [
+    "HeartConduit",
+    463,
+    628,
+    45.0
+   ],
+   [
+    "HeartRegulator",
+    393,
+    873,
+    63.6
+   ],
+   [
+    "HeartConduit",
+    1540,
+    400,
+    52.5
+   ],
+   [
+    "HeartCoil",
+    1330,
+    275,
+    56.4
+   ],
+   [
+    "HeartTurbine",
+    440,
+    250,
+    63.6
+   ],
+   [
+    "HeartConduit",
+    690,
+    900,
+    48.6
+   ],
+   [
+    "HeartPylon",
+    120,
+    600,
+    48.6
+   ],
+   [
+    "HeartRegulator",
+    1722,
+    740,
+    45.0
+   ],
+   [
+    "NexCrystal",
+    1530,
+    620,
+    48.6
+   ],
+   [
+    "NexCrystal",
+    118,
+    820,
+    45.0
+   ],
+   [
+    "DecorNexFissure",
+    950,
+    690,
+    56.4
+   ],
+   [
+    "DecorNexFissure",
+    400,
+    680,
+    48.6
+   ],
+   [
+    "DecorNexFissure",
+    1030,
+    950,
+    48.6
+   ],
+   [
+    "DecorNexRubble",
+    940,
+    275,
+    45.0
+   ],
+   [
+    "DecorNexRubble",
+    1300,
+    690,
+    45.0
+   ],
+   [
+    "DecorNexSeal",
+    488,
+    470,
+    27.0
+   ],
+   [
+    "DecorNexRubble",
+    1545,
+    885,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/nexus/level_5-4.png",
@@ -26987,7 +29195,7 @@
  },
  {
   "id": "5-5",
-  "kit": "nexus",
+  "kit": "nexusthrone",
   "seed": 505,
   "surface": [
    72,
@@ -28231,51 +30439,147 @@
   "pads": [
    [
     "Refinery",
-    1292.0,
-    614.0,
+    1292,
+    614,
     62
    ],
    [
     "Refinery",
-    202.0,
-    194.0,
+    202,
+    194,
     62
    ],
    [
     "Refinery",
-    1502.0,
-    314.0,
+    1502,
+    314,
     62
    ],
    [
-    "Scenery_C05_ENV_PROP_ORB_001",
-    108.0,
-    1036.0,
-    30.9
+    "CourtThrone",
+    855,
+    890,
+    48.0
    ],
    [
-    "Scenery_C05_ENV_PROP_RUIN_001",
-    1732.0,
-    100.0,
-    28.8
+    "CourtCrown",
+    1185,
+    890,
+    64.5
    ],
    [
-    "Scenery_C05_ENV_PROP_ORRERY_001",
-    116.0,
-    348.0,
-    26.2
+    "CourtCards",
+    850,
+    680,
+    71.4
    ],
    [
-    "Scenery_C05_ENV_PROP_SPIRE_001",
-    1740.0,
-    1052.0,
-    27.2
+    "CourtArchon",
+    600,
+    680,
+    67.5
    ],
    [
-    "Scenery_C05_ENV_PROP_OBELISK_001",
-    1500.0,
-    836.0,
-    25.1
+    "CourtEngine",
+    463,
+    663,
+    67.5
+   ],
+   [
+    "CourtCards",
+    800,
+    275,
+    75.0
+   ],
+   [
+    "CourtArchon",
+    565,
+    290,
+    63.6
+   ],
+   [
+    "CourtArchon",
+    1105,
+    290,
+    63.6
+   ],
+   [
+    "CourtEngine",
+    520,
+    880,
+    71.4
+   ],
+   [
+    "CourtStandard",
+    680,
+    885,
+    48.6
+   ],
+   [
+    "CourtStandard",
+    1020,
+    885,
+    48.6
+   ],
+   [
+    "CourtCards",
+    1550,
+    670,
+    51.0
+   ],
+   [
+    "CourtCrown",
+    790,
+    470,
+    48.6
+   ],
+   [
+    "CourtStatue",
+    1540,
+    480,
+    52.5
+   ],
+   [
+    "CourtStandard",
+    1182,
+    480,
+    33.0
+   ],
+   [
+    "NexLamp",
+    1250,
+    275,
+    41.4
+   ],
+   [
+    "DecorNexSeal",
+    1080,
+    690,
+    39.0
+   ],
+   [
+    "DecorNexRubble",
+    356,
+    640,
+    41.4
+   ],
+   [
+    "DecorNexSeal",
+    1380,
+    880,
+    48.6
+   ],
+   [
+    "DecorNexFissure",
+    950,
+    275,
+    45.0
+   ],
+   [
+    "DecorNexFissure",
+    1540,
+    800,
+    41.4
    ]
   ],
   "out": "assets/map/campaign/nexus/level_5-5.png",

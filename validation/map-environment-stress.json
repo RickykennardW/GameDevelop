@@ -1,0 +1,196 @@
+{
+  "result": {
+    "checks": [
+      "scene Game Scene",
+      "2-2 sound bed plays on its own channel",
+      "2-2 bed stays at a fifth of the SFX volume",
+      "2-2 accents play",
+      "2-2 follows the SFX slider",
+      "2-2 is silent when muted",
+      "2-2 55 enemies, 12 towers and 3 Fusions: 95% of frames under 6.0 ms",
+      "2-2 scenery holds at 1024x768",
+      "2-2 scenery holds at 1920x1080",
+      "2-2 scenery holds at 1280x720",
+      "2-2 returns from a long pause without a burst",
+      "scene Levels",
+      "scene Game Scene",
+      "3-4 sound bed plays on its own channel",
+      "3-4 bed stays at a fifth of the SFX volume",
+      "3-4 accents play",
+      "3-4 follows the SFX slider",
+      "3-4 is silent when muted",
+      "3-4 58 enemies, 12 towers and 2 Fusions: 95% of frames under 6.1 ms",
+      "3-4 scenery holds at 1024x768",
+      "3-4 scenery holds at 1920x1080",
+      "3-4 scenery holds at 1280x720",
+      "3-4 returns from a long pause without a burst",
+      "scene Levels",
+      "scene Game Scene",
+      "4-5 sound bed plays on its own channel",
+      "4-5 bed stays at a fifth of the SFX volume",
+      "4-5 accents play",
+      "4-5 follows the SFX slider",
+      "4-5 is silent when muted",
+      "4-5 53 enemies, 12 towers and 3 Fusions: 95% of frames under 4.7 ms",
+      "4-5 scenery holds at 1024x768",
+      "4-5 scenery holds at 1920x1080",
+      "4-5 scenery holds at 1280x720",
+      "4-5 returns from a long pause without a burst",
+      "scene Levels",
+      "scene Game Scene",
+      "5-4 sound bed plays on its own channel",
+      "5-4 bed stays at a fifth of the SFX volume",
+      "5-4 accents play",
+      "5-4 follows the SFX slider",
+      "5-4 is silent when muted",
+      "5-4 59 enemies, 12 towers and 3 Fusions: 95% of frames under 5.9 ms",
+      "5-4 scenery holds at 1024x768",
+      "5-4 scenery holds at 1920x1080",
+      "5-4 scenery holds at 1280x720",
+      "5-4 returns from a long pause without a burst",
+      "scene Levels"
+    ],
+    "info": {
+      "maps": {
+        "2-2": {
+          "enemies": 55,
+          "towers": 12,
+          "fusions": 3,
+          "medianMs": 4.9,
+          "p95Ms": 6,
+          "ambienceMs": 0.052,
+          "particles": 170
+        },
+        "3-4": {
+          "enemies": 58,
+          "towers": 12,
+          "fusions": 2,
+          "medianMs": 3.9,
+          "p95Ms": 6.1,
+          "ambienceMs": 0.038,
+          "particles": 138
+        },
+        "4-5": {
+          "enemies": 53,
+          "towers": 12,
+          "fusions": 3,
+          "medianMs": 3.8,
+          "p95Ms": 4.7,
+          "ambienceMs": 0.04,
+          "particles": 164
+        },
+        "5-4": {
+          "enemies": 59,
+          "towers": 12,
+          "fusions": 3,
+          "medianMs": 4,
+          "p95Ms": 5.9,
+          "ambienceMs": 0.044,
+          "particles": 167
+        }
+      },
+      "textureMB": 2049,
+      "heapMB": 190
+    }
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"id\":\"2-2\",\"enemies\":55,\"towers\":12,\"fusions\":3,\"medianMs\":4.9,\"p95Ms\":6,\"ambienceMs\":0.052,\"particles\":170}",
+    "BALANCE PROGRESS {\"id\":\"3-4\",\"enemies\":58,\"towers\":12,\"fusions\":2,\"medianMs\":3.9,\"p95Ms\":6.1,\"ambienceMs\":0.038,\"particles\":138}",
+    "BALANCE PROGRESS {\"id\":\"4-5\",\"enemies\":53,\"towers\":12,\"fusions\":3,\"medianMs\":3.8,\"p95Ms\":4.7,\"ambienceMs\":0.04,\"particles\":164}",
+    "BALANCE PROGRESS {\"id\":\"5-4\",\"enemies\":59,\"towers\":12,\"fusions\":3,\"medianMs\":4,\"p95Ms\":5.9,\"ambienceMs\":0.044,\"particles\":167}"
+  ],
+  "consoleErrors": [
+    {
+      "method": "Runtime.consoleAPICalled",
+      "params": {
+        "type": "error",
+        "args": [
+          {
+            "type": "string",
+            "value": "[Audio manager] Error while loading audio file \"cosmic_defense.ogg\": Decoding audio data failed."
+          }
+        ],
+        "executionContextId": 2,
+        "timestamp": 1797289738129.062,
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "log",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 334
+            },
+            {
+              "functionName": "error",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 680
+            },
+            {
+              "functionName": "onloaderror",
+              "scriptId": "65",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler-sound-manager.js",
+              "lineNumber": 0,
+              "columnNumber": 488
+            },
+            {
+              "functionName": "",
+              "scriptId": "64",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler.min.js",
+              "lineNumber": 2,
+              "columnNumber": 19769
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "Runtime.consoleAPICalled",
+      "params": {
+        "type": "error",
+        "args": [
+          {
+            "type": "string",
+            "value": "[Audio manager] Error while loading audio file \"cosmic_defense.ogg\": Decoding audio data failed."
+          }
+        ],
+        "executionContextId": 2,
+        "timestamp": 1797289742083.075,
+        "stackTrace": {
+          "callFrames": [
+            {
+              "functionName": "log",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 334
+            },
+            {
+              "functionName": "error",
+              "scriptId": "4",
+              "url": "file:///D:/GameDev/.gd-validation/preview/logger.js",
+              "lineNumber": 0,
+              "columnNumber": 680
+            },
+            {
+              "functionName": "onloaderror",
+              "scriptId": "65",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler-sound-manager.js",
+              "lineNumber": 0,
+              "columnNumber": 488
+            },
+            {
+              "functionName": "",
+              "scriptId": "64",
+              "url": "file:///D:/GameDev/.gd-validation/preview/howler-sound-manager/howler.min.js",
+              "lineNumber": 2,
+              "columnNumber": 19769
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

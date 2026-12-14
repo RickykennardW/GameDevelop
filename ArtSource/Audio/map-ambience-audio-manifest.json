@@ -1,0 +1,366 @@
+{
+ "method": "numpy synthesis (tools/compose-map-ambience-audio.py), local Chromium WebCodecs Opus 64k mono; no samples or downloads",
+ "sampleRate": 48000,
+ "assets": [
+  {
+   "id": "tide_loop",
+   "file": "assets/audio/ambience/tide_loop.ogg",
+   "bytes": 151668,
+   "sha256": "6d9ca36e6f5df8e53f03cce6f4537d7c127a186eb20319b2423e82f626c4eadf",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.11012828379053932,
+    "peak": 0.500105082988739,
+    "loopJump": 0.008975323289632797,
+    "edgeRMS": 0.11810203867415255
+   }
+  },
+  {
+   "id": "tide_drops",
+   "file": "assets/audio/ambience/tide_drops.ogg",
+   "bytes": 15541,
+   "sha256": "79575e94c73fc030f7489b7a3d69e763f94f12d2b836a3eadaf01802d229e078",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.09441494739012846,
+    "peak": 0.6097937822341919,
+    "loopJump": 0.0035660751454997808,
+    "edgeRMS": 0.1638495534499007
+   }
+  },
+  {
+   "id": "tide_deep",
+   "file": "assets/audio/ambience/tide_deep.ogg",
+   "bytes": 32474,
+   "sha256": "b3df0ef6874a1fbdb1b7a0187e4d75dee059cfa5a9889ff6387e79e763df604d",
+   "decoded": {
+    "duration": 3.4,
+    "samples": 163200,
+    "channels": 1,
+    "rms": 0.18824936063794556,
+    "peak": 0.5525549650192261,
+    "loopJump": 8.206050097214757e-07,
+    "edgeRMS": 0.0020310904450860845
+   }
+  },
+  {
+   "id": "tide_machine",
+   "file": "assets/audio/ambience/tide_machine.ogg",
+   "bytes": 18234,
+   "sha256": "bea9ffe406a76157d315e5eff576ce4fa4845806a4022622cdeaa9051aa5d6d3",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.07707186223528288,
+    "peak": 0.5561603903770447,
+    "loopJump": 1.3577392508068442e-06,
+    "edgeRMS": 0.0004989825696321726
+   }
+  },
+  {
+   "id": "tide_bell",
+   "file": "assets/audio/ambience/tide_bell.ogg",
+   "bytes": 30625,
+   "sha256": "b9f528a807b3cf9c90cc3f2605088243b0120a42936ea5de292522517dd0bf3f",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.08062065104570519,
+    "peak": 0.5508878827095032,
+    "loopJump": 0.00039014538924675435,
+    "edgeRMS": 0.16641632881723345
+   }
+  },
+  {
+   "id": "tide_bubbles",
+   "file": "assets/audio/ambience/tide_bubbles.ogg",
+   "bytes": 12752,
+   "sha256": "f629aaabb23e108418d94d8f753fa3095403f58162e71e2cd12488bf11827c37",
+   "decoded": {
+    "duration": 1.4,
+    "samples": 67200,
+    "channels": 1,
+    "rms": 0.0865759579213328,
+    "peak": 0.5441109538078308,
+    "loopJump": 4.847730110668635e-07,
+    "edgeRMS": 0.053997164793987744
+   }
+  },
+  {
+   "id": "grove_loop",
+   "file": "assets/audio/ambience/grove_loop.ogg",
+   "bytes": 151667,
+   "sha256": "3596178b6aa5b6c206ccb51466519c6d42d3d9dae7a45bb438c5f43c3de8b3aa",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.09545259348733046,
+    "peak": 0.5086603760719299,
+    "loopJump": 0.004516709595918655,
+    "edgeRMS": 0.10069619582139755
+   }
+  },
+  {
+   "id": "grove_creak",
+   "file": "assets/audio/ambience/grove_creak.ogg",
+   "bytes": 18384,
+   "sha256": "6176ed8c223b6881b2a1a8dc3e1812fb5009bdc4c7191c645f868789d30144f0",
+   "decoded": {
+    "duration": 1.9,
+    "samples": 91200,
+    "channels": 1,
+    "rms": 0.10109866009981353,
+    "peak": 0.5710003972053528,
+    "loopJump": 0.0004385271022329107,
+    "edgeRMS": 0.014122880495215673
+   }
+  },
+  {
+   "id": "grove_call",
+   "file": "assets/audio/ambience/grove_call.ogg",
+   "bytes": 14643,
+   "sha256": "2e6e6c59b6f9cf99a18784fb09c01763704176784da1e04e38f1761b19df4f76",
+   "decoded": {
+    "duration": 1.5,
+    "samples": 72000,
+    "channels": 1,
+    "rms": 0.2043246305371998,
+    "peak": 0.5502702593803406,
+    "loopJump": 7.026083039818332e-06,
+    "edgeRMS": 0.018518604252686467
+   }
+  },
+  {
+   "id": "grove_bloom",
+   "file": "assets/audio/ambience/grove_bloom.ogg",
+   "bytes": 23128,
+   "sha256": "3d61babb68a7891f84d493fdc9640e0880da94ae108e1f1ba61f39e00f20534c",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.11519056775779891,
+    "peak": 0.5501789450645447,
+    "loopJump": 8.206492657336639e-05,
+    "edgeRMS": 0.07197557944702822
+   }
+  },
+  {
+   "id": "grove_rustle",
+   "file": "assets/audio/ambience/grove_rustle.ogg",
+   "bytes": 15564,
+   "sha256": "fd3da97f6128805fa62c67cd8b53cf5717784531b1b579eeae1fffa250e4f2d5",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.05979195438708621,
+    "peak": 0.5581779479980469,
+    "loopJump": 1.6243818734551496e-08,
+    "edgeRMS": 0.0004272574954020588
+   }
+  },
+  {
+   "id": "grove_blight",
+   "file": "assets/audio/ambience/grove_blight.ogg",
+   "bytes": 21166,
+   "sha256": "58e1f193a969767cde1cba61869326a67deaa734cb3bf41cbc6a05ccaeef1fa2",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.17504713384815332,
+    "peak": 0.5453051924705505,
+    "loopJump": 8.219418337063189e-07,
+    "edgeRMS": 0.0006492460982832871
+   }
+  },
+  {
+   "id": "frost_loop",
+   "file": "assets/audio/ambience/frost_loop.ogg",
+   "bytes": 151667,
+   "sha256": "850950bbd025b840614c43010a80dc5c7aca75ee0ed44e4b4150d68689623bed",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.09576925736528373,
+    "peak": 0.49670377373695374,
+    "loopJump": 0.00727061927318573,
+    "edgeRMS": 0.08926460727317244
+   }
+  },
+  {
+   "id": "frost_crack",
+   "file": "assets/audio/ambience/frost_crack.ogg",
+   "bytes": 13534,
+   "sha256": "3817eadfef45f2c9d907940525cdfcf330db4eb33a2d9e9117cbda42da8d0620",
+   "decoded": {
+    "duration": 1.7,
+    "samples": 81600,
+    "channels": 1,
+    "rms": 0.031709714434492484,
+    "peak": 0.4247004985809326,
+    "loopJump": 0.013099949184834259,
+    "edgeRMS": 0.07952665966965435
+   }
+  },
+  {
+   "id": "frost_glacier",
+   "file": "assets/audio/ambience/frost_glacier.ogg",
+   "bytes": 32598,
+   "sha256": "5aca6fce7984e71a66a47eb2f88800ae23adbe37fe063b6f5037889698bda17f",
+   "decoded": {
+    "duration": 3.4,
+    "samples": 163200,
+    "channels": 1,
+    "rms": 0.09499830608509778,
+    "peak": 0.5488522052764893,
+    "loopJump": 4.026919748412183e-05,
+    "edgeRMS": 0.002232313328950639
+   }
+  },
+  {
+   "id": "frost_gust",
+   "file": "assets/audio/ambience/frost_gust.ogg",
+   "bytes": 28740,
+   "sha256": "32f2aadc1217e1721f58765e802758adaee3a14a7bc46c6427668c7a6958239c",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.08720106082713984,
+    "peak": 0.5716952085494995,
+    "loopJump": 1.0731117123380374e-09,
+    "edgeRMS": 5.319530855898108e-05
+   }
+  },
+  {
+   "id": "frost_machine",
+   "file": "assets/audio/ambience/frost_machine.ogg",
+   "bytes": 17352,
+   "sha256": "2bb1488074a19f9b5f6d85d9c861db926da325c6917991548053a7f73ffd8c3f",
+   "decoded": {
+    "duration": 1.8,
+    "samples": 86400,
+    "channels": 1,
+    "rms": 0.15749467591814553,
+    "peak": 0.5481566190719604,
+    "loopJump": 0.0011968415055889636,
+    "edgeRMS": 0.1743708036934402
+   }
+  },
+  {
+   "id": "frost_chime",
+   "file": "assets/audio/ambience/frost_chime.ogg",
+   "bytes": 22252,
+   "sha256": "38ace058a814c666dc9d1074ca49c6eea30ce600f2f3ee9edd5dcc35a337477f",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.08304805148931166,
+    "peak": 0.5610429644584656,
+    "loopJump": 0.0012095974343537819,
+    "edgeRMS": 0.12176965727342964
+   }
+  },
+  {
+   "id": "nexus_loop",
+   "file": "assets/audio/ambience/nexus_loop.ogg",
+   "bytes": 151667,
+   "sha256": "ecf4853add57942d8aa1b44fc2fafbb6e78ca8b9d48def5e965f95ed921f905c",
+   "decoded": {
+    "duration": 16,
+    "samples": 768000,
+    "channels": 1,
+    "rms": 0.15952875913157985,
+    "peak": 0.4942147135734558,
+    "loopJump": 0.01861916109919548,
+    "edgeRMS": 0.2827375359735338
+   }
+  },
+  {
+   "id": "nexus_arc",
+   "file": "assets/audio/ambience/nexus_arc.ogg",
+   "bytes": 10862,
+   "sha256": "b49c48a2f6123504b92be96c22f93d4b1132b8a9acbf2b0d9ba7227c63cec6e8",
+   "decoded": {
+    "duration": 1.1,
+    "samples": 52800,
+    "channels": 1,
+    "rms": 0.039077081792591166,
+    "peak": 0.4467264413833618,
+    "loopJump": 0.0029453851748257875,
+    "edgeRMS": 0.04157643432492711
+   }
+  },
+  {
+   "id": "nexus_pulse",
+   "file": "assets/audio/ambience/nexus_pulse.ogg",
+   "bytes": 25015,
+   "sha256": "d7418e0ee6d8198a8082a58dbda7e27f7a8419b7beaf7bc0e3e421a6d4dfd529",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.12754413108489357,
+    "peak": 0.5471438765525818,
+    "loopJump": 0.00014609732170356438,
+    "edgeRMS": 0.011518593580419267
+   }
+  },
+  {
+   "id": "nexus_gears",
+   "file": "assets/audio/ambience/nexus_gears.ogg",
+   "bytes": 19315,
+   "sha256": "d2dd5ff2f05681dc4d6549fb36e943db247de0775b5835f5dc3b9f77d10a57e9",
+   "decoded": {
+    "duration": 2,
+    "samples": 96000,
+    "channels": 1,
+    "rms": 0.07357168085242598,
+    "peak": 0.5670007467269897,
+    "loopJump": 0.00023969316953298403,
+    "edgeRMS": 0.007838439271646064
+   }
+  },
+  {
+   "id": "nexus_stars",
+   "file": "assets/audio/ambience/nexus_stars.ogg",
+   "bytes": 30709,
+   "sha256": "eddebb8277177439b7fb77a68de8f866199b75bae999d9dcda43c32d3e7fccf0",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.10441481379934939,
+    "peak": 0.5544757843017578,
+    "loopJump": 0.0032351239206036553,
+    "edgeRMS": 0.1355015464553968
+   }
+  },
+  {
+   "id": "nexus_warp",
+   "file": "assets/audio/ambience/nexus_warp.ogg",
+   "bytes": 23106,
+   "sha256": "920c1c9d34e08d2b2b9cf4486a0a5edf1adcefc29ae7215821f29d99afefa568",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.1426808408971566,
+    "peak": 0.5517321228981018,
+    "loopJump": 2.0955658555976697e-05,
+    "edgeRMS": 0.0036782109979052687
+   }
+  }
+ ]
+}

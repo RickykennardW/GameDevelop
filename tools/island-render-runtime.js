@@ -28,7 +28,7 @@ if(ghost&&!ghost.isHidden()){
 // Depth follows planted feet, independently of collider/range dimensions.
 for(const o of runtimeScene.getObjects('Ground_Decoration')){
  const k=o.getVariables().get('Kind').getAsString(),s=(style.props[k]||1)*(o.getVariables().get('LocalScale').getAsNumber()||1);
- o.setZOrder(k==='RouteSpawn'&&runtimeScene.__spawnGate?.active?40:100+Math.round(o.getCenterYInScene()+o.getHeight()*s*.30));   // the spawn stair lies in the ground: enemies climb over it
+ o.setZOrder(k==='RouteSpawn'&&runtimeScene.__spawnGate?.active?40:k.startsWith('Decor')&&runtimeScene.__chapterMap?.config?.Chapter>1?45:100+Math.round(o.getCenterYInScene()+o.getHeight()*s*.30));   // the spawn stair lies in the ground: enemies climb over it
 }
 for(const o of runtimeScene.__freePlacement.towers())o.setZOrder(100+Math.round(runtimeScene.__freePlacement.center(o)[1]));
 for(const o of runtimeScene.getObjects('Enemy')){
