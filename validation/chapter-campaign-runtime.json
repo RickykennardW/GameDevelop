@@ -37,9 +37,11 @@
       "native victory unlocks only after all configured waves: 1-4",
       "native transition reaches Game Scene",
       "Next Mission loads configured ID 1-5",
-      "story stage: the result waits for the victory cinematic 1-5 (outpostAction)",
+      "story stage: the result waits for the victory cinematic 1-5 (cinematic)",
       "native victory unlocks only after all configured waves: 1-5",
       "boss kill unlocks next chapter: 1-5",
+      "native transition reaches Levels",
+      "Chapter 1 result returns to the Chapter 2 briefing",
       "native transition reaches Game Scene",
       "Next Mission loads configured ID 2-1",
       "native victory unlocks only after all configured waves: 2-1",
@@ -167,6 +169,8 @@
       },
       "EmberfallGeneratorPrepared": true,
       "EmberfallPersonalShipStranded": true,
+      "JackDiedInEmberfall": true,
+      "EmberfallDefendersInRift": true,
       "SecretRevealed": true
     },
     "unrelatedSavesPreserved": true

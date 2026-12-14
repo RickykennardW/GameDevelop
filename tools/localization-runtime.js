@@ -12,6 +12,48 @@
 // The language is a device preference (localStorage), apart from campaign saves: Fresh Start, Prologue replay and
 // campaign resets never touch it.
 const game=runtimeScene.getGame();
+if(!game.__typography){
+ const serif="'Cinzel','Palatino Linotype',Georgia,serif",body="'Cormorant Garamond','Palatino Linotype',Georgia,serif",ui="Arial,sans-serif";
+ const roles={
+  display:[serif,36,600,1.16,1,19],screen:[serif,32,700,1.17,.65,17],
+  section:[serif,23,700,1.2,.35,14],card:[serif,18,700,1.2,.2,12],
+  body:[ui,16,500,1.28,0,12],dialogue:[body,20,600,1.22,0,13],
+  button:[ui,16,700,1.18,.3,11],caption:[ui,13,500,1.22,.2,10],
+  numeric:[ui,18,700,1.16,.1,12],tooltip:[ui,14,500,1.25,0,11]
+ };
+ const type=game.__typography={roles};
+ type.fit=(text,role,{width=Infinity,height=Infinity,scale=1,display=1,rows=1,size,min,preserve=false,value}={})=>{
+  const [family,base,weight,leading,tracking,minimum]=roles[role],style=text.style;
+  const floor=(min??minimum)/Math.max(.01,display),target=Math.max(floor,(size??base)*scale);
+  if(!preserve){style.fontFamily=family;style.fontWeight=String(weight);style.letterSpacing=tracking*scale;}
+  const full=value??text._text??text.text??'', finiteWidth=Number.isFinite(width);
+  const key=[role,full,width,height,scale,display,rows,size,min,preserve,style.fontFamily,style.fontWeight,style.letterSpacing].join('\u001f');
+  const previous=text.__typographyFit;
+  if(previous?.key===key&&previous.size===style.fontSize&&previous.wrap===style.wordWrap&&previous.width===style.wordWrapWidth)return previous.result;
+  style.wordWrapWidth=finiteWidth?Math.max(1,width):10000;
+  style.breakWords=rows!==1&&finiteWidth;
+  const measure=(n,wrap)=>{
+   style.fontSize=n;style.lineHeight=n*leading;style.wordWrap=wrap;
+   return PIXI.TextMetrics.measureText(full,style);
+  };
+  const fits=m=>m.width<=width+.5&&m.height<=height+.5&&m.lines.length<=rows;
+  let m=measure(target,false);
+  if(rows>1&&!fits(m))m=measure(target,true);
+  for(let n=target;!fits(m)&&n>floor;){n=Math.max(floor,n-.5);m=measure(n,rows>1);}
+  const result={width:m.width,height:m.height,lines:m.lines.length,fit:fits(m)};
+  text.__typographyFit={key,size:style.fontSize,wrap:style.wordWrap,width:style.wordWrapWidth,result};
+  return result;
+ };
+ type.native=(text,size,{width,min=11,wrap=false}={})=>{
+  const value=text.getString(),key=[value,game.__i18n?.lang,size,width,min,wrap].join('\u001f');
+  if(text.__nativeFit===key&&text.getCharacterSize()===text.__nativeFitSize)return text;
+  text.setWrapping(wrap);if(wrap&&Number.isFinite(width))text.setWrappingWidth(width);
+  if(text.getCharacterSize()!==size)text.setCharacterSize(size);
+  if(Number.isFinite(width)&&!wrap)while(text.getWidth()>width&&text.getCharacterSize()>min)text.setCharacterSize(text.getCharacterSize()-1);
+  text.__nativeFit=key;text.__nativeFitSize=text.getCharacterSize();
+  return text;
+ };
+}
 if(!game.__i18n){
  const raw=game.getVariables().has('Localization')?game.getVariables().get('Localization').toJSObject():{};
  const I=game.__i18n={languages:raw.Languages||['en','id'],lang:'en',storageKey:raw.StorageKey||'starfallBastion.language',

@@ -8,37 +8,57 @@
       "the last wave is cleared",
       "no Mission Complete before the ending",
       "Jack is still kneeling on the field",
-      "kneeling, he raises his hand, laughs and the portal opens",
-      "Jack and both heroes are on the open side of the portal",
-      "the heroes are dragged through the mask of the portal",
-      "both were pulled all the way inside before the portal moved on",
-      "Jack gets up, walks in, and the portal closes behind him",
-      "final state: stage completed, everyone gone, portal closed",
+      "Jack remains kneeling in Emberfall at zero HP",
+      "Jack gives his first dying line manually",
+      "the second line leaves his superior unidentified",
+      "existing vertical portal opens by the guards while Jack remains at his fall position",
+      "both guards hold hands and pass through the depth masks",
+      "Jack has not delivered the final line during suction",
+      "both guards are invisible before Jack speaks and the portal is still open",
+      "Jack says the final line after absorption and waits for Next",
+      "Jack laughs and dies on the field before the portal closes",
+      "save records Jack\u2019s death and both guards in the Rift",
+      "the same lifeless body stays where Jack fell",
+      "Chapter 2 unlocks, Chapter 5 stays hidden and the result does not launch another scene",
+      "repeating cinematic finalization cannot save or reward twice",
       "the 1-5 story record is unlocked",
       "the result screen follows"
     ],
     "mode": "5end",
     "info": {
       "phases": [
+        "fallenLook",
         "gather",
         "fallenTalk",
         "cast",
-        "shock",
+        "struggleTalk",
+        "grip",
+        "farewell",
         "suction",
-        "rise",
+        "afterAbsorption",
+        "lastWords",
+        "die",
+        "collapse",
         "fade"
       ],
+      "finalLine": {
+        "text": "His Majesty will be pleased.",
+        "language": "en",
+        "raw": "His Majesty will be pleased.",
+        "dead": false,
+        "laugh": false
+      },
       "seen": {
         "crossOut": 0,
-        "crossIn": 54,
-        "cut": true,
+        "crossIn": 0,
+        "cut": false,
         "feet": 0
       },
       "stats": {
         "opened": 2,
         "closed": 2,
-        "passes": 4,
-        "crossed": 4
+        "passes": 3,
+        "crossed": 3
       }
     }
   },

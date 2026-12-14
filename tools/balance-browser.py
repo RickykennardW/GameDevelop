@@ -120,6 +120,27 @@ async def main():
             actual=await js('(()=>{const s=testGame.getSceneStack().getCurrentScene();s.renderAndStep(16.667);testGame.getInputManager().onFrameEnded();return{wave:s.getVariables().get("Wave").getAsNumber(),space:testGame.getInputManager().isKeyPressed(32)};})()')
             if actual['wave']!=before['wave'] or actual['space']:raise RuntimeError('Developer text field leaked gameplay Space input')
             result['nativeKeyboard']={'nativePointerFocus':True,'typedGold':250000,'enterAddedExactlyOnce':True,'hudImmediate':True,'spaceDidNotStartWave':True}
+        if '--fullscreen-check' in sys.argv:
+            window_id = (await call('Browser.getWindowForTarget'))['windowId']
+            await call('Emulation.clearDeviceMetricsOverride')
+            try:
+                await call('Browser.setWindowBounds', dict(windowId=window_id, bounds={'windowState':'fullscreen'}))
+                await asyncio.sleep(.3)
+                state = (await call('Browser.getWindowBounds', dict(windowId=window_id)))['bounds']['windowState']
+                if state != 'fullscreen': raise RuntimeError(f'Chrome did not enter fullscreen: {state}')
+                result['fullscreen'] = await js(Path(sys.argv[1]).read_text(encoding='utf-8'))
+            finally:
+                await call('Browser.setWindowBounds', dict(windowId=window_id, bounds={'windowState':'normal'}))
+        if '--language-reload-check' in sys.argv:
+            language = await js('testGame.__i18n.lang')
+            await call('Page.reload')
+            for _ in range(300):
+                if await js('!!window.testGame?.getSceneStack().getCurrentScene()?.__mainMenu'): break
+                await asyncio.sleep(.1)
+            actual = await js('testGame.__i18n.lang')
+            if language != 'id' or actual != language:
+                raise RuntimeError(f'Saved Indonesian language did not survive reload: {language} / {actual}')
+            result['languageReload'] = actual
         if '--campaign-reload-check' in sys.argv:
             expected=await js('({campaign:testGame.__campaign.save,audio:testGame.__celestialAudioSettings,archive:localStorage.getItem("celestialVoidFusionDiscovery.v1")})')
             await call('Page.reload')

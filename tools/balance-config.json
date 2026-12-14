@@ -37,7 +37,7 @@
       "Waves": [10, 12, 14, 15, 14], "StartGold": [420, 560, 600, 650, 700], "Income": [2000, 2700, 3400, 4100, 5200],
       "Lives": 20, "HealthScale": [0.9, 1.25], "SpeedScale": 0.92, "Spawn": [9, 15], "Threat": [0.07, 0.08, 0.094, 0.099, 0.099],
       "KillShare": 0.7, "Elites": 1,
-      "Boss": {"HP": 2800, "Armor": 5, "Speed": 34, "Reward": 300, "CastCooldown": 14, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
+      "Boss": {"HP": 50000, "Armor": 5, "Speed": 32.3, "Reward": 300, "CastCooldown": 14, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     },
     "2": {
       "Waves": [15, 14, 24, 17, 19], "StartGold": [800, 850, 900, 950, 1000], "Income": [5200, 6200, 7200, 8200, 9600],
@@ -70,7 +70,7 @@
     "1-2": {"Identity": "Ashen Signal Junction: Nova Wisp download defense.", "Roster": {"Basic": 1}, "Pattern": "bbfrbpfr"},
     "1-3": {"Identity": "Lava Crossing: steady sentinel streams on a short road.", "Roster": {"Basic": 4, "VoidHound": 1, "VoidSentinel": 3}, "Unlock": {"VoidSentinel": 3}, "Pattern": "bbsrbpbr"},
     "1-4": {"Identity": "Furnace Trail: the first armor. Guards punish bare cannons.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGuard": 4}, "Pattern": "bbarbpfr"},
-    "1-5": {"Identity": "The Rift Devourer: everything Chapter 1 taught, a first elite, then the boss.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGolem": 10}, "Pattern": "bbfrbparbse"},
+    "1-5": {"Identity": "The Rift Commander: defend the crash site until Jack returns on the final wave.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGolem": 10}, "Pattern": "bbfrbparbse"},
     "2-1": {"Identity": "Reef Outpost: fast and shielded formations.", "Roster": {"Basic": 3, "VoidHound": 3, "VoidSentinel": 1, "VoidGuard": 3}, "Pattern": "bbfrbabr"},
     "2-2": {"Identity": "Coral Loop: dense swarms on a long loop.", "Roster": {"Basic": 5, "VoidHound": 2, "VoidSentinel": 3, "VoidGuard": 1}, "Pattern": "bsbrbpsr"},
     "2-3": {"Identity": "Deep Trench: brutes arrive on a short trench.", "Roster": {"Basic": 3, "VoidHound": 1, "VoidSentinel": 2, "VoidGuard": 2, "VoidBrute": 2}, "Unlock": {"VoidBrute": 5}, "Pattern": "bbhrbabr"},

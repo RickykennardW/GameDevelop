@@ -367,12 +367,13 @@ if(M.comm&&!held){
  if(M.commAge>=life){M.endComm?.(M.comm);M.comm=null;}
  else{
   const sp=kit.story().Speakers[M.comm.Speaker]||{},tex=kit.portrait(M.comm.Speaker,M.comm.Expression),pw=tex?46*s:0,w=Math.min(400*s,mapW*.46),x=awayRight?mapW-w-12*s:12*s,textW=w-pw-30*s;
-  M.cText.style.fontSize=f(14,10);M.cText.style.lineHeight=f(14,10)*1.2;M.cText.style.wordWrapWidth=Math.max(60,textW);
-  M.cText.text=text.slice(0,Math.ceil(M.commAge*60));M.cName.text=(sp.Name||M.comm.Speaker)+'  -  COMMS';M.cName.style.fill=sp.Color||'#f2dca4';M.cName.style.fontSize=f(10,8);
-  const full=PIXI.TextMetrics.measureText(text,M.cText.style),h=Math.max(pw+14*s,full.height+34*s),y=H-h-14*s;
+  M.cText.text=text.slice(0,Math.ceil(M.commAge*60));M.cName.text=(sp.Name||M.comm.Speaker)+'  -  COMMS';M.cName.style.fill=sp.Color||'#f2dca4';
+  const type=game.__typography,wText=Math.max(60,textW);
+  const title=type.fit(M.cName,'caption',{width:wText,scale:s,display,rows:2}),full=type.fit(M.cText,'body',{width:wText,scale:s,display,rows:5,value:text,preserve:true});
+  const h=Math.max(pw+14*s,full.height+title.height+22*s),y=H-h-14*s;
   M.cPlate.clear().beginFill(0x07050f,.86).lineStyle(1*s,0xc9a45e,.8).drawRoundedRect(x,y,w,h,6*s).endFill();
   M.cPortrait.visible=!!tex;if(tex){M.cPortrait.texture=tex;M.cPortrait.scale.set(pw/tex.height);M.cPortrait.position.set(x+8*s+pw/2,y+h/2);}
-  M.cName.position.set(x+pw+18*s,y+8*s);M.cText.position.set(x+pw+18*s,y+24*s);M.c.alpha=Math.max(0,k);
+  M.cName.position.set(x+pw+18*s,y+8*s);M.cText.position.set(x+pw+18*s,y+12*s+title.height);M.c.alpha=Math.max(0,k);
  }
 }
 // ---------------------------------------------------------------- victory: unlock, then the cinematic (after C.complete)
@@ -569,6 +570,8 @@ if(run.level.Id==='1-1'){
  }
 }
 M.shade.clear();const outpost=scene.__outpost?.plan||M.director?.plan;if(['fade','gatherRecovery','boardRecovery'].includes(outpost?.phase))M.shade.beginFill(0x000000,Math.min(1,outpost.age/(outpost.phase==='fade'?1.2:.58))).drawRect(0,0,W,H).endFill();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
+if(M.director?.plan.phase==='wake'&&outpost.age<.85)M.shade.beginFill(0x000000,1-outpost.age/.85).drawRect(0,0,W,H).endFill();
+if(M.director?.plan.flash>0)M.shade.beginFill(0xb06cf0,.7*outpost.flash).drawRect(0,0,W,H).endFill();
 const panelW=Math.min(860*s,mapW-32*s,awayRight?Math.max(480*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),panelH=Math.max(150*s,110/display),px=awayRight?mapW-panelW-16*s:(mapW-panelW)/2,py=H-panelH-22*s;
 if(M.phase==='card'||M.phase==='intro'||M.phase==='shield'){
  const a=M.phase==='card'?Math.max(0,Math.min(1,M.age/.4,(3.4-M.age)/.6)):Math.min(1,M.age/.4);
@@ -932,17 +935,19 @@ function configureSignalJunction(M,scene,run,kit,C){
   const right=area?.right||mapW,ui=scene.getLayer('UI'),hud=scene.getObjects('HUDPanel')[0];
   const hudBottom=hud?ui.convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:50*s;
   const audio=scene.__audio?.geometry?.().button,dev=scene.__devCheats?.g?.button;
-  const width=Math.min(244*s,right-24*s),height=42*s;
+  const game=scene.getGame(),{display}=run.screen(),inset=Math.max(12*s,8/display);
+  const width=Math.min(Math.max(244*s,192/display),right-2*inset);
+  J.hud.text=game.__i18n.t('story.download',{percent:J.percent});
+  const label=game.__typography.fit(J.hud,'numeric',{size:13,width:width-2*inset,scale:s,display,rows:2});
+  const barHeight=Math.max(5*s,3/display),barY=label.height+1.5*inset,height=barY+barHeight+inset*.65;
   const y=Math.max(hudBottom,audio?audio.y+audio.h:0,dev?dev.y+dev.h:0)+8*s;
   J.cardRect={x:(right-width)/2,y,w:width,h:height};
   J.card.position.set(J.cardRect.x,y);
-  const game=scene.getGame();
-  J.hud.text=game.__i18n?.t('story.download',{percent:J.percent})||'DATA DOWNLOAD — '+J.percent+'%';J.hud.style.fontSize=13*s;
-  J.hud.position.set(width/2,15*s);
-  const inset=12*s,barWidth=width-inset*2,fill=barWidth*J.percent/100,barY=29*s;
+  J.hud.position.set(width/2,inset+label.height/2);
+  const barWidth=width-inset*2,fill=barWidth*J.percent/100;
   const plate=J.hudPanel;
   plate.lineStyle(s,0xc5a171,.95).beginFill(0x100d24,.94).drawRoundedRect(0,0,width,height,5*s).endFill();
-  plate.lineStyle(0).beginFill(0x302640).drawRoundedRect(inset,barY,barWidth,5*s,2*s).endFill();
-  if(fill>0)plate.beginFill(0xbca0f0,.83+.13*pulse).drawRoundedRect(inset,barY,fill,5*s,2*s).endFill();
+  plate.lineStyle(0).beginFill(0x302640).drawRoundedRect(inset,barY,barWidth,barHeight,2*s).endFill();
+  if(fill>0)plate.beginFill(0xbca0f0,.83+.13*pulse).drawRoundedRect(inset,barY,fill,barHeight,2*s).endFill();
  };
 }

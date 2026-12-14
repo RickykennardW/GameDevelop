@@ -42,16 +42,16 @@
   advance(()=>P.phase==='fade');ok(P.closed&&!P.portal&&!P.jack&&X.portals.size===0,'portal and Jack are cleaned up');
  }else if(!mode.includes('end')){
   const D=M.director;ok(!D.ready&&!R.canStart(1)&&!D.music,'waves and the soundtrack wait for the opening');
-  if(mode.includes('skip')){
-   advance(()=>P.phase==='rift'&&P.age>3);ok(P.portal&&P.jack,'skipping in the middle of the portal scene');button(M.skip);step(4);ok(D.ready&&D.music&&!P.portal&&!P.jack&&X.portals.size===0&&!J.title,'SKIP clears Jack, portal and name card and opens the stage');
-  }else{
-   advance(()=>P.phase==='wakeTalk');ok(M.actors.Astra.down===0&&M.actors.Astra.sprite.rotation===0,'Warden helps Astra back on her feet beside the wreck');
-   advance(()=>P.phase==='jackTalk');ok(seen.cut&&seen.crossOut>20&&art(P.jack),'Jack comes out of the upright portal ('+seen.crossOut+' masked frames)');
-   advance(()=>P.phase==='reveal'&&P.age>1);info.title=[J.title?.name_.text,J.title?.sub.text,T('THE UNDEAD COMMANDER'),!!D.music];ok(J.title?.name_.text==='JACK'&&J.title.sub._text===T('THE UNDEAD COMMANDER')&&D.music,'name card JACK / '+J.title.sub.text+' with the soundtrack');step(4,33);ok(S.__audio.desired==='FallenCommander','The Fallen Commander is the requested music');
-   advance(()=>D.ready,4000);ok(seen.crossIn>20&&X.portals.size===0&&!P.jack,'he goes back through the portal and it closes');
-   ok(['JackLowGrowl','JackThreatGrowl','JackLaughShort','JackAngryRoar','RiftOpen','RiftClose','RiftPass'].every(k=>sounds()[k]>0),'voice and portal cues were played');
-  }
+  advance(()=>P.phase==='wakeTalk');
+  ok(M.actors.Astra.down===0&&M.actors.Astra.sprite.rotation===0,'Warden helps Astra stand beside the wreck');
+  advance(()=>P.phase==='ruinTalk'&&M.i>=4);
+  ok(M.lines.some(l=>l.Key==='story.emberfall_01_05.lines_09')&&!P.jack&&!P.portal&&!S.getObjects('Enemy').length&&!R.canStart(1),'the defenders discuss preparations with no Jack, portal or enemies');
+  if(mode.includes('skip')){button(M.d.skip);step(4);}
+  else advance(()=>D.ready,4000);
+  ok(D.ready&&!D.music&&!P.portal&&!P.jack&&X.portals.size===0&&!J.title&&M.shieldOn,'shield comes up and preparation starts before Jack');
   step(20,33);ok(!M.modal()&&R.canStart(1),'the stage can start');const a=Object.values(M.actors);ok(a.every(q=>q.sprite.visible&&Math.hypot(q.x-q.hx,q.y-q.hy)<2&&q.sprite.rotation===0),'both heroes stand at their posts');
+  const base=S.getObjects('BaseMarker')[0],point=S.__chapterMap.config.Points.at(-1);
+  ok(base.isHidden()&&base.getCenterXInScene()===point.X&&base.getCenterYInScene()===point.Y&&!S.__freePlacement.blockers.some(o=>o.owner===base)&&!S.getObjects('Ground_Decoration').some(o=>o.getVariables().get('Kind').getAsString()==='RouteBase'),'Finish keeps its endpoint and removes the building and its collider');
   ok(!(S.__freePlacement.extraBlockers||[]).length,'the crash site and the heroes block no tower placement');shot('play');
  }else{
   const D=M.director;D.skip();step(4);const last=R.level.Waves.length;V.get('Wave').setNumber(last-1);V.get('LastRewardedWave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));R.pendingWave=true;step(3);
@@ -60,15 +60,36 @@
   kill(e);step(3,33);ok(R.bossKilled&&!D.music,'the soundtrack is released when Jack falls');
   for(let n=0;n<3000&&!R.finished;n++){step(1,33.333);W.elapsed+=1;for(const x of S.getObjects('Enemy'))if(x!==e&&!x.getBehavior('Health').IsDead())kill(x);}
   ok(R.finished,'the last wave is cleared');ok(!R.result.visible&&!C.save.Completed['1-5'],'no Mission Complete before the ending');ok(P.jack||J.fallen,'Jack is still kneeling on the field');
-  if(mode.includes('skip')){advance(()=>P.phase==='suction'&&P.age>1.2);button(M.skip);step(3);}
+  advance(()=>P.phase==='fallenLook');const corpse=P.jack,at=[corpse.x,corpse.y];
+  ok(corpse.mode==='Kneel'&&corpse.box.visible,'Jack remains kneeling in Emberfall at zero HP');
+  advance(()=>P.phase==='fallenTalk'&&M.i===1);
+  ok(M.d.full()===(mode.includes('-id')?'Jika aku tak bisa membawamu...':'If I cannot take you...'),'Jack gives his first dying line manually');
+  advance(()=>P.phase==='fallenTalk'&&M.i===2);
+  ok(M.d.full()===(mode.includes('-id')?'...mungkin dia bisa.':'...perhaps he can.'),'the second line leaves his superior unidentified');
+  advance(()=>P.phase==='cast'&&P.age>1.2);
+  ok(P.portal&&P.portal.ry>P.portal.rx&&P.jack.mode==='PortalCast','existing vertical portal opens by the guards while Jack remains at his fall position');
+  advance(()=>P.phase==='suction'&&P.age>1.7);
+  ok(P.gripped&&Object.values(M.actors).every(a=>P.portal.passers.has(a.name))&&P.portal.inside.mask&&P.portal.outside.mask,'both guards hold hands and pass through the depth masks');
+  ok(!P.jackDead&&M.d.line.Key!=='story.emberfall_01_05.cinematic_10','Jack has not delivered the final line during suction');
+  if(mode.includes('portal-view')){step(1,16.667,true);return{checks,mode,info};}
+  if(mode.includes('skip')){button(M.skip);step(3);}
   else{
-   advance(()=>P.phase==='cast'&&P.age>2);ok(P.portal&&P.jack.mode==='PortalCast'&&sounds().JackPortalLaugh===1,'kneeling, he raises his hand, laughs and the portal opens');
-   const side=P.portal.side,J0=P.jack.x;ok((J0-P.portal.x)*side>60&&Object.values(M.actors).every(a=>(a.x-P.portal.x)*side>30),'Jack and both heroes are on the open side of the portal');
-   advance(()=>P.phase==='suction'&&P.age>1.4);ok(Object.values(M.actors).some(a=>P.portal.passers.has(a.name)),'the heroes are dragged through the mask of the portal');
-   advance(()=>P.phase==='rise'&&P.age>.3);ok(Object.values(M.actors).every(a=>!a.sprite.visible)&&M.actors.Warden.gone&&M.actors.Astra.gone,'both were pulled all the way inside before the portal moved on');
-   advance(()=>P.phase==='fade');ok(seen.crossIn>20&&X.portals.size===0,'Jack gets up, walks in, and the portal closes behind him');advance(()=>M.released);
+   advance(()=>P.phase==='lastWords');
+   ok(Object.values(M.actors).every(a=>a.gone&&!a.sprite.visible)&&P.portal.passers.size===0&&!P.portal.closing,'both guards are invisible before Jack speaks and the portal is still open');
+   info.finalLine={text:M.d.full(),language:G.__i18n.lang,raw:M.d.line?.Text,dead:!!P.jackDead,laugh:!!P.laughed};
+   ok(M.d.full()===(mode.includes('-id')?'Yang Mulia pasti senang.':'His Majesty will be pleased.')&&!P.jackDead&&!P.laughed,'Jack says the final line after absorption and waits for Next');
+   advance(()=>P.phase==='fade');
+   ok(P.laughed&&sounds().JackLaughSinister>0&&P.jackDead&&corpse.unlit&&corpse.glow.alpha===0&&P.closed&&X.portals.size===0,'Jack laughs and dies on the field before the portal closes');
+   if(mode.includes('corpse-view')){step(1,16.667,true);return{checks,mode,info};}
+   advance(()=>M.released);
   }
-  step(6,33);ok(M.released&&C.save.Completed['1-5']&&!J.fallen&&X.portals.size===0&&Object.values(M.actors).every(a=>!a.sprite.visible),'final state: stage completed, everyone gone, portal closed');
+  step(6,33);
+  ok(M.released&&C.save.Completed['1-5']&&C.save.JackDiedInEmberfall&&C.save.EmberfallDefendersInRift&&X.portals.size===0,'save records Jack’s death and both guards in the Rift');
+  ok(P.jack===corpse&&corpse.x===at[0]&&corpse.y===at[1]&&corpse.box.visible&&!corpse.dead&&corpse.portal===null,'the same lifeless body stays where Jack fell');
+  ok(C.chapterUnlocked(2)&&!C.chapterVisible(5)&&R.level.Id==='1-5'&&R.resultTitle.text==='CHAPTER 01 COMPLETE','Chapter 2 unlocks, Chapter 5 stays hidden and the result does not launch another scene');
+  const writes=C.writes,gold=V.get('Money').getAsNumber();D.skip();step(6);
+  ok(C.writes===writes&&V.get('Money').getAsNumber()===gold,'repeating cinematic finalization cannot save or reward twice');
+
   ok(C.save.Story['Mission1-5']&&C.save.Story['story_emberfall_01_05'],'the 1-5 story record is unlocked');step(30,33);ok(R.result.visible,'the result screen follows');shot('result');
  }
  info.seen=seen;info.stats=X.stats;if(mode.includes('-shot'))info.shots=shots;return{checks,mode,info};

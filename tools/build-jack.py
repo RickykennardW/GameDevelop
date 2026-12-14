@@ -71,16 +71,28 @@ def main():
         r = subprocess.run([sys.executable, str(ROOT / 'tools/check-nova-lock.py')], capture_output=True, text=True)
         if r.returncode: raise SystemExit('Nova Wisp lock broken: ' + r.stdout)
         return r.stdout.strip()
-    nova(); views, portraits, icon, fx, files = draw()
     campaign = json.loads((ROOT / 'tools/campaign-config.json').read_text(encoding='utf-8'))
     boss = next(c for c in campaign['Chapters'] if c['Id'] == 1)['Boss']
+    sp = ROOT / 'layouts/game-scene.json'
+    scene = json.loads(sp.read_text(encoding='utf-8'))
+    variables = scene['variables']; byname = {v['name']: v for v in variables}
+    def update_attributes():
+        put_var(byname['EnemyTypes']['children'], to_var('Jack', dict(CFG['EnemyType'], Animation='JackIdle_Down', AnimationPrefix='Jack', HP=boss['HP'], Armor=boss['Armor'], Speed=boss['Speed'], Reward=boss['Reward'])))
+    if '--stats-only' in sys.argv:
+        update_attributes()
+        for name, value in CFG.items():
+            if name not in ('Note', 'EnemyType'):
+                put_var(byname['JackConfig']['children'], to_var(name, value))
+        sp.write_text(json.dumps(scene, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        return
+    nova(); views, portraits, icon, fx, files = draw()
     pp = ROOT / 'Tower Defense.json'; project = json.loads(pp.read_text(encoding='utf-8')); res = project['resources']['resources']
     for f in files:
         r = next((r for r in res if r['name'] == f), None)
         if r: r['smoothed'] = False
         else: res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': False, 'userAdded': True})
     pp.write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    sp = ROOT / 'layouts/game-scene.json'; scene = json.loads(sp.read_text(encoding='utf-8')); objects = {o['name']: o for o in scene['objects']}
+    objects = {o['name']: o for o in scene['objects']}
     enemy = objects['Enemy']; template = next(a for a in enemy['animations'] if a['name'] == 'VoidGolemIdle_Down')
     enemy['animations'] = [a for a in enemy['animations'] if not a['name'].startswith('Jack') or a['name'].startswith('JackSquire')]   # the Squire belongs to build-jack-squire.py
     for d in DIRS:
@@ -95,8 +107,7 @@ def main():
     a = copy.deepcopy(t); a['name'] = 'JackIdle_Down'
     for s in a['directions'][0]['sprites']: s['image'] = portraits['neutral']; s['hasCustomCollisionMask'] = False; s['customCollisionMask'] = []
     idx['animations'].append(a)
-    variables = scene['variables']; byname = {v['name']: v for v in variables}
-    put_var(byname['EnemyTypes']['children'], to_var('Jack', dict(CFG['EnemyType'], Animation='JackIdle_Down', AnimationPrefix='Jack', HP=boss['HP'], Armor=boss['Armor'], Speed=boss['Speed'], Reward=boss['Reward'])))
+    update_attributes()
     put_var(byname['MonsterPortraitConfig']['children'], to_var('Jack', {'Animation': 'JackIdle_Down', 'Image': portraits['neutral'], 'VisualBounds': visual_bounds(ROOT / portraits['neutral'])}))
     data = {k: v for k, v in CFG.items() if k not in ('Note', 'EnemyType')}
     data.update(Views=views, Rows=list(art.MODES), Portrait=portraits['neutral'], Portraits=portraits, Icon=icon, Rift={

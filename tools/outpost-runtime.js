@@ -74,11 +74,11 @@ if(!O){
  O.sound=key=>scene.__audio?.play(key);
  O.say=(filter)=>{const M=scene.__missionStory;if(!M?.def?.Comms||M.none)return;for(const c of M.def.Comms.filter(filter))M.comms.push(c);};
  // ---- 1-4 spawning (the native wave queue)
- O.spawnSpec=()=>O.mode==='Evacuation'&&O.phase>=0?L.Phases[O.phase]:null;
- O.pick=ph=>{const mix=Object.entries(ph.Mix),tot=mix.reduce((n,[,w])=>n+w,0);let r=O.rand()*tot;for(const [t,w] of mix){if((r-=w)<0)return t;}return mix[0][0];};
+ if(O.mode==='Evacuation')O.slots=L.Phases.flatMap((phase,i)=>
+  Array.from({length:Math.floor(60/phase.Interval)},(_,j)=>({at:i*60+(j+.7)*phase.Interval,type:phase.Pattern[j%phase.Pattern.length],phase:i})));
+ O.spawnSpec=index=>O.slots?.[index]?L.Phases[O.slots[index].phase]:null;
  O.feed=()=>{const m=scene.__waveManager;if(!m||!sv.get('WaveActive').getAsBoolean())return;
-  const ph=L.Phases[O.phase];if(O.T<L.Duration){
-   if(O.interval!==ph.Interval){O.interval=ph.Interval;sv.get('SpawnInterval').setNumber(ph.Interval);}   /* set on each phase change only, so other scripts may adjust it */while(m.queue.length-m.index<2){m.queue.push(O.pick(ph));O.stats.phaseSpawns[O.phase]++;}
+  if(O.T<L.Duration){
    sv.get('WaveSpawningFinished').setBoolean(false);sv.get('WaveEnemyCount').setNumber(m.queue.length);
   }else if(m.queue.length>m.index)m.queue.length=m.index;   // 00:00: spawning stops
   sv.get('EnemiesToSpawn').setNumber(Math.max(m.queue.length-m.index,O.departed?0:1));   // the wave stays open until the vessel has left
@@ -88,6 +88,10 @@ if(!O){
  O.ui=new PIXI.Container();run.root.addChild(O.ui);O.uiBg=new PIXI.Graphics();O.ui.addChild(O.uiBg);
  const T=(size,fill)=>{const t=run.text('',size,fill,true,O.ui);t.anchor.set(.5);return t;};
  O.uiMain=T(18,0xf2dca4);O.uiSub=T(11,0xc8d2e6);O.uiNote=T(10,0xffb08a);
+ if(O.mode==='Evacuation'){
+  O.uiClock=T(22,0xffe3a8);
+  O.uiMetrics=Array.from({length:3},()=>T(13,0xc8d2e6));
+ }
  O.float=[];O.floatText=(s,x,y,col)=>{const t=new PIXI.Text(s,{fontFamily:'Arial',fontSize:13,fill:col||0xffe7a8,fontWeight:'bold',stroke:0x140a06,strokeThickness:3});t.anchor.set(.5,1);t.zIndex=29500;world.addChild(t);t.position.set(x,y);O.float.push({t,age:0});};
  O.dispose=()=>{for(const d of [O.back,O.glow,O.fire,O.smoke,O.top,O.ui,O.scarG,O.ground])d?.destroy({children:true});for(const c of O.civs)c.sprite.destroy();for(const f of O.float)f.t.destroy();if(O.ship){O.ship.sprite.destroy();O.ship.shadow.destroy();}};
 
@@ -185,17 +189,42 @@ O.float=O.float.filter(f=>{if(f.age<1.8)return true;f.t.destroy();return false;}
 if(O.started&&!run.finished&&step>0&&O.age>=O.oneShotAt){O.oneShotAt=O.age+6+O.rand()*8;const pool=O.mode==='Rescue'?['DistantExplosion','MetalCollapse','OutpostAlarm','FireFlare']:['DistantExplosion','MetalCollapse','ShipInstability'];O.sound(pool[Math.floor(O.rand()*pool.length)]);}
 // ---------------------------------------------------------------- the compact panel
 const {W,H,s:us,display}=run.screen(),font=(n,min=8)=>Math.max(n*us,min/display),hud=scene.getObjects('HUDPanel')[0],
- hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56*us,mw=scene.__towerShopUI?.sidebarX||W;
+ hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56*us,mw=scene.__towerShopUI?.gameArea?.right||W;
 const show=O.started&&!(run.finished&&M?.released)&&!(M?.modal?.()&&run.finished);O.ui.visible=show||O.mode==='Evacuation'&&!O.started&&!M?.modal?.();
 if(O.mode==='Evacuation')for(const o of scene.getObjects('WaveText'))o.hide();
-if(O.ui.visible){
+if(O.ui.visible&&O.mode==='Evacuation'){
+ const remaining=Math.ceil(Math.max(0,L.Duration-O.T)),clock=[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');
+ const dev=scene.__devCheats?.enabled()?scene.__devCheats.geometry().button:scene.__audio.geometry().button;
+ const type=game.__typography,margin=12/display,scale=Math.max(us,.8),width=Math.min(mw-2*margin,Math.max(470*us,330/display));
+ const x=(mw-width)/2,y=Math.max(hudBottom,dev.y+dev.h)+8/display,pad=10/display,cx=mw/2;
+ const evacuated=O.plan.fleet.reduce((sum,ship)=>sum+(ship.departed?ship.passengers.length:0),0);
+ const ready=Math.round(Math.min(1,O.T/L.Duration)*100);
+ O.uiClock.text=clock;
+ O.uiMain.text=O.state==='EVACUATION ACTIVE'?'EVACUATION IN PROGRESS':O.state;
+ const tr=game.__i18n,values=[
+  tr.t('evac.evacuated',{count:evacuated,total:L.Civilians}),
+  tr.t('evac.waiting',{count:L.Civilians-evacuated}),
+  tr.t('evac.ready',{percent:ready})
+ ];
+ const clockSize=type.fit(O.uiClock,'numeric',{size:22,scale,display});
+ const status=type.fit(O.uiMain,'card',{size:15,scale,display,width:width-2*pad-clockSize.width-12/display,rows:2});
+ const row1=Math.max(clockSize.height,status.height),w=(width-2*pad)/3;
+ const measures=O.uiMetrics.map((t,i)=>{
+  t.__i18nRaw=true;t.text=values[i];
+  return type.fit(t,'caption',{width:w-6/display,scale,display,rows:2});
+ });
+ const row2=Math.max(...measures.map(m=>m.height)),h=2*pad+row1+row2+6/display;
+ O.uiClock.position.set(cx-(clockSize.width+status.width+12/display)/2+clockSize.width/2,y+pad+row1/2);
+ O.uiMain.position.set(O.uiClock.x+clockSize.width/2+12/display+status.width/2,y+pad+row1/2);
+ for(const [i,t] of O.uiMetrics.entries())t.position.set(x+pad+(i+.5)*w,y+pad+row1+6/display+row2/2);
+ O.uiSub.visible=O.uiNote.visible=false;
+ O.evacHUD={x,y,w:width,h,evacuated,waiting:L.Civilians-evacuated,ready};
+ O.uiBg.clear().lineStyle(1.2/display,0xc9a96a,.9).beginFill(0x0b0e22,.94).drawRoundedRect(x,y,width,h,7/display).endFill();
+ O.uiBg.lineStyle(.7/display,0x86629c,.55).moveTo(x+pad,y+pad+row1+3/display).lineTo(x+width-pad,y+pad+row1+3/display);
+}
+if(O.ui.visible&&O.mode==='Rescue'){
  let main,sub='',note='';
- if(O.mode==='Evacuation'){
-  const clk=O.T<L.Duration?String(Math.floor(Math.ceil(L.Duration-O.T)/60)).padStart(2,'0')+':'+String(Math.ceil(L.Duration-O.T)%60).padStart(2,'0'):'00:00';
-  main=!O.started?'05:00  -  MISSION STARTING':clk+'  -  '+(O.state==='EVACUATION ACTIVE'?'EVACUATION IN PROGRESS':O.state);
-  sub='EVACUATED '+O.aboard+' / '+L.Civilians+'     WAITING '+O.civs.filter(c=>c.state==='wait').length+'     SHIP READINESS '+Math.round(Math.min(1,O.T/L.Duration)*100)+'%';
-  note=!O.started?'PRESS PLAY TO BEGIN THE EVACUATION':O.T>=L.Duration&&O.aboard<L.Civilians?'FINAL BOARDING':'';
- }else{main='SURVIVORS RESCUED '+O.rescued+' / '+L.Houses.reduce((n,h)=>n+h.Types.length,0);sub='';}
+ main='SURVIVORS RESCUED '+O.rescued+' / '+L.Houses.reduce((n,h)=>n+h.Types.length,0);
  O.uiMain.text=main;O.uiSub.text=sub;O.uiNote.text=note;O.uiNote.visible=!!note;O.uiSub.visible=!!sub;
  const fit=(t,max,size,min)=>{t.style.fontSize=size;while(t.width>max&&t.style.fontSize>min)t.style.fontSize=Math.max(min,t.style.fontSize-.5);};
  const maxW=Math.min(520*us,mw*.62);fit(O.uiMain,maxW-24*us,font(O.mode==='Evacuation'?17:14,10),font(9,7));fit(O.uiSub,maxW-24*us,font(10.5,8),font(7.5,6));fit(O.uiNote,maxW-24*us,font(10,8),font(7.5,6));

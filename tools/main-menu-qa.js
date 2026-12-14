@@ -16,6 +16,20 @@
  const layout=M.layoutCount;step(10);ok(M.layoutCount===layout,'unchanged viewport does not rebuild layout');
  const vw=gdjs.RuntimeGameRenderer.getWindowInnerWidth,vh=gdjs.RuntimeGameRenderer.getWindowInnerHeight;
  try{gdjs.RuntimeGameRenderer.getWindowInnerWidth=()=>0;gdjs.RuntimeGameRenderer.getWindowInnerHeight=()=>0;G.onWindowInnerSizeChanged();step(3);ok(G.getGameResolutionWidth()===W&&G.getGameResolutionHeight()===H&&M.layoutCount===layout,'zero/minimized viewport retains last valid layout');}finally{gdjs.RuntimeGameRenderer.getWindowInnerWidth=vw;gdjs.RuntimeGameRenderer.getWindowInnerHeight=vh;G.onWindowInnerSizeChanged();step();}
+ if(mode==='settings-layout'){
+  const P=M.settingsUI;
+  if(!P.open)click(M.buttons.find(b=>b.id==='Settings'));
+  for(const language of ['en','id']){
+   const r=P.options.find(o=>o.lang===language).rect;click({x:r.x+r.w/2,y:r.y+r.h/2});step(12);
+   ok(P.open&&G.__i18n.lang===language,'language option stays clickable: '+language);
+   const text=[P.title,P.label,...P.options.map(o=>o.tx),P.note,P.close.tx];
+   for(const [i,t] of text.entries()){
+    const b=t.getBounds(),next=text[i+1]?.getBounds();
+    ok(b.x>=0&&b.y>=0&&b.right<=W&&b.bottom<=H&&(!next||b.bottom<=next.y+1),'Settings text remains bounded and separated: '+i);
+   }
+  }
+  return {checks,viewport:[innerWidth,innerHeight],language:G.__i18n.lang};
+ }
  if(mode==='screenshot'||mode==='resize')return{checks,viewport:[innerWidth,innerHeight],logical:[W,H],title:[O.MenuTitle.getX(),O.MenuTitle.getY(),O.MenuTitle.getWidth(),O.MenuTitle.getHeight()],buttons:M.buttons.map(b=>b.rect),layoutCount:M.layoutCount,invalidSizeSimulation:true};
  for(const b of M.buttons){
   move(b.x,b.y);ok(b.scale>1&&b.scale<M.config.HoverScale,'hover interpolates smoothly from base: '+b.id);step(25);

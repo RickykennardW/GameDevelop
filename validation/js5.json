@@ -4,14 +4,12 @@
       "Stage 1-5 opens from Levels with its story",
       "portal, fireball and hound sheets are loaded",
       "waves and the soundtrack wait for the opening",
-      "Warden helps Astra back on her feet beside the wreck",
-      "Jack comes out of the upright portal (57 masked frames)",
-      "name card JACK / THE UNDEAD COMMANDER with the soundtrack",
-      "The Fallen Commander is the requested music",
-      "he goes back through the portal and it closes",
-      "voice and portal cues were played",
+      "Warden helps Astra stand beside the wreck",
+      "the defenders discuss preparations with no Jack, portal or enemies",
+      "shield comes up and preparation starts before Jack",
       "the stage can start",
       "both heroes stand at their posts",
+      "Finish keeps its endpoint and removes the building and its collider",
       "the crash site and the heroes block no tower placement"
     ],
     "mode": "5",
@@ -21,32 +19,21 @@
         "wakeTalk",
         "lookAround",
         "ruinTalk",
-        "rift",
-        "jackTalk",
-        "reveal",
-        "jackLeave",
-        "withdraw",
-        "vow",
+        "armDefense",
         "posts",
         "play"
       ],
-      "title": [
-        "JACK",
-        "THE UNDEAD COMMANDER",
-        "THE UNDEAD COMMANDER",
-        true
-      ],
       "seen": {
-        "crossOut": 57,
-        "crossIn": 57,
-        "cut": true,
+        "crossOut": 0,
+        "crossIn": 0,
+        "cut": false,
         "feet": 0
       },
       "stats": {
-        "opened": 1,
-        "closed": 1,
-        "passes": 2,
-        "crossed": 2
+        "opened": 0,
+        "closed": 0,
+        "passes": 0,
+        "crossed": 0
       }
     }
   },

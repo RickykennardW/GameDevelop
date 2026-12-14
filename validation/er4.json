@@ -1,31 +1,42 @@
 {
   "result": {
     "checks": [
+      "requested Game Scene opened from Levels",
       "Command asset renders as a friendly world sprite",
       "Five textured ships and a 300-second survival timeline initialize before combat",
       "Opening starts the timer from 05:00 with no wave counter",
+      "Personal ship is clear to the right of both guards and separate from the fleet",
+      "Evacuation HUD counts all passengers in the gameplay viewport",
       "Survival clock follows 1\u00d7",
       "Survival clock follows 2\u00d7",
       "Survival clock follows 5\u00d7",
       "Survival clock follows 10\u00d7",
       "Escape freezes the actual Stage 1-4 timer",
+      "Evacuation HUD reaches 100% and all 12 citizens are counted",
       "All passengers and Command have departed before Jack, while victory remains hidden",
+      "161 native spawn slots resolve with no duplicated or extra monster types",
       "Each threshold schedules exactly one departure at 60/120/180/240/300 simulation seconds",
       "Cutscene owns normal speed and end-of-stage unlock",
       "Both defenders walk to and board the same separate ship",
-      "Jack's finale ends in Mission Complete and unlocks 1-5"
+      "Personal ship lifts; Jack walks out of the animated central portal",
+      "Jack has one localized dialogue line",
+      "Shared shocked reaction stays one line",
+      "Jack charges then launches a fireball",
+      "Fireball hits the private ship",
+      "Ship exits right and Jack returns before the portal finishes closing",
+      "Fade and Mission Complete unlock 1-5 after the cinematic"
     ],
     "info": {
-      "phase": "cinematic",
-      "shot": "privateDialogue",
+      "phase": "",
+      "shot": "fade",
       "wave": 1,
       "elapsed": 300,
       "done": true,
       "types": {
-        "VoidHound": 43,
-        "Basic": 83
+        "Basic": 96,
+        "VoidHound": 65
       },
-      "resolved": 126,
+      "resolved": 161,
       "leaks": [],
       "frames": 620,
       "lives": 20,
@@ -36,6 +47,13 @@
         false
       ],
       "boards": 12,
+      "phaseSpawns": [
+        26,
+        28,
+        32,
+        35,
+        40
+      ],
       "fleet": [
         {
           "id": 1,

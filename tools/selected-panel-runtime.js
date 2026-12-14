@@ -63,7 +63,7 @@ ui.render=()=>{
   const evolutionId=evolution?.type(tower),tier=evolutionId?evolution.tier(tower):0;
   const hasUpgrades=!evolutionId,cfg=hasUpgrades?sv.get(isNebula?'NebulaBloomConfig':isPrism?'SolarPrismConfig':'StarCannonConfig').toJSObject():null;
   const panel=(key,x,y,width,height,color="255;255;255",name="SelectedPanelBackground",z=1)=>{const o=ui.ensure(key,name,z);o.setPosition(x,y);o.setWidth(width);o.setHeight(height);o.setColor(color);o.setOpacity(255);o.hide(false);return o;};
-  const text=(key,value,x,y,width,size=13,color="240;230;255",bold=false)=>{const o=ui.ensure(key,"SelectedPanelText",4);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(width);o.setTextAlignment("left");o.setString(String(value));o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.hide(false);return o;};
+  const text=(key,value,x,y,width,size=13,color="240;230;255",bold=false)=>{const o=ui.ensure(key,"SelectedPanelText",4);o.setPosition(x,y);o.setTextAlignment("left");o.setString(String(value));o.setBold(bold);scene.getGame().__typography.native(o,size,{width,wrap:true});o.setColor(color);o.hide(false);return o;};
   panel("frame",0,0,w,h);
   panel("header",12,10,w-24,42,"255;255;255","SelectedPanelPlaque",2);
   text("title",v.get("TowerName").getAsString().toUpperCase(),22,22,w-66,17,"243;234;255",true);

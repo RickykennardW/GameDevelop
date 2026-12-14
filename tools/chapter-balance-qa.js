@@ -25,6 +25,8 @@
   }
   const R=S.__campaignRun,V=S.getVariables(),P=S.__freePlacement,shop=S.__towerShopUI,star=S.__starCannon,bloom=S.__nebulaBloom,get=n=>S.getObjects(n),num=k=>V.get(k).getAsNumber();
   const types=['StarCannonTower','NebulaBloomTower'],initial=num('Money'),rows=[],purchases=[];
+  const prismMode=mode.includes('boss-prism'),prismType='SolarPrismTower',prism=S.__solarPrism;
+  const buildTypes=prismMode?[...types,prismType]:types,systems={[types[0]]:star,[types[1]]:bloom,[prismType]:prism};
   let spent=0,killGold=0,clearGold=0,observed=0;
   const spawn=R.spawned;
   const watch=e=>{const health=e.getBehavior('Health'),ev=e.getVariables(),release=()=>{if(health.IsDead()&&!ev.get('PathFinished').getAsBoolean())killGold+=ev.get('GoldReward').getAsNumber();e.unregisterDestroyCallback(release);};e.registerDestroyCallback(release);};
@@ -37,7 +39,7 @@
    for(let f=0;f<d;f+=30)samples.push([a.X+(b.X-a.X)*f/d,a.Y+(b.Y-a.Y)*f/d]);
   }
   const sites={};
-  for(const type of types){const range=(type===types[0]?star.stats(0,0):bloom.stats(0,0)).AttackRange;sites[type]=[];
+  for(const type of buildTypes){const range=systems[type].stats(0,0).AttackRange;sites[type]=[];
    for(let y=170;y<990;y+=24)for(let x=280;x<1660;x+=32)if(P.validate(type,x,y,{cost:0}).valid){
     // Coverage is measured in actual road length, with a small opening-lane tie breaker.
     const covered=samples.reduce((n,[a,b],i)=>n+(Math.hypot(a-x,b-y)<range?1+.15*(1-i/samples.length):0),0);
@@ -53,11 +55,25 @@
    const tower=get(type).find(t=>Math.hypot(...P.center(t).map((n,i)=>n-[spot.x,spot.y][i]))<.1);
    ok(tower&&num('Money')===before-cost,'Paid placement '+R.level.Id+' '+type);spent+=cost;purchases.push({wave:num('Wave')+1,type,site:[spot.x,spot.y],cost});close();return true;
   };
-  const upgrade=(tower,path)=>{const system=tower.getName()===types[0]?star:bloom,level=tower.getVariables().get('Path'+path+'Level').getAsNumber(),next=system.config.Paths[path-1].Upgrades[level];if(!next||num('Money')<next.Cost)return false;const before=num('Money');
+  const upgrade=(tower,path)=>{const system=systems[tower.getName()],level=tower.getVariables().get('Path'+path+'Level').getAsNumber(),next=system.config.Paths[path-1].Upgrades[level];if(!next||num('Money')<next.Cost)return false;const before=num('Money');
    if(!system.upgrade(tower,path))return false;
    ok(num('Money')===before-next.Cost,'Paid upgrade '+R.level.Id+' '+next.Name);spent+=next.Cost;purchases.push({wave:num('Wave')+1,type:tower.getName(),path,tier:level+1,cost:next.Cost});return true;
   };
   const invest=wave=>{
+   if(prismMode||mode.includes('boss-focus')){
+    const primary=prismMode?prismType:types[0],level=(t,p)=>t.getVariables().get('Path'+p+'Level').getAsNumber();
+    if(!get(primary).length)buy(primary);
+    const first=get(primary)[0];
+    if(!first)return;
+    if(prismMode&&wave>=3&&!get(types[0]).length){buy(types[0]);if(!get(types[0]).length)return;}
+    if(!prismMode&&get(primary).length<2)buy(primary);
+    for(const path of [2,1])while(level(first,path)<2){if(!upgrade(first,path))return;}
+    while(level(first,1)<4){if(!upgrade(first,1))return;}
+    if(!buy(primary))for(const t of get(primary).slice(1)){
+     for(const path of [1,2])while(level(t,path)<2){if(!upgrade(t,path))break;}
+    }
+    return;
+   }
    // Two explicit bounded policies allow comparison without perfect information
    // or bonus income. Prices, locking and unit stats remain native.
    const cap=mode.includes('focused')?6:[4,6,8,10,12][chapter-1];
@@ -97,7 +113,8 @@
   // Death animations may finish one frame after the victory event. Reward paid
   // observers are settled before recording this balance sample.
   step(5);
-  const result={mission:R.level.Id,chapter,strategy:mixed?(mode.includes('focused')?'mixed-focused':'mixed-area'):speed?'cannon-speed':'cannon-damage',won:R.finished&&num('Lives')>0,startingGold:initial,spent,killGold,clearGold,finalGold:num('Money'),lives:num('Lives'),observed,rows,purchases,fixtureGold:0,fixtureDamage:0};
+  const strategy=prismMode?'boss-prism':mode.includes('boss-focus')?'boss-focus':mixed?(mode.includes('focused')?'mixed-focused':'mixed-area'):speed?'cannon-speed':'cannon-damage';
+  const result={mission:R.level.Id,chapter,strategy,won:R.finished&&num('Lives')>0,startingGold:initial,spent,killGold,clearGold,finalGold:num('Money'),lives:num('Lives'),observed,rows,purchases,fixtureGold:0,fixtureDamage:0};
   results.push(result);console.log('BALANCE PROGRESS '+JSON.stringify({...result,rows:undefined,purchases:undefined}));
   if(num('Lives')<=0){
    step(170);click(10,10,'GameOverUI');step(65);

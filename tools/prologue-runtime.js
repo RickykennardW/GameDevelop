@@ -43,15 +43,17 @@ if(!game.__storyKit){
    const tex=kit.portrait(d.line.Speaker,d.line.Expression);if(tex&&d.portrait.texture!==tex)d.portrait.texture=tex;d.portrait.visible=!!tex;d.hint.text=d.typing()?'':'CLICK  /  SPACE';d.hint.alpha=.55+.45*Math.sin(d.age*4);};
   // rect: {x,y,w,h} panel; s: UI scale; display: CSS px per game px.
   d.layout=(x,y,w,h,s,display,canSkip=true)=>{
-   if(d.caldera){
+   {
     // All three bands (heading, full translated line, controls) share the inner rectangle.
     const pad=12*s,gap=8*s,pw=Math.min(138*s,h-2*pad,w*.22),tx=x+2*pad+pw,tw=x+w-pad-tx;
     const fs=(size,min)=>Math.max(size*s,min/display),bh=fs(28,21);
-    d.name.style.fontSize=fs(16,11);d.title.style.fontSize=fs(10,8);
+    const typography=game.__typography;
+    typography.fit(d.name,'card',{width:tw,scale:s,display,rows:2});
+    typography.fit(d.title,'caption',{width:tw,scale:s,display,rows:2,preserve:true});
     const stack=d.name.width+d.title.width+gap>tw;
-    d.body.style.fontSize=fs(19,13);d.body.style.lineHeight=d.body.style.fontSize*1.16;d.body.style.wordWrapWidth=tw;
+    const content=typography.fit(d.body,'dialogue',{width:tw,scale:s,display,rows:8,value:d.full()});
     const top=d.name.height+(stack?d.title.height:0)+gap;
-    const bodyH=PIXI.TextMetrics.measureText(d.full(),d.body.style).height;
+    const bodyH=content.height;
     const height=Math.max(h,2*pad+top+bodyH+gap+bh);y-=height-h;h=height;
     d.rect={x,y,w,h};d.name.position.set(tx,y+pad);
     d.title.position.set(stack?tx:tx+d.name.width+gap,stack?y+pad+d.name.height:y+pad+(d.name.height-d.title.height)/2);
@@ -64,20 +66,8 @@ if(!game.__storyKit){
     d.portrait.position.set(cx,cy+d.portrait.height/2);
     const bw=Math.min(104*s,(tw-gap)/2),right=x+w-pad,by=y+h-pad-bh/2;
     u.place(d.next,right-bw/2,by,bw,bh,fs(12,9));u.place(d.skip,right-1.5*bw-gap,by,bw,bh,fs(12,9));
-    d.skip.visible=canSkip;d.next.text.text='NEXT';return;
+    d.skip.visible=canSkip;d.next.text.text='NEXT';
    }
-   const f=(n,min)=>Math.max(n*s,min/display),pw=Math.min(h*1.25,170*s),ph=pw;
-   d.plate.clear().beginFill(0x07050f,.94).lineStyle(1.4*s,0xc9a45e,.95).drawRoundedRect(x,y,w,h,8*s).endFill();
-   d.plate.lineStyle(1*s,0x7c5cc0,.45).drawRoundedRect(x+5*s,y+5*s,w-10*s,h-10*s,5*s);
-   d.plate.lineStyle(0).beginFill(0xff8a3d,.5).drawRect(x+18*s,y+h-3*s,w*.28,1.5*s).endFill().beginFill(0xc9a45e,.9).drawPolygon([x+w/2,y-5*s,x+w/2+6*s,y,x+w/2,y+5*s,x+w/2-6*s,y]).endFill();
-   const px=x+14*s+pw/2,py=y+h-10*s;d.portraitFrame.clear().beginFill(0x1b1233,.95).lineStyle(1.2*s,0xc9a45e,.9).drawRoundedRect(px-pw/2,py-ph,pw,ph,8*s).endFill();
-   d.portraitFrame.lineStyle(0).beginFill(0x8a6bc4,.18).drawEllipse(px,py-ph*.45,pw*.42,ph*.38).endFill();
-   if(d.portrait.texture&&d.portrait.texture.width>1){const k=(ph-6*s)/d.portrait.texture.height;d.portrait.scale.set(k);}d.portrait.position.set(px,py-3*s);
-   const tx=px+pw/2+18*s,tw=x+w-tx-18*s;d.name.style.fontSize=f(17,12);d.name.position.set(tx,y+12*s);d.title.style.fontSize=f(9.5,8);d.title.position.set(tx+d.name.width+12*s,y+17*s);
-   d.body.style.fontSize=f(20,13);d.body.style.lineHeight=f(20,13)*1.22;d.body.style.wordWrapWidth=Math.max(60,tw);d.body.position.set(tx,y+40*s);
-   d.hint.style.fontSize=f(9,7);d.hint.position.set(x+w-20*s,y+h-46*s);
-   const bh=Math.max(30*s,22/display);u.place(d.next,x+w-74*s,y+h-bh/2-12*s,110*s,bh,f(12,9));u.place(d.skip,x+w-196*s,y+h-bh/2-12*s,96*s,bh,f(11,8));d.skip.visible=canSkip;
-   d.rect={x,y,w,h};d.next.text.text=d.typing()?'...':'NEXT';
   };
   d.paint=hover=>{u.paint(d.next,hover===d.next.id);u.paint(d.skip,hover===d.skip.id);};
   return d;

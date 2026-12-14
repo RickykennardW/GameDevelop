@@ -1,0 +1,229 @@
+{
+  "result": {
+    "checks": [
+      "Native transition Game Scene",
+      "Native 1-5 intro Skip releases combat",
+      "Paid placement 1-5 SolarPrismTower",
+      "Paid upgrade 1-5 Quickened Prism",
+      "Native authored wave 1-5/1",
+      "Native reward reconciliation 1-5/1",
+      "Authored wave terminates 1-5/1",
+      "Native authored wave 1-5/2",
+      "Native reward reconciliation 1-5/2",
+      "Authored wave terminates 1-5/2",
+      "Paid placement 1-5 StarCannonTower",
+      "Native authored wave 1-5/3",
+      "Native reward reconciliation 1-5/3",
+      "Authored wave terminates 1-5/3",
+      "Native authored wave 1-5/4",
+      "Native reward reconciliation 1-5/4",
+      "Authored wave terminates 1-5/4",
+      "Paid upgrade 1-5 Seeking Facets",
+      "Native authored wave 1-5/5",
+      "Native reward reconciliation 1-5/5",
+      "Authored wave terminates 1-5/5",
+      "Paid upgrade 1-5 Refined Lens",
+      "Native authored wave 1-5/6",
+      "Native reward reconciliation 1-5/6",
+      "Authored wave terminates 1-5/6",
+      "Paid upgrade 1-5 Solar Convergence",
+      "Native authored wave 1-5/7",
+      "Native reward reconciliation 1-5/7",
+      "Authored wave terminates 1-5/7",
+      "Native authored wave 1-5/8",
+      "Native reward reconciliation 1-5/8",
+      "Authored wave terminates 1-5/8",
+      "Native authored wave 1-5/9",
+      "Native reward reconciliation 1-5/9",
+      "Authored wave terminates 1-5/9",
+      "Paid upgrade 1-5 Radiant Escalation",
+      "Native authored wave 1-5/10",
+      "Native reward reconciliation 1-5/10",
+      "Authored wave terminates 1-5/10",
+      "Native authored wave 1-5/11",
+      "Native reward reconciliation 1-5/11",
+      "Native transition Levels"
+    ],
+    "results": [
+      {
+        "mission": "1-5",
+        "chapter": 1,
+        "strategy": "mixed-area",
+        "won": false,
+        "startingGold": 700,
+        "spent": 2690,
+        "killGold": 1809,
+        "clearGold": 997,
+        "finalGold": 816,
+        "lives": 0,
+        "observed": 202,
+        "rows": [
+          {
+            "wave": 1,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 187,
+            "spent": 630,
+            "elapsed": 39.74999999999988,
+            "completed": true
+          },
+          {
+            "wave": 2,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 333,
+            "spent": 630,
+            "elapsed": 40.44999999999984,
+            "completed": true
+          },
+          {
+            "wave": 3,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 274,
+            "spent": 930,
+            "elapsed": 36.70000000000005,
+            "completed": true
+          },
+          {
+            "wave": 4,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 435,
+            "spent": 930,
+            "elapsed": 43.39999999999967,
+            "completed": true
+          },
+          {
+            "wave": 5,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 292,
+            "spent": 1310,
+            "elapsed": 51.249999999999226,
+            "completed": true
+          },
+          {
+            "wave": 6,
+            "lives": 20,
+            "leaks": 0,
+            "bank": 415,
+            "spent": 1510,
+            "elapsed": 63.049999999998555,
+            "completed": true
+          },
+          {
+            "wave": 7,
+            "lives": 17,
+            "leaks": 3,
+            "bank": 289,
+            "spent": 1890,
+            "elapsed": 119.14999999999537,
+            "completed": true
+          },
+          {
+            "wave": 8,
+            "lives": 17,
+            "leaks": 0,
+            "bank": 561,
+            "spent": 1890,
+            "elapsed": 52.499999999999154,
+            "completed": true
+          },
+          {
+            "wave": 9,
+            "lives": 12,
+            "leaks": 5,
+            "bank": 913,
+            "spent": 1890,
+            "elapsed": 108.29999999999599,
+            "completed": true
+          },
+          {
+            "wave": 10,
+            "lives": 4,
+            "leaks": 8,
+            "bank": 499,
+            "spent": 2690,
+            "elapsed": 101.24999999999639,
+            "completed": true
+          },
+          {
+            "wave": 11,
+            "lives": 0,
+            "leaks": 4,
+            "bank": 816,
+            "spent": 2690,
+            "elapsed": 101.69999999999636,
+            "completed": false
+          }
+        ],
+        "purchases": [
+          {
+            "wave": 1,
+            "type": "SolarPrismTower",
+            "site": [
+              1560,
+              770
+            ],
+            "cost": 450
+          },
+          {
+            "wave": 1,
+            "type": "SolarPrismTower",
+            "path": 2,
+            "tier": 1,
+            "cost": 180
+          },
+          {
+            "wave": 3,
+            "type": "StarCannonTower",
+            "site": [
+              1176,
+              794
+            ],
+            "cost": 300
+          },
+          {
+            "wave": 5,
+            "type": "SolarPrismTower",
+            "path": 2,
+            "tier": 2,
+            "cost": 380
+          },
+          {
+            "wave": 6,
+            "type": "SolarPrismTower",
+            "path": 1,
+            "tier": 1,
+            "cost": 200
+          },
+          {
+            "wave": 7,
+            "type": "SolarPrismTower",
+            "path": 1,
+            "tier": 2,
+            "cost": 380
+          },
+          {
+            "wave": 10,
+            "type": "SolarPrismTower",
+            "path": 1,
+            "tier": 3,
+            "cost": 800
+          }
+        ],
+        "fixtureGold": 0,
+        "fixtureDamage": 0
+      }
+    ],
+    "naturalCombat": true,
+    "allPurchasesUseActualPrices": true,
+    "saveUnlockFixture": true,
+    "notHumanWinRateStudy": true
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"mission\":\"1-5\",\"chapter\":1,\"strategy\":\"mixed-area\",\"won\":false,\"startingGold\":700,\"spent\":2690,\"killGold\":1809,\"clearGold\":997,\"finalGold\":816,\"lives\":0,\"observed\":202,\"fixtureGold\":0,\"fixtureDamage\":0}"
+  ],
+  "consoleErrors": []
+}

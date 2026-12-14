@@ -18,6 +18,7 @@
   const cam=S.getLayer(''),shot=n=>{const z=cam.getCameraZoom(),x=cam.getCameraX(),y=cam.getCameraY();cam.setCameraZoom(1.6);cam.setCameraX(start.X+230);cam.setCameraY(start.Y+20);G.getRenderer().getPIXIRenderer().render(S.getRenderer().getPIXIContainer());const c=G.getRenderer().getCanvas(),o=document.createElement('canvas');o.width=800;o.height=Math.round(800*c.height/c.width);o.getContext('2d').drawImage(c,0,0,o.width,o.height);shots[n]=o.toDataURL('image/jpeg',.82);cam.setCameraZoom(z);cam.setCameraX(x);cam.setCameraY(y);};
   if(own){
    ok(box[0]>=surface.left+4&&box[1]>=surface.top-26&&box[3]<=surface.bottom,id+': the entrance stands on the island '+box.join(','));
+   let end=0;while(end<P.length&&P[end].X<=box[2]-6)end++;ok(P.slice(0,end).every(p=>Math.abs(p.Y-start.Y)<1),id+': the road runs straight out of the stair');
    const m=mobs[0];ok(g.active&&g.sprite.visible&&g.sprite.zIndex>m.getZOrder()&&gate.getZOrder()<m.getZOrder(),id+': stair below, vault above the monsters');
    ok(m.getCenterXInScene()<g.sprite.position.x+g.sprite.width-8,id+': the first monster starts under the vault');
   }

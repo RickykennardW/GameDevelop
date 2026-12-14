@@ -61,53 +61,95 @@
       "Phases": [
         {
           "Name": "First minute",
-          "Interval": 2.9,
+          "Interval": 2.3,
+          "Mix": {
+            "Basic": 6,
+            "VoidHound": 2
+          },
+          "HealthScale": 0.9,
+          "SpeedScale": 0.92,
+          "Pattern": [
+            "Basic",
+            "Basic",
+            "Basic",
+            "Basic",
+            "VoidHound",
+            "Basic",
+            "Basic",
+            "VoidHound"
+          ]
+        },
+        {
+          "Name": "Second minute",
+          "Interval": 2.08,
           "Mix": {
             "Basic": 3,
             "VoidHound": 2
           },
-          "HealthScale": 0.9,
-          "SpeedScale": 0.92
-        },
-        {
-          "Name": "Second minute",
-          "Interval": 2.6,
-          "Mix": {
-            "Basic": 4,
-            "VoidHound": 3
-          },
           "HealthScale": 0.95,
-          "SpeedScale": 0.95
+          "SpeedScale": 0.95,
+          "Pattern": [
+            "Basic",
+            "VoidHound",
+            "Basic",
+            "Basic",
+            "VoidHound"
+          ]
         },
         {
           "Name": "Third minute",
-          "Interval": 2.4,
+          "Interval": 1.86,
           "Mix": {
-            "Basic": 6,
+            "Basic": 5,
             "VoidHound": 2
           },
           "HealthScale": 1.0,
-          "SpeedScale": 0.97
+          "SpeedScale": 0.97,
+          "Pattern": [
+            "Basic",
+            "Basic",
+            "VoidHound",
+            "VoidHound",
+            "Basic",
+            "Basic",
+            "Basic"
+          ]
         },
         {
           "Name": "Fourth minute",
-          "Interval": 2.2,
+          "Interval": 1.7,
           "Mix": {
-            "Basic": 6,
+            "Basic": 3,
             "VoidHound": 3
           },
           "HealthScale": 1.05,
-          "SpeedScale": 1.0
+          "SpeedScale": 1.0,
+          "Pattern": [
+            "Basic",
+            "VoidHound",
+            "VoidHound",
+            "Basic",
+            "VoidHound",
+            "Basic"
+          ]
         },
         {
           "Name": "Final minute",
-          "Interval": 2.0,
+          "Interval": 1.49,
           "Mix": {
-            "Basic": 6,
+            "Basic": 3,
             "VoidHound": 3
           },
           "HealthScale": 1.1,
-          "SpeedScale": 1.0
+          "SpeedScale": 1.0,
+          "Pattern": [
+            "Basic",
+            "VoidHound",
+            "Basic",
+            "VoidHound",
+            "VoidHound",
+            "Basic"
+          ]
         }
       ],
       "Departures": [
@@ -116,7 +158,8 @@
         180,
         240,
         300
-      ]
+      ],
+      "ActiveLimit": 44
     }
   },
   "Sounds": {

@@ -8,7 +8,8 @@ if(!r){
  const level=C.known.get(C.active),chapter=C.config.Chapters[level.Chapter-1],u=game.__campaignWidgets(scene),destroyUI=u.dispose;
  r=scene.__campaignRun=Object.assign(u,{scene,level,chapter,now:0,realAge:0,killCount:0,started:new Set(),pendingWave:false,boss:null,bossKilled:false,bossEscaped:false,finished:false,resultAge:0,transition:null,disposed:false});
  sv.get('Money').setNumber(level.StartingGold);sv.get('Lives').setNumber(level.StartingLives);sv.get('MaximumWave').setNumber(level.Waves.length);sv.get('CampaignLevelId').setString(level.Id);sv.get('WaveMode').setString('Waiting');
- r.result=new PIXI.Container();u.root.addChild(r.result);r.resultShade=new PIXI.Graphics();r.result.addChild(r.resultShade);r.resultTitle=u.text('',33,0xf0e1b3,true,r.result);r.resultInfo=u.text('',15,0xbdcce1,false,r.result);r.resultProgress=u.text('',12,0xc8ba94,false,r.result);r.resultButtons=[u.button('nextmission','NEXT MISSION',r.result),u.button('levels','RETURN TO LEVELS',r.result),u.button('menu','MAIN MENU',r.result)];
+ r.result=new PIXI.Container();u.root.addChild(r.result);r.resultShade=new PIXI.Graphics();r.result.addChild(r.resultShade);r.resultTitle=u.text('',32,0xf0e1b3,true,r.result);r.resultInfo=u.text('',18,0xbdcce1,false,r.result);r.resultProgress=u.text('',13,0xc8ba94,false,r.result);r.resultButtons=[u.button('nextmission','NEXT STAGE',r.result),u.button('levels','RETURN TO STAGES',r.result),u.button('menu','MAIN MENU',r.result)];
+ r.nextStageInfo=u.text('',13,0xc8ba94,false,r.resultButtons[0].container);
  r.bossUI=new PIXI.Container();u.root.addChild(r.bossUI);r.bossPanel=new PIXI.Graphics();r.bossUI.addChild(r.bossPanel);r.bossBar=new PIXI.Graphics();r.bossUI.addChild(r.bossBar);r.bossMask=new PIXI.Graphics();r.bossUI.addChild(r.bossMask);r.bossSub=u.text('',9,0x9aa0c0,true,r.bossUI);r.bossBurst=u.text('',13,0xffe2a8,true,r.bossUI);r.bossFx={trail:1,hold:0,flash:0,shake:0,lastHP:-1,burst:0,burstAge:9,shown:0};r.bossName=u.text('',14,0xe9cb97,true,r.bossUI);r.bossHealth=u.text('',10,0xcdd6ed,false,r.bossUI);r.bossHint=u.text('',11,0xc0c4dc,false,r.bossUI);r.bossRing=new PIXI.Graphics();r.bossRing.zIndex=11980;scene.getLayer('').getRenderer().getRendererObject().addChild(r.bossRing);
  r.rewardFor=(type,boss=false)=>boss?chapter.Boss.Reward:level.EnemyRewards?.[type]??sv.get('EnemyTypes').getChild(type).getChild('Reward').getAsNumber();
  r.wavePlan=wave=>{
@@ -22,13 +23,14 @@ if(!r){
    queue.splice(0,queue.length,...ordinary);
   }
   // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Undead Commander; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner; Chapter 5: Joker, the Final Conductor); default is the Void Golem.
+  if(level.Survival&&scene.__outpost?.slots)queue.splice(0,queue.length,...scene.__outpost.slots.map(slot=>slot.type));
   if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
  // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
  r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready);
  r.spawned=(enemy,type,index)=>{
-  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.())||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
+  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.(index))||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
   v.get('GoldReward').setNumber(r.rewardFor(type,isBoss));v.get('CampaignBoss').setBoolean(isBoss);
   health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;
@@ -62,6 +64,38 @@ if(!r){
   if(!b.reservesQueued&&c.Reserves.length&&h.Health()/h.MaxHealth()<=c.ReserveThreshold){b.reservesQueued=true;b.reservesNoticeUntil=r.now+3;const m=scene.__waveManager,price=c.Reserves.reduce((n,t)=>n+r.rewardFor(t),0);m.queue.push(...c.Reserves);m.elapsed=0;m.composition.budget+=price;m.composition.spent+=price;sv.get('WaveBudget').add(price);sv.get('WaveBudgetSpent').add(price);sv.get('EnemiesToSpawn').setNumber(m.queue.length-m.index);sv.get('WaveSpawningFinished').setBoolean(false);sv.get('WaveEnemyCount').add(c.Reserves.length);}
   if(!jack&&(state.casting||r.now<b.shieldUntil||b.age<1.3)){const x=e.getCenterXInScene(),y=e.getCenterYInScene(),entrance=b.age<1.3;r.bossRing.lineStyle(2,state.casting?0xd4a3ed:0x91cce4,entrance?1-b.age/1.3:.75).beginFill(0x8d6bc9,.05).drawCircle(x,y,entrance?30+75*b.age/1.3:state.casting?100:74).endFill();}
  };
+ r.drawJackPanel=(W,display)=>{
+  const unit=1/Math.max(.01,display),cheats=scene.__devCheats;
+  const dev=cheats?.enabled()?cheats.geometry().button:scene.__audio.geometry().button;
+  const shop=scene.__towerShopUI?.gameArea.right??W,right=shop-20*unit;
+  const next=dev.x+dev.w+12*unit,inline=right-next>=230*unit;
+  const x=inline?next:12*unit,y=inline?dev.y:dev.y+dev.h+10*unit;
+  const w=Math.max(1,Math.min((inline?416:310)*unit,right-x)),h=72*unit;
+  r.jackBarRect={x,y,w,h,inline};
+  const e=r.boss.enemy,health=e.getBehavior('Health'),max=health.MaxHealth(),hp=Math.max(0,health.Health());
+  const ratio=Math.min(1,hp/max),locale=game.__i18n?.lang==='id'?'id-ID':'en-US';
+  const px=x+32*unit,py=y+h/2,rx=x+65*unit,rw=Math.max(1,x+w-10*unit-rx),barY=y+34*unit;
+  const panel=r.bossPanel.clear(),bar=r.bossBar.clear();
+  panel.lineStyle(unit,0xb98c57).beginFill(0x0d1023,.97).drawRoundedRect(x,y,w,h,7*unit).endFill();
+  panel.lineStyle(unit,0xbe715e).beginFill(0x39152a).drawCircle(px,py,25*unit).endFill();
+  bar.lineStyle(unit,0xb98c57).beginFill(0x25152a).drawRoundedRect(rx,barY,rw,18*unit,3*unit).endFill().lineStyle(0);
+  if(ratio>0)bar.beginFill(ratio<=.5?0xbe3d34:0xa02843).drawRoundedRect(rx,barY,rw*ratio,18*unit,3*unit).endFill();
+  bar.lineStyle(unit,0xffe1b4,.7).moveTo(rx+rw*.5,barY).lineTo(rx+rw*.5,barY+3*unit).lineStyle(0);
+  const text=(node,value,row,size,center=false)=>{
+   node.text=value;node.visible=true;node.alpha=1;node.scale.set(1);node.anchor.set(center?.5:0,.5);
+   node.style.fontSize=size*unit;node.position.set(center?rx+rw/2:rx,y+row*unit);
+   if(node.width>rw)node.scale.x=rw/node.width;
+  };
+  text(r.bossName,'JACK',19,17);
+  r.bossSub.visible=false;
+  text(r.bossHealth,Math.ceil(hp).toLocaleString(locale)+' / '+max.toLocaleString(locale)+'  •  '+Math.floor(ratio*100)+'%',43,11,true);
+  text(r.bossHint,scene.__jack.hint(e),61,10);
+  r.bossSub.style.fill=0xe3a39b;r.bossHint.style.fill=ratio<=.5?0xffb08a:0xc9cce4;r.bossBurst.visible=false;
+  const portrait=r.bossPortrait;
+  portrait.position.set(px,py);portrait.scale.set(52*unit/portrait.texture.height);
+  r.bossMask.clear().beginFill(0xffffff).drawCircle(px,py,24*unit).endFill();portrait.mask=r.bossMask;
+  r.bossUI.addChild(portrait);
+ };
  r.after=()=>{
   if(r.disposed)return;const time=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,time.getElapsedTime()/1000)),real=time.getTimeScale()>0?dt/time.getTimeScale():0;r.realAge+=real;
   if(r.bossEscaped){sv.get('Lives').setNumber(0);scene.getObjects('LivesText')[0]?.setString('0');}
@@ -71,7 +105,8 @@ if(!r){
   if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4','1-5'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
   const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
   r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();
-  if(r.bossUI.visible){
+  if(r.bossUI.visible&&level.Id==='1-5')r.drawJackPanel(W,display);
+  else if(r.bossUI.visible){
    // Boss bar (user, 2026-12-10): framed portrait, thick bar with a lagging damage trail, hit flash and shake,
    // 10% notches, fill-up on arrival, low-HP pulse and a running damage counter beside the bar.
    const b=r.boss,e=b.enemy,h=e.getBehavior('Health'),F=r.bossFx,jack=!!e.__jackState,queen=!!e.__queenState,king=!!e.__kingState,ace=!!e.__aceState,joker=!!e.__jokerState,mw=scene.__towerShopUI?.sidebarX||W,bw=Math.min(360*s,mw*.46),hud=scene.getObjects('HUDPanel')[0],hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(Number.isFinite),y0=Math.max(83*s,hudBottom+28*s,...notices.map(bottom=>bottom+32*s));
@@ -112,14 +147,40 @@ if(!r){
    fit(r.bossHealth,bw-8*s,font(10,8),font(8,6));
    r.bossPortrait.position.set(ox,oy);r.bossPortrait.scale.set(orad*2.15/r.bossPortrait.texture.height);r.bossPortrait.tint=F.flash>.3?0xffc4c4:0xffffff;r.bossMask.clear().beginFill(0xffffff).drawCircle(ox,oy,orad).endFill();r.bossPortrait.mask=r.bossMask;r.bossUI.addChild(r.bossPortrait);
   }
-  if(level.Id==='1-4')r.resultButtons[0].text.text='NEXT STAGE 1-5 — THE RIFT COMMANDER';
   const allowed=[];
   if(r.result.visible){
-   r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();r.resultTitle.text=level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':level.Boss?'BOSS DEFEATED':'MISSION COMPLETE';r.resultTitle.position.set(W/2,H/2-133*s);r.resultTitle.style.fontSize=font(32,18);r.resultInfo.text=level.Id+'  /  '+level.Name;r.resultInfo.position.set(W/2,H/2-85*s);r.resultInfo.style.fontSize=font(16,11);r.resultProgress.text=sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';r.resultProgress.position.set(W/2,H/2-48*s);r.resultProgress.style.fontSize=font(12,9);r.resultButtons.forEach((b,i)=>{r.place(b,W/2,H/2+(20+72*i)*s,300*s,Math.max(48*s,28/display),font(14,10));b.visible=i!==0||level.Index<C.config.Levels.length&&C.chapterVisible(C.config.Levels[level.Index].Chapter);b.enabled=i!==0||C.available(C.config.Levels[level.Index]?.Id);if(b.visible)allowed.push(b);});
+   r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();
+   const next=C.config.Levels[level.Index],chapterEnd=level.Id==='1-5',tr=t=>game.__i18n?.tr(t)||t;
+   r.resultTitle.text=chapterEnd?'CHAPTER 01 COMPLETE':level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':'MISSION COMPLETE';
+   r.resultInfo.text=chapterEnd?'EMBERFALL':level.Id+'  /  '+tr(level.Name);
+   r.resultProgress.text=chapterEnd?'TO BE CONTINUED...':sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';
+   r.resultButtons[0].text.text=chapterEnd?'RETURN TO CHAPTERS':'NEXT STAGE';
+   r.nextStageInfo.text=next?chapterEnd?tr('CHAPTER 2 — TIDELANDS'):next.Id+' · '+tr(next.Name):'';
+   const type=game.__typography,headingWidth=Math.min(W-32/display,640*s),column=Math.min(W-36/display,Math.max(330*s,258/display));
+   const gap=Math.max(10*s,8/display),bh=Math.max(56*s,44/display);
+   const headings=[[r.resultTitle,'screen'],[r.resultInfo,'card'],[r.resultProgress,'caption']];
+   const metrics=headings.map(([t,role])=>type.fit(t,role,{width:headingWidth,scale:s,display,rows:2}));
+   for(const [i,b] of r.resultButtons.entries()){
+    b.visible=i!==0||!!next&&C.chapterVisible(next.Chapter);
+    b.enabled=i!==0||C.available(next?.Id);
+    if(b.visible)allowed.push(b);
+   }
+   const height=metrics.reduce((sum,m)=>sum+m.height,0)+gap*(headings.length+allowed.length)+allowed.length*bh;
+   let y=Math.max(12/display,(H-height)/2);
+   for(const [i,[t]] of headings.entries()){t.position.set(W/2,y+metrics[i].height/2);y+=metrics[i].height+gap;}
+   y+=gap;
+   for(const b of allowed){r.place(b,W/2,y+bh/2,column,bh,font(16,11));y+=bh+gap;}
+   r.nextStageInfo.visible=!!next;
+   type.fit(r.nextStageInfo,'caption',{width:column-24,height:bh/2,display,scale:s,rows:2});
+   r.nextStageInfo.position.set(0,bh*.2);
+   if(next)r.resultButtons[0].text.position.y=-bh*.18;
   }
   if(level.Prologue&&scene.__prologue)scene.__prologue.after(real,dt);
   const action=r.input(r.transition?[]:allowed);for(const b of r.resultButtons)r.paint(b,r.hover===b.id);
-  if(action==='levels')r.leave(C.config.LevelsScene);else if(action==='menu')r.leave(C.config.MenuScene);else if(action==='nextmission')r.leave(C.config.GameplayScene,C.config.Levels[level.Index].Id);
+  if(action==='levels')r.leave(C.config.LevelsScene);else if(action==='menu')r.leave(C.config.MenuScene);else if(action==='nextmission'){
+   if(level.Id==='1-5'){C.chapter=2;C.selected='2-1';r.leave(C.config.LevelsScene);}
+   else r.leave(C.config.GameplayScene,C.config.Levels[level.Index].Id);
+  }
   if(r.transition){r.transition.age+=real;r.root.alpha=Math.max(0,1-r.transition.age/.3);if(r.transition.age>=.3&&!r.transition.requested){r.transition.requested=true;gdjs.evtTools.runtimeScene.replaceScene(scene,r.transition.target,false);}}
   r.before();
  };

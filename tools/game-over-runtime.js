@@ -51,7 +51,8 @@ if(!go){
   if(go.layoutKey!==key){
    go.layoutKey=key;go.layoutCount=(go.layoutCount||0)+1;overlay.clear().beginFill(0xffffff).drawRect(0,0,W,H).endFill();
    ornament.clear().lineStyle(1,0xc2a5aa,.55).moveTo(-146,0).lineTo(-18,0).moveTo(18,0).lineTo(146,0).beginFill(0xd6b7bd,.7).drawPolygon([0,-4,4,0,0,4,-4,0]).endFill();
-   title.style.fontSize=52*scale;title.style.letterSpacing=3*scale;prompt.style.fontSize=Math.max(11*scale,10/display);prompt.style.letterSpacing=1.5*scale;
+   game.__typography.fit(title,'display',{width:W*.85,scale,display,rows:2});
+   game.__typography.fit(prompt,'caption',{width:W*.65,scale,display,rows:2});
    for(const b of go.buttons){b.label.setCharacterSize(Math.max(b.id==='Restart'?18:15,Math.ceil((b.id==='Restart'?12:11)/(scale*display))));b.label.setWrapping(true);b.label.setWrappingWidth(320*scale);b.label.setTextAlignment('center');}
   }
   const black=go.blackStart!==undefined?smooth((go.age-go.blackStart)/config.BlackSeconds):0;

@@ -314,7 +314,7 @@
                     {
                       "name": "HP",
                       "type": "number",
-                      "value": 2800
+                      "value": 50000
                     },
                     {
                       "name": "Armor",
@@ -324,7 +324,7 @@
                     {
                       "name": "Speed",
                       "type": "number",
-                      "value": 34
+                      "value": 32.3
                     },
                     {
                       "name": "Reward",
@@ -369,7 +369,7 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Undead Hound Summon: Jack plants his burning sword and ten Void Hounds climb out of the ground, five at a time (25-30 s cooldown after the last one). Between summons his sword strike staggers the nearest tower. He is never shielded: keep firing."
+                      "value": "Undead Hound Summon: Jack plants his burning sword and twenty Void Hounds climb out of the ground in two packs of ten (25–30 s cooldown after recovery). His fireball stuns one tower for 3 s. He is never shielded: keep firing."
                     },
                     {
                       "name": "Type",
@@ -3491,7 +3491,7 @@
                         {
                           "name": "SpawnInterval",
                           "type": "number",
-                          "value": 2.9
+                          "value": 2.3
                         },
                         {
                           "name": "HealthScale",
@@ -3530,7 +3530,7 @@
                 {
                   "name": "ExpectedKillGold",
                   "type": "number",
-                  "value": 1260
+                  "value": 1610
                 },
                 {
                   "name": "MapId",
@@ -3638,7 +3638,7 @@
                 {
                   "name": "Name",
                   "type": "string",
-                  "value": "The Rift Devourer"
+                  "value": "The Rift Commander"
                 },
                 {
                   "name": "StartingGold",
@@ -4638,7 +4638,7 @@
                 {
                   "name": "Identity",
                   "type": "string",
-                  "value": "The Rift Devourer: everything Chapter 1 taught, a first elite, then the boss."
+                  "value": "The Rift Commander: defend the crash site until Jack returns on the final wave."
                 },
                 {
                   "name": "DefaultEnemy",
@@ -42652,7 +42652,7 @@
                     {
                       "name": "Title",
                       "type": "string",
-                      "value": "THE FALLEN COMMANDER"
+                      "value": "THE RIFT COMMANDER"
                     },
                     {
                       "name": "Subtitle",
@@ -42662,12 +42662,12 @@
                     {
                       "name": "RecordTitle",
                       "type": "string",
-                      "value": "1-5  -  The Fallen Commander"
+                      "value": "1-5  -  The Rift Commander"
                     },
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in."
+                      "value": "The defenders survive their crash. Jack dies in Emberfall after opening a Rift that takes them both."
                     },
                     {
                       "name": "Category",
@@ -42682,7 +42682,7 @@
                     {
                       "name": "StageClear",
                       "type": "string",
-                      "value": "MISSION COMPLETE"
+                      "value": "CHAPTER 01 COMPLETE"
                     },
                     {
                       "name": "Secured",
@@ -42980,12 +42980,12 @@
                                 {
                                   "name": "0",
                                   "type": "number",
-                                  "value": 196
+                                  "value": 205
                                 },
                                 {
                                   "name": "1",
                                   "type": "number",
-                                  "value": 912
+                                  "value": 948
                                 }
                               ]
                             },
@@ -42996,35 +42996,14 @@
                                 {
                                   "name": "0",
                                   "type": "number",
-                                  "value": 242
+                                  "value": 155
                                 },
                                 {
                                   "name": "1",
                                   "type": "number",
-                                  "value": 912
+                                  "value": 927
                                 }
                               ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Portal",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 540
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 690
-                            },
-                            {
-                              "name": "2",
-                              "type": "number",
-                              "value": -1
                             }
                           ]
                         },
@@ -43077,7 +43056,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Warden... are you there?"
+                              "value": "Warden... are you all right?"
                             },
                             {
                               "name": "Key",
@@ -43103,7 +43082,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "I've got you. Easy. Can you stand?"
+                              "value": "I’m all right. How about you?"
                             },
                             {
                               "name": "Key",
@@ -43124,12 +43103,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "worried"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "I think so. The ship won't fly again."
+                              "value": "I am too... but our ship..."
                             },
                             {
                               "name": "Key",
@@ -43150,12 +43129,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "worried"
+                              "value": "neutral"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The whole district is gone."
+                              "value": "Looks like we aren’t leaving on this ship."
                             },
                             {
                               "name": "Key",
@@ -43176,12 +43155,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "worried"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "That energy... It's a rift. Right in front of us!"
+                              "value": "That armored creature... it said the same thing as the Nova Wisp."
                             },
                             {
                               "name": "Key",
@@ -43197,37 +43176,6 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Jack"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "neutral"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "You fell from the sky, and still you stand."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_05.lines_06"
-                            },
-                            {
-                              "name": "Voice",
-                              "type": "string",
-                              "value": "JackLowGrowl"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
                               "value": "Warden"
                             },
                             {
@@ -43238,79 +43186,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Who are you?"
+                              "value": "Yes. And its power was nothing like the monsters we’ve faced."
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_05.lines_07"
+                              "value": "story.emberfall_01_05.lines_06"
                             }
                           ]
                         },
                         {
-                          "name": "7",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Jack"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "threatening"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "I am Jack. I commanded the dead before your stars were lit."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_05.lines_08"
-                            },
-                            {
-                              "name": "Voice",
-                              "type": "string",
-                              "value": "JackThreatGrowl"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "8",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "Jack"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": "laugh"
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "My hounds hunt first. If you live, you will face me."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.emberfall_01_05.lines_09"
-                            },
-                            {
-                              "name": "Voice",
-                              "type": "string",
-                              "value": "JackLaughShort"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "9",
+                          "name": "6",
                           "type": "structure",
                           "children": [
                             {
@@ -43326,17 +43212,17 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "He isn't afraid of us at all."
+                              "value": "Do you think he’ll come back?"
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_05.lines_10"
+                              "value": "story.emberfall_01_05.lines_07"
                             }
                           ]
                         },
                         {
-                          "name": "10",
+                          "name": "7",
                           "type": "structure",
                           "children": [
                             {
@@ -43352,12 +43238,64 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Then we'll give him a reason to be."
+                              "value": "I’m sure he isn’t finished with us."
                             },
                             {
                               "name": "Key",
                               "type": "string",
-                              "value": "story.emberfall_01_05.lines_11"
+                              "value": "story.emberfall_01_05.lines_08"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "We need to prepare our defenses before he returns."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_09"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "9",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Right! We can’t let our guard down this time!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_10"
                             }
                           ]
                         }
@@ -43389,12 +43327,12 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "happy"
+                              "value": "worried"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "He fell! Warden, we did it!"
+                              "value": "Is he... defeated?"
                             },
                             {
                               "name": "Key",
@@ -43420,7 +43358,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "Stay behind me. He's still moving."
+                              "value": "I think so. But stay alert."
                             },
                             {
                               "name": "Key",
@@ -43436,27 +43374,22 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Jack"
+                              "value": "Astra"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "defeated"
+                              "value": "worried"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "You fought well. And you stand exactly where I wanted you."
+                              "value": "Who are you, really...? Why were you looking for us?"
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_05.cinematic_03"
-                            },
-                            {
-                              "name": "Voice",
-                              "type": "string",
-                              "value": "JackLowGrowl"
                             }
                           ]
                         },
@@ -43467,22 +43400,27 @@
                             {
                               "name": "Speaker",
                               "type": "string",
-                              "value": "Wardens"
+                              "value": "Jack"
                             },
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "surprised"
+                              "value": "defeated"
                             },
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "!!!"
+                              "value": "If I cannot take you..."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_05.cinematic_04"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackDefeatGroan"
                             }
                           ]
                         },
@@ -43503,12 +43441,204 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The Rift is hungry."
+                              "value": "...perhaps he can."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.emberfall_01_05.cinematic_05"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackLowGrowl"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "5",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Astra! Get back!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_06"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "6",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Warden! What’s he doing?!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_07"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "7",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Warden!!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_08"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Take my hand!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_09"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "9",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "WARDEN!!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_10"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "10",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "ASTRA!!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_11"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "11",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "defeated"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "His Majesty will be pleased."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_12"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackLowGrowl"
                             }
                           ]
                         }
@@ -43553,7 +43683,7 @@
                     {
                       "name": "RecordSummary",
                       "type": "string",
-                      "value": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in."
+                      "value": "The defenders survive their crash. Jack dies in Emberfall after opening a Rift that takes them both."
                     },
                     {
                       "name": "Lines",
@@ -43576,7 +43706,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The defenders’ ship came down in a ruined district. Both of them walked away from the wreck."
+                              "value": "The defenders’ ship crashed in a ruined district. Both survived the crash."
                             },
                             {
                               "name": "Key",
@@ -43602,7 +43732,7 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "The creature from the spaceport calls itself Jack, the Undead Commander. Burning cracks run from his chest to his helmet."
+                              "value": "Jack returned through a Rift after the defenders prepared the battlefield."
                             },
                             {
                               "name": "Key",
@@ -43628,38 +43758,12 @@
                             {
                               "name": "Text",
                               "type": "string",
-                              "value": "He calls hounds out of the ground, ten at a time, and fights with a burning sword."
+                              "value": "Jack died in Emberfall. The final Rift took only Warden and Astra before it collapsed."
                             },
                             {
                               "name": "Key",
                               "type": "string",
                               "value": "story.story_emberfall_01_05.lines_03"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "3",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Speaker",
-                              "type": "string",
-                              "value": "FieldLog"
-                            },
-                            {
-                              "name": "Expression",
-                              "type": "string",
-                              "value": ""
-                            },
-                            {
-                              "name": "Text",
-                              "type": "string",
-                              "value": "He was beaten, but the Rift he opened took Warden and Astra. Their position is unknown."
-                            },
-                            {
-                              "name": "Key",
-                              "type": "string",
-                              "value": "story.story_emberfall_01_05.lines_04"
                             }
                           ]
                         }
@@ -57219,6 +57323,48 @@
         "// The language is a device preference (localStorage), apart from campaign saves: Fresh Start, Prologue replay and",
         "// campaign resets never touch it.",
         "const game=runtimeScene.getGame();",
+        "if(!game.__typography){",
+        " const serif=\"'Cinzel','Palatino Linotype',Georgia,serif\",body=\"'Cormorant Garamond','Palatino Linotype',Georgia,serif\",ui=\"Arial,sans-serif\";",
+        " const roles={",
+        "  display:[serif,36,600,1.16,1,19],screen:[serif,32,700,1.17,.65,17],",
+        "  section:[serif,23,700,1.2,.35,14],card:[serif,18,700,1.2,.2,12],",
+        "  body:[ui,16,500,1.28,0,12],dialogue:[body,20,600,1.22,0,13],",
+        "  button:[ui,16,700,1.18,.3,11],caption:[ui,13,500,1.22,.2,10],",
+        "  numeric:[ui,18,700,1.16,.1,12],tooltip:[ui,14,500,1.25,0,11]",
+        " };",
+        " const type=game.__typography={roles};",
+        " type.fit=(text,role,{width=Infinity,height=Infinity,scale=1,display=1,rows=1,size,min,preserve=false,value}={})=>{",
+        "  const [family,base,weight,leading,tracking,minimum]=roles[role],style=text.style;",
+        "  const floor=(min??minimum)/Math.max(.01,display),target=Math.max(floor,(size??base)*scale);",
+        "  if(!preserve){style.fontFamily=family;style.fontWeight=String(weight);style.letterSpacing=tracking*scale;}",
+        "  const full=value??text._text??text.text??'', finiteWidth=Number.isFinite(width);",
+        "  const key=[role,full,width,height,scale,display,rows,size,min,preserve,style.fontFamily,style.fontWeight,style.letterSpacing].join('\\u001f');",
+        "  const previous=text.__typographyFit;",
+        "  if(previous?.key===key&&previous.size===style.fontSize&&previous.wrap===style.wordWrap&&previous.width===style.wordWrapWidth)return previous.result;",
+        "  style.wordWrapWidth=finiteWidth?Math.max(1,width):10000;",
+        "  style.breakWords=rows!==1&&finiteWidth;",
+        "  const measure=(n,wrap)=>{",
+        "   style.fontSize=n;style.lineHeight=n*leading;style.wordWrap=wrap;",
+        "   return PIXI.TextMetrics.measureText(full,style);",
+        "  };",
+        "  const fits=m=>m.width<=width+.5&&m.height<=height+.5&&m.lines.length<=rows;",
+        "  let m=measure(target,false);",
+        "  if(rows>1&&!fits(m))m=measure(target,true);",
+        "  for(let n=target;!fits(m)&&n>floor;){n=Math.max(floor,n-.5);m=measure(n,rows>1);}",
+        "  const result={width:m.width,height:m.height,lines:m.lines.length,fit:fits(m)};",
+        "  text.__typographyFit={key,size:style.fontSize,wrap:style.wordWrap,width:style.wordWrapWidth,result};",
+        "  return result;",
+        " };",
+        " type.native=(text,size,{width,min=11,wrap=false}={})=>{",
+        "  const value=text.getString(),key=[value,game.__i18n?.lang,size,width,min,wrap].join('\\u001f');",
+        "  if(text.__nativeFit===key&&text.getCharacterSize()===text.__nativeFitSize)return text;",
+        "  text.setWrapping(wrap);if(wrap&&Number.isFinite(width))text.setWrappingWidth(width);",
+        "  if(text.getCharacterSize()!==size)text.setCharacterSize(size);",
+        "  if(Number.isFinite(width)&&!wrap)while(text.getWidth()>width&&text.getCharacterSize()>min)text.setCharacterSize(text.getCharacterSize()-1);",
+        "  text.__nativeFit=key;text.__nativeFitSize=text.getCharacterSize();",
+        "  return text;",
+        " };",
+        "}",
         "if(!game.__i18n){",
         " const raw=game.getVariables().has('Localization')?game.getVariables().get('Localization').toJSObject():{};",
         " const I=game.__i18n={languages:raw.Languages||['en','id'],lang:'en',storageKey:raw.StorageKey||'starfallBastion.language',",
@@ -57401,8 +57547,13 @@
         "  const u={scene,layer,root,down:scene.getGame().getInputManager().isMouseButtonPressed(0),pressed:'',hover:''};",
         "  u.text=(value,size=14,color=0xc6c9e0,bold=false,parent=root)=>{const t=new PIXI.Text(value,{fontFamily:'Arial',fontSize:size,fill:color,fontWeight:bold?'bold':'normal',align:'center'});t.anchor.set(.5);parent.addChild(t);return t;};",
         "  u.button=(id,label,parent=root)=>{const container=new PIXI.Container(),frame=new PIXI.Graphics();container.addChild(frame);parent.addChild(container);const text=u.text(label,14,0xe8e1d0,true,container);return{id,container,frame,text,enabled:true,visible:true};};",
-        "  u.place=(b,x,y,w,h,font=14)=>{b.container.position.set(x,y);b.rect={x:x-w/2,y:y-h/2,w,h};b.w=w;b.h=h;b.text.style.fontSize=font;b.text.position.set(0,0);};",
-        "  u.paint=(b,hot=false)=>{b.container.visible=b.visible!==false;const key=[b.w,b.h,hot,b.enabled].join(':');if(b.key===key)return;b.key=key;const g=b.frame;g.clear().lineStyle(1,hot?0xe4cf93:b.enabled?0x897658:0x3e3e55,.9).beginFill(hot?0x292343:0x11162b,b.enabled?.96:.65).drawRoundedRect(-b.w/2,-b.h/2,b.w,b.h,6).endFill();g.lineStyle(.7,0x747fae,.35).drawRoundedRect(-b.w/2+4,-b.h/2+4,b.w-8,b.h-8,3);b.text.alpha=b.enabled?1:.4;};",
+        "  u.place=(b,x,y,w,h,font=16)=>{b.container.position.set(x,y);b.rect={x:x-w/2,y:y-h/2,w,h};b.w=w;b.h=h;b.font=font;b.text.position.set(0,0);};",
+        "  u.paint=(b,hot=false)=>{",
+        "   b.container.visible=b.visible!==false;",
+        "   if(b.container.visible&&b.w>0)campaignGame.__typography.fit(b.text,'button',{width:b.w-16,height:b.h-6,size:b.font,min:Math.min(11,b.font),rows:2,preserve:true});",
+        "   const key=[b.w,b.h,hot,b.enabled].join(':');if(b.key===key)return;b.key=key;",
+        "   const g=b.frame;g.clear().lineStyle(1,hot?0xe4cf93:b.enabled?0x897658:0x3e3e55,.9).beginFill(hot?0x292343:0x11162b,b.enabled?.96:.65).drawRoundedRect(-b.w/2,-b.h/2,b.w,b.h,6).endFill();g.lineStyle(.7,0x747fae,.35).drawRoundedRect(-b.w/2+4,-b.h/2+4,b.w-8,b.h-8,3);b.text.alpha=b.enabled?1:.4;",
+        "  };",
         "  u.input=buttons=>{const input=scene.getGame().getInputManager(),down=input.isMouseButtonPressed(0);if(scene.getVariables().get('DevUIConsumesClick').getAsBoolean()){u.hover='';u.pressed='';u.down=down;return'';}const x=gdjs.evtTools.input.getCursorX(scene,'CampaignUI',0),y=gdjs.evtTools.input.getCursorY(scene,'CampaignUI',0),hit=buttons.find(b=>b.visible!==false&&b.enabled!==false&&(b.hit?b.hit(x,y):b.rect&&x>=b.rect.x&&x<b.rect.x+b.rect.w&&y>=b.rect.y&&y<b.rect.y+b.rect.h));u.hover=hit?.id||'';if(down&&!u.down)u.pressed=u.hover;const action=!down&&u.down&&u.pressed===u.hover?u.hover:'';if(!down)u.pressed='';u.down=down;return action;};",
         "  u.screen=()=>{const g=scene.getGame(),W=g.getGameResolutionWidth(),H=g.getGameResolutionHeight(),rect=g.getRenderer().getCanvas().getBoundingClientRect(),candidate=rect.width/W;if(Number.isFinite(candidate)&&candidate>0&&rect.width>=64&&rect.height>=64&&!document.hidden)u.lastDisplay=candidate;return{W,H,s:Math.min(W/1280,H/720,1.5),display:u.lastDisplay||1};};",
         "  u.dispose=()=>{if(root.destroyed)return;const texts=[];const visit=n=>{if(n instanceof PIXI.Text)texts.push(n);else for(const c of n.children||[])visit(c);};visit(root);for(const text of texts)text.destroy({texture:true,baseTexture:true});root.destroy({children:true,texture:false,baseTexture:false});};return u;",
@@ -57458,10 +57609,14 @@
         "  const state=caps(10,'#d9d4e8',2,container),boss=T('BOSS',gold(13,{letterSpacing:2}),container);return{id:'level'+(i+1),container,halo,medal,lock,number,tag,state,boss,frame:tag,enabled:true,visible:true};});",
         " // mission briefing panel",
         " ui.detailPanel=new PIXI.Graphics();ui.root.addChild(ui.detailPanel);ui.panelFrame=nine('frame_panel',ui.root,56);ui.panel=new PIXI.Container();ui.root.addChild(ui.panel);",
-        " ui.mission=T('',gold(23,{letterSpacing:1}),ui.panel,0);ui.missionArtMask=new PIXI.Graphics();ui.panel.addChild(ui.missionArtMask);ui.missionArtBg=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArtBg.anchor.set(.5);ui.missionArtBg.alpha=.4;try{ui.missionArtBg.filters=[new PIXI.BlurFilter(6)];}catch(e){}ui.panel.addChild(ui.missionArtBg);ui.missionArt=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArt.anchor.set(.5);ui.missionArt.mask=ui.missionArtMask;ui.missionArtBg.mask=ui.missionArtMask;ui.panel.addChild(ui.missionArt);",
-        " ui.missionArtFrame=new PIXI.Graphics();ui.panel.addChild(ui.missionArtFrame);ui.bossTag=caps(11,'#ffcf9a',3,ui.panel);",
-        " ui.details=new PIXI.Container();ui.panel.addChild(ui.details);ui.stats=['waves','gold','lives'].map(k=>({icon:S('icon_'+k,ui.details),label:T('',{fontFamily:SERIF,fontSize:16,fill:'#efe6cf',fontWeight:'bold',letterSpacing:1,dropShadow:true,dropShadowBlur:3,dropShadowAlpha:.9,dropShadowDistance:1},ui.details)}));",
-        " ui.divider=new PIXI.Graphics();ui.panel.addChild(ui.divider);ui.hint=T('',{fontFamily:BODY,fontWeight:'500',fontSize:17,fill:'#d4d0e2',fontStyle:'italic',align:'center',wordWrap:true,wordWrapWidth:300,lineHeight:21},ui.panel);",
+        " ui.missionId=caps(12,'#e8bf78',3,ui.panel);ui.mission=T('',gold(23,{letterSpacing:.7,align:'center'}),ui.panel);ui.missionArtMask=new PIXI.Graphics();ui.panel.addChild(ui.missionArtMask);ui.missionArtBg=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArtBg.anchor.set(.5);ui.missionArtBg.alpha=.4;try{ui.missionArtBg.filters=[new PIXI.BlurFilter(6)];}catch(e){}ui.panel.addChild(ui.missionArtBg);ui.missionArt=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArt.anchor.set(.5);ui.missionArt.mask=ui.missionArtMask;ui.missionArtBg.mask=ui.missionArtMask;ui.panel.addChild(ui.missionArt);",
+        " ui.missionArtFrame=new PIXI.Graphics();ui.panel.addChild(ui.missionArtFrame);ui.bossBadge=new PIXI.Graphics();ui.panel.addChild(ui.bossBadge);ui.bossTag=caps(12,'#ffda9a',1,ui.panel);",
+        " ui.details=new PIXI.Container();ui.panel.addChild(ui.details);ui.stats=['waves','gold','lives'].map(k=>({",
+        "  icon:S('icon_'+k,ui.details),",
+        "  value:T('',{fontSize:18,fill:'#fff0ce'},ui.details),",
+        "  label:T('',{fontSize:12,fill:'#d7cde6'},ui.details)",
+        " }));",
+        " ui.divider=new PIXI.Graphics();ui.panel.addChild(ui.divider);ui.hint=T('',{fontFamily:BODY,fontWeight:'500',fontSize:17,fill:'#d4d0e2',fontStyle:'italic',align:'center',wordWrap:true,wordWrapWidth:300,lineHeight:21},ui.panel);ui.hint.__i18nRaw=true;",
         " ui.launch={id:'launch',container:new PIXI.Container(),enabled:true,visible:true};ui.root.addChild(ui.launch.container);ui.launch.halo=glow(ui.launch.container,0xffc463);ui.launch.plate=S('plate_back',ui.launch.container);ui.launch.shine=S('plate_back',ui.launch.container);ui.launch.shine.blendMode=PIXI.BLEND_MODES.ADD;ui.launch.shine.alpha=0;",
         " ui.launch.text=T('LAUNCH MISSION',gold(22,{letterSpacing:3}),ui.launch.container);",
         " // footer progress",
@@ -57498,11 +57653,17 @@
         "// One 1280x720 design canvas, scaled uniformly and centred; the backdrop alone covers the full window.",
         "const {W,H,s,display}=ui.screen(),ox=(W-1280*s)/2,oy=(H-720*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,font=(n,min=9)=>Math.max(n*s,min/display),chapter=C.config.Chapters[ui.chapter-1],level=C.known.get(ui.selected),visibleLevels=C.visibleLevels(),done=visibleLevels.filter(l=>C.save.Completed[l.Id]).length,total=visibleLevels.length;",
         "if(ui.shown!==ui.selected){ui.shown=ui.selected;ui.panelAge=0;ui.loadMission(ui.selected);}",
-        "const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady,!!C.devOpen].join(':');",
+        "const language=game.__i18n.lang;",
+        "if(ui.language!==language){ui.language=language;game.__i18n.refresh(ui.root);}",
+        "const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady,!!C.devOpen,language,!!C.save.Completed[level.Id]].join(':');",
         "for(const name of ['','CampaignUI']){const l=scene.getLayer(name);l.setCameraZoom(1);l.setCameraX(W/2);l.setCameraY(H/2);}",
         "for(const [i,o]of ui.bg.entries()){o.setScale(1);o.setScale(Math.max(W/o.getWidth(),H/o.getHeight())*1.03);o.setPosition((W-o.getWidth())/2+Math.sin(ui.age*.05)*6*s,(H-o.getHeight())/2+Math.cos(ui.age*.04)*3*s);o.setOpacity(255*(i===ui.bgFront?ui.bgMix:1));}",
         "const fit=(sprite,w,h)=>{const t=sprite.texture;if(t&&t.width>1){const k=Math.min(w/t.width,h/t.height);sprite.scale.set(k);}else sprite.scale.set(0);};",
-        "const setText=(t,value,size,min,maxW)=>{if(t.text!==value)t.text=value;t.style.fontSize=font(size,min);t.scale.set(1);if(maxW&&t.width>maxW)t.scale.set(maxW/t.width);};",
+        "const setText=(t,value,size,min,maxW)=>{",
+        " if(t.text!==value)t.text=value;t.scale.set(1);",
+        " if(maxW)game.__typography.fit(t,size>=16?'card':'caption',{width:maxW,size,scale:s,display,min,rows:2,preserve:true});",
+        " else t.style.fontSize=font(size,min);",
+        "};",
         "const mapPath=ui.missionImage(level.MapId||level.Id),mapTex=ui.mapTex[mapPath];",
         "const ACC=[0xff8a3d,0x3fd6e0,0x8be06a,0x8fc8ff,0xb48cff],acc=ACC[(ui.chapter-1)%5];ui.acc=acc;",
         "if(ui.key!==key||ui.mapShown!==mapTex){",
@@ -57514,7 +57675,7 @@
         " for(let k=0;k<12;k++){const a=.06;g.beginFill(0x000000,a).drawRect(0,0,(12-k)*W*.012,H).drawRect(W-(12-k)*W*.012,0,(12-k)*W*.012,H).endFill();}",
         " // header",
         " ui.back.container.position.set(X(98),Y(50));ui.back.rect={x:X(26),y:Y(30),w:150*s,h:42*s};ui.back.plate.width=150*s;ui.back.plate.height=47*s;if(ui.back.plate.texture===PIXI.Texture.EMPTY)ui.back.plate.scale.set(0);",
-        " setText(ui.back.text,'BACK',17,11);ui.back.text.position.set(10*s,0);ui.back.chev.clear().lineStyle(2.4*s,0xe0c27e,1).moveTo(-32*s,-7*s).lineTo(-40*s,0).lineTo(-32*s,7*s);",
+        " setText(ui.back.text,'BACK',17,11,100*s);ui.back.text.position.set(14*s,0);ui.back.chev.clear().lineStyle(2.4*s,0xe0c27e,1).moveTo(-41*s,-7*s).lineTo(-49*s,0).lineTo(-41*s,7*s);",
         " setText(ui.kicker,'STARFALL BASTION',12,8);ui.kicker.position.set(X(640),Y(22));setText(ui.title,'GALACTIC CAMPAIGN',42,20);ui.title.position.set(X(640),Y(60));setText(ui.subtitle,'CELESTIAL DEFENSE COMMAND',12,8);ui.subtitle.position.set(X(640),Y(98));",
         " const o=ui.ornament.clear(),kw=ui.kicker.width/2+16*s;o.lineStyle(1*s,0xb48f4c,.8);for(const sg of [-1,1]){o.moveTo(X(640)+sg*kw,Y(22)).lineTo(X(640)+sg*(kw+230*s),Y(22));o.beginFill(0xe0bd78).drawPolygon([X(640)+sg*kw,Y(22)-3*s,X(640)+sg*(kw+5*s),Y(22),X(640)+sg*kw,Y(22)+3*s,X(640)+sg*(kw-5*s),Y(22)]).endFill();}",
         " o.lineStyle(1*s,0x8e7547,.6).moveTo(X(400),Y(80)).lineTo(X(880),Y(80));",
@@ -57558,25 +57719,93 @@
         " // connection paths: smooth curves between medallion rims",
         " for(let i=1;i<ui.path.length;i++){const a=ui.path[i-1],b=ui.path[i],ang=Math.atan2(b.y-a.y,b.x-a.x),sx=a.x+Math.cos(ang)*a.r*.66,sy=a.y+Math.sin(ang)*a.r*.66,ex=b.x-Math.cos(ang)*b.r*.66,ey=b.y-Math.sin(ang)*b.r*.66,mx=(sx+ex)/2,my=(sy+ey)/2-(i%2?14:-14)*s;",
         "  b.seg={sx,sy,mx,my,ex,ey,lit:b.available};ui.links.lineStyle(7*s,0x000000,.5).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);if(b.available){ui.links.lineStyle(10*s,acc,.16).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);ui.links.lineStyle(4*s,0xffcf7a,.35).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);}ui.links.lineStyle(1.6*s,b.available?0xd9b467:0x4c4862,b.available?.95:.75).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);}",
-        " // mission briefing panel",
-        " const px=878,py=236,pw=364,ph=412;ui.detailPanel.clear().beginFill(0x06060f,.86).drawRect(X(px),Y(py),pw*s,ph*s).endFill();for(let k=0;k<10;k++)ui.detailPanel.beginFill(acc,.035*(10-k)/10).drawRect(X(px),Y(py+k*6),pw*s,6*s).endFill();ui.detailPanel.beginFill(acc,.5).drawRect(X(px+20),Y(py+52),(pw-40)*s,1*s).endFill();for(let k=0;k<6;k++)ui.detailPanel.beginFill(0x1a1430,.05).drawRect(X(px),Y(py),pw*s,(ph-k*60)*s).endFill();",
+        " // A shared briefing card lays out measured text before allocating the remaining height to the map.",
+        " const compactCard=s*display<.65,pw=compactCard?384:370,px=1240-pw,py=232,ph=compactCard?423:416;",
+        " const pad=compactCard?17:22,center=X(px+pw/2),type=game.__typography;",
+        " const width=(pw-2*pad)*s,cardFit=(text,role,options={})=>type.fit(text,role,{width,scale:s,display,...options});",
+        " const top=Y(py),bottom=Y(py+ph),cardGap=(compactCard?6:10)*s;",
+        " ui.cardRect={x:X(px),y:top,w:pw*s,h:ph*s};",
+        " ui.detailPanel.clear().beginFill(0x0b0916,.94).drawRect(X(px),top,pw*s,ph*s).endFill();",
+        " for(let k=0;k<8;k++)ui.detailPanel.beginFill(acc,.028*(8-k)/8).drawRect(X(px),top+k*10*s,pw*s,10*s).endFill();",
         " ui.panelFrame.position.set(X(px-8),Y(py-8));ui.panelFrame.width=(pw+16)*s;ui.panelFrame.height=(ph+16)*s;",
-        " ui.panel.position.set(0,0);setText(ui.mission,level.Id+'  /  '+level.Name.toUpperCase(),23,12);ui.mission.position.set(X(px+34),Y(py+34));ui.mission.scale.set(Math.min(1,(pw-96)*s/Math.max(1,ui.mission.width/ui.mission.scale.x)));",
-        " const ax=px+20,ay=py+58,aw=pw-40,ah=128;ui.missionArtMask.clear().beginFill(0xffffff).drawRect(X(ax),Y(ay),aw*s,ah*s).endFill();",
-        " if(mapTex){const fit=Math.min(aw*s/mapTex.width,ah*s/mapTex.height),cover=Math.max(aw*s/mapTex.width,ah*s/mapTex.height);ui.missionArt.texture=mapTex;ui.missionArt.scale.set(fit);ui.missionArtBg.texture=mapTex;ui.missionArtBg.scale.set(cover);ui.missionArt.visible=ui.missionArtBg.visible=true;}else ui.missionArt.visible=ui.missionArtBg.visible=false;",
-        " ui.missionArt.position.set(X(ax+aw/2),Y(ay+ah/2));ui.missionArtBg.position.copyFrom(ui.missionArt.position);",
-        " const mf=ui.missionArtFrame.clear();mf.beginFill(0x0a0912,mapTex?0:.9).drawRect(X(ax),Y(ay),aw*s,ah*s).endFill();for(let k=0;k<6;k++)mf.beginFill(0x05040a,.07).drawRect(X(ax),Y(ay+ah*.55+k*ah*.075),aw*s,ah*.075*s).endFill();mf.lineStyle(1.2*s,0xc9a45e,.9).drawRect(X(ax),Y(ay),aw*s,ah*s);mf.lineStyle(1*s,0x5d4b2c,.8).drawRect(X(ax-4),Y(ay-4),(aw+8)*s,(ah+8)*s);",
-        " setText(ui.bossTag,level.Boss?'BOSS  /  '+chapter.Boss.Name.toUpperCase():'',11,8,(aw-20)*s);ui.bossTag.position.set(X(ax+aw/2),Y(ay+ah-14));ui.bossTag.visible=!!level.Boss;",
-        " const vals=[level.Waves.length+' WAVES',level.StartingGold+' GOLD',level.StartingLives+' LIVES'];ui.stats.forEach((st,i)=>{const cx=px+pw/2+(i-1)*112;st.icon.position.set(X(cx),Y(py+218));fit(st.icon,38*s,38*s);setText(st.label,vals[i],15.5,10,104*s);st.label.position.set(X(cx),Y(py+254));});",
-        " const d=ui.divider.clear();d.lineStyle(1*s,0x9c7d45,.75).moveTo(X(px+40),Y(py+282)).lineTo(X(px+pw-40),Y(py+282));d.lineStyle(0).beginFill(0xe2c27c).drawPolygon([X(px+pw/2),Y(py+277),X(px+pw/2+6),Y(py+282),X(px+pw/2),Y(py+287),X(px+pw/2-6),Y(py+282)]).endFill();",
-        " setText(ui.hint,level.Boss?chapter.Boss.Pattern:'Deploy, upgrade and hold the Finish.\\nReplays preserve your archive.',17,11);ui.hint.style.wordWrapWidth=(pw-50)*s;ui.hint.style.lineHeight=font(17,11)*1.3;ui.hint.position.set(X(px+pw/2),Y(py+318));",
-        " ui.launch.enabled=C.available(ui.selected);ui.launch.container.position.set(X(px+pw/2),Y(py+ph-36));ui.launch.rect={x:X(px+pw/2-150),y:Y(py+ph-36-24),w:300*s,h:48*s};ui.launch.w=300*s;ui.launch.h=48*s;",
-        " for(const sp of [ui.launch.plate,ui.launch.shine]){sp.width=316*s;sp.height=60*s;if(sp.texture===PIXI.Texture.EMPTY)sp.scale.set(0);}ui.launch.baseScale=1;",
-        " ui.launch.halo.width=380*s;ui.launch.halo.height=110*s;setText(ui.launch.text,'LAUNCH MISSION',16.5,10,210*s);ui.launch.text.position.set(0,1*s);",
-        " {const B=ui.tutorial,w=168,h=40,cx=214,cy=394;B.visible=ui.chapter===1;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};B.w=w*s;B.h=h*s;",
-        "  B.plate.clear().lineStyle(1.2*s,0xc9a45e,.95).beginFill(0x120d22,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,6*s).endFill().lineStyle(1*s,0x8a6bc4,.55).drawRoundedRect((-w/2+4)*s,(-h/2+4)*s,(w-8)*s,(h-8)*s,4*s);",
-        "  for(const sg of [-1,1])B.plate.lineStyle(0).beginFill(0xe0bd78).drawPolygon([sg*(w/2-14)*s,-4*s,sg*(w/2-10)*s,0,sg*(w/2-14)*s,4*s,sg*(w/2-18)*s,0]).endFill();",
-        "  setText(B.text,'TUTORIAL',15,10,(w-40)*s);B.text.position.set(0,-4*s);setText(B.sub,'PROLOGUE  /  REPLAY',8.5,7,(w-30)*s);B.sub.position.set(0,10*s);B.halo.width=(w+70)*s;B.halo.height=(h+40)*s;}",
+        " ui.panel.position.set(0,0);",
+        " ui.missionId.text=level.Id;ui.mission.text=level.Name.toUpperCase();",
+        " ui.mission.style.letterSpacing=.7*s;ui.missionId.style.letterSpacing=2*s;",
+        " const idSize=cardFit(ui.missionId,'caption',{preserve:true,min:10});",
+        " const title=cardFit(ui.mission,'section',{rows:2,preserve:true});",
+        " ui.missionId.position.set(center,top+(compactCard?18:24)*s+idSize.height/2);",
+        " ui.mission.position.set(center,ui.missionId.y+idSize.height/2+(compactCard?2:4)*s+title.height/2);",
+        " const mapY=ui.mission.y+title.height/2+cardGap;",
+        "",
+        " const L=ui.launch,buttonW=(pw-2*pad-18)*s,buttonH=Math.max(44*s,24/display);",
+        " L.enabled=C.available(level.Id);L.container.position.set(center,bottom-(compactCard?12:16)*s-buttonH/2);",
+        " L.rect={x:center-buttonW/2,y:L.container.y-buttonH/2,w:buttonW,h:buttonH};",
+        " for(const sp of [L.plate,L.shine]){sp.width=buttonW+12*s;sp.height=buttonH+10*s;if(sp.texture===PIXI.Texture.EMPTY)sp.scale.set(0);}",
+        " L.halo.width=buttonW+52*s;L.halo.height=buttonH+40*s;",
+        " L.text.text='LAUNCH MISSION';L.text.style.letterSpacing=1.3*s;cardFit(L.text,'button',{width:buttonW-36*s,preserve:true});L.text.position.set(0,0);",
+        "",
+        " ui.hint.text=game.__i18n.t('campaign.briefing.'+level.Id);",
+        " const hint=cardFit(ui.hint,'body',{size:17,rows:3,preserve:true});",
+        " ui.hint.position.set(center,L.rect.y-cardGap-hint.height/2);",
+        " const dividerY=ui.hint.y-hint.height/2-cardGap;",
+        " const d=ui.divider.clear();d.lineStyle(1*s,0x9c7d45,.78).moveTo(X(px+pad),dividerY).lineTo(X(px+pw-pad),dividerY);",
+        " const diamond=3.5*s;d.lineStyle(0).beginFill(0xe2c27c).drawPolygon([center,dividerY-diamond,center+diamond,dividerY,center,dividerY+diamond,center-diamond,dividerY]).endFill();",
+        "",
+        " const time=level.Survival?.Duration,locale=game.__i18n.lang==='id'?'id-ID':'en-US';",
+        " const format=n=>n.toLocaleString(locale),clock=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');",
+        " const values=[time?clock(time):format(level.Waves.length),format(level.StartingGold),format(level.StartingLives)];",
+        " const labels=[time?'campaign.stat.survival':'campaign.stat.waves','campaign.stat.gold','tutorial.lives'],column=width/3,icon=22*s,iconGap=5*s;",
+        " const measures=ui.stats.map((st,i)=>{",
+        "  st.value.text=values[i];st.label.__i18nRaw=true;const caption=game.__i18n.t(labels[i]);st.label.text=caption[0]+caption.slice(1).toLowerCase();",
+        "  return {",
+        "   value:cardFit(st.value,'numeric',{width:column-icon-iconGap-8*s,min:12}),",
+        "   label:cardFit(st.label,'caption',{width:column-8*s,min:10})",
+        "  };",
+        " });",
+        " const labelHeight=Math.max(...measures.map(m=>m.label.height)),valueHeight=Math.max(icon,...measures.map(m=>m.value.height));",
+        " const statLabelY=dividerY-cardGap-labelHeight/2,statValueY=statLabelY-labelHeight/2-3*s-valueHeight/2;",
+        " for(const [i,st] of ui.stats.entries()){",
+        "  const cx=center+(i-1)*column,v=measures[i].value,group=(st.icon.texture!==PIXI.Texture.EMPTY?icon+iconGap:0)+v.width;",
+        "  st.icon.position.set(cx-group/2+icon/2,statValueY);fit(st.icon,icon,icon);st.value.position.set(cx+group/2-v.width/2,statValueY);",
+        "  st.label.position.set(cx,statLabelY);",
+        " }",
+        "",
+        " const x=X(px+pad),mapHeight=Math.max(1,statValueY-valueHeight/2-cardGap-mapY);",
+        " ui.thumbnailRect={x,y:mapY,w:width,h:mapHeight};",
+        " ui.missionArtMask.clear().beginFill(0xffffff).drawRect(x,mapY,width,mapHeight).endFill();",
+        " if(mapTex){",
+        "  ui.missionArt.texture=ui.missionArtBg.texture=mapTex;",
+        "  fit(ui.missionArt,width,mapHeight);ui.missionArtBg.scale.set(Math.max(width/mapTex.width,mapHeight/mapTex.height));",
+        " }",
+        " ui.missionArt.visible=ui.missionArtBg.visible=!!mapTex;",
+        " ui.missionArt.position.set(center,mapY+mapHeight/2);ui.missionArtBg.position.copyFrom(ui.missionArt.position);",
+        " const mf=ui.missionArtFrame.clear();",
+        " if(!mapTex)mf.beginFill(0x0a0912,.9).drawRect(x,mapY,width,mapHeight).endFill();",
+        " mf.lineStyle(1*s,0xc9a45e,.82).drawRect(x,mapY,width,mapHeight);",
+        " const badge=ui.bossBadge.clear();",
+        " ui.bossTag.visible=!!level.Boss;",
+        " if(level.Boss){",
+        "  ui.bossTag.text=C.save.Completed[level.Id]?'BOSS  /  CLEARED':'BOSS';",
+        "  const metric=cardFit(ui.bossTag,'caption',{width:width-28*s,preserve:true});",
+        "  const w=metric.width+18*s,h=metric.height+8*s,y=mapY+mapHeight-h-5*s;",
+        "  badge.lineStyle(1*s,0xc99056,.9).beginFill(0x100b1a,.94).drawRoundedRect(center-w/2,y,w,h,4*s).endFill();",
+        "  ui.bossTag.position.set(center,y+h/2);",
+        " }",
+        " ui.cardLayout={mapY,statValueY,statLabelY,dividerY};",
+        " {",
+        "  const B=ui.tutorial,w=252,x=X(40),y=Y(600);",
+        "  B.visible=ui.chapter===1;B.container.visible=B.visible;",
+        "  B.text.text='TUTORIAL';B.sub.text='PROLOGUE  /  REPLAY';B.text.style.letterSpacing=1.3*s;",
+        "  const a=cardFit(B.text,'button',{width:(w-16)*s,size:15,preserve:true});",
+        "  const b=cardFit(B.sub,'caption',{width:(w-12)*s,size:11,rows:2});",
+        "  const inset=6*s,rowGap=6*s,h=2*inset+rowGap+a.height+b.height;",
+        "  B.container.position.set(x+w*s/2,y+h/2);B.rect={x,y,w:w*s,h};",
+        "  B.plate.clear().lineStyle(1*s,0xb89c69,.9).beginFill(0x100c1b,.94).drawRoundedRect(-w/2*s,-h/2,w*s,h,6*s).endFill();",
+        "  const rule=-h/2+inset+a.height+rowGap/2;",
+        "  B.plate.lineStyle(1*s,0x776096,.68).moveTo(-w/2*s+10*s,rule).lineTo(w/2*s-10*s,rule);",
+        "  B.text.position.set(0,-h/2+inset+a.height/2);B.sub.position.set(0,h/2-inset-b.height/2);",
+        "  B.halo.width=(w+28)*s;B.halo.height=h+18*s;",
+        " }",
         " {const B=ui.dev,w=190,h=32,cx=1160,cy=690;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};",
         "  B.plate.clear().lineStyle(1.2*s,C.devOpen?0x7fe0b8:0x4f8f7a,.95).beginFill(C.devOpen?0x123528:0x0c1a18,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,5*s).endFill();",
         "  setText(B.text,C.devOpen?'DEV: ALL UNLOCKED':'DEV: UNLOCK ALL',12,8,(w-16)*s);B.text.position.set(0,0);}",
@@ -57602,9 +57831,9 @@
         "const sp=ui.sparks.clear();for(const p of ui.path||[]){const g=p.seg;if(!g||!g.lit)continue;for(let k=0;k<3;k++){const u=((t*.28+k/3)%1),q=1-u,x=q*q*g.sx+2*q*u*g.mx+u*u*g.ex,y=q*q*g.sy+2*q*u*g.my+u*u*g.ey,al=Math.sin(Math.PI*u);sp.beginFill(0xffd27a,.55*al).drawCircle(x,y,2.4*s).endFill();sp.beginFill(ui.acc,.18*al).drawCircle(x,y,8*s).endFill();}}",
         "// launch button: hover sheen, press, disabled",
         "{const L=ui.launch,hot=ui.hover==='launch'&&L.enabled,pressed=hot&&ui.pressed==='launch'&&input.isMouseButtonPressed(0),k=pressed?.96:hot?1.025:1;L.container.scale.x+=(k-L.container.scale.x)*Math.min(1,dt*14);L.container.scale.y=L.container.scale.x;",
-        " L.shine.alpha+=((hot?.28:0)-L.shine.alpha)*Math.min(1,dt*10);L.halo.alpha=L.enabled?.16+.08*pulse+(hot?.14:0):0;L.plate.tint=L.enabled?0xffffff:0x5c5a66;L.text.alpha=L.enabled?1:.55;L.rect={x:L.container.x-150*s,y:L.container.y-24*s,w:300*s,h:48*s};}",
-        "// mission panel eases in when the selection changes",
-        "{const e=1-Math.pow(1-ui.panelAge,3);ui.panel.alpha=e;ui.panel.position.set(0,(1-e)*8*s);}",
+        " L.shine.alpha+=((hot?.28:0)-L.shine.alpha)*Math.min(1,dt*10);L.halo.alpha=L.enabled?.16+.08*pulse+(hot?.14:0):0;L.plate.tint=L.enabled?0xffffff:0x5c5a66;L.text.alpha=L.enabled?1:.55;}",
+        "// Mission briefing fades in when the selection changes.",
+        "ui.panel.alpha=1-Math.pow(1-ui.panelAge,3);",
         "{const B=ui.tutorial,hot=ui.hover==='tutorial';B.halo.alpha=B.visible?.1+.06*pulse+(hot?.16:0):0;const k=hot?1.03:1;B.container.scale.x+=(k-B.container.scale.x)*Math.min(1,dt*14);B.container.scale.y=B.container.scale.x;}",
         "if(action==='back'||!ui.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))ui.go(C.config.MenuScene);",
         "else if(action==='devUnlock'){C.devOpen=!C.devOpen;ui.notice=C.devOpen?'DEV: every level and chapter is open for this session (save unchanged)':'DEV: unlocks restored to your saved progress';ui.noticeAge=3;ui.cue('UIClick');if(!C.devOpen&&!C.available(ui.selected)){const f=C.defaultLevel();ui.chooseChapter(f.Chapter);ui.chooseLevel(f.Id);}}",

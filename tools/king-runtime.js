@@ -27,7 +27,7 @@ if(!k&&sv.has('KingConfig')){
  k.towers=()=>{if(scene.__freePlacement?.towers)return scene.__freePlacement.towers();const out=new Set();for(const n of TOWERS)for(const t of scene.getObjects(n))out.add(t);for(const s of scene.__fusionEvolution?.rigs?.values?.()||[])if(s.tower&&scene.getObjects(s.tower.getName()).includes(s.tower))out.add(s.tower);return [...out];};
  k.towerAlive=t=>!!t&&scene.getObjects(t.getName()).includes(t)&&!t.isHidden();
  // ---------------------------------------------------------------- tower stun (read by every tower loop)
- k.stunned=t=>{if(!t)return false;if(scene.__jack?.staggered?.(t))return true;   // Jack's sword strike (tools/jack-runtime.js)
+ k.stunned=t=>{if(!t)return false;if(scene.__jack?.staggered?.(t))return true;   // Jack's fireball (tools/jack-runtime.js)
   const r=k.stuns.get(t.getUniqueId());return !!r&&r.tower===t&&k.now<r.until;};
  k.stunLeft=t=>{const r=t&&k.stuns.get(t.getUniqueId());return r&&r.tower===t?Math.max(0,r.until-k.now):0;};
  k.stun=t=>{

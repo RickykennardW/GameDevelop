@@ -3,7 +3,7 @@
     "checks": [
       "Native scene transition Game Scene",
       "Launched 1-5",
-      "No mineable rocks on 1-5: only Refinery sites, chapter scenery and route ends (8 props)",
+      "No mineable rocks on 1-5: only Refinery sites, chapter scenery and route ends (7 props)",
       "Living layer built for emberfall with 18 open spots",
       "Hot spots found: 40",
       "No life spot sits on the enemy route",
@@ -42,8 +42,8 @@
       "Living layer built for frostvoid with 18 open spots",
       "Pool spots found: 16",
       "No life spot sits on the enemy route",
-      "Features come alive over 6 s (56 effects, at most 17 live)",
-      "Effect count stays bounded (17)",
+      "Features come alive over 6 s (57 effects, at most 18 live)",
+      "Effect count stays bounded (18)",
       "Creatures wander (3/3 moved)",
       "Creatures stay over the island",
       "No rock blockers remain (refinery footprints, chapter scenery outlines and route ends only)",
@@ -70,7 +70,7 @@
         "critters": 3,
         "spawned": 178,
         "maxLive": 111,
-        "msPerFrame": 2.04
+        "msPerFrame": 3.51
       },
       {
         "id": "2-3",
@@ -81,7 +81,7 @@
         "critters": 2,
         "spawned": 39,
         "maxLive": 24,
-        "msPerFrame": 2.8
+        "msPerFrame": 3.06
       },
       {
         "id": "3-2",
@@ -92,7 +92,7 @@
         "critters": 4,
         "spawned": 0,
         "maxLive": 0,
-        "msPerFrame": 1.83
+        "msPerFrame": 1.79
       },
       {
         "id": "4-1",
@@ -101,9 +101,9 @@
         "spots": 16,
         "open": 18,
         "critters": 3,
-        "spawned": 56,
-        "maxLive": 17,
-        "msPerFrame": 1.98
+        "spawned": 57,
+        "maxLive": 18,
+        "msPerFrame": 1.74
       },
       {
         "id": "5-4",
@@ -114,7 +114,7 @@
         "critters": 3,
         "spawned": 57,
         "maxLive": 29,
-        "msPerFrame": 2.37
+        "msPerFrame": 2.34
       }
     ]
   },

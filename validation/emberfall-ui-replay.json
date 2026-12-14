@@ -1,0 +1,134 @@
+{
+  "result": {
+    "checks": [
+      "requested Game Scene opened from Levels",
+      "Command asset renders as a friendly world sprite",
+      "Five textured ships and a 300-second survival timeline initialize before combat",
+      "Opening starts the timer from 05:00 with no wave counter",
+      "Personal ship is clear to the right of both guards and separate from the fleet",
+      "Evacuation HUD counts all passengers in the gameplay viewport",
+      "Survival clock follows 1\u00d7",
+      "Survival clock follows 2\u00d7",
+      "Survival clock follows 5\u00d7",
+      "Survival clock follows 10\u00d7",
+      "Escape freezes the actual Stage 1-4 timer",
+      "Evacuation HUD reaches 100% and all 12 citizens are counted",
+      "All passengers and Command have departed before Jack, while victory remains hidden",
+      "161 native spawn slots resolve with no duplicated or extra monster types",
+      "Each threshold schedules exactly one departure at 60/120/180/240/300 simulation seconds",
+      "Cutscene owns normal speed and end-of-stage unlock",
+      "Both defenders walk to and board the same separate ship",
+      "Personal ship lifts; Jack walks out of the animated central portal",
+      "Jack has one localized dialogue line",
+      "Shared shocked reaction stays one line",
+      "Jack charges then launches a fireball",
+      "Fireball hits the private ship",
+      "Ship exits right and Jack returns before the portal finishes closing",
+      "Fade and Mission Complete unlock 1-5 after the cinematic",
+      "Replay resets evacuation clock and ship departures",
+      "Replay preserves Indonesian language and saved completion"
+    ],
+    "info": {
+      "phase": "",
+      "shot": "fade",
+      "wave": 1,
+      "elapsed": 300,
+      "done": true,
+      "types": {
+        "Basic": 96,
+        "VoidHound": 65
+      },
+      "resolved": 161,
+      "leaks": [],
+      "frames": 620,
+      "lives": 20,
+      "paused": false,
+      "scale": 1,
+      "flags": [
+        true,
+        false
+      ],
+      "boards": 12,
+      "phaseSpawns": [
+        26,
+        28,
+        32,
+        35,
+        40
+      ],
+      "fleet": [
+        {
+          "id": 1,
+          "at": 60,
+          "elapsed": 60.00002533333121
+        },
+        {
+          "id": 2,
+          "at": 120,
+          "elapsed": 120.00003533332782
+        },
+        {
+          "id": 3,
+          "at": 180,
+          "elapsed": 180.00003533336874
+        },
+        {
+          "id": 4,
+          "at": 240,
+          "elapsed": 240.0000353334165
+        },
+        {
+          "id": 5,
+          "at": 300,
+          "elapsed": 300
+        }
+      ],
+      "command": [
+        1600,
+        330
+      ]
+    },
+    "speeds": [
+      {
+        "speed": 1,
+        "delta": 0.09999999999999998
+      },
+      {
+        "speed": 2,
+        "delta": 0.19999999999999996
+      },
+      {
+        "speed": 5,
+        "delta": 0.49999999999999867
+      },
+      {
+        "speed": 10,
+        "delta": 0.9999999999999964
+      }
+    ],
+    "shots": [
+      "departureIntro",
+      "play",
+      "everyoneSafe",
+      "boardPrivate",
+      "privateDialogue",
+      "liftoff",
+      "rift",
+      "jackDialogue",
+      "shipReaction",
+      "fireball",
+      "jackReturns",
+      "fade"
+    ],
+    "frames": 620
+  },
+  "progress": [
+    "BALANCE PROGRESS {\"timer\":50.06669199999844,\"frames\":94,\"scale\":10,\"life\":20,\"boards\":3}",
+    "BALANCE PROGRESS {\"timer\":100.06670199999562,\"frames\":193,\"scale\":10,\"life\":20,\"boards\":6}",
+    "BALANCE PROGRESS {\"timer\":150.0667020000116,\"frames\":293,\"scale\":10,\"life\":20,\"boards\":6}",
+    "BALANCE PROGRESS {\"timer\":200.06670200005138,\"frames\":393,\"scale\":10,\"life\":20,\"boards\":8}",
+    "BALANCE PROGRESS {\"timer\":250.06670200009117,\"frames\":493,\"scale\":10,\"life\":20,\"boards\":10}",
+    "BALANCE PROGRESS {\"timer\":300,\"frames\":593,\"scale\":10,\"life\":20,\"boards\":12}"
+  ],
+  "consoleErrors": []
+}
