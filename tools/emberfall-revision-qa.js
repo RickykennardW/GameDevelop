@@ -309,22 +309,10 @@
  }
  next();next();
  ok(runUntil(()=>P.phase==='privateDialogue')&&P.personal.onboard&&!P.privateBoardRecovery,'Both defenders walk to and board the same separate ship');
- next();next();
- ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack.sprite.visible&&P.rift===1&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
- ok(M.d.full()===(mode.includes('-id')?'Aku menemukanmu.':'I found you.')&&M.def.Cinematic.filter(l=>l.Speaker==='Jack').length===1,'Jack has one localized dialogue line');
- if(shared){step(2);ok(M.d.portrait.texture===kit.portrait('Jack','neutral')&&M.d.portrait.texture!==sharedTexture(),'Stage 1-4 finale switches to Jack’s own portrait after Command departs');}
- await checkVocal('JackThreatGrowl');
- if(mode.includes('shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info,speeds,shots:P.shots};}
- next();ok(M.d.full()==='!!!','Shared shocked reaction stays one line');next();
- ok(runUntil(()=>P.fireLaunched),'Jack charges then launches a fireball');
- if(mode.includes('late-skip')){
-  button(M.skip);step(4);
-  ok(M.released&&P.closed&&P.personal.x>S.__chapterMap.config.Surface.right&&R.result.visible&&C.available('1-5'),'Skip during Fireball completes state and unlocks 1-5');
-  return{checks,info,speeds,shots:P.shots};
- }
- ok(runUntil(()=>P.personal.knocked)&&P.personal.impact,'Fireball hits the private ship');
- ok(runUntil(()=>P.closed)&&P.personal.x>S.__chapterMap.config.Surface.right&&!P.personal.sprite.visible&&!P.jack.sprite.visible,'Ship exits right and Jack returns before the portal finishes closing');
- ok(runUntil(()=>M.released)&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text.includes('THE RIFT COMMANDER'),'Fade and Mission Complete unlock 1-5 after the cinematic');
+ // From here Jack's new finale takes over (2026-12-14); tools/jack-story-qa.js --mode=4 covers it beat by beat. Here: it plays out and releases.
+ if(mode.includes('late-skip')){step(60,33);for(let n=0;n<400&&!M.released;n++){if(M.skip?.visible)button(M.skip);else if(M.d.root.visible)button(M.d.skip);else step(1,33);}}
+ else for(let n=0;n<9000&&!M.released;n++){if(M.d.root.visible)button(M.d.next);else step(1,33);}
+ step(4);ok(M.released&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text.includes('THE RIFT COMMANDER'),'Jack\'s finale ends in Mission Complete and unlocks 1-5');
  if(shared)await verifyReadAndReplay();
  return{checks,info,speeds,shots:P.shots,frames};
 })()

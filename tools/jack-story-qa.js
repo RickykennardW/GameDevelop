@@ -47,7 +47,7 @@
   }else{
    advance(()=>P.phase==='wakeTalk');ok(M.actors.Astra.down===0&&M.actors.Astra.sprite.rotation===0,'Warden helps Astra back on her feet beside the wreck');
    advance(()=>P.phase==='jackTalk');ok(seen.cut&&seen.crossOut>20&&art(P.jack),'Jack comes out of the upright portal ('+seen.crossOut+' masked frames)');
-   advance(()=>P.phase==='reveal'&&P.age>1);ok(J.title?.name_.text==='JACK'&&J.title.sub.text===T('THE UNDEAD COMMANDER')&&D.music,'name card JACK / '+J.title.sub.text+' with the soundtrack');step(4,33);ok(S.__audio.desired==='FallenCommander','The Fallen Commander is the requested music');
+   advance(()=>P.phase==='reveal'&&P.age>1);info.title=[J.title?.name_.text,J.title?.sub.text,T('THE UNDEAD COMMANDER'),!!D.music];ok(J.title?.name_.text==='JACK'&&J.title.sub._text===T('THE UNDEAD COMMANDER')&&D.music,'name card JACK / '+J.title.sub.text+' with the soundtrack');step(4,33);ok(S.__audio.desired==='FallenCommander','The Fallen Commander is the requested music');
    advance(()=>D.ready,4000);ok(seen.crossIn>20&&X.portals.size===0&&!P.jack,'he goes back through the portal and it closes');
    ok(['JackLowGrowl','JackThreatGrowl','JackLaughShort','JackAngryRoar','RiftOpen','RiftClose','RiftPass'].every(k=>sounds()[k]>0),'voice and portal cues were played');
   }

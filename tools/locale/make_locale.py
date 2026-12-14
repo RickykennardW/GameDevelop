@@ -207,7 +207,7 @@ SECTIONS = [
   # Vanguard Squire (Jack's own troop) and the new boss bar (2026-12-10)
   ('Vanguard Squire', 'Squire Garda Depan'), ("Jack's Summoned Troop", 'Pasukan Panggilan Jack'), ('Summoned ENEMY', 'MUSUH Panggilan'),
   ('A card-marked soldier steps out of a crimson portal. Only a master of the cards commands them.', 'Prajurit bertanda kartu keluar dari portal merah tua. Hanya penguasa kartu yang memerintah mereka.'),
-  ('FIRST APPEARANCE  /  SUMMONED TROOP (ORIGIN UNKNOWN)', 'KEMUNCULAN PERTAMA  /  PASUKAN PANGGILAN (ASAL TIDAK DIKETAHUI)'),
+  ('FIRST APPEARANCE  /  STAGE 5-5 (SUMMONED BY JOKER)', 'KEMUNCULAN PERTAMA  /  TAHAP 5-5 (DIPANGGIL JOKER)'),
   ('SQUIRES SUMMONED  x{n}', 'SQUIRE DIPANGGIL  x{n}'), ('TROOPS SUMMONED  x{n}', 'PASUKAN DIPANGGIL  x{n}'),
   ('CHAPTER {n} BOSS', 'BOS BAB {n}'),
   # Queen, the Drowned Sovereign (Chapter 2 boss, 2026-12-10)

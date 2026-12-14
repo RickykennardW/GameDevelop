@@ -18138,6 +18138,27 @@
                 {
                   "name": "K",
                   "type": "string",
+                  "value": "archive.first_appearance_stage_5_5_summoned_by_joker"
+                },
+                {
+                  "name": "E",
+                  "type": "string",
+                  "value": "FIRST APPEARANCE  /  STAGE 5-5 (SUMMONED BY JOKER)"
+                },
+                {
+                  "name": "I",
+                  "type": "string",
+                  "value": "KEMUNCULAN PERTAMA  /  TAHAP 5-5 (DIPANGGIL JOKER)"
+                }
+              ]
+            },
+            {
+              "name": "60",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "K",
+                  "type": "string",
                   "value": "archive.first_appearance_stage_n_n"
                 },
                 {
@@ -18149,27 +18170,6 @@
                   "name": "I",
                   "type": "string",
                   "value": "KEMUNCULAN PERTAMA  /  TAHAP {n1}-{n2}"
-                }
-              ]
-            },
-            {
-              "name": "60",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "K",
-                  "type": "string",
-                  "value": "archive.first_appearance_summoned_troop_origin_unknown"
-                },
-                {
-                  "name": "E",
-                  "type": "string",
-                  "value": "FIRST APPEARANCE  /  SUMMONED TROOP (ORIGIN UNKNOWN)"
-                },
-                {
-                  "name": "I",
-                  "type": "string",
-                  "value": "KEMUNCULAN PERTAMA  /  PASUKAN PANGGILAN (ASAL TIDAK DIKETAHUI)"
                 }
               ]
             },
