@@ -533,6 +533,7 @@
       "Kit": "emberfall",
       "TerrainKit": "ashen",
       "Name": "The Fallen Outpost",
+      "MissionName": "City Under Siege",
       "Radius": 64,
       "Crossings": 0,
       "Corners": [
@@ -616,9 +617,8 @@
       "Props": {
         "Seed": 103
       },
-      "Note": "2026-12-12 (user, STAGE 1-3 THE FALLEN OUTPOST): Ember Hollow, the outpost settlement Warden and Astra return to after the tremor in the Stage 1-2 cave, found burning. Same balanced route as The Broken Frequency (2026-12-09); the canyon set was replaced piece for piece by the settlement (fallen_outpost_structures.py): breached gate (RouteSpawn), homes at three levels of damage, the hall, wrecked vehicles, generator, comms array, shrine, burning and felled trees. The finish is the evacuation vessel on its pad, behind Warden and Astra. Decor* kinds never block building.",
+      "Note": "2026-12-12 (user, STAGE 1-3 THE FALLEN OUTPOST): Ember Hollow, the outpost settlement Warden and Astra return to after the tremor in the Stage 1-2 cave, found burning. Same balanced route as The Broken Frequency (2026-12-09); the canyon set was replaced piece for piece by the settlement (fallen_outpost_structures.py): breached gate (until 2026-12-14; now the Ember Stair gateway), homes at three levels of damage, the hall, wrecked vehicles, generator, comms array, shrine, burning and felled trees. The finish is the evacuation vessel on its pad, behind Warden and Astra. Decor* kinds never block building.",
       "RouteBase": "none",
-      "RouteSpawn": "C01_ENV_OUTPOST_GATE_001",
       "SceneryCount": 0,
       "Landmarks": [
         [
@@ -864,7 +864,6 @@
       },
       "TerrainKit": "ashen",
       "RouteBase": "none",
-      "RouteSpawn": "C01_ENV_OUTPOST_BUNKER_001",
       "SceneryCount": 0,
       "Landmarks": [
         [
@@ -1497,6 +1496,7 @@
     },
     {
       "Id": "3-2",
+      "RouteSpawn": "C03_ENV_SPAWN_002",
       "Chapter": 3,
       "Level": 2,
       "Kit": "verdant",
@@ -2479,6 +2479,7 @@
     },
     {
       "Id": "5-5",
+      "RouteSpawn": "C05_ENV_SPAWN_002",
       "Chapter": 5,
       "Level": 5,
       "Kit": "nexus",
@@ -3069,6 +3070,7 @@
   "RouteEnds": {
     "Note": "2026-12-07 (user): each campaign level's road runs out of a chapter spawn structure and ends in the chapter bastion (the Prologue uses its own cave and flag). Display sizes in px for the 12.8 m renders.",
     "SpawnSize": 360,
+    "SpawnShift": 28,
     "BaseSize": 300
   }
 }

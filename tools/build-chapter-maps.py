@@ -132,14 +132,19 @@ def place_props(m, points, surface, width, econ, crossings):
 
 
 def route_end_structures(m, points, placed):
-    """Spawn: C0N_ENV_SPAWN_001, mouth facing +X, its front edge (1.2 m east of the model origin) at the route start;
+    """Spawn: C0N_ENV_SPAWN_001, a vaulted stair rising to +X; its origin (the vault's front edge) stands SpawnShift px east of the route start,
+    so all of it is on the island. A map's own RouteSpawn model keeps its front edge (1.2 m east of its origin) at the route start;
     only where the route leaves its start heading east (all campaign maps today). Base: C0N_ENV_BASE_001 centred on the
     route end. Both are 12.8 m (structure1024) renders. Returns ([(kind, x, y, size, reach)], {kind: hull})."""
     E = read('tools/chapter-maps.json')['RouteEnds']; ch = m['Chapter']; out, shapes = [], {}
     (sx, sy), (nx, ny) = points[0], points[min(3, len(points) - 1)]
     spawn, base = m.get('RouteSpawn') or f'C0{ch}_ENV_SPAWN_001', m.get('RouteBase') or f'C0{ch}_ENV_BASE_001'   # a map may name its own start (1-3: the canyon gate) and finish
     if spawn in blender_states() and nx - sx > abs(ny - sy):
-        size = m.get('RouteSpawnSize', E['SpawnSize']); out.append(('RouteSpawn', sx - 1.2 * size / 12.8, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
+        size = m.get('RouteSpawnSize', E['SpawnSize'])
+        shift = E['SpawnShift'] if '_ENV_SPAWN_' in spawn else -1.2 * size / 12.8   # the sunken gateway stands on the island, its vault over the route start
+        if shift > 0:   # a road that curves at once (2-1, 3-1): centre the stair on the stretch of route it carries
+            ys = [y for x, y in points[:12] if sx <= x <= sx + (72 if spawn.endswith('_002') else 120)]; sy = round((min(ys) + max(ys)) / 2, 1)
+        out.append(('RouteSpawn', sx + shift, sy, size, size * .3)); shapes['RouteSpawn'] = structure_hull(spawn)
     if m.get('RouteBase') == 'none':   # 1-1 (2026-12-08): no finish structure; Warden and Astra in the Celestial Defense Shield mark the finish (campaign-story-runtime)
         base = None
     if base and base in blender_states():
@@ -557,7 +562,7 @@ def build():
         ch.update(Name=kit['Name'], ShortName=kit['ShortName'], Description=kit['Description'], MapId=f'{ch["Id"]}-1', Status='IMPLEMENTED')
     for lv in campaign['Levels']:
         m = by_id[lv['Id']]; lv['MapId'] = m['Id']; lv['MapName'] = m['Name']
-        if not lv.get('Boss'): lv['Name'] = m['Name']
+        if not lv.get('Boss'): lv['Name'] = m.get('MissionName', m['Name'])
     campaign.update(ChapterCapacity=8, ReleasedChapters=5, FutureChapters=cfg['FutureChapters'])
     levels['variables'] = [v for v in levels['variables'] if v['name'] != 'CampaignConfig'] + [var('CampaignConfig', campaign)]
     # Drop registrations of the retired chapter art that nothing references any more (files stay on disk).

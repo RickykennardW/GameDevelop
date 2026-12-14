@@ -7223,7 +7223,7 @@
       "chapterId": "C01",
       "category": "ENV",
       "categoryLabel": "Environment",
-      "description": "Campaign spawn (Ember Maw): the road runs out of its mouth (faces +X)",
+      "description": "Campaign spawn (Ember Stair): vaulted stair rising out of the ground to the road (+X)",
       "sourceBlend": "ArtSource/Blender/Environment/Chapter01/C01_ENV_ROUTE_001.blend",
       "sourceCollection": "C01_ENV_SPAWN_001",
       "profile": "structure1024",
@@ -7257,21 +7257,21 @@
               "width": 1024,
               "height": 1024,
               "alphaBounds": [
-                181,
-                423,
-                648,
-                862
+                280,
+                444,
+                826,
+                836
               ],
-              "opaqueFraction": 0.1392,
-              "sha256": "0c9418b56bc12e58773c77ee387a405e591c74a1e0064c25676be15dfe9dd49c"
+              "opaqueFraction": 0.1467,
+              "sha256": "d1f09e7c40e09370e36253a49271ad9206e07a3f6a744cda8458509eb3f0363b"
             }
           ]
         }
       },
-      "sourceHash": "e593564e0b3abd517f8cccf1a14199a52a423e79acccb437124e13f2f0a55079",
+      "sourceHash": "7b1b898cf8598d184465311ea8db17ac2f06e215249b75c9fddc268c9b8f7a40",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-07T01:47:15",
+      "exportedAt": "2026-12-14T16:33:31",
       "staleFiles": []
     },
     "C02_ENV_ASTRAL_REFINERY_001": {
@@ -7811,7 +7811,7 @@
       "chapterId": "C02",
       "category": "ENV",
       "categoryLabel": "Environment",
-      "description": "Campaign spawn (Tide Grotto): the road runs out of its mouth (faces +X)",
+      "description": "Campaign spawn (Tide Vault): vaulted stair rising out of the ground to the road (+X)",
       "sourceBlend": "ArtSource/Blender/Environment/Chapter02/C02_ENV_ROUTE_001.blend",
       "sourceCollection": "C02_ENV_SPAWN_001",
       "profile": "structure1024",
@@ -7845,21 +7845,21 @@
               "width": 1024,
               "height": 1024,
               "alphaBounds": [
-                176,
-                425,
-                655,
-                870
+                280,
+                468,
+                806,
+                834
               ],
-              "opaqueFraction": 0.1372,
-              "sha256": "de94274b05795124c55ff6e3ef86f7dc8faffe911518d309eec88ad8cbcd445e"
+              "opaqueFraction": 0.1411,
+              "sha256": "f4093822e1a5cfc2d54fbc7a0d7955de9a1923e83cb63c6fb3b6fa98ba044c25"
             }
           ]
         }
       },
-      "sourceHash": "1862fa0f658937e6181d278db0458a2ba58a90b63198bf71962b438be603eb85",
+      "sourceHash": "8db6b5c5be969451bc6d401f3e6d8439494c5719de9a3672d35dda1276efd011",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-07T01:47:57",
+      "exportedAt": "2026-12-14T16:33:57",
       "staleFiles": []
     },
     "C03_ENV_ASTRAL_REFINERY_001": {
@@ -8399,7 +8399,7 @@
       "chapterId": "C03",
       "category": "ENV",
       "categoryLabel": "Environment",
-      "description": "Campaign spawn (Root Hollow): the road runs out of its mouth (faces +X)",
+      "description": "Campaign spawn (Root Vault): vaulted stair rising out of the ground to the road (+X)",
       "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_ROUTE_001.blend",
       "sourceCollection": "C03_ENV_SPAWN_001",
       "profile": "structure1024",
@@ -8433,21 +8433,77 @@
               "width": 1024,
               "height": 1024,
               "alphaBounds": [
-                154,
-                420,
-                656,
-                871
+                280,
+                467,
+                797,
+                835
               ],
-              "opaqueFraction": 0.1394,
-              "sha256": "71b51f894855f9418929f5d323e0644ff09f086df16a40b92f307b44d13345a5"
+              "opaqueFraction": 0.1411,
+              "sha256": "5ef83c896d41a14fc14691602c525c9c16e50cc15eee0777675945c5cfbce129"
             }
           ]
         }
       },
-      "sourceHash": "3060d5da5a0e4840401a12c1cd72b61861ca2107e12cb7e16d605921daa733b3",
+      "sourceHash": "127b59760dff3ca8588b2cb5ee59a6301e6a05f1d1451d0396e77092f4247b03",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-07T01:48:19",
+      "exportedAt": "2026-12-14T16:43:38",
+      "staleFiles": []
+    },
+    "C03_ENV_SPAWN_002": {
+      "assetId": "C03_ENV_SPAWN_002",
+      "chapterId": "C03",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Root Vault): short vaulted stair rising out of the ground to the road (+X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter03/C03_ENV_ROUTE_001.blend",
+      "sourceCollection": "C03_ENV_SPAWN_002",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C03_ENV_SPAWN_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter03/C03_ENV_SPAWN_002/C03_ENV_SPAWN_002_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                280,
+                467,
+                674,
+                835
+              ],
+              "opaqueFraction": 0.1084,
+              "sha256": "371c6e62ea4b4356732f75aa56f13f9e1f4d5f4ec0bf4d4b07962295418f4d4b"
+            }
+          ]
+        }
+      },
+      "sourceHash": "45e6d8c146bb4931a03416dd77ad835d2ddf9e535b804ffdfb3d7e8679712ca5",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-14T16:43:56",
       "staleFiles": []
     },
     "C04_ENV_ASTRAL_REFINERY_001": {
@@ -8987,7 +9043,7 @@
       "chapterId": "C04",
       "category": "ENV",
       "categoryLabel": "Environment",
-      "description": "Campaign spawn (Rime Cave): the road runs out of its mouth (faces +X)",
+      "description": "Campaign spawn (Rime Vault): vaulted stair rising out of the ground to the road (+X)",
       "sourceBlend": "ArtSource/Blender/Environment/Chapter04/C04_ENV_ROUTE_001.blend",
       "sourceCollection": "C04_ENV_SPAWN_001",
       "profile": "structure1024",
@@ -9021,21 +9077,21 @@
               "width": 1024,
               "height": 1024,
               "alphaBounds": [
-                157,
-                425,
-                682,
-                869
+                279,
+                450,
+                835,
+                834
               ],
-              "opaqueFraction": 0.1372,
-              "sha256": "b05e757f59f21e2d814785df5043a16edc4206e62efa2ed6b2bf1d81c7ef7edd"
+              "opaqueFraction": 0.1446,
+              "sha256": "b2f79c378a50ae83def5eedbf0961928c3cf9bb58f89df37eb02f58fd291d450"
             }
           ]
         }
       },
-      "sourceHash": "9407acef317a887b6166847d950bd24d8117952b242a9dcdcd4977e93cb7a237",
+      "sourceHash": "f3693616e6116f4befae1e73b327e040159b7979262a520e12c271ec5258258d",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-07T01:48:41",
+      "exportedAt": "2026-12-14T16:34:37",
       "staleFiles": []
     },
     "C05_ENV_ASTRAL_REFINERY_001": {
@@ -9575,7 +9631,7 @@
       "chapterId": "C05",
       "category": "ENV",
       "categoryLabel": "Environment",
-      "description": "Campaign spawn (Eclipse Rift): the road runs out of its mouth (faces +X)",
+      "description": "Campaign spawn (Eclipse Vault): vaulted stair rising out of the ground to the road (+X)",
       "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_ROUTE_001.blend",
       "sourceCollection": "C05_ENV_SPAWN_001",
       "profile": "structure1024",
@@ -9609,23 +9665,79 @@
               "width": 1024,
               "height": 1024,
               "alphaBounds": [
-                179,
-                431,
-                765,
-                870
+                280,
+                459,
+                798,
+                834
               ],
-              "opaqueFraction": 0.1381,
-              "sha256": "d568ad7fdfb950fd152243dba0eadacefc79504a92a7a2b9358f93d9f862ef03"
+              "opaqueFraction": 0.142,
+              "sha256": "efc71485dd42fe7a3b204beb65ea62e2ef54643fba124089493b44371c3fbc52"
             }
           ]
         }
       },
-      "sourceHash": "03a96dcbbef299d958650eb65e1c6b80680e353803b5d5d68e1652363f357709",
+      "sourceHash": "0f643f59bacb24d00a7a83fc36be24c329296c74c8dd5f361269eae9fcd30bb5",
       "exporterVersion": "1.0.0",
       "blenderVersion": "5.3.0",
-      "exportedAt": "2026-12-07T01:49:06",
+      "exportedAt": "2026-12-14T16:44:28",
+      "staleFiles": []
+    },
+    "C05_ENV_SPAWN_002": {
+      "assetId": "C05_ENV_SPAWN_002",
+      "chapterId": "C05",
+      "category": "ENV",
+      "categoryLabel": "Environment",
+      "description": "Campaign spawn (Eclipse Vault): short vaulted stair rising out of the ground to the road (+X)",
+      "sourceBlend": "ArtSource/Blender/Environment/Chapter05/C05_ENV_ROUTE_001.blend",
+      "sourceCollection": "C05_ENV_SPAWN_002",
+      "profile": "structure1024",
+      "camera": {
+        "projection": "orthographic",
+        "elevationDeg": 60.0,
+        "orthoScale": 12.8,
+        "pixelsPerMeter": 80.0
+      },
+      "resolution": [
+        1024,
+        1024
+      ],
+      "pivotPixels": [
+        512.0,
+        655.36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.64
+      ],
+      "states": {
+        "default": {
+          "sourceCollection": "C05_ENV_SPAWN_002",
+          "frameCount": 1,
+          "fps": null,
+          "outputs": [
+            {
+              "file": "assets/environment/chapter05/C05_ENV_SPAWN_002/C05_ENV_SPAWN_002_default.png",
+              "frame": null,
+              "width": 1024,
+              "height": 1024,
+              "alphaBounds": [
+                280,
+                459,
+                673,
+                834
+              ],
+              "opaqueFraction": 0.1085,
+              "sha256": "d23be69121cd02e46c965b8372fa187d5ba15e44d03a150c6e9f5e0cc1f401e7"
+            }
+          ]
+        }
+      },
+      "sourceHash": "4e6649c029a034306630b59d0d2f5291f8a333064335f58fbc8e6c88a317f86e",
+      "exporterVersion": "1.0.0",
+      "blenderVersion": "5.3.0",
+      "exportedAt": "2026-12-14T16:44:53",
       "staleFiles": []
     }
   },
-  "updated": "2026-12-12T03:20:31"
+  "updated": "2026-12-14T16:44:53"
 }
