@@ -1,0 +1,443 @@
+{
+ "method": "numpy synthesis (tools/compose-undead-audio.py), local Chromium WebCodecs Opus; no samples, speech synthesis or downloads",
+ "sampleRate": 48000,
+ "assets": [
+  {
+   "id": "jack_idle_breath",
+   "file": "assets/audio/undead/jack_idle_breath.ogg",
+   "bytes": 21258,
+   "sha256": "1140beb8f3e2335620614e90eb5119fd1d434eabfbf54970e741e0eab6a6829f",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.10285246148423462,
+    "peak": 0.5534396767616272,
+    "loopJump": 2.4962420866359025e-05,
+    "edgeRMS": 0.011065156906999331
+   }
+  },
+  {
+   "id": "jack_low_growl",
+   "file": "assets/audio/undead/jack_low_growl.ogg",
+   "bytes": 18396,
+   "sha256": "57dbdc586c7cccc8dcd829c1735c7bd6c81de0cc23a02f532fa4714596ee2ceb",
+   "decoded": {
+    "duration": 1.9,
+    "samples": 91200,
+    "channels": 1,
+    "rms": 0.12855545094572746,
+    "peak": 0.5389407873153687,
+    "loopJump": 0.0003356441065989202,
+    "edgeRMS": 0.02200891182339387
+   }
+  },
+  {
+   "id": "jack_threat_growl",
+   "file": "assets/audio/undead/jack_threat_growl.ogg",
+   "bytes": 22149,
+   "sha256": "c6a446b77c6be5964ddfba7bd9fa39e5c6a9aa9f041407b294c9c41f683a8e29",
+   "decoded": {
+    "duration": 2.3,
+    "samples": 110400,
+    "channels": 1,
+    "rms": 0.12696853058877142,
+    "peak": 0.5442801117897034,
+    "loopJump": 0.00045597130520036444,
+    "edgeRMS": 0.021985052916731803
+   }
+  },
+  {
+   "id": "jack_angry_roar",
+   "file": "assets/audio/undead/jack_angry_roar.ogg",
+   "bytes": 24083,
+   "sha256": "9ca0133bb2791f7a3af20323fcc8ea50131eb7302edeb3e6852738a21a2ab01f",
+   "decoded": {
+    "duration": 2.5,
+    "samples": 120000,
+    "channels": 1,
+    "rms": 0.14249710011355637,
+    "peak": 0.5172226428985596,
+    "loopJump": 0.0018978817970491946,
+    "edgeRMS": 0.09252704047416802
+   }
+  },
+  {
+   "id": "jack_laugh_short",
+   "file": "assets/audio/undead/jack_laugh_short.ogg",
+   "bytes": 16491,
+   "sha256": "e3edb1c3655b836ed2adb8a02cb26c1c92fefddf435803dad8ed2f0d2e927593",
+   "decoded": {
+    "duration": 1.7,
+    "samples": 81600,
+    "channels": 1,
+    "rms": 0.11576215049511468,
+    "peak": 0.5478363037109375,
+    "loopJump": 0.00018437402286508586,
+    "edgeRMS": 0.0015172658029845342
+   }
+  },
+  {
+   "id": "jack_laugh_sinister",
+   "file": "assets/audio/undead/jack_laugh_sinister.ogg",
+   "bytes": 34487,
+   "sha256": "2e3b0ef6ccad57dbded1462f8766de2ee47bcce0f837b5ea5e71d3e088fd3f17",
+   "decoded": {
+    "duration": 3.6,
+    "samples": 172800,
+    "channels": 1,
+    "rms": 0.10118492315998047,
+    "peak": 0.5324252843856812,
+    "loopJump": 0.00014618647458064515,
+    "edgeRMS": 0.0014437526684813722
+   }
+  },
+  {
+   "id": "jack_attack_grunt",
+   "file": "assets/audio/undead/jack_attack_grunt.ogg",
+   "bytes": 7460,
+   "sha256": "8105c8801cf6c7090dfe23c18144ef2925b49457cfaf65c379168743f366841a",
+   "decoded": {
+    "duration": 0.75,
+    "samples": 36000,
+    "channels": 1,
+    "rms": 0.1263050868920637,
+    "peak": 0.5798636674880981,
+    "loopJump": 5.6433811550959945e-05,
+    "edgeRMS": 0.10641057655747696
+   }
+  },
+  {
+   "id": "jack_fireball_cast",
+   "file": "assets/audio/undead/jack_fireball_cast.ogg",
+   "bytes": 16433,
+   "sha256": "a4ffcdc871e3a6fbb1ac315adf90e0bfc732f5640e13f692b87365920d5d4063",
+   "decoded": {
+    "duration": 1.7,
+    "samples": 81600,
+    "channels": 1,
+    "rms": 0.10659113904941252,
+    "peak": 0.5491657257080078,
+    "loopJump": 0.00023088343550625723,
+    "edgeRMS": 0.013288350829452136
+   }
+  },
+  {
+   "id": "jack_summon_roar",
+   "file": "assets/audio/undead/jack_summon_roar.ogg",
+   "bytes": 25982,
+   "sha256": "b6ff3ed9d8de1224f8ef6a819e16ebdd82cb52b2d48e228cafcabd5e46b5683d",
+   "decoded": {
+    "duration": 2.7,
+    "samples": 129600,
+    "channels": 1,
+    "rms": 0.1429264270071584,
+    "peak": 0.5442730188369751,
+    "loopJump": 0.0005014642629248556,
+    "edgeRMS": 0.010000856999337114
+   }
+  },
+  {
+   "id": "jack_damage_grunt",
+   "file": "assets/audio/undead/jack_damage_grunt.ogg",
+   "bytes": 6137,
+   "sha256": "facfb738c9ad438849708a72dd0f93604da34fd9662b28ccd4d6fef0d0b5ef87",
+   "decoded": {
+    "duration": 0.6,
+    "samples": 28800,
+    "channels": 1,
+    "rms": 0.11722308642713589,
+    "peak": 0.5299972295761108,
+    "loopJump": 0.0015694602334406227,
+    "edgeRMS": 0.12460192972401535
+   }
+  },
+  {
+   "id": "jack_defeat_groan",
+   "file": "assets/audio/undead/jack_defeat_groan.ogg",
+   "bytes": 28706,
+   "sha256": "1bc7380e1aeaed8006f5b36a8f5344c85d03c0760d650246bbc42bc564627d66",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.12953784675607305,
+    "peak": 0.5367104411125183,
+    "loopJump": 0.00013211468467488885,
+    "edgeRMS": 0.04648886501607786
+   }
+  },
+  {
+   "id": "jack_portal_laugh",
+   "file": "assets/audio/undead/jack_portal_laugh.ogg",
+   "bytes": 41981,
+   "sha256": "06d80fad8ddb68d3022de01fa9d48d22ea423853eb46071b1665bc160d88e4e5",
+   "decoded": {
+    "duration": 4.4,
+    "samples": 211200,
+    "channels": 1,
+    "rms": 0.10161318803108092,
+    "peak": 0.5211343765258789,
+    "loopJump": 0.00040413417809759267,
+    "edgeRMS": 0.019421087893540485
+   }
+  },
+  {
+   "id": "rift_charge",
+   "file": "assets/audio/undead/rift_charge.ogg",
+   "bytes": 15588,
+   "sha256": "8ca1c143225eac22ea66846986720aaaed81bb3f97c1d767f12669590143751e",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.1690316509104393,
+    "peak": 0.5335527658462524,
+    "loopJump": 0.0005281986061618227,
+    "edgeRMS": 0.11439942719965285
+   }
+  },
+  {
+   "id": "rift_open",
+   "file": "assets/audio/undead/rift_open.ogg",
+   "bytes": 18422,
+   "sha256": "1457b30c335a7fd0ba4b85b0ede74b53c22bde90308492c89d6c359d2c01994f",
+   "decoded": {
+    "duration": 1.9,
+    "samples": 91200,
+    "channels": 1,
+    "rms": 0.12044066933753222,
+    "peak": 0.5536585450172424,
+    "loopJump": 0.007860680518206209,
+    "edgeRMS": 0.21836460791782014
+   }
+  },
+  {
+   "id": "rift_hum",
+   "file": "assets/audio/undead/rift_hum.ogg",
+   "bytes": 28794,
+   "sha256": "41ef57df497610e9b24cc7546ba88e32f7e56fb241a126e1352265dea9be5b19",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.24656923142654813,
+    "peak": 0.5469090342521667,
+    "loopJump": 0.0005335794267011806,
+    "edgeRMS": 0.05944323616886761
+   }
+  },
+  {
+   "id": "rift_pass",
+   "file": "assets/audio/undead/rift_pass.ogg",
+   "bytes": 11771,
+   "sha256": "35cd4f824659102494518b5c2182e29484f619a1d48579de57ee351a7da5e6d5",
+   "decoded": {
+    "duration": 1.2,
+    "samples": 57600,
+    "channels": 1,
+    "rms": 0.20099733062839317,
+    "peak": 0.5560480356216431,
+    "loopJump": 0.0002768639169516973,
+    "edgeRMS": 0.056274514264642125
+   }
+  },
+  {
+   "id": "rift_suction",
+   "file": "assets/audio/undead/rift_suction.ogg",
+   "bytes": 34454,
+   "sha256": "a129781b93a5bb4fb9d95647f6dfaeef1ece4bf6fbb1e9b26d3a0c24777a3fe7",
+   "decoded": {
+    "duration": 3.6,
+    "samples": 172800,
+    "channels": 1,
+    "rms": 0.21499970916068387,
+    "peak": 0.5497349500656128,
+    "loopJump": 9.841544351729681e-05,
+    "edgeRMS": 0.02885037555349039
+   }
+  },
+  {
+   "id": "rift_close",
+   "file": "assets/audio/undead/rift_close.ogg",
+   "bytes": 15502,
+   "sha256": "b6e928c401960ff470b0e03d80638c89af2df00fd2ad9073a9fa60a4fbfecc74",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.2107564632442857,
+    "peak": 0.5306566953659058,
+    "loopJump": 0.003804570296779275,
+    "edgeRMS": 0.1664253074158691
+   }
+  },
+  {
+   "id": "fire_gather",
+   "file": "assets/audio/undead/fire_gather.ogg",
+   "bytes": 14589,
+   "sha256": "bb7b5696bf06941fef2ff07258e199bd9ff9e70c1e5836f5c1dcb0208c20afe7",
+   "decoded": {
+    "duration": 1.5,
+    "samples": 72000,
+    "channels": 1,
+    "rms": 0.12787258469324342,
+    "peak": 0.49676942825317383,
+    "loopJump": 0.00012535926316559198,
+    "edgeRMS": 0.06431275379527991
+   }
+  },
+  {
+   "id": "fire_throw",
+   "file": "assets/audio/undead/fire_throw.ogg",
+   "bytes": 8853,
+   "sha256": "f69953fba6d601621021978e62f0c397847b77dfe976b4b5fab3c6425cee9e53",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.11814759851452204,
+    "peak": 0.5476093292236328,
+    "loopJump": 0.0018278675997862592,
+    "edgeRMS": 0.16263460339863464
+   }
+  },
+  {
+   "id": "fire_impact",
+   "file": "assets/audio/undead/fire_impact.ogg",
+   "bytes": 16385,
+   "sha256": "5c331654474bd9c6bceef9a259cebc0b093e09755de99feb3652ff59ab0365c3",
+   "decoded": {
+    "duration": 1.7,
+    "samples": 81600,
+    "channels": 1,
+    "rms": 0.10893339222119483,
+    "peak": 0.5366702079772949,
+    "loopJump": 0.006028220639564097,
+    "edgeRMS": 0.21610543136054786
+   }
+  },
+  {
+   "id": "ground_rumble",
+   "file": "assets/audio/undead/ground_rumble.ogg",
+   "bytes": 23062,
+   "sha256": "2d19bcaf82bd4e84af27888bf7a415ab8458c7f9931ae6cd84b6a1ced9d69758",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.1957895906801819,
+    "peak": 0.5461481809616089,
+    "loopJump": 5.4544694648939185e-05,
+    "edgeRMS": 0.037681398163544086
+   }
+  },
+  {
+   "id": "stone_crack",
+   "file": "assets/audio/undead/stone_crack.ogg",
+   "bytes": 8972,
+   "sha256": "d427e45a07be3d3a7370cf17066516af868c8ccbd38856db7c2288a643089c40",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.07507540212045352,
+    "peak": 0.5372486114501953,
+    "loopJump": 0.011126373428851366,
+    "edgeRMS": 0.1403058951312377
+   }
+  },
+  {
+   "id": "rift_emerge",
+   "file": "assets/audio/undead/rift_emerge.ogg",
+   "bytes": 12655,
+   "sha256": "832bc79a2b88f9ef4a3a2b2e3d945f231db68ed7969a1670b456e16777873e9b",
+   "decoded": {
+    "duration": 1.3,
+    "samples": 62400,
+    "channels": 1,
+    "rms": 0.21094937425589147,
+    "peak": 0.5691686272621155,
+    "loopJump": 0.0027256484172539786,
+    "edgeRMS": 0.08366394121030866
+   }
+  },
+  {
+   "id": "hound_growl",
+   "file": "assets/audio/undead/hound_growl.ogg",
+   "bytes": 10846,
+   "sha256": "0cd7c8a5183cceb6d6f863e45c82fad8b6683cdb008d21f1168f65e75cff227e",
+   "decoded": {
+    "duration": 1.1,
+    "samples": 52800,
+    "channels": 1,
+    "rms": 0.13546678549988025,
+    "peak": 0.5499426126480103,
+    "loopJump": 0.0016822144389152527,
+    "edgeRMS": 0.028376303054758308
+   }
+  },
+  {
+   "id": "sword_swing",
+   "file": "assets/audio/undead/sword_swing.ogg",
+   "bytes": 5557,
+   "sha256": "58fcb9c91607a8330c58a8b7b4bbce452d79630f94359e3e5971449772e60a32",
+   "decoded": {
+    "duration": 0.55,
+    "samples": 26400,
+    "channels": 1,
+    "rms": 0.13484748670501184,
+    "peak": 0.5365492105484009,
+    "loopJump": 8.268376404885203e-06,
+    "edgeRMS": 0.011186010845845917
+   }
+  },
+  {
+   "id": "sword_impact",
+   "file": "assets/audio/undead/sword_impact.ogg",
+   "bytes": 8898,
+   "sha256": "58b4785e3cb365ff7f9af3001264c94718ed7c688b927e65370d37fe0a1941a5",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.09133180069971267,
+    "peak": 0.5313220620155334,
+    "loopJump": 0.015800337423570454,
+    "edgeRMS": 0.1930853743880729
+   }
+  },
+  {
+   "id": "music",
+   "file": "assets/audio/music/the_fallen_commander.ogg",
+   "bytes": 2169695,
+   "sha256": "1edb6ee63578b2da9c2ca69b3a9c5e7713f2c5ee50d7ea48244c2c583484d58b",
+   "decoded": {
+    "duration": 140,
+    "samples": 6720000,
+    "channels": 2,
+    "rms": 0.08273686626316949,
+    "peak": 0.377483993768692,
+    "loopJump": 0.028475611470639706,
+    "edgeRMS": 0.10311990404513686
+   },
+   "score": {
+    "title": "The Fallen Commander",
+    "bpm": 96,
+    "bars": 56,
+    "seconds": 140.0,
+    "key": "D minor with Phrygian E flat",
+    "layers": [
+     "low string ostinato",
+     "dark brass (Emberfall motif)",
+     "wordless choir",
+     "taiko-like deep drums",
+     "dark pads",
+     "bells",
+     "bass pulse",
+     "circular hall reverb"
+    ]
+   }
+  }
+ ]
+}

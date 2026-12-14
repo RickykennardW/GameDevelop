@@ -1,10 +1,11 @@
-"""Build QUEEN, THE DROWNED SOVEREIGN (Chapter 2 boss) from her Blender source into the game (idempotent, in place).
+"""Build QUEEN, THE DROWNED SOVEREIGN (Chapter 2 boss) into the game (idempotent, in place).
 
-    python tools/build-queen.py                 render with Blender into a temporary folder, then compose and register
-    python tools/build-queen.py --renders DIR   compose from an existing render folder (ArtSource/Blender/Tools/procedural/queen_sovereign.py --out DIR)
+    python tools/build-queen.py
 
-Writes (new files only, never an existing original):
-    assets/enemies/queen/Queen_{Down,Up,Left,Right}.png   7 rows (Idle Move Prep Summon Recover Hit Death) x 4 frames, uniform cells
+The art is original pixel art drawn by tools/boss_pixel_art.py on the fine boss canvas (tools/boss_rig.py), written by tools/boss_sheets.py.
+
+Writes (in place):
+    assets/enemies/queen/Queen_{Down,Up,Left,Right}.png   7 rows (Idle Move Prep Summon Recover Hit Death) x 8 frames, uniform cells
                                                         cropped to the union of every frame of that view (pivot kept)
     assets/enemies/queen/Queen_Portrait.png, Queen_Icon.png
 Registers the image resources, Enemy animations Queen<Mode>_<Dir> (the logical, invisible hitbox sprite, like the Void Golem),
@@ -12,17 +13,16 @@ IndexMonsterImage QueenIdle_Down (Monster Index portrait), EnemyTypes.Queen, Mon
 variable (tools/queen-config.json + atlas geometry). The Chapter 2 boss block in tools/campaign-config.json selects Queen. Also adds the QueenArmorIcon status sprite (Royal Armor),
 cloned from the NebulaPoisonIcon object so it joins the shared enemy status-icon row.
 """
-import copy, json, shutil, subprocess, sys, tempfile
+import copy, json, subprocess, sys
 from pathlib import Path
 from PIL import Image
-from pixel_art import ICON_PIXEL, PIXEL, PORTRAIT_PIXEL, make_palette, pixelate, snap_box
+import boss_sheets
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / 'tools/queen-config.json').read_text(encoding='utf-8'))
 DIRS = ['Down', 'Up', 'Left', 'Right']
 MODES = CFG['Modes']
 OUT = 'assets/enemies/queen'
-PIVOT = (0.5, 0.74)
 
 
 def royal_armor_icon(size=64):
@@ -40,34 +40,8 @@ def royal_armor_icon(size=64):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def render(dst):
-    blender = json.loads((ROOT / 'ArtSource/Tools/BlenderPipeline/pipeline_config.json').read_text())['blenderExecutable']
-    r = subprocess.run([blender, '-b', '--factory-startup', '--python', str(ROOT / 'ArtSource/Blender/Tools/procedural/queen_sovereign.py'), '--', '--out', str(dst), '--save'], capture_output=True, text=True)
-    if 'QUEEN RENDER DONE' not in r.stdout: raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
-
-
-def compose(src):
-    (ROOT / OUT).mkdir(parents=True, exist_ok=True); views = {}
-    # pixel look (tools/pixel_art.py): one palette for every frame of the character
-    pal = make_palette([Image.open(src / f'{d}_{m}_{f}.png') for d in DIRS for m in MODES for f in (0, 2)], [c for c in CFG.get('Colors', {}).values() if isinstance(c, str)])
-    for d in DIRS:
-        frames = {(m, f): Image.open(src / f'{d}_{m}_{f}.png').convert('RGBA') for m in MODES for f in range(4)}
-        cell = next(iter(frames.values())).size; box = [cell[0], cell[1], 0, 0]
-        for im in frames.values():
-            b = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
-            if b: box = [min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3])]
-        box = [max(0, box[0] - 4), max(0, box[1] - 4), min(cell[0], box[2] + 4), min(cell[1], box[3] + 4)]; box = snap_box(box, cell)
-        cw, ch = box[2] - box[0], box[3] - box[1]
-        atlas = Image.new('RGBA', (cw * 4, ch * len(MODES)), (0, 0, 0, 0))
-        for r, m in enumerate(MODES):
-            for f in range(4): atlas.alpha_composite(pixelate(frames[(m, f)].crop(box), PIXEL, pal, cover=.3), (f * cw, r * ch))
-        name = f'{OUT}/Queen_{d}.png'; atlas.save(ROOT / name, optimize=True)
-        views[d] = {'Image': name, 'CellWidth': cw, 'CellHeight': ch, 'Columns': 4,
-                    'Anchor': [round((PIVOT[0] * cell[0] - box[0]) / cw, 4), round((PIVOT[1] * cell[1] - box[1]) / ch, 4)]}
-    p = Image.open(src / 'portrait.png').convert('RGBA'); b = p.getchannel('A').getbbox()
-    pixelate(p.resize((256, 256), Image.LANCZOS), PORTRAIT_PIXEL, pal, cover=.3).save(ROOT / f'{OUT}/Queen_Portrait.png', optimize=True)
-    s = p.size[0]; icon = p.crop((int(s * .28), int(s * .05), int(s * .72), int(s * .49))).resize((128, 128), Image.LANCZOS)
-    pixelate(icon, ICON_PIXEL, pal, cover=.3).save(ROOT / f'{OUT}/Queen_Icon.png', optimize=True)
+def compose():
+    views, = boss_sheets.compose('Queen', OUT, MODES)
     royal_armor_icon().save(ROOT / f'{OUT}/RoyalArmor_Icon.png', optimize=True)
     return views
 
@@ -100,25 +74,22 @@ def put_var(container, var):
 def main():
     lock = subprocess.run([sys.executable, str(ROOT / 'tools/check-nova-lock.py')], capture_output=True, text=True)
     if lock.returncode: raise SystemExit('Nova Wisp lock broken: ' + lock.stdout)
-    if '--renders' in sys.argv: views = compose(Path(sys.argv[sys.argv.index('--renders') + 1]))
-    else:
-        tmp = Path(tempfile.mkdtemp(prefix='queen-render-'))
-        try: render(tmp); views = compose(tmp)
-        finally: shutil.rmtree(tmp, ignore_errors=True)
+    views = compose()
     campaign = json.loads((ROOT / 'tools/campaign-config.json').read_text(encoding='utf-8'))
     boss = next(c for c in campaign['Chapters'] if c['Id'] == 2)['Boss']
     # resources
     pp = ROOT / 'Tower Defense.json'; project = json.loads(pp.read_text(encoding='utf-8')); res = project['resources']['resources']
     for f in [v['Image'] for v in views.values()] + [f'{OUT}/Queen_Portrait.png', f'{OUT}/Queen_Icon.png', f'{OUT}/RoyalArmor_Icon.png']:
-        if not any(r['name'] == f for r in res):
-            res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': True, 'userAdded': True})
+        r = next((r for r in res if r['name'] == f), None); sharp = not f.endswith(('Armor_Icon.png', 'Stun_Icon.png', 'storm_Icon.png', 'Rain_Icon.png'))   # pixel art stays sharp; the flat status badges stay smooth
+        if r: r['smoothed'] = not sharp
+        else: res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': not sharp, 'userAdded': True})
     pp.write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     # scene
     sp = ROOT / 'layouts/game-scene.json'; scene = json.loads(sp.read_text(encoding='utf-8')); objects = {o['name']: o for o in scene['objects']}
     enemy = objects['Enemy']; template = next(a for a in enemy['animations'] if a['name'] == 'VoidGolemIdle_Down')
     enemy['animations'] = [a for a in enemy['animations'] if not a['name'].startswith('Queen')]
     for d in DIRS:
-        v = views[d]; W, H = v['CellWidth'] * 4, v['CellHeight'] * len(MODES)
+        v = views[d]; W, H = v['CellWidth'] * v['Columns'], v['CellHeight'] * len(MODES)
         mask = [[{'x': W * .3, 'y': H * .3}, {'x': W * .7, 'y': H * .3}, {'x': W * .7, 'y': H * .95}, {'x': W * .3, 'y': H * .95}]]
         for m in MODES:
             a = copy.deepcopy(template); a['name'] = f'Queen{m}_{d}'
@@ -139,6 +110,7 @@ def main():
     data = {k: v for k, v in CFG.items() if k not in ('Note', 'EnemyType')}
     data.update(Views=views, Portrait=f'{OUT}/Queen_Portrait.png', Icon=f'{OUT}/Queen_Icon.png')
     put_var(variables, to_var('QueenConfig', data))
+    boss_sheets.health_bars(variables, put_var, to_var, 'Queen')
     # Royal Armor status icon: a sprite object cloned from NebulaPoisonIcon (same OwnerEnemyId variable and layering)
     scene['objects'] = [o for o in scene['objects'] if o['name'] != 'QueenArmorIcon']
     icon = copy.deepcopy(objects['NebulaPoisonIcon']); icon['name'] = 'QueenArmorIcon'

@@ -27,7 +27,8 @@ if(!k&&sv.has('KingConfig')){
  k.towers=()=>{if(scene.__freePlacement?.towers)return scene.__freePlacement.towers();const out=new Set();for(const n of TOWERS)for(const t of scene.getObjects(n))out.add(t);for(const s of scene.__fusionEvolution?.rigs?.values?.()||[])if(s.tower&&scene.getObjects(s.tower.getName()).includes(s.tower))out.add(s.tower);return [...out];};
  k.towerAlive=t=>!!t&&scene.getObjects(t.getName()).includes(t)&&!t.isHidden();
  // ---------------------------------------------------------------- tower stun (read by every tower loop)
- k.stunned=t=>{if(!t)return false;const r=k.stuns.get(t.getUniqueId());return !!r&&r.tower===t&&k.now<r.until;};
+ k.stunned=t=>{if(!t)return false;if(scene.__jack?.staggered?.(t))return true;   // Jack's sword strike (tools/jack-runtime.js)
+  const r=k.stuns.get(t.getUniqueId());return !!r&&r.tower===t&&k.now<r.until;};
  k.stunLeft=t=>{const r=t&&k.stuns.get(t.getUniqueId());return r&&r.tower===t?Math.max(0,r.until-k.now):0;};
  k.stun=t=>{
   if(scene.__ace?.frozen(t)){k.stats.skippedFrozen=(k.stats.skippedFrozen||0)+1;return null;}   // never two hard disables on one tower
@@ -222,20 +223,20 @@ if(!k&&sv.has('KingConfig')){
    if(!st.dying)k.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
    const mode=st.mode,period={Idle:C.IdleDuration,Move:C.MoveDuration,Attack:C.AttackDuration,Hit:C.HitDuration,Death:C.DeathDuration,Prep:T.PrepDuration,Slam:.4,Cast:.8,Recover:T.RecoverDuration}[mode];
    const age=mode==='Death'?k.now-st.deathStart:['Prep','Recover'].includes(mode)?k.now-st.phaseStart:k.now-st.modeStart;
-   const frame=Math.min(3,Math.floor((['Idle','Move','Cast'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(frame);e.setOpacity(0);
+   const frame=Math.min(C.Views.Down.Columns-1,Math.floor((['Idle','Move','Cast'].includes(mode)?age%period:Math.max(0,age))/period*C.Views.Down.Columns));e.setAnimationFrame(frame);e.setOpacity(0);
    if(mode==='Move'&&frame!==st.lastFrame&&frame%2===0)play('KingStep');st.lastFrame=frame;
    const rig=k.rig(e),view=C.Views[st.direction]||C.Views.Right,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
-   rig.body.texture=k.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.RenderSize/320);
+   rig.body.texture=k.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.PixelScale/(scene.__worldStyle?.enemyVisualMultiplier||1));
    rig.shadow.clear().beginFill(0x000000,.34).drawEllipse(0,14,36,13).endFill();
    let tint=k.now<st.hitUntil?0xe6d2ff:0xffffff,alpha=st.dying?Math.max(0,1-Math.max(0,k.now-st.deathStart-C.DeathDuration*.55)/(C.DeathDuration*.45)):1,rise=0;
    if(k.intro&&k.intro.id===st.id){const p=(k.now-k.intro.start)/C.Intro.Duration;if(p<1){rig.container.zIndex=29500;const em=Math.max(0,Math.min(1,(p-.3)/.3)),lit=Math.max(0,Math.min(1,(p-.58)/.2));
     alpha*=em;rise=(1-em)*34;const v=Math.round(255*lit);tint=Math.max((v<<16)|(v<<8)|v,0x0a0612);
-    if(lit>0&&lit<1){ad.beginFill(COL.violet,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-118,7+12*lit).endFill();ad.beginFill(COL.violet,.5*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-58,5+8*lit).endFill();}
+    if(lit>0&&lit<1){ad.beginFill(COL.violet,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-122,7+12*lit).endFill();ad.beginFill(COL.violet,.5*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-64,5+8*lit).endFill();}
     if(p>.8&&!k.intro.swung){k.intro.swung=true;st.attackUntil=k.now+C.AttackDuration;st.modeStart=k.now;play('KingSwing');}}}   // crown and chest light, he swings the greatclub
    rig.body.tint=tint;rig.body.alpha=alpha;rig.body.position.set(0,14+rise);rig.shadow.alpha=alpha;
    if(st.dying)continue;
    if(st.empowered){const p=.5+.5*Math.sin(k.now*2.6);gr.beginFill(COL.moss,.12+.06*p).drawEllipse(cx,cy+14,54+6*p,20+2*p).endFill();ad.lineStyle(1.6,COL.violet,.35+.25*p).drawEllipse(cx,cy+14,58+6*p,22+2*p).lineStyle(0);
-    ad.beginFill(COL.violet,.18+.18*p).drawCircle(cx,cy-58,6+3*p).endFill();
+    ad.beginFill(COL.violet,.18+.18*p).drawCircle(cx,cy-64,6+3*p).endFill();
     if(!paused&&Math.random()<.5)k.parts.push({x:cx+(Math.random()-.5)*70,y:cy+12,vx:(Math.random()-.5)*6,vy:-26-Math.random()*22,age:0,life:.9,size:1.2+Math.random(),color:Math.random()<.5?COL.green:COL.violet});}
    // cooldown ring at his feet; the last seconds show his reach on the ground
    if(st.phase==='walk'&&k.now>=st.introUntil){
@@ -250,7 +251,7 @@ if(!k&&sv.has('KingConfig')){
     for(const t of st.targets){if(!k.towerAlive(t))continue;const [tx,ty]=center(t),q=.5+.5*Math.sin(k.now*14),r=30-8*p;
      ad.lineStyle(2,COL.violet,.6+.35*q).drawEllipse(tx,ty+10,r,r*.5).lineStyle(0);for(let i=0;i<4;i++){const a=i*Math.PI/2+k.now*2;diamond(ad,tx+Math.cos(a)*(r+6),ty+10+Math.sin(a)*(r+6)*.5,2.5,4,COL.violet,.8);}
      g.lineStyle(1.2,COL.violet,.25+.25*p).moveTo(cx,cy+12).lineTo(tx,ty+10).lineStyle(0);}
-    const tx=cx+(st.direction==='Left'?-14:st.direction==='Right'?14:-30),ty=cy-84-40*p,big=st.empowered?1.4:1;
+    const tx=cx+(st.direction==='Left'?-32:st.direction==='Up'?50:st.direction==='Right'?32:-50),ty=cy-116-50*Math.min(1,p*1.6),big=st.empowered?1.4:1;
     ad.beginFill(COL.violet,.22+.4*p).drawCircle(tx,ty,(5+10*p)*big).endFill().beginFill(COL.green,.5+.3*p).drawCircle(tx,ty,2+3*p).endFill();
     if(!paused&&Math.random()<.85){const a=Math.random()*Math.PI*2,d=44+Math.random()*30;k.parts.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d*.7,tx,ty,age:0,life:.45,size:1.4+Math.random(),color:Math.random()<.5?COL.violet:COL.green,seek:true});}}
   }

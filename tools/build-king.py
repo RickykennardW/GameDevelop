@@ -1,10 +1,11 @@
-"""Build KING, THE CONQUEROR (Chapter 3 boss) from his Blender source into the game (idempotent, in place).
+"""Build KING, THE CONQUEROR (Chapter 3 boss) into the game (idempotent, in place).
 
-    python tools/build-king.py                 render with Blender into a temporary folder, then compose and register
-    python tools/build-king.py --renders DIR   compose from an existing render folder (ArtSource/Blender/Tools/procedural/king_conqueror.py --out DIR)
+    python tools/build-king.py
 
-Writes (new files only, never an existing original):
-    assets/enemies/king/King_{Down,Up,Left,Right}.png   9 rows (Idle Move Attack Slam Prep Cast Recover Hit Death) x 4 frames, uniform cells
+The art is original pixel art drawn by tools/boss_pixel_art.py on the fine boss canvas (tools/boss_rig.py), written by tools/boss_sheets.py.
+
+Writes (in place):
+    assets/enemies/king/King_{Down,Up,Left,Right}.png   9 rows (Idle Move Attack Slam Prep Cast Recover Hit Death) x 8 frames, uniform cells
                                                         cropped to the union of every frame of that view (pivot kept)
     assets/enemies/king/King_Portrait.png, King_Icon.png
 Registers the image resources, Enemy animations King<Mode>_<Dir> (the logical, invisible hitbox sprite, like the Void Golem),
@@ -12,17 +13,16 @@ IndexMonsterImage KingIdle_Down (Monster Index portrait), EnemyTypes.King, Monst
 variable (tools/king-config.json + atlas geometry). The Chapter 3 boss block in tools/campaign-config.json selects King. Also writes the modular Root Binding sprites
 (King_RootSpike.png, King_RootWrap.png: 4 growth frames each) and the tower stun badge (RootStun_Icon.png), drawn by the runtime.
 """
-import copy, json, shutil, subprocess, sys, tempfile
+import copy, json, subprocess, sys
 from pathlib import Path
 from PIL import Image
-from pixel_art import ICON_PIXEL, PIXEL, PORTRAIT_PIXEL, make_palette, pixelate, snap_box
+import boss_sheets
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / 'tools/king-config.json').read_text(encoding='utf-8'))
 DIRS = ['Down', 'Up', 'Left', 'Right']
 MODES = CFG['Modes']
 OUT = 'assets/enemies/king'
-PIVOT = (0.5, 0.74)
 
 
 def root_stun_icon(size=64):
@@ -41,40 +41,11 @@ def root_stun_icon(size=64):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def render(dst):
-    blender = json.loads((ROOT / 'ArtSource/Tools/BlenderPipeline/pipeline_config.json').read_text())['blenderExecutable']
-    r = subprocess.run([blender, '-b', '--factory-startup', '--python', str(ROOT / 'ArtSource/Blender/Tools/procedural/king_conqueror.py'), '--', '--out', str(dst), '--save'], capture_output=True, text=True)
-    if 'KING RENDER DONE' not in r.stdout: raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
-
-
-def compose(src):
-    (ROOT / OUT).mkdir(parents=True, exist_ok=True); views = {}
-    # pixel look (tools/pixel_art.py): one palette for every frame of the character
-    pal = make_palette([Image.open(src / f'{d}_{m}_{f}.png') for d in DIRS for m in MODES for f in (0, 2)], [c for c in CFG.get('Colors', {}).values() if isinstance(c, str)] + ['#c9a2ff', '#b07cff'])   # lit violet gems
-    for d in DIRS:
-        frames = {(m, f): Image.open(src / f'{d}_{m}_{f}.png').convert('RGBA') for m in MODES for f in range(4)}
-        cell = next(iter(frames.values())).size; box = [cell[0], cell[1], 0, 0]
-        for im in frames.values():
-            b = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
-            if b: box = [min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3])]
-        box = [max(0, box[0] - 4), max(0, box[1] - 4), min(cell[0], box[2] + 4), min(cell[1], box[3] + 4)]; box = snap_box(box, cell)
-        cw, ch = box[2] - box[0], box[3] - box[1]
-        atlas = Image.new('RGBA', (cw * 4, ch * len(MODES)), (0, 0, 0, 0))
-        for r, m in enumerate(MODES):
-            for f in range(4): atlas.alpha_composite(pixelate(frames[(m, f)].crop(box), PIXEL, pal, cover=.3), (f * cw, r * ch))
-        name = f'{OUT}/King_{d}.png'; atlas.save(ROOT / name, optimize=True)
-        views[d] = {'Image': name, 'CellWidth': cw, 'CellHeight': ch, 'Columns': 4,
-                    'Anchor': [round((PIVOT[0] * cell[0] - box[0]) / cw, 4), round((PIVOT[1] * cell[1] - box[1]) / ch, 4)]}
-    p = Image.open(src / 'portrait.png').convert('RGBA'); b = p.getchannel('A').getbbox()
-    pixelate(p.resize((256, 256), Image.LANCZOS), PORTRAIT_PIXEL, pal, cover=.3).save(ROOT / f'{OUT}/King_Portrait.png', optimize=True)
-    s = p.size[0]; icon = p.crop((int(s * .28), int(s * .05), int(s * .72), int(s * .49))).resize((128, 128), Image.LANCZOS)
-    pixelate(icon, ICON_PIXEL, pal, cover=.3).save(ROOT / f'{OUT}/King_Icon.png', optimize=True)
+def compose():
+    views, = boss_sheets.compose('King', OUT, MODES)
     root_stun_icon().save(ROOT / f'{OUT}/RootStun_Icon.png', optimize=True)
-    for kind in ('RootSpike', 'RootWrap'):   # modular Root Binding strips: 4 growth frames side by side
-        fr = [Image.open(src / f'{kind}_{f}.png').convert('RGBA') for f in range(4)]; w, h = fr[0].size
-        strip = Image.new('RGBA', (w * 4, h), (0, 0, 0, 0))
-        for f, im in enumerate(fr): strip.alpha_composite(im, (f * w, 0))
-        strip.save(ROOT / f'{OUT}/King_{kind}.png', optimize=True)
+    K = boss_sheets.art.King
+    for kind in ('RootSpike', 'RootWrap'): boss_sheets.pixel_strip(f'{OUT}/King_{kind}.png', [K.BARK_D, K.BARK, K.BARK_L, K.ROBE, K.VIO, K.VIO_L, boss_sheets.art.LINE])
     return views
 
 
@@ -106,25 +77,22 @@ def put_var(container, var):
 def main():
     lock = subprocess.run([sys.executable, str(ROOT / 'tools/check-nova-lock.py')], capture_output=True, text=True)
     if lock.returncode: raise SystemExit('Nova Wisp lock broken: ' + lock.stdout)
-    if '--renders' in sys.argv: views = compose(Path(sys.argv[sys.argv.index('--renders') + 1]))
-    else:
-        tmp = Path(tempfile.mkdtemp(prefix='king-render-'))
-        try: render(tmp); views = compose(tmp)
-        finally: shutil.rmtree(tmp, ignore_errors=True)
+    views = compose()
     campaign = json.loads((ROOT / 'tools/campaign-config.json').read_text(encoding='utf-8'))
     boss = next(c for c in campaign['Chapters'] if c['Id'] == 3)['Boss']
     # resources
     pp = ROOT / 'Tower Defense.json'; project = json.loads(pp.read_text(encoding='utf-8')); res = project['resources']['resources']
     for f in [v['Image'] for v in views.values()] + [f'{OUT}/King_Portrait.png', f'{OUT}/King_Icon.png', f'{OUT}/RootStun_Icon.png', f'{OUT}/King_RootSpike.png', f'{OUT}/King_RootWrap.png']:
-        if not any(r['name'] == f for r in res):
-            res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': True, 'userAdded': True})
+        r = next((r for r in res if r['name'] == f), None); sharp = not f.endswith(('Armor_Icon.png', 'Stun_Icon.png', 'storm_Icon.png', 'Rain_Icon.png'))   # pixel art stays sharp; the flat status badges stay smooth
+        if r: r['smoothed'] = not sharp
+        else: res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': not sharp, 'userAdded': True})
     pp.write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     # scene
     sp = ROOT / 'layouts/game-scene.json'; scene = json.loads(sp.read_text(encoding='utf-8')); objects = {o['name']: o for o in scene['objects']}
     enemy = objects['Enemy']; template = next(a for a in enemy['animations'] if a['name'] == 'VoidGolemIdle_Down')
     enemy['animations'] = [a for a in enemy['animations'] if not a['name'].startswith('King')]
     for d in DIRS:
-        v = views[d]; W, H = v['CellWidth'] * 4, v['CellHeight'] * len(MODES)
+        v = views[d]; W, H = v['CellWidth'] * v['Columns'], v['CellHeight'] * len(MODES)
         mask = [[{'x': W * .3, 'y': H * .3}, {'x': W * .7, 'y': H * .3}, {'x': W * .7, 'y': H * .95}, {'x': W * .3, 'y': H * .95}]]
         for m in MODES:
             a = copy.deepcopy(template); a['name'] = f'King{m}_{d}'
@@ -146,6 +114,7 @@ def main():
     data.update(Views=views, Portrait=f'{OUT}/King_Portrait.png', Icon=f'{OUT}/King_Icon.png', StunIcon=f'{OUT}/RootStun_Icon.png',
                 Roots={'Spike': f'{OUT}/King_RootSpike.png', 'Wrap': f'{OUT}/King_RootWrap.png', 'Frames': 4, 'FrameSize': 256})
     put_var(variables, to_var('KingConfig', data))
+    boss_sheets.health_bars(variables, put_var, to_var, 'King')
     sp.write_text(json.dumps(scene, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     # the Chapter 3 boss block selects King (stats stay in campaign-config.json)
     cp = ROOT / 'tools/campaign-config.json'; cc = json.loads(cp.read_text(encoding='utf-8')); b = next(c for c in cc['Chapters'] if c['Id'] == 3)['Boss']

@@ -2,140 +2,239 @@
   "result": {
     "checks": [
       "native transition reaches Game Scene",
-      "Stage 1-5 boss block selects Jack, the Vanguard",
+      "Stage 1-5 boss block selects Jack, the Undead Commander",
+      "waves wait for the opening scene",
+      "SKIP opens the stage",
       "Monster Index lists Jack as a locked silhouette with a cryptic hint",
       "boss wave queue opens with Jack",
       "Jack is the native boss enemy with the configured HP",
-      "Jack keeps an invisible logical hitbox of 72 px",
-      "boss bar shows JACK, THE VANGUARD",
-      "boss intro starts with Jack",
-      "intro darkens the field, Jack rises as a silhouette, title JACK / THE VANGUARD / CHAPTER 1 \u2014 EMBERFALL shows",
-      "intro ends cleanly; Jack held his place during it",
-      "Jack marches along the route with his Move animation from the Jack atlas",
-      "boss bar shows the summon countdown (NEXT SUMMON IN 5 S)",
-      "Spawn Troop begins after the configured first delay (7.0 s after the intro)",
-      "first summon timing matches FirstDelay",
-      "preparation: summoning circle drawn and boss bar warns SUMMONING TROOPS",
-      "Jack is not invulnerable while summoning",
-      "preparation plays the raise-weapon frames (4 distinct)",
-      "summoning portal opens after preparation",
-      "portal emits 2 troops (2-3)",
-      "troops are the Vanguard Squires of Jack, his own Vanguard Squires (JackSquire) with the configured 3 Gold bounty",
-      "wave enemy count includes the summoned troops",
+      "he keeps an invisible logical hitbox of 72 px",
+      "boss bar: JACK, THE UNDEAD COMMANDER / THE RIFT COMMANDER",
+      "he arrives through the vertical portal, masked by it for 41 frames",
+      "the field darkens and the name card JACK / THE UNDEAD COMMANDER shows",
+      "arrival ends cleanly; the portal is closed",
+      "he walks the route with the Move animation",
+      "body and burning cracks come from the pixel sheets",
+      "drawn at the same pixel scale as Warden and Astra (1.35, nearest)",
+      "boss bar counts down: NEXT SUMMON IN 10 S",
+      "a Star Cannon stands near the road",
+      "the sword strike staggers the tower through the shared stun check",
+      "after 1.5 s it fires again; nothing is destroyed",
+      "Undead Hound Summon begins, boss bar: VOID HOUNDS RISING - KEEP FIRING",
+      "he is not shielded while summoning",
+      "pause stops the summon timer",
+      "ten hounds in two packs of five",
+      "the second pack follows 1.00 s later",
+      "all ten are native Void Hounds with their own AI",
+      "the wave counts them",
+      "no hound rises inside a tower or on another hound",
       "Jack stays in place while summoning",
-      "troops are drawn from the Vanguard Squire atlas over an invisible hitbox (not a regular mob)",
-      "a SQUIRES SUMMONED callout marks the portal",
-      "the first summon records the Vanguard Squire in the Monster Index",
-      "portal closes and leaves residue; Jack recovers",
-      "next summon in 21.48 s (configured 18-22)",
-      "troops advance along the road (max 0.0 px off its line)",
-      "a killed troop pays exactly its 3 Gold bounty",
-      "a troop reaching the Finish costs Lives under the normal rule (20 -> 19)",
-      "never more than 6 summoned troops alive; further summons wait",
-      "at 86% of the route the portal opens near the route start (22%)",
-      "a hit flashes Jack",
-      "second test summon reaches the portal",
-      "killing Jack mid-summon closes his portal",
-      "boss defeat pays the configured 300 Gold",
-      "death animation plays, Jack is removed, no troop emerges after death",
+      "cooldown after the sequence: 26.83 s (25-30)",
+      "the hounds run along the route",
+      "a killed hound pays 1 Gold once",
+      "a hound that reaches the Finish costs Lives under the normal rule",
+      "late on the route the pack rises behind him, never beside the Finish",
+      "at half HP he roars: phase transition",
+      "his cracks stay brighter",
+      "defeat starts the kneeling animation and cancels 5 pending hounds",
+      "boss defeat pays 300 Gold",
+      "no hound emerges afterwards; Jack stays on the field, kneeling on his sword",
       "first defeat records Jack in the Monster Archive",
-      "Monster Index now shows Jack, the Vanguard",
-      "all eight Jack cues are requested through the audio owner",
-      "boss wave completes and Stage 1-5 is won"
+      "Monster Index now shows Jack, the Undead Commander",
+      "21 voice, portal and skill cues are requested through the audio owner",
+      "the boss wave ends as a verified victory",
+      "the ending scene comes before Mission Complete"
     ],
     "mode": "full",
     "info": {
-      "lockedDesc": "CRYPTIC HINT\nA crowned silhouette waits where the Emberfall road ends. It never marches al",
-      "walkModes": [
-        "Move"
+      "frames": [
+        "Move1",
+        "Move2",
+        "Move3",
+        "Move4",
+        "Move5",
+        "Move6",
+        "Move7",
+        "Move0"
       ],
-      "hint": "NEXT SUMMON IN 5 S",
-      "troops": [
-        "JackSquire@15",
-        "JackSquire@13"
-      ],
-      "cap": {
-        "maxActive": 6,
-        "blocked": 3,
-        "summons": 4
-      },
-      "fallback": {
-        "spot": {
-          "x": 1648.1627390073368,
-          "y": 188.84628772564153,
-          "waypoint": 65,
-          "progress": 0.22,
-          "fallback": true
-        },
-        "progress": [
-          0.235,
-          0.228
+      "attacks": 1,
+      "spots": [
+        [
+          647,
+          185
+        ],
+        [
+          647,
+          155
+        ],
+        [
+          555,
+          185
+        ],
+        [
+          555,
+          155
+        ],
+        [
+          683,
+          185
+        ],
+        [
+          683,
+          155
+        ],
+        [
+          519,
+          185
+        ],
+        [
+          519,
+          155
+        ],
+        [
+          719,
+          185
+        ],
+        [
+          719,
+          155
         ]
-      },
-      "unlockedName": "Jack, the Vanguard",
-      "sounds": {
-        "JackAppear": 1,
-        "JackStep": 24,
-        "JackCharge": 8,
-        "JackPortal": 6,
-        "JackEmerge": 10,
-        "JackSummonDone": 5,
-        "JackHit": 2,
-        "JackDeath": 1
-      },
+      ],
+      "paused": 0,
+      "held": 0,
+      "end": [
+        20,
+        20,
+        false,
+        false,
+        "gather",
+        "Kneel",
+        true,
+        false
+      ],
+      "missing": [],
       "stats": {
-        "summons": 5,
-        "troops": 10,
-        "blocked": 3,
-        "fallback": 2,
-        "portals": 6,
-        "closed": 6,
-        "cancelled": 1,
+        "summons": 3,
+        "troops": 0,
+        "hounds": 20,
+        "batches": 5,
+        "blocked": 0,
+        "fallback": 1,
+        "portals": 0,
+        "closed": 0,
+        "cancelled": 5,
         "intros": 1,
-        "charges": 6,
+        "charges": 3,
+        "attacks": 1,
+        "staggers": 1,
+        "furies": 1,
         "sounds": {
           "JackAppear": 1,
-          "JackStep": 24,
-          "JackCharge": 8,
-          "JackHit": 2,
-          "JackPortal": 6,
-          "JackEmerge": 10,
-          "JackSummonDone": 5,
+          "RiftCharge": 1,
+          "JackStep": 32,
+          "RiftPass": 1,
+          "JackLowGrowl": 1,
+          "JackIdleBreath": 4,
+          "JackAttackGrunt": 1,
+          "JackHit": 12,
+          "SwordSwing": 1,
+          "SwordImpact": 1,
+          "JackDamageGrunt": 3,
+          "JackThreatGrowl": 1,
+          "JackSummonRoar": 3,
+          "GroundRumble": 3,
+          "RiftEmerge": 5,
+          "StoneCrack": 5,
+          "HoundGrowl": 4,
+          "JackSummonDone": 2,
+          "JackAngryRoar": 1,
+          "JackDefeatGroan": 1,
           "JackDeath": 1
         },
-        "spots": [
-          {
-            "fallback": false,
-            "progress": 0.034,
-            "spot": 0.041
-          },
-          {
-            "fallback": false,
-            "progress": 0.045,
-            "spot": 0.052
-          },
-          {
-            "fallback": false,
-            "progress": 0.046,
-            "spot": 0.053
-          },
-          {
-            "fallback": false,
-            "progress": 0.046,
-            "spot": 0.053
-          },
-          {
-            "fallback": true,
-            "progress": 0.86,
-            "spot": 0.22
-          },
-          {
-            "fallback": true,
-            "progress": 0.861,
-            "spot": 0.22
-          }
+        "spots": [],
+        "houndSpots": [
+          [
+            647,
+            185
+          ],
+          [
+            647,
+            155
+          ],
+          [
+            555,
+            185
+          ],
+          [
+            555,
+            155
+          ],
+          [
+            683,
+            185
+          ],
+          [
+            683,
+            155
+          ],
+          [
+            519,
+            185
+          ],
+          [
+            519,
+            155
+          ],
+          [
+            719,
+            185
+          ],
+          [
+            719,
+            155
+          ],
+          [
+            482,
+            411
+          ],
+          [
+            499,
+            436
+          ],
+          [
+            526,
+            405
+          ],
+          [
+            526,
+            435
+          ],
+          [
+            562,
+            405
+          ],
+          [
+            562,
+            435
+          ],
+          [
+            598,
+            405
+          ],
+          [
+            598,
+            435
+          ],
+          [
+            642,
+            414
+          ],
+          [
+            625,
+            439
+          ]
         ],
-        "callouts": 6
+        "callouts": 3
       }
     }
   },

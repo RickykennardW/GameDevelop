@@ -8,7 +8,7 @@
  for(let chapter=startChapter;chapter<=5;chapter++){
   if(!C.chapterVisible(chapter)){results.push({chapter,skipped:'hidden chapter (cannot be launched from Levels)'});continue;}   // a hidden chapter would silently relaunch the last selected level
   C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>l.Index<chapter*5).map(l=>[l.Id,true]));C.persist();const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-5');step(3);button(U.launch);await enter('Game Scene');await wait(350);
-  const R=S.__campaignRun,V=S.getVariables(),last=R.level.Waves.length;V.get('Wave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));
+  const R=S.__campaignRun,V=S.getVariables(),last=R.level.Waves.length;S.__missionStory?.director?.skip?.();step(4);V.get('Wave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));
   if(balance){
    // Budget fixture = starting funds + configured previous-wave kill income;
    // no free upgrades and no changed tower stats. Boss wave support is retained.
@@ -31,9 +31,9 @@
   if(balance){let elapsed=0;for(;elapsed<320&&!R.bossKilled&&!R.bossEscaped;elapsed+=.05){step(1,50);if(Math.round(elapsed*20)%400===0)await wait(1);}results.push({level:R.level.Id,bossHP:B.config.HP,remainingHP:B.enemy.getBehavior('Health').Health(),killed:R.bossKilled,escaped:R.bossEscaped,simulatedSeconds:elapsed,towers:S.getObjects('StarCannonTower').length,lives:V.get('Lives').getAsNumber(),goldLeft:V.get('Money').getAsNumber()});}
   else if(B.enemy.__jackState){
    // Chapter 1 boss Jack, the Vanguard (full coverage: tools/jack-boss-qa.js): Spawn Troop instead of Void Fortification.
-   const e=B.enemy,h=e.getBehavior('Health'),st=e.__jackState,J=S.__jack;for(let n=0;n<90&&J.now<st.introUntil;n++)step(1,50);ok(!J.intro,'boss intro completes: '+chapter);
-   st.nextSummon=J.now;step(2);ok(st.phase==='prep'&&st.casting,'telegraphed stationary summon begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(40,50);
-   ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position&&st.spawned>=J.config.Summon.CountMin,'boss holds still while '+st.spawned+' troops emerge: '+chapter);ok(h.PercentDamageReduction()===0,'no shield while summoning: '+chapter);
+   const e=B.enemy,h=e.getBehavior('Health'),st=e.__jackState,J=S.__jack;for(let n=0;n<240&&(J.intro||J.now<st.introUntil);n++)step(1,50);ok(!J.intro,'boss intro completes: '+chapter);
+   st.nextAttack=J.now+60;st.nextSummon=J.now;step(2);ok(st.phase==='summon'&&st.casting,'telegraphed stationary summon begins: '+chapter);const position=JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()]);step(46,50);
+   ok(JSON.stringify([e.getX(),e.getY(),e.getVariables().get('Waypoint').getAsNumber()])===position&&J.stats.hounds>=5,'boss holds still while '+J.stats.hounds+' hounds emerge: '+chapter);ok(h.PercentDamageReduction()===0,'no shield while summoning: '+chapter);
    const paid=V.get('Money').getAsNumber();S.__starCannon.deal(null,e,1e9);step(3);ok(R.bossKilled&&V.get('Money').getAsNumber()>=paid+B.config.Reward,'boss death pays native configured reward once: '+chapter);const money=V.get('Money').getAsNumber();step(15);ok(V.get('Money').getAsNumber()-money<=J.config.Summon.TroopReward*0,'boss corpse cannot duplicate Gold: '+chapter);results.push({level:R.level.Id,boss:'Jack',summons:J.stats.summons,troops:J.stats.troops});
   }
   else if(B.enemy.__jokerState){

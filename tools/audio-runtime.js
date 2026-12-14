@@ -208,7 +208,8 @@ if(!a){
   if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}
   const mapping={MENU:'SacredVoidTemple',PREPARATION:'AncientGalaxyAmbience',NORMAL_COMBAT:'CosmicDefense',MILESTONE_COMBAT:'VoidAwakening',GAME_OVER:'',VICTORY:''};
   // A stage may own its soundtrack (AudioConfig.LevelMusic[level id]); result screens keep the existing silence/stingers.
-  const own=config.LevelMusic?.[scene.__campaignRun?.level?.Id],song=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?own:mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
+  // Stage 1-5: its track waits for Jack's name (director.music) and fades out once he has fallen.
+  const own=config.LevelMusic?.[scene.__campaignRun?.level?.Id],song=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?scene.__missionStory?.director?.music===false?'':own:mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
   a.updateMusic(a.dt||0);
   if(a.goldPending&&a.now-a.goldStarted>=.35&&a.now-a.lastGold>=.8){a.play('GoldReward');a.stats.goldBatches++;a.lastGold=a.now;a.goldPending=0;}
   a.last={wave,reward,lives,index,category,selected,mode};a.draw();

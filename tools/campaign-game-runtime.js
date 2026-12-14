@@ -21,12 +21,12 @@ if(!r){
    for(const slot of spec.EliteSpawnSlots)ordinary.splice(slot-1,0,elites[0]);
    queue.splice(0,queue.length,...ordinary);
   }
-  // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Vanguard; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner; Chapter 5: Joker, the Final Conductor); default is the Void Golem.
+  // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Undead Commander; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner; Chapter 5: Joker, the Final Conductor); default is the Void Golem.
   if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
  // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
- r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.());
+ r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready);
  r.spawned=(enemy,type,index)=>{
   const spec=(level.Survival&&scene.__outpost?.spawnSpec?.())||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
@@ -68,7 +68,7 @@ if(!r){
   if(sv.get('CampaignCombatPaused').getAsBoolean()){scene.getObjects('MoneyText')[0]?.setString(String(sv.get('Money').getAsNumber()));scene.getObjects('LivesText')[0]?.setString(String(sv.get('Lives').getAsNumber()));}
   if(sv.get('DefeatActive').getAsBoolean()){r.bossUI.visible=false;r.result.visible=false;r.bossRing.clear();return;}
   if(!sv.get('CampaignCombatPaused').getAsBoolean()){r.now+=dt;r.bossTick(dt);}
-  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
+  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4','1-5'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
   const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
   r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();
   if(r.bossUI.visible){
@@ -98,7 +98,7 @@ if(!r){
    if(joker)for(const q of scene.__joker.config.Repertoire.Phases.slice(1).map(p=>p.Threshold)){const qx=bx+bw*q;B.lineStyle(1.6*s,gold,.95).moveTo(qx,by-4*s).lineTo(qx,by+bh+4*s).lineStyle(0).beginFill(ratio<=q?0xe04cff:gold).drawPolygon([qx,by-8*s,qx+3.5*s,by-4*s,qx,by,qx-3.5*s,by-4*s]).endFill();}   // Joker's phase marks (70% / 30%)
    B.lineStyle(1.2*s,gold,.85).drawRoundedRect(bx-2*s,by-2*s,bw+4*s,bh+4*s,4*s).lineStyle(0);
    r.bossName.text=(scene.__missionStory?.bossTitle||b.config.Name).toUpperCase();r.bossName.style.fontSize=font(16,11);r.bossName.anchor.set(0,.5);r.bossName.position.set(bx,y-16*s);
-   r.bossSub.text=joker?scene.__joker.phaseName(e):ace?'THE FROST EXECUTIONER':king?'THE CONQUEROR':queen?'THE DROWNED SOVEREIGN':jack?'COMMANDER OF THE EMBER VANGUARD':'CHAPTER '+level.Chapter+' BOSS';r.bossSub.style.fontSize=font(9,7);r.bossSub.style.fill=joker?0xd8a8ff:jack?0xff8f86:0xb6a3e6;r.bossSub.anchor.set(1,.5);r.bossSub.position.set(bx+bw,by+bh+12*s);
+   r.bossSub.text=joker?scene.__joker.phaseName(e):ace?'THE FROST EXECUTIONER':king?'THE CONQUEROR':queen?'THE DROWNED SOVEREIGN':jack?'THE RIFT COMMANDER':'CHAPTER '+level.Chapter+' BOSS';r.bossSub.style.fontSize=font(9,7);r.bossSub.style.fill=joker?0xd8a8ff:jack?0xff8f86:0xb6a3e6;r.bossSub.anchor.set(1,.5);r.bossSub.position.set(bx+bw,by+bh+12*s);
    r.bossHealth.text=Math.ceil(hp)+' / '+max+'   '+Math.ceil(ratio*100)+'%';r.bossHealth.style.fontSize=font(10,8);r.bossHealth.style.fontWeight='bold';r.bossHealth.position.set(bx+bw/2,by+bh/2);
    r.bossHint.text=e.__jackState?scene.__jack.hint(e):e.__queenState?scene.__queen.hint(e):e.__kingState?scene.__king.hint(e):e.__aceState?scene.__ace.hint(e):e.__jokerState?scene.__joker.hint(e):e.__golemState.casting?'VOID PULSE - CASTING':r.now<b.shieldUntil?'NEBULA SHIELD ACTIVE':r.now<b.surgeUntil&&b.config.SurgeMultiplier>1?'HORIZON SURGE':b.age<3?'BOSS INBOUND - HOLD THE FINISH':r.now<(b.reservesNoticeUntil||0)?'REINFORCEMENTS INBOUND':b.config.Reserves.length&&!b.reservesQueued?'REINFORCEMENTS AT 50% HP':'DESTROY BEFORE IT REACHES THE FINISH';
    const urgent=/IMMINENT|SUMMON|CASTING|SHIELD|INBOUND/.test(r.bossHint.text);r.bossHint.style.fontSize=font(10,8);r.bossHint.style.fill=urgent?0xffb08a:0xc0c4dc;r.bossHint.alpha=urgent?.75+.25*Math.sin(r.realAge*8):1;r.bossHint.anchor.set(0,.5);r.bossHint.position.set(bx,by+bh+12*s);

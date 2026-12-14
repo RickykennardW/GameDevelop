@@ -23,10 +23,10 @@ TYPE = 'JackSquire'
 ENEMY_TYPE = {
     'Name': 'Vanguard Squire',
     'Role': "Jack's Summoned Troop",
-    'Hint': 'A card-marked soldier steps out of a crimson portal. Only the Vanguard commands them.',
+    'Hint': 'A card-marked soldier steps out of a crimson portal. Only a master of the cards commands them.',
     'Classification': 'Summoned',
     'SpecialAbility': 'None',
-    'FirstAppearance': 'STAGE 1-5 (SUMMONED BY JACK)',
+    'FirstAppearance': 'SUMMONED TROOP (ORIGIN UNKNOWN)',
     'DiscoverOn': 'Summon',
     'MinimumWave': 9999,
     'HP': 130, 'Armor': 6, 'Speed': 76, 'Reward': 3,

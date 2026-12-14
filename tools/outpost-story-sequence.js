@@ -50,15 +50,16 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
  const setPhase=name=>{P.phase=name;P.age=0;P.shots.push(name);};
  const cin=name=>{M.phase='outpostAction';M.d.root.visible=false;setPhase(name);};
  const align=(actors,positions)=>actors.forEach((a,i)=>snap(a,positions[i]));
- const cueKeys=new Set(['OutpostAlarm','EmberCommand','EmberAstra','EmberWarden','EmberJack','EngineStartup','RampMotor','ThrusterIgnite','ShipLiftoff','DistantExplosion','MetalCollapse','EngineFail','Tremor','FireFlare','SignalCorruption','JackPortal','JackCharge']);
+ const cueKeys=new Set(['OutpostAlarm','EmberCommand','EmberAstra','EmberWarden','EmberJack','EngineStartup','RampMotor','ThrusterIgnite','ShipLiftoff','DistantExplosion','MetalCollapse','EngineFail','Tremor','FireFlare','SignalCorruption','JackLowGrowl','JackThreatGrowl','JackAngryRoar','JackFireballCast','JackStep','RiftCharge','RiftOpen','RiftHum','RiftPass','RiftClose','FireGather','FireThrow','FireImpact','GroundRumble']);
  const quiet=()=>{
   const audio=scene.__audio;
   for(const v of audio?.voices||[])if(cueKeys.has(v.key)){v.sound?.stop();v.end=audio.now;}
  };
  const playVoice=(line,isRadio=false)=>{
   if(!line)return;
-  const key='Ember'+line.Speaker;
-  if(cueKeys.has(key))O.sound(key);
+  // Jack never speaks: a line of his carries one nonverbal cue (Voice), played once when the line appears.
+  const key=line.Voice||'Ember'+line.Speaker;
+  if(line.Voice||cueKeys.has(key)&&line.Speaker!=='Jack')O.sound(key);
   if(isRadio&&line.Speaker==='Command')command.radio=.7;
  };
  const dispatch=event=>{if(!P.events.has(event)){P.events.add(event);O.say(c=>c.Event===event);}};
@@ -115,8 +116,7 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   });
   const personalPad=nearest({x:surface.right-167,y:O.end.y+120})||guardHomes[0];
   P.personal={sprite:sprite(),pad:personalPad,x:personalPad.x,y:personalPad.y,onboard:false};P.personal.sprite.anchor.set(.5,.64);P.personal.sprite.tint=0x8feaff;
-  P.portal={x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2};
-  P.jack={sprite:sprite(),x:P.portal.x,y:P.portal.y};P.jack.sprite.visible=false;
+  P.gate={x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2+70};P.portal=null;P.jack=null;   // the vertical portal and Jack appear only in the ending
   lineGroup('intro',M.def.Lines,'departureIntro');
  }
 
@@ -136,9 +136,10 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   for(const c of O.civs){snap(c,shelter[c.id]);c.state='wait';c.alpha=1;}
   O.rescued=O.civs.length;P.prepared=true;snap(command,commandHome);align(crew,endingGuard);
  };
+ const clearJack=()=>{P.portal?.destroy();P.portal=null;P.jack?.destroy();P.jack=null;};
  const finish=()=>{
   if(M.released)return;
-  quiet();P.ready=false;M.comms.length=0;M.comm=null;graphic.clear();M.caveCamera=null;
+  clearJack();quiet();P.ready=false;M.comms.length=0;M.comm=null;graphic.clear();M.caveCamera=null;
   for(const a of crew){a.path=[];a.delay=0;}
   command.sprite.visible=false;
   if(C.complete(run)){
@@ -155,7 +156,7 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   if(isCity)citySkipFinal();
   else{
    P.personal.onboard=true;P.personal.x=surface.right+P.personal.sprite.width;
-   P.personal.knocked=true;P.personal.sprite.visible=false;P.jack.sprite.visible=false;P.jack.alpha=0;P.closed=true;P.rift=0;
+   P.personal.knocked=true;P.personal.sprite.visible=false;clearJack();P.closed=true;
    for(const a of crew){snap(a,P.personal);a.caveAlpha=0;a.sprite.visible=false;}
   }
   finish();
@@ -177,12 +178,12 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
     cin('boardPrivate');break;
    case 'privateDialogue':cin('liftoff');O.sound('EngineStartup');break;
    case 'jackDialogue':lineGroup('cinematic',M.def.Cinematic.slice(5),'shipReaction');break;
-   case 'shipReaction':cin('fireball');O.sound('EmberJack');O.sound('FireFlare');break;
+   case 'shipReaction':cin('fireball');P.jack.play('Cast',true);O.sound('JackFireballCast');O.sound('FireGather');break;
   }
  };
  M.dispose=()=>{
-  graphic.destroy();command.sprite.destroy();
-  for(const a of [...(P.preview||[]).map(c=>c.sprite),P.personal?.sprite,P.jack?.sprite,...P.fleet.slice(0,4).map(v=>v.sprite)])a?.destroy();
+  clearJack();graphic.destroy();command.sprite.destroy();
+  for(const a of [...(P.preview||[]).map(c=>c.sprite),P.personal?.sprite,P.fireball,...P.fleet.slice(0,4).map(v=>v.sprite)])a?.destroy();
   O.dispose();oldDispose();
  };
 
@@ -316,41 +317,16 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   command.sprite.position.set(command.x,command.y);command.sprite.zIndex=100+Math.round(command.y);
  };
 
- const drawRift=(amount,t)=>{
-  const {x,y}=P.portal,r=amount*(68+4*Math.sin(t*8));
-  if(r<=0)return;
-  for(let i=0;i<8;i++){
-   const a=i*Math.PI/4,length=r*(1.3+(i%3)*.17);
-   const dx=Math.cos(a)*length,dy=Math.sin(a)*length*.52;
-   graphic.lineStyle(2,0x49205a,.75*amount).moveTo(x,y).lineTo(x+dx*.47,y+dy*.26)
-    .lineTo(x+dx*.69,y+dy*.77).lineTo(x+dx,y+dy);
-  }
-  graphic.lineStyle(0).beginFill(0x1a0628,.93).drawEllipse(x,y,r,r*.68).endFill();
-  if(amount<.98)graphic.lineStyle(2,0xab73ed,(1-amount)*.75).drawEllipse(x,y,r*1.6,r*.88).lineStyle(0);
-  for(let layer=0;layer<3;layer++){
-   const rr=r*(1+layer*.17);
-   for(let i=0;i<11;i++){
-    const angle=t*(layer%2?-2.8:2.1)+i*2*Math.PI/11;
-    graphic.lineStyle(2+layer*.5,layer===1?0xe16fca:0x9261ff,.85*amount)
-     .moveTo(x+Math.cos(angle)*rr,y+Math.sin(angle)*rr*.61)
-     .lineTo(x+Math.cos(angle+.3)*rr,y+Math.sin(angle+.3)*rr*.61);
-   }
-  }
-  graphic.lineStyle(0);
-  for(let i=0;i<25;i++){
-   const a=i*2.399+t*.4,k=(t*.6+i*.11)%1;
-   graphic.beginFill(i%3?0x833bb5:0xf3a1fb,amount*(1-k)*.72)
-    .drawRect(x+Math.cos(a)*(r+50*k),y+Math.sin(a)*(r*.65+20*k),3,3).endFill();
-  }
- };
  const progress=(age,a,b)=>Math.max(0,Math.min(1,(age-a)/(b-a)));
  const finishPrivateBoarding=()=>{
   for(const a of crew){a.caveAlpha=0;a.sprite.visible=false;}
   P.personal.onboard=true;O.sound('RampMotor');
   lineGroup('cinematic',M.def.Cinematic.slice(2,4),'privateDialogue');
  };
+ // q 0 = still inside the void, 1 = clear of the disc; way -1 walks back in (the portal cuts him, tools/rift-portal-runtime.js)
+ const cross=(q,way)=>{const p=P.jack;p.portal=P.portal;p.x=P.gate.x-88+176*q;p.y=P.gate.y-6+4*q;p.depth=Math.max(0,Math.min(1,q*2.6));p.dir=way>0?'Right':'Left';p.play('Move');};
  const finale4=dt=>{
-  const t=P.age,privateShip=P.personal,j=P.jack,portal=P.portal;
+  const t=P.age,privateShip=P.personal,j=P.jack;
   if(P.phase==='boardPrivate'){
    const walking=crew.map(a=>walk(a,dt,154));
    if(!walking.some(Boolean)&&crew.every(a=>a.reachable&&!a.path.length)){
@@ -365,59 +341,58 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
    if(t>=.65){align(crew,[privateShip.pad,privateShip.pad]);finishPrivateBoarding();}
   }else if(P.phase==='liftoff'){
    privateShip.y=privateShip.pad.y-49*progress(t,0,1.8);
-   if(t>=1.8){cin('rift');O.sound('Tremor');O.sound('JackCharge');O.sound('JackPortal');}
+   if(t>=1.8){cin('rift');O.sound('GroundRumble');O.sound('RiftCharge');}
   }else if(P.phase==='rift'){
-   P.rift=progress(t,0,2);
-   const reveal=progress(t,1.4,3.3);
-   j.x=portal.x+reveal*78;j.y=portal.y+reveal*54;j.alpha=reveal;j.pose='Move';
-   if(t>=3.3){j.pose='Idle';lineGroup('cinematic',M.def.Cinematic.slice(4,5),'jackDialogue');}
+   // the portal opens, he steps through it with one foot first, stands, raises his head and ignites
+   if(!P.portal&&t>=.7){P.portal=scene.__rift.open({x:P.gate.x,y:P.gate.y,side:1,z:29560});P.portal.story=true;}
+   if(t>=2.1&&!j)P.jack=scene.__jack.puppet({x:P.gate.x,y:P.gate.y,dir:'Right',z:29570});
+   if(P.jack){
+    const q=progress(t,2.1,4);
+    if(q<1)cross(q,1);
+    else if(!P.rose){P.rose=true;P.jack.portal=null;P.jack.x=P.gate.x+88;P.jack.y=P.gate.y-2;P.jack.play('Entrance',true);O.sound('JackLowGrowl');}
+    if(!P.stepped&&q>.35){P.stepped=true;O.sound('RiftPass');O.sound('JackStep');}
+    P.jack.heat=q<1?.2:.8;
+    if(t>=4.1+scene.__jack.config.Animations.Entrance.Duration)lineGroup('cinematic',M.def.Cinematic.slice(4,5),'jackDialogue');
+   }
+  }else if(P.phase==='jackDialogue'||P.phase==='shipReaction'){
+   if(j)j.heat=.35;
   }else if(P.phase==='fireball'){
-   j.pose=t<1.15?'Prep':'Summon';
-   const source={x:j.x+22,y:j.y-55},flight=progress(t,1.15,2.25),charge=progress(t,0,1.1);
-   if(t>=1.15&&!P.fireLaunched){P.fireLaunched=true;O.sound('ThrusterIgnite');}
-   if(t<2.25){
-    const x=source.x+(privateShip.x-source.x)*flight,y=source.y+(privateShip.y-source.y)*flight;
-    const rad=8+21*charge;
-    for(let i=1;i<8;i++){
-     const k=Math.max(0,flight-i*.025),tx=source.x+(privateShip.x-source.x)*k,ty=source.y+(privateShip.y-source.y)*k;
-     graphic.beginFill(0xe94419,(1-i/9)*.5*charge).drawCircle(tx,ty,rad*(1-i*.08)).endFill();
-     const drift=Math.sin(t*12+i*2.4)*(2+i*2);
-     graphic.beginFill(0xff903a,(1-i/9)*charge).drawRect(tx-3-i,ty+drift,4,3).endFill();
-    }
-    graphic.beginFill(0xef551b,.66).drawCircle(x,y,rad).endFill().beginFill(0xffdd78,1).drawCircle(x,y,rad*.66).endFill();
+   // Cast (1.9 s): the hand comes up, fire gathers in the palm, he throws at 1.25 s, then the hand drops again
+   const R=scene.__rift,source=scene.__jack.palm(j),charge=progress(t,.15,1.15),flight=progress(t,1.25,2.25),hit=progress(t,2.25,4.1);
+   if(!P.fireball){P.fireball=sprite();P.fireball.anchor.set(.5);P.fireball.zIndex=29590;P.fireball.scale.set(1.35);}
+   const ball=P.fireball;j.heat=t<1.3?charge:Math.max(.2,1-(t-1.3));
+   if(t>=1.25&&!P.fireLaunched){P.fireLaunched=true;P.fireFrom={...source};O.sound('FireThrow');}
+   if(t<1.25){const f=R.fireball('Grow',charge*.999);ball.visible=t>.15&&!!f;if(f)ball.texture=f;ball.rotation=0;ball.position.set(source.x,source.y);}
+   else if(t<2.25){
+    const from=P.fireFrom,k=flight*flight*.35+flight*.65,x=from.x+(privateShip.x-from.x)*k,y=from.y+(privateShip.y-from.y)*k-Math.sin(flight*Math.PI)*26,f=R.fireball('Fly',t*2.2);
+    if(f)ball.texture=f;ball.visible=true;ball.scale.set(1.35*1.25);ball.rotation=Math.atan2(privateShip.y-from.y,privateShip.x-from.x);ball.position.set(x,y);
+    for(let i=1;i<16;i++){const b=Math.max(0,k-i*.018),s=Math.sin(i*2.4+t*20)*(3+i);graphic.beginFill([0xffb240,0xff621c,0xba1e1a][Math.min(2,Math.floor(i/5))],.9-i*.05).drawRect(Math.round((from.x+(privateShip.x-from.x)*b)/2.7)*2.7,Math.round((from.y+(privateShip.y-from.y)*b-Math.sin(b*Math.PI)*26+s)/2.7)*2.7,5.4,2.7).endFill();}
    }else{
-    if(!privateShip.knocked){privateShip.knocked=true;privateShip.impact={x:privateShip.x,y:privateShip.y};O.sound('DistantExplosion');O.sound('EngineFail');}
-    const impact=privateShip.impact,hit=progress(t,2.25,4.1);
-    privateShip.x=impact.x+(surface.right+220-impact.x)*hit;
-    privateShip.y=impact.y+hit*72;
-    privateShip.sprite.rotation=hit*3.8;
-    for(let i=0;i<24;i++){
-     const a=i*2.399,r=hit*95;
-     graphic.beginFill(i%3?0xff8032:0x5a515c,.8*(1-hit)).drawCircle(impact.x+Math.cos(a)*r,impact.y+Math.sin(a)*r,3+hit*7).endFill();
-    }
-    for(let i=0;i<6;i++)graphic.beginFill(0x514452,.28*(1-hit))
-     .drawCircle(impact.x+hit*i*15,impact.y-hit*(18+i*8),7+hit*i*6).endFill();
+    if(!privateShip.knocked){privateShip.knocked=true;privateShip.impact={x:privateShip.x,y:privateShip.y};O.sound('FireImpact');O.sound('EngineFail');}
+    const impact=privateShip.impact,q=progress(t,2.25,2.85),f=R.fireball('Burst',Math.min(.999,q));
+    ball.visible=q<1&&!!f;if(f)ball.texture=f;ball.rotation=0;ball.scale.set(1.35*2.1);ball.position.set(impact.x,impact.y);
+    // knocked back hard, then tumbling off the right side of the map, trailing pixel smoke and fire
+    const push=1-Math.pow(1-hit,1.7);
+    privateShip.x=impact.x+(surface.right+220-impact.x)*push;privateShip.y=impact.y-Math.sin(Math.min(1,hit*2.2)*Math.PI)*16+hit*hit*92;privateShip.sprite.rotation=hit*3.8;
+    P.trail=P.trail||[];if(hit<1)for(let i=0;i<2;i++)P.trail.push({x:privateShip.x-20+Math.sin(t*50+i)*14,y:privateShip.y+Math.cos(t*41+i)*12,age:0,hot:i===0});
     if(hit>=1)cin('jackReturns');
    }
   }else if(P.phase==='jackReturns'){
-   const returning=progress(t,0,1.75);j.x=portal.x+78*(1-returning);j.y=portal.y+54*(1-returning);
-   j.pose='Move';j.alpha=1-progress(t,1.2,1.75);P.rift=1-progress(t,1.75,3.05);
-   if(t>=1.75&&!P.collapse){P.collapse=true;O.sound('JackPortal');}
-   if(t>=3.05){P.closed=true;cin('fade');}
+   // the hand is down again; he turns, walks into the disc, and it closes only after he is completely inside
+   const q=progress(t,.6,2.5);j.heat=.2;
+   if(t<.6)j.play('Idle');else if(q<1)cross(1-q,-1);
+   else if(!P.collapse){P.collapse=true;j.visible=false;j.portal=null;P.portal.close();}
+   if(!P.returnStep&&q>.4){P.returnStep=true;O.sound('RiftPass');}
+   if(P.collapse&&P.portal.done){P.closed=true;clearJack();cin('fade');}
   }
+  if(P.trail){P.trail=P.trail.filter(s=>{s.age+=dt;const k=s.age/(s.hot?.5:1.1);if(k>=1)return false;const n=(s.hot?2:3+Math.floor(k*4))*2.7;graphic.beginFill(s.hot?(k<.4?0xffb240:0xff621c):0x4a424c,(s.hot?.95:.6)*(1-k)).drawRect(Math.round(s.x/2.7)*2.7,Math.round((s.y-s.age*24)/2.7)*2.7,n,n).endFill();return true;});}
   const shipArt=privateShip.onboard||P.phase!=='boardPrivate'?O.ship.idle:O.ship.frames[5];
   if(shipArt?.valid){privateShip.sprite.texture=shipArt;privateShip.sprite.width=165;privateShip.sprite.height=165*shipArt.height/shipArt.width;}
   privateShip.sprite.position.set(privateShip.x,privateShip.y);privateShip.sprite.zIndex=29580;
   privateShip.sprite.visible=privateShip.x<=surface.right+80;
   if(privateShip.onboard&&privateShip.sprite.visible)graphic.beginFill(0x81ddff,.62).drawEllipse(privateShip.x-32,privateShip.y+11,12,5).endFill();
-  drawRift(P.rift||0,P.clock*(P.collapse?1.8:1));
-  if(j.alpha>0&&scene.__jack){
-   const direction=P.phase==='jackReturns'?'Left':'Right';
-   const own=sv.get('JackConfig').toJSObject(),pose=own.Modes.includes(j.pose)?j.pose:'Idle';
-   const frame=scene.__jack.texture(direction,pose,Math.floor(P.clock*9)%Math.min(4,own.Views[direction].Columns||4));
-   if(frame?.valid){j.sprite.texture=frame;j.sprite.scale.set(.60);j.sprite.anchor.set(...own.Views[direction].Anchor);}
-   j.sprite.position.set(j.x,j.y);j.sprite.alpha=j.alpha;j.sprite.zIndex=29570;j.sprite.visible=true;
-  }else j.sprite.visible=false;
+  if(P.portal&&!P.portal.done)P.portal.tick(dt);
+  if(P.jack&&!P.jack.dead){P.jack.tick(dt);P.jack.draw();}
  };
  const camera=dt=>{
   if(M.released)return;
@@ -431,8 +406,9 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   let actors=isCity?crew:[command,generator];
   if(['cityFinal','finishGather','commandApproach'].includes(P.phase))actors=[command,...crew];
   if(['everyoneSafe','boardPrivate','boardRecovery','privateDialogue','liftoff','shipReaction'].includes(P.phase))actors=[P.personal,...(P.personal.onboard?[]:crew)];
-  if(['rift','jackDialogue','jackReturns'].includes(P.phase))actors=[P.portal,P.jack];
-  if(P.phase==='fireball')actors=P.personal.knocked?[{x:Math.min(surface.right-32,P.personal.x),y:P.personal.y}]:[P.jack,P.personal];
+  if(['rift','jackDialogue','jackReturns'].includes(P.phase))actors=[{x:P.gate.x,y:P.gate.y-55},...(P.jack?.visible?[P.jack]:[])];
+  if(P.phase==='fireball')actors=P.personal.knocked?[{x:Math.min(surface.right-32,P.personal.x),y:P.personal.y}]:[P.jack||P.gate,P.personal];
+  M.cameraReach=['rift','jackDialogue','shipReaction','fireball','jackReturns'].includes(P.phase)?1.9:0;   // Jack's scene may come closer
   if(P.phase==='fade'&&!isCity){M.caveCamera=null;scene.__cameraFocus=null;return;}
   M.followOutpost(dt,actors);
  };

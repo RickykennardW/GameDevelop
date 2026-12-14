@@ -14,7 +14,7 @@
  const typeOf=e=>e.getVariables().get('EnemyType').getAsString(),enemies=()=>S.getObjects('Enemy');
  const spawn=async(types,frames=90)=>{const V=S.getVariables(),R=S.__campaignRun;if(!V.get('WaveActive').getAsBoolean()){R.pendingWave=true;step(2);}const W=S.__waveManager,seen=new Set(enemies());W.queue=types.slice();W.index=0;W.elapsed=0;V.get('EnemiesToSpawn').setNumber(types.length);V.get('SpawnInterval').setNumber(.3);
   const made=[];for(let n=0;n<frames;n++){step();for(const e of enemies())if(!seen.has(e)){seen.add(e);made.push(e);}if(n%30===0)await wait(30);}return made;};
- const ORDER=['Basic','VoidHound','VoidSentinel','VoidGuard','VoidBrute','VoidGolem'],NOVA=['1-1','1-2','1-3'];
+ const ORDER=['Basic','VoidHound','VoidSentinel','VoidGuard','VoidBrute','VoidGolem'],NOVA=['1-1','1-2','1-3','1-4'];   // NovaWispLevels in tools/creatures.json (1-4 since 2026-12-13)
 
  if(mode==='nova'){
   for(const level of C.config.Levels){
@@ -26,7 +26,7 @@
    ok(legal&&names.has('Basic')===allowed,level.Id+': waves hold only this chapter\'s enemies, Nova Wisp '+(allowed?'present':'absent')+' ('+[...names].join(', ')+')');
    ok(K.novaAllowed()===allowed&&K.defaultEnemy()===(allowed?'Basic':level.Chapter===1?'VoidSentinel':K.roster[level.Chapter-1].ids[0]),level.Id+': fallback enemy is '+K.defaultEnemy());
    // developer test targets
-   {const d=S.__developerCheats||S.__devCheats;if(d?.spawn('dummy')){step(2);const t=enemies().filter(e=>e.__devDummy);ok(t.length===1&&(typeOf(t[0])==='Basic')===allowed,level.Id+': a developer test target is a '+typeOf(t[0]));const hp=t[0].getBehavior('Health');if(hp.FlatDamageReduction()!==0||hp.Health()!==hp.MaxHealth())throw Error('dummy stats');t[0].deleteFromScene();step(2);}else info.noDummy=(info.noDummy||0)+1;}
+   {const d=S.__developerCheats||S.__devCheats;if(!level.Survival&&d?.spawn('dummy')){step(2);const t=enemies().filter(e=>e.__devDummy);if(!t.length)throw Error(level.Id+': no test target appeared; enemies '+enemies().map(typeOf)+' finished '+R.finished+' phase '+S.__missionStory?.phase);ok(t.length===1&&(typeOf(t[0])==='Basic')===allowed,level.Id+': a developer test target is a '+typeOf(t[0]));const hp=t[0].getBehavior('Health');if(hp.FlatDamageReduction()!==0||hp.Health()!==hp.MaxHealth())throw Error('dummy stats');t[0].deleteFromScene();step(2);}else info.noDummy=(info.noDummy||0)+1;}
    // a queue filled with Nova Wisps by anything else (timed spawn, boss reserves, scripts)
    const made=await spawn(['Basic','Basic'],50);ok(made.length===2&&made.every(e=>(typeOf(e)==='Basic')===allowed&&!!e.__novaState===allowed),level.Id+': a forced Nova Wisp queue spawns '+made.map(typeOf).join(', '));
    // enemies created directly, without a type, by a script (the native default is a Nova Wisp)

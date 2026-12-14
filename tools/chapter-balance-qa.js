@@ -16,7 +16,7 @@
   if(chapter===1&&mission===1)continue; // Dedicated two-strategy 15-wave test.
   const U=S.__levelsUI;U.chooseChapter(chapter);U.chooseLevel(chapter+'-'+mission);step(3);button(U.launch);await enter('Game Scene');await wait(100);
   const levelId=S.__campaignRun.level.Id;
-  if(['1-2','1-3','1-4'].includes(levelId)){
+  if(['1-2','1-3','1-4','1-5'].includes(levelId)){
    const story=S.__missionStory;
    if(story.skip.visible)button(story.skip);
    else if(story.d.root.visible)button(story.d.skip);
@@ -30,7 +30,7 @@
   const watch=e=>{const health=e.getBehavior('Health'),ev=e.getVariables(),release=()=>{if(health.IsDead()&&!ev.get('PathFinished').getAsBoolean())killGold+=ev.get('GoldReward').getAsNumber();e.unregisterDestroyCallback(release);};e.registerDestroyCallback(release);};
   R.spawned=(e,t,i)=>{spawn(e,t,i);observed++;watch(e);};
   // Jack, the Vanguard (1-5 boss) summons troops outside the wave queue: their bounty is native kill Gold too.
-  const J=S.__jack;if(J&&!J.__balanceWatch){J.__balanceWatch=true;const summon=J.spawnTroop;J.spawnTroop=(...a)=>{const e=summon(...a);observed++;watch(e);return e;};}
+  const J=S.__jack;if(J&&!J.__balanceWatch){J.__balanceWatch=true;const summon=J.fieldEnemy;J.fieldEnemy=(...a)=>   /* every boss-skill troop: Jack's hounds, Joker's squires */{const e=summon(...a);observed++;watch(e);return e;};}
   const samples=[];
   for(let i=1;i<shop.level.points.length;i++){
    const a=shop.level.points[i-1],b=shop.level.points[i],d=Math.hypot(b.X-a.X,b.Y-a.Y);

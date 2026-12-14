@@ -1,11 +1,12 @@
-"""Build JOKER, THE FINAL CONDUCTOR (Chapter 5 final boss) from his Blender source into the game (idempotent, in place).
+"""Build JOKER, THE FINAL CONDUCTOR (Chapter 5 final boss) into the game (idempotent, in place).
 
-    python tools/build-joker.py                 render with Blender into a temporary folder, then compose and register
-    python tools/build-joker.py --renders DIR   compose from an existing render folder (ArtSource/Blender/Tools/procedural/joker_conductor.py --out DIR)
+    python tools/build-joker.py
 
-Writes (new files only, never an existing original):
+The art is original pixel art drawn by tools/boss_pixel_art.py on the fine boss canvas (tools/boss_rig.py), written by tools/boss_sheets.py.
+
+Writes (in place):
     assets/enemies/joker/Joker_{Down,Up,Left,Right}.png          Phase I sheets: 13 rows (Idle Move Cards JackPrep QueenPrep KingPrep
-                                                                  HailPrep RainPrep Cast Transition Recover Hit Death) x 4 frames,
+                                                                  HailPrep RainPrep Cast Transition Recover Hit Death) x 8 frames,
                                                                   uniform cells cropped to the union of every frame of both sets (pivot kept),
                                                                   pixelated (PIXEL, shared palette)
     assets/enemies/joker/Joker_Corrupt_{Down,Up,Left,Right}.png  Phases II-III sheets (violet fractures glow), same geometry
@@ -16,17 +17,17 @@ Registers the image resources, Enemy animations Joker<Mode>_<Dir> (the logical, 
 IndexMonsterImage JokerIdle_Down (Monster Index portrait), EnemyTypes.Joker, MonsterPortraitConfig.Joker and the JokerConfig
 scene variable (tools/joker-config.json + atlas geometry). The Chapter 5 boss block in tools/campaign-config.json selects Joker.
 """
-import copy, json, math, shutil, subprocess, sys, tempfile
+import copy, json, math, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
-from pixel_art import ICON_PIXEL, PIXEL, PORTRAIT_PIXEL, make_palette, pixelate, snap_box
+import boss_sheets
+from pixel_art import pixelate
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / 'tools/joker-config.json').read_text(encoding='utf-8'))
 DIRS = ['Down', 'Up', 'Left', 'Right']
 MODES = CFG['Modes']
 OUT = 'assets/enemies/joker'
-PIVOT = (0.5, 0.74)
 CARD_W, CARD_H = 96, 136
 # Pixel look: tools/pixel_art.py. Joker's own palette accents: mask shadow, violets and the four Archon colours.
 CARD_PIXEL = 4
@@ -96,37 +97,10 @@ def cards():
     return strip
 
 
-def render(dst):
-    blender = json.loads((ROOT / 'ArtSource/Tools/BlenderPipeline/pipeline_config.json').read_text())['blenderExecutable']
-    r = subprocess.run([blender, '-b', '--factory-startup', '--python', str(ROOT / 'ArtSource/Blender/Tools/procedural/joker_conductor.py'), '--', '--out', str(dst), '--save'], capture_output=True, text=True)
-    if 'JOKER RENDER DONE' not in r.stdout: raise SystemExit(r.stdout[-3000:] + r.stderr[-3000:])
-
-
-def compose(src):
-    (ROOT / OUT).mkdir(parents=True, exist_ok=True)
-    pal = make_palette([Image.open(src / f'{s}_{d}_{m}_{f}.png') for s in ('Calm', 'Corrupt') for d in DIRS for m in MODES for f in (0, 2)], ACCENTS)
-    views = {'Calm': {}, 'Corrupt': {}}
-    for d in DIRS:
-        frames = {(s, m, f): Image.open(src / f'{s}_{d}_{m}_{f}.png').convert('RGBA') for s in views for m in MODES for f in range(4)}
-        cell = next(iter(frames.values())).size; box = [cell[0], cell[1], 0, 0]
-        for im in frames.values():
-            b = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
-            if b: box = [min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3])]
-        box = [max(0, box[0] - 4), max(0, box[1] - 4), min(cell[0], box[2] + 4), min(cell[1], box[3] + 4)]; box = snap_box(box, cell)
-        cw, ch = box[2] - box[0], box[3] - box[1]
-        for s in views:
-            atlas = Image.new('RGBA', (cw * 4, ch * len(MODES)), (0, 0, 0, 0))
-            for r, m in enumerate(MODES):
-                for f in range(4): atlas.alpha_composite(pixelate(frames[(s, m, f)].crop(box), PIXEL, pal, 1.6), (f * cw, r * ch))
-            name = f'{OUT}/Joker_{d}.png' if s == 'Calm' else f'{OUT}/Joker_Corrupt_{d}.png'; atlas.save(ROOT / name, optimize=True)
-            views[s][d] = {'Image': name, 'CellWidth': cw, 'CellHeight': ch, 'Columns': 4,
-                           'Anchor': [round((PIVOT[0] * cell[0] - box[0]) / cw, 4), round((PIVOT[1] * cell[1] - box[1]) / ch, 4)]}
-    p = Image.open(src / 'portrait.png').convert('RGBA')
-    pixelate(p.resize((256, 256), Image.LANCZOS), PORTRAIT_PIXEL, pal, 1.6).save(ROOT / f'{OUT}/Joker_Portrait.png', optimize=True)
-    s = p.size[0]; icon = p.crop((int(s * .26), int(s * .02), int(s * .74), int(s * .5))).resize((128, 128), Image.LANCZOS)
-    pixelate(icon, ICON_PIXEL, pal, 1.6).save(ROOT / f'{OUT}/Joker_Icon.png', optimize=True)
+def compose():
+    calm, corrupt = boss_sheets.compose('Joker', OUT, MODES, ((False, ''), (True, 'Corrupt_')))
     pixelate(cards(), CARD_PIXEL, None, 1.6).save(ROOT / f'{OUT}/Joker_Cards.png', optimize=True)
-    return views
+    return {'Calm': calm, 'Corrupt': corrupt}
 
 
 def visual_bounds(path):
@@ -156,24 +130,21 @@ def put_var(container, var):
 def main():
     lock = subprocess.run([sys.executable, str(ROOT / 'tools/check-nova-lock.py')], capture_output=True, text=True)
     if lock.returncode: raise SystemExit('Nova Wisp lock broken: ' + lock.stdout)
-    if '--renders' in sys.argv: views = compose(Path(sys.argv[sys.argv.index('--renders') + 1]))
-    else:
-        tmp = Path(tempfile.mkdtemp(prefix='joker-render-'))
-        try: render(tmp); views = compose(tmp)
-        finally: shutil.rmtree(tmp, ignore_errors=True)
+    views = compose()
     campaign = json.loads((ROOT / 'tools/campaign-config.json').read_text(encoding='utf-8'))
     boss = next(c for c in campaign['Chapters'] if c['Id'] == 5)['Boss']
     files = [v['Image'] for s in views.values() for v in s.values()] + [f'{OUT}/Joker_Portrait.png', f'{OUT}/Joker_Icon.png', f'{OUT}/Joker_Cards.png']
     pp = ROOT / 'Tower Defense.json'; project = json.loads(pp.read_text(encoding='utf-8')); res = project['resources']['resources']
     for f in files:
-        if not any(r['name'] == f for r in res):
-            res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': True, 'userAdded': True})
+        r = next((r for r in res if r['name'] == f), None); sharp = not f.endswith(('Armor_Icon.png', 'Stun_Icon.png', 'storm_Icon.png', 'Rain_Icon.png'))   # pixel art stays sharp; the flat status badges stay smooth
+        if r: r['smoothed'] = not sharp
+        else: res.append({'file': f, 'kind': 'image', 'metadata': '', 'name': f, 'smoothed': not sharp, 'userAdded': True})
     pp.write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     sp = ROOT / 'layouts/game-scene.json'; scene = json.loads(sp.read_text(encoding='utf-8')); objects = {o['name']: o for o in scene['objects']}
     enemy = objects['Enemy']; template = next(a for a in enemy['animations'] if a['name'] == 'VoidGolemIdle_Down')
     enemy['animations'] = [a for a in enemy['animations'] if not a['name'].startswith('Joker')]
     for d in DIRS:
-        v = views['Calm'][d]; W, H = v['CellWidth'] * 4, v['CellHeight'] * len(MODES)
+        v = views['Calm'][d]; W, H = v['CellWidth'] * v['Columns'], v['CellHeight'] * len(MODES)
         mask = [[{'x': W * .3, 'y': H * .3}, {'x': W * .7, 'y': H * .3}, {'x': W * .7, 'y': H * .95}, {'x': W * .3, 'y': H * .95}]]
         for m in MODES:
             a = copy.deepcopy(template); a['name'] = f'Joker{m}_{d}'
@@ -193,6 +164,7 @@ def main():
     data.update(Views=views['Calm'], ViewsCorrupt=views['Corrupt'], Portrait=f'{OUT}/Joker_Portrait.png', Icon=f'{OUT}/Joker_Icon.png',
                 CardStrip={'Image': f'{OUT}/Joker_Cards.png', 'FrameWidth': CARD_W, 'FrameHeight': CARD_H, 'Frames': 5})
     put_var(variables, to_var('JokerConfig', data))
+    boss_sheets.health_bars(variables, put_var, to_var, 'Joker')
     sp.write_text(json.dumps(scene, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     # the Chapter 5 boss block selects Joker (stats stay in campaign-config.json; the old shield, surge and reserves go, as for every Archon)
     cp = ROOT / 'tools/campaign-config.json'; cc = json.loads(cp.read_text(encoding='utf-8')); b = next(c for c in cc['Chapters'] if c['Id'] == 5)['Boss']

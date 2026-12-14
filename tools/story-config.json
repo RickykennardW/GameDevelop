@@ -64,10 +64,15 @@
     },
     "Jack": {
       "Name": "JACK",
-      "Title": "The Rift Commander",
-      "Color": "#ffac97",
+      "Title": "The Undead Commander",
+      "Color": "#ff9a6a",
       "Portraits": {
-        "neutral": "assets/enemies/jack/Jack_Portrait.png"
+        "neutral": "assets/enemies/jack/Jack_Portrait.png",
+        "angry": "assets/enemies/jack/Jack_Portrait_Angry.png",
+        "threatening": "assets/enemies/jack/Jack_Portrait_Threatening.png",
+        "laugh": "assets/enemies/jack/Jack_Portrait_Laugh.png",
+        "defeated": "assets/enemies/jack/Jack_Portrait_Defeated.png",
+        "portal": "assets/enemies/jack/Jack_Portrait_Portal.png"
       }
     },
     "Wardens": {
@@ -1189,10 +1194,11 @@
         },
         {
           "Speaker": "Jack",
-          "Expression": "neutral",
+          "Expression": "threatening",
           "Text": "I found you.",
           "Key": "story.emberfall_01_04.cinematic_05",
-          "Beat": "jack"
+          "Beat": "jack",
+          "Voice": "JackThreatGrowl"
         },
         {
           "Speaker": "Wardens",
@@ -1237,6 +1243,247 @@
           "Key": "story.story_emberfall_01_04.lines_04"
         }
       ]
+    },
+    "Mission1-5": {
+      "Kind": "Mission",
+      "Level": "1-5",
+      "Chapter": 1,
+      "Title": "THE FALLEN COMMANDER",
+      "Subtitle": "Ruined District  -  Emberfall",
+      "RecordTitle": "1-5  -  The Fallen Commander",
+      "RecordSummary": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in.",
+      "Category": "Emberfall Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "MISSION COMPLETE",
+      "Secured": "JACK HAS FALLEN",
+      "Finale": "jack",
+      "HubDistance": 70,
+      "Ambience": "assets/audio/story/outpost_ambience.ogg",
+      "Layout": {
+        "Decor": [
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_idle.png",
+            "X": 158,
+            "Y": 650,
+            "Width": 190,
+            "Rotation": 0.42,
+            "Tint": "#5f7f92",
+            "Anchor": 0.64,
+            "Z": 94
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_001/C01_ENV_OUTPOST_CRATER_001_default.png",
+            "X": 166,
+            "Y": 668,
+            "Width": 230,
+            "Z": 90
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_001/C01_ENV_OUTPOST_DEBRIS_001_default.png",
+            "X": 262,
+            "Y": 640,
+            "Width": 84
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_002/C01_ENV_OUTPOST_DEBRIS_002_default.png",
+            "X": 118,
+            "Y": 742,
+            "Width": 90
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_002/C01_ENV_OUTPOST_CRATER_002_default.png",
+            "X": 352,
+            "Y": 470,
+            "Width": 96,
+            "Z": 90
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_WRECK_001/C01_ENV_OUTPOST_WRECK_001_default.png",
+            "X": 360,
+            "Y": 800,
+            "Width": 96
+          },
+          {
+            "Image": "assets/environment/chapter01/C01_ENV_OUTPOST_CRACKS_001/C01_ENV_OUTPOST_CRACKS_001_default.png",
+            "X": 300,
+            "Y": 540,
+            "Width": 120,
+            "Z": 89
+          }
+        ],
+        "Start": [
+          [
+            318,
+            716
+          ],
+          [
+            262,
+            752
+          ]
+        ],
+        "Posts": [
+          [
+            196,
+            912
+          ],
+          [
+            242,
+            912
+          ]
+        ],
+        "Portal": [
+          540,
+          690,
+          -1
+        ],
+        "Look": [
+          330,
+          440,
+          640,
+          600
+        ]
+      },
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Warden... are you there?",
+          "Key": "story.emberfall_01_05.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "I've got you. Easy. Can you stand?",
+          "Key": "story.emberfall_01_05.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "I think so. The ship won't fly again.",
+          "Key": "story.emberfall_01_05.lines_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "The whole district is gone.",
+          "Key": "story.emberfall_01_05.lines_04"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "That energy... It's a rift. Right in front of us!",
+          "Key": "story.emberfall_01_05.lines_05"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "neutral",
+          "Text": "You fell from the sky, and still you stand.",
+          "Key": "story.emberfall_01_05.lines_06",
+          "Voice": "JackLowGrowl"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Who are you?",
+          "Key": "story.emberfall_01_05.lines_07"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "threatening",
+          "Text": "I am Jack. I commanded the dead before your stars were lit.",
+          "Key": "story.emberfall_01_05.lines_08",
+          "Voice": "JackThreatGrowl"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "laugh",
+          "Text": "My hounds hunt first. If you live, you will face me.",
+          "Key": "story.emberfall_01_05.lines_09",
+          "Voice": "JackLaughShort"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "He isn't afraid of us at all.",
+          "Key": "story.emberfall_01_05.lines_10"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then we'll give him a reason to be.",
+          "Key": "story.emberfall_01_05.lines_11"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "He fell! Warden, we did it!",
+          "Key": "story.emberfall_01_05.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "Stay behind me. He's still moving.",
+          "Key": "story.emberfall_01_05.cinematic_02"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "defeated",
+          "Text": "You fought well. And you stand exactly where I wanted you.",
+          "Key": "story.emberfall_01_05.cinematic_03",
+          "Voice": "JackLowGrowl"
+        },
+        {
+          "Speaker": "Wardens",
+          "Expression": "surprised",
+          "Text": "!!!",
+          "Key": "story.emberfall_01_05.cinematic_04"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "portal",
+          "Text": "The Rift is hungry.",
+          "Key": "story.emberfall_01_05.cinematic_05"
+        }
+      ],
+      "Ending": []
+    },
+    "story_emberfall_01_05": {
+      "Kind": "Record",
+      "Chapter": 1,
+      "Title": "The Fallen Commander",
+      "RecordTitle": "The Fallen Commander",
+      "Category": "Emberfall Chronicles",
+      "RecordSummary": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in.",
+      "Lines": [
+        {
+          "Speaker": "FieldLog",
+          "Expression": "",
+          "Text": "The defenders’ ship came down in a ruined district. Both of them walked away from the wreck.",
+          "Key": "story.story_emberfall_01_05.lines_01"
+        },
+        {
+          "Speaker": "FieldLog",
+          "Expression": "",
+          "Text": "The creature from the spaceport calls itself Jack, the Undead Commander. Burning cracks run from his chest to his helmet.",
+          "Key": "story.story_emberfall_01_05.lines_02"
+        },
+        {
+          "Speaker": "FieldLog",
+          "Expression": "",
+          "Text": "He calls hounds out of the ground, ten at a time, and fights with a burning sword.",
+          "Key": "story.story_emberfall_01_05.lines_03"
+        },
+        {
+          "Speaker": "FieldLog",
+          "Expression": "",
+          "Text": "He was beaten, but the Rift he opened took Warden and Astra. Their position is unknown.",
+          "Key": "story.story_emberfall_01_05.lines_04"
+        }
+      ]
     }
   },
   "Records": [
@@ -1250,7 +1497,9 @@
     "Mission1-3",
     "story_emberfall_01_03",
     "Mission1-4",
-    "story_emberfall_01_04"
+    "story_emberfall_01_04",
+    "Mission1-5",
+    "story_emberfall_01_05"
   ],
   "Art": {
     "Sketch": "assets/prologue/story/dream_sketch.png"
@@ -1276,6 +1525,10 @@
     "1-4": [
       "Mission1-4",
       "story_emberfall_01_04"
+    ],
+    "1-5": [
+      "Mission1-5",
+      "story_emberfall_01_05"
     ]
   },
   "Superseded": {

@@ -1,0 +1,89 @@
+{
+  "result": {
+    "checks": [
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 1-5",
+      "boss has dedicated name/health display: 1",
+      "Index keeps the Jack archive sealed until his first defeat: 1",
+      "boss intro completes: 1",
+      "telegraphed stationary summon begins: 1",
+      "boss holds still while 5 hounds emerge: 1",
+      "no shield while summoning: 1",
+      "boss death pays native configured reward once: 1",
+      "boss corpse cannot duplicate Gold: 1",
+      "native boss scene transition Levels",
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 2-5",
+      "boss has dedicated name/health display: 2",
+      "Index keeps the Queen archive sealed until her first defeat: 2",
+      "Royal Tide cast begins: 2",
+      "boss cannot drift during casting: 2",
+      "Queen has no shield of her own: 2",
+      "boss death pays native configured reward once: 2",
+      "boss corpse cannot duplicate Gold: 2",
+      "native boss scene transition Levels",
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 3-5",
+      "boss has dedicated name/health display: 3",
+      "Index keeps the King archive sealed until his first defeat: 3",
+      "Root Binding cast begins: 3",
+      "boss cannot drift during casting: 3",
+      "King has no shield of his own: 3",
+      "boss death pays native configured reward once: 3",
+      "boss corpse cannot duplicate Gold: 3",
+      "native boss scene transition Levels",
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 4-5",
+      "boss has dedicated name/health display: 4",
+      "Index keeps the Ace archive sealed until his first defeat: 4",
+      "Hailstorm cast begins: 4",
+      "boss cannot drift during casting: 4",
+      "Ace has no shield of his own: 4",
+      "boss death pays native configured reward once: 4",
+      "boss corpse cannot duplicate Gold: 4",
+      "native boss scene transition Levels",
+      "native boss scene transition Game Scene",
+      "boss is actual configured native enemy: 5-5",
+      "boss has dedicated name/health display: 5",
+      "Index keeps the Joker archive sealed until his first defeat: 5",
+      "a Repertoire card is drawn: 5",
+      "boss cannot drift during casting: 5",
+      "Joker has no shield of his own: 5",
+      "boss death pays native configured reward once: 5",
+      "boss corpse cannot duplicate Gold: 5"
+    ],
+    "balance": false,
+    "results": [
+      {
+        "level": "1-5",
+        "boss": "Jack",
+        "summons": 1,
+        "troops": 0
+      },
+      {
+        "level": "2-5",
+        "boss": "Queen",
+        "casts": 1
+      },
+      {
+        "level": "3-5",
+        "boss": "King",
+        "casts": 1
+      },
+      {
+        "level": "4-5",
+        "boss": "Ace",
+        "hail": 1
+      },
+      {
+        "level": "5-5",
+        "boss": "Joker",
+        "selects": 1
+      }
+    ],
+    "fixture": "forced cast/health thresholds / native skill and reward handlers",
+    "notWholeMissionWinRate": true
+  },
+  "progress": [],
+  "consoleErrors": []
+}

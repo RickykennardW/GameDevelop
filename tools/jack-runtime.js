@@ -1,20 +1,23 @@
-// JACK, THE VANGUARD: Chapter 1 boss, a summoner (user, 2026-12-10). Data: scene variable JackConfig (tools/build-jack.py
-// from tools/jack-config.json); HP / armour / speed / reward come from the Chapter 1 Boss block of tools/campaign-config.json.
+// JACK, THE UNDEAD COMMANDER: Chapter 1 boss (user, 2026-12-14). Data: scene variable JackConfig (tools/build-jack.py from
+// tools/jack-config.json); HP / armour / speed / reward come from the Chapter 1 Boss block of tools/campaign-config.json.
 // Jack is a native Enemy (route, Health, hitbox, Gold, leaks): the Void Golem owner claims the 'Jack' type and hands
 // ensure / beforeMove / setAnimation / beginDeath / render / postCombat to this owner, so no movement or death system is duplicated.
-// SPAWN TROOP: every 18-22 s (configurable) Jack stops, raises his glaive (Prep: summoning circle, charge), opens a crimson
-// card-marked portal (Summon) from which 2-3 of his own Vanguard Squires emerge, then recovers and marches on. Troops are
-// ordinary Enemy objects on the road (targetable, damageable, counted by the wave, leak Lives as usual) worth a small
-// configured Gold reward. At most 6 summoned troops are alive at once. When Jack is past 70% of the route the portal opens
-// at a point near the route start instead, never beside the Finish. He is never shielded while summoning.
-// Boss intro: the battlefield darkens, a crimson portal opens, Jack rises from it as a silhouette, light returns, title card.
+// Art: a pixel sheet per view plus a glow sheet (burning cracks, eyes, fire) drawn on top with a pulse. j.puppet() is the one
+// actor that draws him, in combat and in the Stage 1-4 / 1-5 story scenes; scene.__rift (rift-portal-runtime.js) cuts him at the portal.
+// ARRIVAL: the vertical portal opens on the road, he steps through it, raises his head and ignites; name card.
+// SWORD STRIKE: stops, swings, and a wave of fire staggers the nearest tower for a moment (read through scene.__king.stunned).
+// UNDEAD HOUND SUMMON: raises and plants his sword; five Void Hounds climb out of the road near him, five more one second later.
+//   The cooldown (25-30 s) starts when the last hound is out. His defeat cancels every hound that has not emerged.
+// FURY: at half HP he roars and his cracks burn brighter (looks only; no stat changes).
+// DEFEAT: he kneels on his sword and stays on the field (j.fallen) until the ending scene (tools/jack-story-runtime.js) takes him.
+// The card portal and Vanguard Squires below (config.Summon) are no longer Jack's: the Chapter 5 Joker still calls them.
 const scene=runtimeScene,sv=scene.getVariables();
 let j=scene.__jack;
 if(!j&&sv.has('JackConfig')){
- const C=sv.get('JackConfig').toJSObject(),S=C.Summon,types=sv.get('EnemyTypes').toJSObject(),IM=scene.getGame().getImageManager();
- const hex=s=>parseInt(String(s).replace('#',''),16),COL={crimson:hex(C.Colors.Crimson),ember:hex(C.Colors.Ember),violet:hex(C.Colors.Violet),card:hex(C.Colors.Card)};
- j=scene.__jack={config:C,now:0,actors:new Map(),textures:new Map(),troops:new Map(),fx:[],parts:[],intro:null,
-  stats:{summons:0,troops:0,blocked:0,fallback:0,portals:0,closed:0,cancelled:0,intros:0,charges:0,sounds:{},spots:[]}};
+ const C=sv.get('JackConfig').toJSObject(),S=C.Summon,HS=C.HoundSummon,AT=C.Attack,types=sv.get('EnemyTypes').toJSObject(),IM=scene.getGame().getImageManager();
+ const hex=s=>parseInt(String(s).replace('#',''),16),COL=Object.fromEntries(Object.entries(C.Colors).map(([k,v])=>[k.toLowerCase(),hex(v)])),SC=C.PixelScale,PX=SC*2;
+ j=scene.__jack={config:C,now:0,dt:0,actors:new Map(),textures:new Map(),troops:new Map(),fx:[],parts:[],intro:null,rifts:[],slashes:[],staggers:new Map(),fallen:null,
+  stats:{summons:0,troops:0,hounds:0,batches:0,blocked:0,fallback:0,portals:0,closed:0,cancelled:0,intros:0,charges:0,attacks:0,staggers:0,furies:0,sounds:{},spots:[],houndSpots:[]}};
  const alive=e=>scene.getObjects('Enemy').includes(e)&&!e.getBehavior('Health').IsDead()&&!e.getVariables().get('PathFinished').getAsBoolean();
  const play=key=>{j.stats.sounds[key]=(j.stats.sounds[key]||0)+1;scene.__audio?.play(key);};
  const rand=st=>{st.seed=(Math.imul(st.seed,1664525)+1013904223)>>>0;return st.seed/4294967296;};
@@ -89,110 +92,197 @@ if(!j&&sv.has('JackConfig')){
   j.stats.fallback++;const p=j.pointAt(S.FallbackProgress);return{...p,progress:S.FallbackProgress,fallback:true};
  };
  j.activeTroops=()=>{let n=0;for(const e of j.troops.values())if(alive(e))n++;return n;};
- // ---------------------------------------------------------------- native enemy owner
- j.ensure=e=>{
-  if(j.isSquire(e))return j.sqEnsure(e);
-  if(e.__jackUid===e.getUniqueId())return e.__jackState;
-  const id=e.getUniqueId(),v=e.getVariables(),h=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),L=C.LogicalSize;
-  e.setAnimationName('JackIdle_'+(v.get('Facing').getAsString()||'Right'));e.setWidth(L);e.setHeight(L);e.setPosition(cx-L/2,cy-L/2);e.setAngle(0);e.flipX(false);e.setOpacity(0);
-  v.get('EnemyName').setString(types[C.Type].Name);
-  const st=e.__jackState={id,phase:'walk',phaseStart:j.now,nextSummon:j.now+S.FirstDelay,dying:false,deathStart:0,hitUntil:0,lastHP:h.Health(),castCount:0,releaseCount:0,casting:false,castStart:0,
-   mode:'Idle',modeStart:j.now,direction:v.get('Facing').getAsString()||'Right',seed:(Math.imul(id+17,2654435761)>>>0)||1,spawned:0,planned:0,spot:null,portal:null,introUntil:0,hold:null,lastFrame:-1};
-  e.__jackUid=id;j.actors.set(id,e);
-  const cleanup=()=>{j.actors.delete(id);if(st.portal&&!st.portal.closing)j.closePortal(st,true);e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);
-  v.get('EnemyState').setString('Moving');v.get('IsCasting').setBoolean(false);v.get('SkillCooldown').setNumber(S.FirstDelay);v.get('SkillCastTimer').setNumber(0);
-  return st;
- };
- j.cooldown=st=>S.CooldownMin+(S.CooldownMax-S.CooldownMin)*rand(st);
- j.hold=(e,st)=>{const v=e.getVariables();if(!st.hold)st.hold={x:e.getX(),y:e.getY(),waypoint:v.get('Waypoint').getAsNumber(),facing:v.get('Facing').getAsString()||'Right'};
-  e.setPosition(st.hold.x,st.hold.y);v.get('Waypoint').setNumber(st.hold.waypoint);v.get('Facing').setString(st.hold.facing);v.get('IsMoving').setBoolean(false);};
- j.begin=(e,st)=>{
-  const active=j.activeTroops();
-  if(active>=S.MaxActive){st.nextSummon=j.now+S.RetryDelay;j.stats.blocked++;return false;}
-  const want=S.CountMin+Math.floor(rand(st)*(S.CountMax-S.CountMin+1));
-  st.planned=Math.max(1,Math.min(want,S.MaxActive-active,S.EmergeTimes.length));st.spawned=0;st.phase='prep';st.phaseStart=j.now;st.casting=true;st.castStart=j.now;st.castCount++;st.hold=null;j.hold(e,st);
-  st.spot=j.portalSpot(e);j.stats.spots.push({fallback:st.spot.fallback,progress:+j.progress(e).toFixed(3),spot:+st.spot.progress.toFixed(3)});
-  const v=e.getVariables();v.get('IsCasting').setBoolean(true);v.get('EnemyState').setString('Summoning');v.get('SkillAppliedThisCast').setBoolean(false);
-  j.fx.push({kind:'circle',x:st.spot.x,y:st.spot.y,start:j.now,life:S.PrepDuration+S.PortalDuration,owner:st.id});
-  if(st.spot.fallback)j.fx.push({kind:'circle',x:e.getCenterXInScene(),y:e.getCenterYInScene(),start:j.now,life:S.PrepDuration,owner:st.id,small:true});
-  j.stats.charges++;play('JackCharge');return true;
- };
  j.openPortal=st=>{st.portal={x:st.spot.x,y:st.spot.y,start:j.now,closing:false,closeStart:0};j.fx.push({kind:'portal',ref:st.portal,start:j.now,life:999});j.fx.push({kind:'flash',x:st.spot.x,y:st.spot.y,start:j.now,life:.45,size:70});
   for(let k=0;k<26;k++)j.spark(st.spot.x,st.spot.y-10,k%3?COL.crimson:COL.violet,90);j.stats.portals++;play('JackPortal');j.fx.push({kind:'callout',x:st.spot.x,y:st.spot.y-70,start:j.now,life:1.8,count:st.planned});};
  j.closePortal=(st,cancel=false)=>{const p=st.portal;if(!p||p.closing)return;p.closing=true;p.closeStart=j.now;j.stats.closed++;if(cancel)j.stats.cancelled++;
   j.fx.push({kind:'residue',x:p.x,y:p.y,start:j.now,life:3.2});for(let k=0;k<12;k++)j.spark(p.x,p.y,COL.ember,45);};
- j.spawnTroop=(st,k)=>{
-  const type=S.Troops[Math.floor(rand(st)*S.Troops.length)],stats=types[type],e=scene.createObject('Enemy'),v=e.getVariables(),prefix=stats.AnimationPrefix||(type==='VoidHound'?'Hound':'Nova'),own=!!Q&&type===Q.Type;
-  v.get('EnemyType').setString(type);v.get('EnemyName').setString(stats.Name);v.get('Armor').setNumber(stats.Armor);v.get('Facing').setString(st.hold?.facing||'Right');
+ // One enemy placed on the road by a boss skill: native type, native AI, the wave's HP / speed scaling, a small fixed reward,
+ // counted by the wave like the boss reserves.
+ j.fieldEnemy=(type,at,facing,reward,owner)=>{
+  const stats=types[type],e=scene.createObject('Enemy'),v=e.getVariables(),prefix=stats.AnimationPrefix||(type==='VoidHound'?'Hound':'Nova'),own=!!Q&&type===Q.Type;
+  v.get('EnemyType').setString(type);v.get('EnemyName').setString(stats.Name);v.get('Armor').setNumber(stats.Armor);v.get('Facing').setString(facing);
   v.get('MovementAnimation').setString(prefix+'Move_Right');v.get('IdleAnimation').setString(prefix+'Idle_Right');v.get('AnimationReferenceSpeed').setNumber(stats.Speed);
   e.setAnimationName(prefix+'Move_Right'+(own?'':scene.__enemyVariant?.suffix(type)||''));e.setWidth(48);e.setHeight(48);e.setAngle(0);e.flipX(false);e.setColor('255;255;255');
-  // single file on the road's centre line: each troop emerges a step further back along the route, never beside it
-  const at=k?j.pointAt(Math.max(0,st.spot.progress-k*(S.TroopSpacing||22)/j.route().total)):st.spot;e.setPosition(at.x-24,at.y-24);v.get('Waypoint').setNumber(Math.max(1,at.waypoint));
+  e.setPosition(at.x-24,at.y-24);v.get('Waypoint').setNumber(Math.max(1,at.waypoint));
   const h=e.getBehavior('Health');h.SetMaxHealth(stats.HP);h.SetHealth(stats.HP);h.SetFlatDamageReduction(stats.Armor);h.SetPercentDamageReduction(0);
   scene.__novaWisp.ensure(e);scene.__voidGolem.fort.ensure(e);
-  // Same wave scaling as a native campaign spawn; the reward is the configured troop bounty, never the full enemy reward.
   const spec=scene.__campaignRun?.level.Waves[sv.get('Wave').getAsNumber()-1],hp=Math.ceil(stats.HP*(spec?.HealthScale??1));
-  h.SetMaxHealth(hp);h.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*(spec?.SpeedScale??1));v.get('GoldReward').setNumber(S.TroopReward);v.get('RewardPaid').setBoolean(false);
+  h.SetMaxHealth(hp);h.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*(spec?.SpeedScale??1));v.get('GoldReward').setNumber(reward);v.get('RewardPaid').setBoolean(false);
   for(const key of ['__novaState','__houndState','__voidCommonState','__sqState'])if(e[key])e[key].lastHP=hp;if(own)scene.__monsterDiscovery?.onSummon?.(e,type);
-  e.__jackTroop=st.id;const uid=e.getUniqueId();j.troops.set(uid,e);const gone=()=>{j.troops.delete(uid);e.unregisterDestroyCallback(gone);};e.registerDestroyCallback(gone);
-  // The wave owns every enemy on the field: count and budget the troop like the boss reserves do.
-  const m=scene.__waveManager;sv.get('WaveEnemyCount').add(1);sv.get('WaveBudget').add(S.TroopReward);sv.get('WaveBudgetSpent').add(S.TroopReward);if(m?.composition){m.composition.budget+=S.TroopReward;m.composition.spent+=S.TroopReward;}
+  e.__jackTroop=owner;const uid=e.getUniqueId();j.troops.set(uid,e);const gone=()=>{j.troops.delete(uid);e.unregisterDestroyCallback(gone);};e.registerDestroyCallback(gone);
+  const m=scene.__waveManager;sv.get('WaveEnemyCount').add(1);sv.get('WaveBudget').add(reward);sv.get('WaveBudgetSpent').add(reward);if(m?.composition){m.composition.budget+=reward;m.composition.spent+=reward;}
+  return e;
+ };
+ j.spawnTroop=(st,k)=>{
+  const type=S.Troops[Math.floor(rand(st)*S.Troops.length)];
+  // single file on the road's centre line: each troop emerges a step further back along the route, never beside it
+  const at=k?j.pointAt(Math.max(0,st.spot.progress-k*(S.TroopSpacing||22)/j.route().total)):st.spot,e=j.fieldEnemy(type,at,st.hold?.facing||'Right',S.TroopReward,st.id);
   j.fx.push({kind:'flash',x:at.x,y:at.y,start:j.now,life:.35,size:34});for(let n=0;n<12;n++)j.spark(at.x,at.y-8,n%2?COL.crimson:COL.card,70);
   j.stats.troops++;play('JackEmerge');return e;
  };
+ // ---------------------------------------------------------------- the one actor that draws Jack (combat and story)
+ j.texture=(dir,mode,frame,glow=false)=>{
+  const view=C.Views[dir]||C.Views.Right,key=dir+mode+frame+glow;if(j.textures.has(key))return j.textures.get(key);
+  const base=glow?scene.__rift?.sheet(view.Glow):IM.getPIXITexture(view.Image);if(!base?.valid)return null;
+  const t=new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(frame*view.CellWidth,C.Rows.indexOf(mode)*view.CellHeight,view.CellWidth,view.CellHeight));j.textures.set(key,t);return t;
+ };
+ // After a one-shot animation: what follows, or which tail frames keep looping while he holds the pose.
+ const NEXT={Defeat:'Kneel',Rise:'Idle',Entrance:'Idle',Attack:'Idle',Cast:'Idle',Hit:'Idle'},TAIL={PortalCast:[3,.7],Summon:[5,.36],Phase:[4,.4]};
+ j.puppet=({x,y,dir='Down',z=null})=>{
+  const root=scene.getLayer('').getRenderer().getRendererObject();root.sortableChildren=true;
+  const box=new PIXI.Container(),shadow=new PIXI.Graphics(),body=new PIXI.Sprite(PIXI.Texture.EMPTY),glow=new PIXI.Sprite(PIXI.Texture.EMPTY),haze=new PIXI.Sprite(PIXI.Texture.EMPTY),fire=new PIXI.Graphics();
+  for(const s of [glow,haze,fire])s.blendMode=PIXI.BLEND_MODES.ADD;box.addChild(shadow,body,haze,glow,fire);root.addChild(box);for(const s of [body,glow,haze])s.scale.set(SC);
+  const p={x,y,dir,z,mode:'Idle',age:0,clock:Math.random()*9,heat:0,alpha:1,tint:0xffffff,depth:1,portal:null,box,body,glow,frame:0,parts:[],visible:true,dead:false};
+  p.play=(mode,restart=false)=>{if(p.mode===mode&&!restart)return p;p.mode=mode;p.age=0;return p;};
+  p.finished=()=>!C.Animations[p.mode].Loop&&p.age>=C.Animations[p.mode].Duration;
+  p.destroy=()=>{if(p.dead)return;p.dead=true;if(p.portal&&!p.portal.done)p.portal.leave('jack');box.destroy({children:true,texture:false,baseTexture:false});};
+  p.tick=dt=>{
+   if(p.dead)return;p.age+=dt;p.clock+=dt;let A=C.Animations[p.mode];
+   if(p.finished()&&NEXT[p.mode]){p.age-=A.Duration;p.mode=NEXT[p.mode];A=C.Animations[p.mode];}
+   const tail=TAIL[p.mode];p.frame=A.Loop?Math.floor(p.age/A.Duration*A.Frames)%A.Frames:p.age>=A.Duration&&tail?tail[0]+Math.floor((p.age-A.Duration)/tail[1]*(A.Frames-tail[0]))%(A.Frames-tail[0]):Math.min(A.Frames-1,Math.floor(p.age/A.Duration*A.Frames));
+   const low=['Defeat','Kneel'].includes(p.mode);p.emit=Math.min(12,(p.emit||0)+dt*(low?3:7+16*p.heat));
+   while(p.emit>1){p.emit--;if(p.visible&&p.depth>.6&&p.alpha>.5)p.parts.push({x:p.x+(Math.random()-.5)*88,y:p.y-Math.random()*(low?60:130),vx:(Math.random()-.5)*16,vy:-22-Math.random()*34,age:0,life:.5+Math.random()*.8,c:[COL.fire,COL.amber,COL.blood][Math.floor(Math.random()*3)]});}
+   p.parts=p.parts.filter(q=>{q.age+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.age<q.life;});
+  };
+  p.draw=()=>{
+   if(p.dead)return;const v=C.Views[p.dir],t=j.texture(p.dir,p.mode,p.frame),g=j.texture(p.dir,p.mode,p.frame,true),low=['Defeat','Kneel'].includes(p.mode);
+   // the lava breathes: the glow sheet is added on top with a slow pulse, stronger while he casts, rages or roars
+   const pulse=.5+.5*Math.sin(p.clock*(low?1.6:2.8)),lit=Math.min(1,(low?.1:.3)+(low?.2:.34)*pulse+.4*p.heat);
+   box.zIndex=p.z??100+Math.round(p.y);box.position.set(p.x,p.y);box.visible=p.visible;box.alpha=p.alpha;
+   const P=p.portal&&!p.portal.done?p.portal:null,out=P?Math.max(0,Math.min(1,((p.x-P.x)*P.side+40)/90)):1;
+   for(const s of [body,glow,haze])s.anchor.set(v.Anchor[0],v.Anchor[1]);
+   if(t)body.texture=t;if(g){glow.texture=g;haze.texture=g;}body.tint=p.tint;glow.alpha=lit;haze.alpha=.22*lit;haze.position.set(Math.round(Math.sin(p.clock*7))*PX,-PX*(1+Math.round(.5+.5*Math.sin(p.clock*5))));
+   body.visible=glow.visible=haze.visible=!P;shadow.clear().beginFill(0x000000,.34*out).drawEllipse(0,1,46,13).endFill();if(!low)shadow.beginFill(COL.fire,(.05+.05*pulse+.06*p.heat)*out).drawEllipse(0,2,66,20).endFill();
+   if(P&&p.visible)P.pass('jack',{layers:[{texture:t,tint:p.tint},{texture:g,add:true,alpha:lit}],ax:v.Anchor[0],ay:v.Anchor[1],px:p.x,py:p.y,depth:p.depth,alpha:p.alpha});
+   fire.clear();for(const q of p.parts){const a=1-q.age/q.life;fire.beginFill(q.c,.9*a).drawRect(Math.round((q.x-p.x)/PX)*PX,Math.round((q.y-p.y)/PX)*PX,PX,PX).endFill();}
+  };
+  return p;
+ };
+ // Where his raised palm is, for the fireball of the story scene (measured on the sheets).
+ j.palm=p=>({x:p.x+(p.dir==='Left'?-14:p.dir==='Right'?14:15)*PX,y:p.y-52*PX});
+ // ---------------------------------------------------------------- native enemy owner
+ j.ensure=e=>{
+  if(j.isSquire(e))return j.sqEnsure(e);
+  if(e.__jackUid===e.getUniqueId())return e.__jackState;
+  const id=e.getUniqueId(),v=e.getVariables(),h=e.getBehavior('Health'),cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),L=C.LogicalSize,dir=v.get('Facing').getAsString()||'Right';
+  e.setAnimationName('JackIdle_'+dir);e.setWidth(L);e.setHeight(L);e.setPosition(cx-L/2,cy-L/2);e.setAngle(0);e.flipX(false);e.setOpacity(0);
+  v.get('EnemyName').setString(types[C.Type].Name);
+  const st=e.__jackState={id,phase:'walk',phaseStart:j.now,nextSummon:j.now+HS.FirstDelay,nextAttack:j.now+AT.FirstDelay,dying:false,deathStart:0,hitUntil:0,lastHP:h.Health(),castCount:0,releaseCount:0,casting:false,castStart:0,
+   mode:'Idle',direction:dir,seed:(Math.imul(id+17,2654435761)>>>0)||1,batches:0,spots:[],fury:false,introUntil:0,hold:null,lastFrame:-1,pup:j.puppet({x:cx,y:cy+C.FootOffset,dir})};
+  e.__jackUid=id;j.actors.set(id,e);
+  const cleanup=()=>{j.actors.delete(id);j.cancelRifts(id);if(st.pup!==j.fallen?.pup)st.pup.destroy();e.unregisterDestroyCallback(cleanup);};e.registerDestroyCallback(cleanup);
+  v.get('EnemyState').setString('Moving');v.get('IsCasting').setBoolean(false);v.get('SkillCooldown').setNumber(HS.FirstDelay);v.get('SkillCastTimer').setNumber(0);
+  return st;
+ };
+ j.cooldown=st=>HS.CooldownMin+(HS.CooldownMax-HS.CooldownMin)*rand(st);
+ j.hold=(e,st)=>{const v=e.getVariables();if(!st.hold)st.hold={x:e.getX(),y:e.getY(),waypoint:v.get('Waypoint').getAsNumber(),facing:v.get('Facing').getAsString()||'Right'};
+  e.setPosition(st.hold.x,st.hold.y);v.get('Waypoint').setNumber(st.hold.waypoint);v.get('Facing').setString(st.hold.facing);v.get('IsMoving').setBoolean(false);};
+ const enter=(e,st,phase)=>{st.phase=phase;st.phaseStart=j.now;st.hold=null;j.hold(e,st);};
+ const resume=(e,st)=>{st.phase='walk';st.phaseStart=j.now;st.hold=null;st.casting=false;const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');};
+ // ---------------------------------------------------------------- Undead Hound Summon
+ // Ten places on the road around him, two abreast: never in a tower, never off the route, never close to the Finish.
+ j.houndSpots=e=>{
+  const R=j.route(),q=j.progress(e),late=q>HS.MaxRouteProgress,P=scene.__freePlacement,towers=P?P.towers().map(t=>[...P.center(t),P.radius(t)]):[],out=[],want=HS.BatchSize*HS.Batches;if(late)j.stats.fallback++;
+  const clear=(x,y)=>towers.every(([a,b,r])=>Math.hypot(a-x,b-y)>r+HS.TowerClearance)&&out.every(o=>Math.hypot(o.x-x,o.y-y)>=HS.Spacing*.85);
+  for(let k=2;k<60&&out.length<want;k++)for(const s of late?[-1]:[1,-1])for(const side of [1,-1]){
+   if(out.length>=want)break;const at=q+s*(k*HS.Spacing*.6+10)/R.total;if(at<.004||at>.93)continue;const p=j.pointAt(at),a=R.pts[p.waypoint-1],b=R.pts[p.waypoint],L=Math.hypot(b.x-a.x,b.y-a.y)||1;
+   const x=p.x-(b.y-a.y)/L*HS.Lateral*side,y=p.y+(b.x-a.x)/L*HS.Lateral*side;
+   if(clear(x,y))out.push({x,y,waypoint:p.waypoint,progress:at,dir:Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?b.x<a.x?'Left':'Right':b.y<a.y?'Up':'Down'});}
+  return out;
+ };
+ j.beginSummon=(e,st)=>{
+  enter(e,st,'summon');st.casting=true;st.castStart=j.now;st.castCount++;st.batches=0;st.spots=j.houndSpots(e);st.rumbled=false;
+  const v=e.getVariables();v.get('IsCasting').setBoolean(true);v.get('EnemyState').setString('Summoning');v.get('SkillAppliedThisCast').setBoolean(false);j.stats.charges++;play('JackSummonRoar');
+ };
+ j.riseBatch=(e,st)=>{
+  const batch=st.spots.slice(st.batches*HS.BatchSize,(st.batches+1)*HS.BatchSize);st.batches++;j.stats.batches++;
+  batch.forEach((s,k)=>j.rifts.push({...s,owner:st.id,start:j.now+k*.045,out:false}));play('RiftEmerge');play('StoneCrack');
+  if(st.batches===1){st.releaseCount++;j.stats.summons++;e.getVariables().get('SkillAppliedThisCast').setBoolean(true);j.fx.push({kind:'callout',x:e.getCenterXInScene(),y:e.getCenterYInScene()-165,start:j.now,life:1.9,label:'VOID HOUNDS RISING  x',count:st.spots.length});}
+ };
+ j.cancelRifts=id=>{for(const r of j.rifts)if(r.owner===id&&!r.out&&!r.cancelled){r.cancelled=j.now;j.stats.cancelled++;}};
+ // ---------------------------------------------------------------- Sword Strike: a wave of fire staggers one tower
+ j.staggered=t=>{const r=t&&j.staggers.get(t.getUniqueId());return !!r&&r.tower===t&&j.now<r.until;};
+ j.target=e=>{const P=scene.__freePlacement;if(!P)return null;const x=e.getCenterXInScene(),y=e.getCenterYInScene();let best=null,d=AT.Range;
+  for(const t of P.towers()){const [a,b]=P.center(t),n=Math.hypot(a-x,b-y);if(n<d&&!j.staggered(t)){best=t;d=n;}}return best;};
+ j.beginAttack=(e,st,tower)=>{
+  const [tx,ty]=scene.__freePlacement.center(tower),dx=tx-e.getCenterXInScene(),dy=ty-e.getCenterYInScene();enter(e,st,'attack');st.facing=Math.abs(dx)>Math.abs(dy)?dx<0?'Left':'Right':dy<0?'Up':'Down';
+  st.target=tower;st.struck=false;st.pup.play('Attack',true);j.stats.attacks++;play('JackAttackGrunt');
+ };
+ j.strike=(e,st)=>{
+  st.struck=true;play('SwordSwing');const P=scene.__freePlacement,t=st.target;if(!P.towers().includes(t))return;const [tx,ty]=P.center(t),x=e.getCenterXInScene(),y=e.getCenterYInScene()-40;
+  j.slashes.push({x,y,tx,ty:ty-14,tower:t,start:j.now,dur:Math.max(.12,Math.hypot(tx-x,ty-y)/AT.SlashSpeed),hit:false});
+ };
+ // ---------------------------------------------------------------- one frame of behaviour
  j.beforeMove=e=>{
   if(j.isSquire(e))return j.sqBeforeMove(e);
-  const st=j.ensure(e),v=e.getVariables();
+  const st=j.ensure(e),v=e.getVariables(),h=e.getBehavior('Health');
   if(v.get('PathFinished').getAsBoolean()||v.get('Waypoint').getAsNumber()>=sv.get('MonsterPathPointCount').getAsNumber()){
-   if(st.portal&&!st.portal.closing)j.closePortal(st,true);st.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('ReachedBase');v.get('PathFinished').setBoolean(true);return false;}
+   j.cancelRifts(st.id);st.casting=false;v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('ReachedBase');v.get('PathFinished').setBoolean(true);return false;}
   if(sv.get('GameOver').getAsBoolean()||st.dying)return false;
   if(j.now<st.introUntil){j.hold(e,st);return false;}
   if(st.phase==='walk'){
    st.hold=null;v.get('SkillCooldown').setNumber(Math.max(0,st.nextSummon-j.now));
-   if(j.now+1e-8>=st.nextSummon&&j.begin(e,st))return false;
+   if(!st.fury&&h.Health()<=h.MaxHealth()*C.Fury.Threshold){st.fury=true;j.stats.furies++;enter(e,st,'fury');play('JackAngryRoar');v.get('EnemyState').setString('Enraged');return false;}
+   if(j.now+1e-8>=st.nextSummon){j.beginSummon(e,st);return false;}
+   if(j.now+1e-8>=st.nextAttack&&st.nextSummon-j.now>1.2){const t=j.target(e);if(t){j.beginAttack(e,st,t);v.get('EnemyState').setString('Attacking');return false;}}
    v.get('EnemyState').setString('Moving');return true;
   }
-  j.hold(e,st);v.get('SkillCastTimer').setNumber(j.now-st.castStart);return false;
+  j.hold(e,st);if(st.phase==='summon')v.get('SkillCastTimer').setNumber(j.now-st.castStart);return false;
  };
  j.update=()=>{
   for(const e of j.actors.values()){
-   const st=e.__jackState,v=e.getVariables();if(st.dying||!alive(e))continue;const age=j.now-st.phaseStart;
-   if(st.phase==='prep'&&age+1e-8>=S.PrepDuration){st.phase='summon';st.phaseStart=j.now;j.openPortal(st);}
-   else if(st.phase==='summon'){
-    while(st.spawned<st.planned&&age+1e-8>=S.EmergeTimes[st.spawned]){j.spawnTroop(st,st.spawned);st.spawned++;if(st.spawned===1){st.releaseCount++;j.stats.summons++;v.get('SkillAppliedThisCast').setBoolean(true);}}
-    if(age+1e-8>=S.PortalDuration){st.phase='recover';st.phaseStart=j.now;j.closePortal(st);play('JackSummonDone');}
-   }
-   else if(st.phase==='recover'&&age+1e-8>=S.RecoverDuration){st.phase='walk';st.phaseStart=j.now;st.casting=false;st.hold=null;st.nextSummon=j.now+j.cooldown(st);v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');}
+   const st=e.__jackState;if(st.dying||!alive(e))continue;const age=j.now-st.phaseStart+1e-8;
+   if(st.phase==='summon'){
+    if(!st.rumbled&&age>=HS.Windup*.55){st.rumbled=true;play('GroundRumble');}
+    while(st.batches<HS.Batches&&age>=HS.Windup+st.batches*HS.BatchDelay)j.riseBatch(e,st);
+    if(st.batches>=HS.Batches&&!j.rifts.some(r=>r.owner===st.id&&!r.out)&&age>=HS.Windup+(HS.Batches-1)*HS.BatchDelay+HS.RiseDuration+HS.RecoverDuration){st.nextSummon=j.now+j.cooldown(st);st.nextAttack=Math.max(st.nextAttack,j.now+3);st.warned=false;play('JackSummonDone');resume(e,st);}
+   }else if(st.phase==='attack'){
+    if(!st.struck&&age>=C.Animations.Attack.Duration*AT.ImpactAt)j.strike(e,st);
+    if(age>=C.Animations.Attack.Duration){st.nextAttack=j.now+AT.Cooldown;resume(e,st);}
+   }else if(st.phase==='fury'&&age>=C.Fury.Duration)resume(e,st);
   }
+  for(const r of j.rifts)if(!r.out&&!r.cancelled&&j.now-r.start>=HS.RiseDuration*HS.EmergeAt){r.out=true;const e=j.fieldEnemy(HS.Type,r,r.dir,HS.Reward,r.owner);j.stats.hounds++;j.stats.houndSpots.push([Math.round(e.getCenterXInScene()),Math.round(e.getCenterYInScene())]);if(j.stats.hounds%5===1)play('HoundGrowl');}
+  j.rifts=j.rifts.filter(r=>{const gone=r.cancelled?j.now-r.cancelled>.35:j.now-r.start>=HS.RiseDuration;if(gone&&r.art){r.hound.mask=null;r.art.destroy({children:true,texture:false,baseTexture:false});r.art=null;}return !gone;});
+  for(const s of j.slashes)if(!s.hit&&j.now-s.start>=s.dur){s.hit=true;play('SwordImpact');if(scene.__freePlacement?.towers().includes(s.tower)){j.staggers.set(s.tower.getUniqueId(),{tower:s.tower,start:j.now,until:j.now+AT.Stagger});j.stats.staggers++;}}
+  j.slashes=j.slashes.filter(s=>{const gone=j.now-s.start>=s.dur+.5;if(gone)s.art?.destroy();return !gone;});
+  if(j.staggers.size){const standing=new Set(scene.__freePlacement?.towers()||[]);for(const [id,r] of j.staggers)if(j.now>=r.until||!standing.has(r.tower))j.staggers.delete(id);}
  };
  j.setAnimation=(e,requested)=>{
   if(j.isSquire(e))return j.sqSetAnimation(e,requested);
-  const st=j.ensure(e),v=e.getVariables(),dir=st.hold?.facing||v.get('Facing').getAsString()||'Right';
-  const mode=st.dying?'Death':st.phase==='prep'?'Prep':st.phase==='summon'?'Summon':st.phase==='recover'?'Recover':j.now<st.hitUntil?'Hit':(requested||'').includes('Move')?'Move':'Idle',name='Jack'+mode+'_'+dir;
-  if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),L=C.LogicalSize;e.setAnimationName(name);e.setWidth(L);e.setHeight(L);e.setPosition(cx-L/2,cy-L/2);e.setAnimationFrame(0);e.setAnimationElapsedTime(0);e.playAnimation();}
-  if(st.mode!==mode){st.mode=mode;st.modeStart=j.now;}st.direction=dir;
+  const st=j.ensure(e),v=e.getVariables(),dir=st.phase==='attack'?st.facing:st.hold?.facing||v.get('Facing').getAsString()||'Right';
+  const moving=(requested||'').includes('Move'),mode=st.dying?'Defeat':st.phase==='summon'?'Summon':st.phase==='attack'?'Attack':st.phase==='fury'?'Phase':moving?'Move':j.now<st.hitUntil?'Hit':'Idle',name='Jack'+(moving?'Move_':'Idle_')+(v.get('Facing').getAsString()||'Right');
+  if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),L=C.LogicalSize;e.setAnimationName(name);e.setWidth(L);e.setHeight(L);e.setPosition(cx-L/2,cy-L/2);}
+  st.mode=mode;st.direction=dir;
  };
  j.beginDeath=e=>{
   if(j.isSquire(e))return j.sqBeginDeath(e);
-  const st=j.ensure(e);if(st.dying)return;st.dying=true;st.deathStart=j.now;st.casting=false;st.hitUntil=0;if(st.portal&&!st.portal.closing)j.closePortal(st,true);
-  const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Dying');v.get('IsMoving').setBoolean(false);j.setAnimation(e,'Death');
-  for(let k=0;k<40;k++)j.spark(e.getCenterXInScene(),e.getCenterYInScene()-20,k%3?COL.crimson:COL.violet,110);j.fx.push({kind:'flash',x:e.getCenterXInScene(),y:e.getCenterYInScene()-10,start:j.now,life:.6,size:110});play('JackDeath');
+  const st=j.ensure(e);if(st.dying)return;st.dying=true;st.deathStart=j.now;st.casting=false;st.hitUntil=0;st.introUntil=0;j.cancelRifts(st.id);if(j.intro){j.intro.portal?.close();j.intro=null;j.dropTitle();}
+  const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Dying');v.get('IsMoving').setBoolean(false);j.setAnimation(e,'Death');st.pup.portal=null;st.pup.play('Defeat',true);
+  play('JackDefeatGroan');play('JackDeath');
  };
  j.postCombat=()=>{};
  // ---------------------------------------------------------------- boss integration (tools/campaign-game-runtime.js)
- j.bossSpawned=(e,boss)=>{const st=j.ensure(e);st.lastHP=boss.HP;st.nextSummon=j.now+S.FirstDelay+C.Intro.Duration;j.startIntro(e);};
- j.startIntro=e=>{const st=j.ensure(e);st.introUntil=j.now+C.Intro.Duration;j.intro={id:st.id,e,start:j.now,x:e.getCenterXInScene(),y:e.getCenterYInScene()};j.stats.intros++;play('JackAppear');
-  j.fx.push({kind:'introPortal',x:j.intro.x,y:j.intro.y,start:j.now,life:C.Intro.Duration*.92});};
- j.hint=e=>{const st=e.__jackState;if(!st)return '';if(j.now<st.introUntil)return 'THE VANGUARD ARRIVES';
-  if(st.phase==='prep'||st.phase==='summon')return 'SUMMONING TROOPS - KEEP FIRING';if(st.phase==='recover')return 'TROOPS ON THE ROAD';
-  const left=Math.max(0,Math.ceil(st.nextSummon-j.now));return j.activeTroops()>=S.MaxActive?'TROOP LIMIT REACHED':left<=S.WarningLead?'SUMMON IMMINENT':'NEXT SUMMON IN '+left+' S';};
- j.portraitTexture=()=>IM.getPIXITexture(C.Portrait);
- // ---------------------------------------------------------------- drawing
- j.texture=(dir,mode,frame)=>{
-  const view=C.Views[dir],key=dir+':'+mode+':'+frame;if(j.textures.has(key))return j.textures.get(key);
-  const row=C.Modes.indexOf(mode),base=IM.getPIXITexture(view.Image);if(!base.valid)return base;
-  const t=new PIXI.Texture(base.baseTexture,new PIXI.Rectangle(frame*view.CellWidth,row*view.CellHeight,view.CellWidth,view.CellHeight));j.textures.set(key,t);return t;
+ j.bossSpawned=(e,boss)=>{
+  const st=j.ensure(e),L=C.LogicalSize,I=C.Intro,at=j.pointAt(I.StepForward/j.route().total);e.setPosition(at.x-L/2,at.y-L/2);e.getVariables().get('Waypoint').setNumber(at.waypoint);   // his place on the road just past the portal
+  st.hold=null;st.lastHP=boss.HP;st.nextSummon=j.now+HS.FirstDelay+I.Duration;st.nextAttack=j.now+AT.FirstDelay+I.Duration;j.startIntro(e);
  };
+ j.startIntro=e=>{const st=j.ensure(e),left=(st.hold?.facing||e.getVariables().get('Facing').getAsString())==='Left',side=left?-1:1,x=e.getCenterXInScene(),y=e.getCenterYInScene()+C.FootOffset;
+  st.introUntil=j.now+C.Intro.Duration;j.intro={id:st.id,e,start:j.now,x,y,side,portal:scene.__rift?.open({x:x-side*78,y:y+6,side,z:29490})};j.stats.intros++;st.pup.visible=false;st.pup.dir=left?'Left':'Right';play('JackAppear');play('RiftCharge');};
+ j.hint=e=>{const st=e.__jackState;if(!st)return '';if(j.now<st.introUntil)return 'THE RIFT COMMANDER ARRIVES';
+  if(st.phase==='summon')return 'VOID HOUNDS RISING - KEEP FIRING';if(st.phase==='fury')return 'THE COMMANDER BURNS WITH FURY';if(st.phase==='attack')return 'SWORD STRIKE';
+  const left=Math.max(0,Math.ceil(st.nextSummon-j.now));return left<=HS.WarningLead?'SUMMON IMMINENT':'NEXT SUMMON IN '+left+' S';};
+ j.portraitTexture=()=>IM.getPIXITexture(C.Portrait);
+ j.dropTitle=()=>{if(j.title&&!j.title.destroyed)j.title.destroy({children:true});j.title=null;};
+ // Name card on the campaign UI layer; q = 0..1 of its life. Shared by the arrival in combat and the Stage 1-5 opening.
+ j.nameCard=q=>{
+  const R=scene.__campaignRun;if(!R)return;if(q>=1){j.dropTitle();return;}
+  if(!j.title){const t=j.title=new PIXI.Container();R.root.addChild(t);t.zIndex=60;t.name_=R.text(C.Intro.Title,56,0xffe7c4,true,t);t.sub=R.text(C.Intro.Subtitle,22,0xff7a3a,true,t);t.chap=R.text(C.Intro.Chapter,13,0xc8a8ff,false,t);t.line=new PIXI.Graphics();t.addChildAt(t.line,0);
+   for(const x of [t.name_,t.sub,t.chap]){x.anchor.set(.5);x.style.letterSpacing=x===t.name_?16:5;x.style.dropShadow=true;x.style.dropShadowColor=0x000000;x.style.dropShadowBlur=6;x.style.dropShadowDistance=0;}}
+  const {W,H,s}=R.screen(),mw=scene.__towerShopUI?.sidebarX||W,t=j.title,a=Math.min(1,q/.16)*Math.min(1,(1-q)/.18),y=H*.24,w=230*s*Math.min(1,q*4);t.alpha=Math.max(0,a);
+  t.name_.style.fontSize=Math.max(30,56*s);t.sub.style.fontSize=Math.max(14,22*s);t.chap.style.fontSize=Math.max(10,13*s);
+  t.name_.position.set(mw/2,y);t.sub.position.set(mw/2,y+48*s);t.chap.position.set(mw/2,y+82*s);t.line.clear();for(let k=0;k<5;k++)t.line.beginFill(0x07040c,.2).drawRect(mw/2-w*(1.5-k*.12),y-(48-k*4)*s,w*2*(1.5-k*.12),(148-k*8)*s).endFill();t.line.lineStyle(1.5*s,0xff621c,.85).moveTo(mw/2-w,y+66*s).lineTo(mw/2+w,y+66*s);
+ };
+ // ---------------------------------------------------------------- drawing
  j.rig=e=>{
   let rig=e.__jackRig;const id=e.getUniqueId();
   if(!rig||rig.id!==id||rig.container.destroyed){
@@ -216,39 +306,55 @@ if(!j&&sv.has('JackConfig')){
   for(let k=0;k<4;k++){const t=-spin*1.4+k*Math.PI/2;diamond(g,x+Math.cos(t)*r*.62,y+Math.sin(t)*r*.31,5+3*q,8+4*q,COL.card,.8*a);}
   g.beginFill(COL.crimson,.08*a).drawEllipse(x,y,r*.7,r*.35).endFill();
  };
+ const layer=()=>scene.getLayer('').getRenderer().getRendererObject();
+ j.drawRift=r=>{   // one hound climbing out of the ground: tear and dust below, the animal rises from behind the ground line
+  const R=scene.__rift,H=scene.__voidHound,q=Math.max(0,(r.cancelled||j.now)-r.start)/HS.RiseDuration;
+  if(!r.art){r.art=new PIXI.Container();r.tear=new PIXI.Sprite(PIXI.Texture.EMPTY);r.tear.anchor.set(.5,26.5/40);r.tear.scale.set(SC);r.hound=new PIXI.Sprite(PIXI.Texture.EMPTY);r.cut=new PIXI.Graphics();r.cut.beginFill(0xffffff).drawRect(-90,-160,180,172).endFill();r.art.addChild(r.tear,r.hound,r.cut);r.hound.mask=r.cut;r.art.zIndex=100+Math.round(r.y);layer().addChild(r.art);}
+  r.art.position.set(r.x,r.y);const t=R?.houndRift(Math.min(.999,q));if(t)r.tear.texture=t;r.art.alpha=r.cancelled?Math.max(0,1-(j.now-r.cancelled)/.35):1;
+  const up=Math.max(0,Math.min(1,(q-.25)/(HS.EmergeAt-.25)));r.hound.visible=!r.out&&up>0&&!!H;
+  if(r.hound.visible){const m=H.config.Views[r.dir],f=Math.floor(j.now*9)%4;r.hound.texture=H.texture(r.dir,1,f);r.hound.anchor.set(...m.Anchors[H.config.Columns+f]);r.hound.scale.set(H.config.RenderSize/m.CellWidth*(scene.__worldStyle?.enemyVisualMultiplier||1));r.hound.position.set(0,(1-up)*(1-up)*46);r.hound.tint=up<.8?0x9a6a78:0xffffff;}
+ };
  j.render=()=>{
   j.gfx();const dt=Math.min(.05,gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene)),paused=sv.get('CampaignCombatPaused').getAsBoolean()||(sv.has('PauseActive')&&sv.get('PauseActive').getAsBoolean()),fdt=paused?0:dt;
   const g=j.g,ad=j.add,gr=j.ground;g.clear();ad.clear();gr.clear();j.shade.clear();j.top.clear();
   if(Q)j.sqRender(gr,ad);
-  for(const e of j.actors.values()){
-   const st=e.__jackState,h=e.getBehavior('Health'),hp=h.Health();
-   if(hp<st.lastHP&&hp>0){st.hitUntil=j.now+C.HitDuration;play('JackHit');}st.lastHP=hp;
-   if(st.dying&&j.now-st.deathStart+1e-8>=C.DeathDuration){e.deleteFromScene();continue;}
-   if(!st.dying)j.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
-   const mode=st.mode,period={Idle:C.IdleDuration,Move:C.MoveDuration,Hit:C.HitDuration,Death:C.DeathDuration,Prep:S.PrepDuration,Summon:S.PortalDuration,Recover:S.RecoverDuration}[mode];
-   const age=mode==='Death'?j.now-st.deathStart:['Prep','Summon','Recover'].includes(mode)?j.now-st.phaseStart:j.now-st.modeStart;
-   const frame=Math.min(3,Math.floor((['Idle','Move'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(Math.min(frame,3));e.setOpacity(0);
-   if(mode==='Move'&&frame!==st.lastFrame&&frame%2===0)play('JackStep');st.lastFrame=frame;
-   const rig=j.rig(e),view=C.Views[st.direction]||C.Views.Right,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
-   rig.body.texture=j.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.RenderSize/320);rig.body.position.set(0,14);
-   rig.shadow.clear().beginFill(0x000000,.32).drawEllipse(0,14,30,11).endFill();
-   let tint=j.now<st.hitUntil?0xffb8c2:0xffffff,alpha=st.dying?Math.max(0,1-Math.max(0,j.now-st.deathStart-C.DeathDuration*.55)/(C.DeathDuration*.45)):1,rise=0;
-   if(j.intro&&j.intro.id===st.id){const q=(j.now-j.intro.start)/C.Intro.Duration;if(q<1){rig.container.zIndex=29500;const em=Math.max(0,Math.min(1,(q-.18)/.3)),lit=Math.max(0,Math.min(1,(q-.55)/.25));
-    alpha*=em;rise=(1-em)*26;const k=Math.round(255*lit);tint=(k<<16)|(k<<8)|k;if(lit<1)tint=Math.max(tint,0x1a0508);}}
-   rig.body.tint=tint;rig.body.alpha=alpha;rig.body.position.y=14+rise;rig.shadow.alpha=alpha;
-   // visible cooldown: a ring at his feet fills toward the next summon; the last seconds pulse with a card warning
-   if(!st.dying&&st.phase==='walk'&&j.now>=st.introUntil){
-    const total=Math.max(.01,st.nextSummon-(st.lastSummonEnd??(st.introUntil||0))),left=Math.max(0,st.nextSummon-j.now),f=1-Math.min(1,left/total),warn=left<=S.WarningLead;
-    gr.lineStyle(2,0x2a1020,.7).drawEllipse(cx,cy+14,36,14).lineStyle(2.5,warn?COL.crimson:0xb04050,warn?.6+.4*Math.sin(j.now*12):.75);
-    const steps=Math.max(2,Math.round(48*f));for(let k=0;k<=steps;k++){const t=-Math.PI/2+f*Math.PI*2*k/steps,x=cx+Math.cos(t)*36,y=cy+14+Math.sin(t)*14;k?gr.lineTo(x,y):gr.moveTo(x,y);}gr.lineStyle(0);
-    if(warn){const p=.5+.5*Math.sin(j.now*10);diamond(ad,cx,cy-82,7+2*p,11+3*p,COL.crimson,.55+.4*p);diamond(ad,cx,cy-82,3,5,COL.card,.9);if(!st.warned){st.warned=true;play('JackCharge');}}
+  for(const p of [...(scene.__rift?.portals||[])])if(!p.story)p.tick(j.dt);   // story portals are moved by their own director
+  for(const e of [...j.actors.values()]){
+   const st=e.__jackState,h=e.getBehavior('Health'),hp=h.Health(),p=st.pup;
+   if(hp<st.lastHP&&hp>0){st.hitUntil=j.now+C.HitDuration;st.hurt=(st.hurt||0)+st.lastHP-hp;play('JackHit');if(st.hurt>h.MaxHealth()*.06){st.hurt=0;play('JackDamageGrunt');}}st.lastHP=hp;
+   if(st.dying&&j.now-st.deathStart+1e-8>=C.DeathDuration){p.play('Kneel');j.fallen={x:p.x,y:p.y,pup:p,story:false};e.deleteFromScene();continue;}
+   if(!st.dying)j.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');e.setOpacity(0);
+   p.x=e.getCenterXInScene();p.y=e.getCenterYInScene()+C.FootOffset;p.z=e.getZOrder()+.25;p.visible=!e.isHidden();p.alpha=1;p.depth=1;
+   p.tint=j.now<st.hitUntil?0xffc9b0:0xffffff;const want=st.phase==='summon'||st.phase==='fury'?1:st.phase==='attack'?.6:st.fury?.5:.1;p.heat+=(want-p.heat)*Math.min(1,j.dt*4);
+   const I=j.intro;
+   if(I&&I.id===st.id){const t=j.now-I.start,q=t/C.Intro.Duration,walk=Math.max(0,Math.min(1,(t-1.1)/1.5)),s=I.side;
+    p.z=29495;p.dir=s<0?'Left':'Right';p.visible=t>1.05;p.portal=t<3.1?I.portal:null;p.x=I.x-s*(1-walk)*168;p.y=I.y-(1-Math.min(1,walk*1.6))*14;p.depth=Math.min(1,walk*2.4);
+    if(t<2.2)p.play('Move');else if(!I.up){I.up=true;p.play('Entrance',true);play('JackLowGrowl');}
+    if(!I.step&&walk>.35){I.step=true;play('RiftPass');play('JackStep');}if(t>3.1&&!I.closed){I.closed=true;I.portal?.close();}p.heat=t>3.4?1:.2;
+    const dark=C.Intro.Darken*Math.min(1,q/.12)*Math.min(1,Math.max(0,(1-q)/.2));j.shade.beginFill(0x05010a,dark).drawRect(-20000,-20000,40000,40000).endFill();
+    if(t>2.4)j.nameCard((t-2.4)/(C.Intro.Duration-2.4));if(q>=1){j.intro=null;j.dropTitle();p.portal=null;}
+   }else{p.portal=null;p.dir=st.direction;if(!st.dying)p.play(st.mode);}
+   p.tick(j.dt);p.draw();
+   if(p.mode==='Move'&&p.frame!==st.lastFrame&&p.frame%4===0)play('JackStep');st.lastFrame=p.frame;
+   const idle=st.phase==='walk'&&!st.dying&&j.now>=st.introUntil;
+   if(idle&&j.now-(st.breath||0)>6.5){st.breath=j.now;play('JackIdleBreath');}
+   // visible cooldown: a ring at his feet fills toward the next summon; the last seconds pulse
+   if(idle){
+    const cx=p.x,cy=p.y,left=Math.max(0,st.nextSummon-j.now),f=1-Math.min(1,left/HS.CooldownMax),warn=left<=HS.WarningLead;
+    gr.lineStyle(2,0x2a1020,.7).drawEllipse(cx,cy,52,17).lineStyle(3,warn?COL.amber:COL.blood,warn?.6+.4*Math.sin(j.now*12):.8);
+    const steps=Math.max(2,Math.round(48*f));for(let k=0;k<=steps;k++){const t=-Math.PI/2+f*Math.PI*2*k/steps,x=cx+Math.cos(t)*52,y=cy+Math.sin(t)*17;k?gr.lineTo(x,y):gr.moveTo(x,y);}gr.lineStyle(0);
+    if(warn&&!st.warned){st.warned=true;play('JackThreatGrowl');}
    }
-   if(st.phase!=='walk')st.warned=false;if(st.phase==='recover')st.lastSummonEnd=j.now;
-   // charge: energy gathers at the raised glaive during Prep
-   if(!st.dying&&st.phase==='prep'&&!paused){const q=(j.now-st.phaseStart)/S.PrepDuration,tx=cx+(st.direction==='Left'?-14:st.direction==='Right'?14:-20),ty=cy-62-30*q;
-    ad.beginFill(COL.crimson,.25+.4*q).drawCircle(tx,ty,4+9*q).endFill().beginFill(COL.card,.6+.3*q).drawCircle(tx,ty,2+3*q).endFill();
-    if(Math.random()<.8){const a=Math.random()*Math.PI*2,d=40+Math.random()*30;j.parts.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d*.7,tx,ty,age:0,life:.45,size:1.4+Math.random(),color:Math.random()<.5?COL.crimson:COL.violet,seek:true});}}
+   // planted sword: fire spreads over the ground in broken pixel rings while the pack rises
+   if(st.phase==='summon'){const t=j.now-st.phaseStart-HS.Windup;if(t>0)for(let w=0;w<3;w++){const q=(t*.7+w/3)%1,r=30+q*190;for(let k=0;k<30;k++){if((k*7+w*3)%5<2)continue;const a=k/30*Math.PI*2+w,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r*.42;gr.beginFill(k%3?COL.fire:COL.rift,.75*(1-q)).drawRect(Math.round(x/PX)*PX,Math.round(y/PX)*PX,PX*2,PX).endFill();}}}
   }
+  if(j.fallen&&!j.fallen.story&&!j.fallen.pup.dead){const p=j.fallen.pup;p.heat=0;p.z=null;p.tint=0xffffff;p.tick(j.dt);p.draw();}
+  for(const r of j.rifts)j.drawRift(r);
+  for(const s of j.slashes){const q=(j.now-s.start)/s.dur,R=scene.__rift;if(!s.art){s.art=new PIXI.Sprite(PIXI.Texture.EMPTY);s.art.anchor.set(.5);s.art.zIndex=28490;layer().addChild(s.art);}
+   const t=s.hit?R?.fireball('Burst',Math.min(.999,(j.now-s.start-s.dur)/.5)):R?.fireball('Fly',j.now*2.4);if(t)s.art.texture=t;s.art.scale.set(SC*(s.hit?.9:.75));s.art.rotation=s.hit?0:Math.atan2(s.ty-s.y,s.tx-s.x);const k=Math.min(1,q);s.art.position.set(s.x+(s.tx-s.x)*k,s.y+(s.ty-s.y)*k);}
+  for(const r of j.staggers.values()){const [x,y]=scene.__freePlacement.center(r.tower),q=(r.until-j.now)/AT.Stagger;   // staggered tower: embers circle it, a bar counts down
+   for(let k=0;k<8;k++){const a=j.now*5+k*Math.PI/4;ad.beginFill(k%2?COL.fire:COL.amber,.9).drawRect(Math.round((x+Math.cos(a)*26)/PX)*PX,Math.round((y-34+Math.sin(a)*8)/PX)*PX,PX*1.5,PX*1.5).endFill();}
+   g.beginFill(0x12060a,.85).drawRect(x-20,y-64,40,7).endFill().beginFill(COL.fire,.95).drawRect(x-18,y-62,36*q,3).endFill();}
   // effects
   j.fx=j.fx.filter(f=>{
    const age=j.now-f.start;
@@ -262,30 +368,16 @@ if(!j&&sv.has('JackConfig')){
     return true;}
    if(age>=f.life)return false;const q=age/f.life;
    if(f.kind==='circle'){const a=Math.min(1,age/.25)*(q>.85?(1-q)/.15:1),r=(f.small?30:46)*(0.7+.3*Math.min(1,age/.4));circle(gr,f.x,f.y+10,r,Math.min(1,age/.6),j.now*1.6,a);circle(ad,f.x,f.y+10,r,Math.min(1,age/.6),j.now*1.6,a*.45);}
-   else if(f.kind==='callout'){if(!f.text){f.text=new PIXI.Text((Q?'SQUIRES':'TROOPS')+' SUMMONED  x'+f.count,{fontFamily:'Arial',fontSize:10,fontWeight:'bold',fill:0xffd0d6,stroke:0x2a0610,strokeThickness:3,letterSpacing:1});f.text.resolution=3;f.text.anchor.set(.5);j.stats.callouts=(j.stats.callouts||0)+1;j.lastCallout=f.text.text;f.text.zIndex=29650;scene.getLayer('').getRenderer().getRendererObject().addChild(f.text);}
+   else if(f.kind==='callout'){if(!f.text){f.text=new PIXI.Text((f.label||(Q?'SQUIRES':'TROOPS')+' SUMMONED  x')+f.count,{fontFamily:'Arial',fontSize:10,fontWeight:'bold',fill:0xffd0d6,stroke:0x2a0610,strokeThickness:3,letterSpacing:1});f.text.resolution=3;f.text.anchor.set(.5);j.stats.callouts=(j.stats.callouts||0)+1;j.lastCallout=f.text.text;f.text.zIndex=29650;scene.getLayer('').getRenderer().getRendererObject().addChild(f.text);}
     const a=Math.min(1,age/.15)*(q>.7?(1-q)/.3:1);f.text.alpha=a;f.text.scale.set((1+.4*Math.max(0,1-age*6))*1.2/Math.max(.2,scene.getLayer('').getCameraZoom()));f.text.position.set(f.x,f.y-10*q);if(age+.05>=f.life){f.text.destroy();f.text=null;return false;}}
    else if(f.kind==='flash'){ad.beginFill(COL.card,.7*(1-q)).drawCircle(f.x,f.y,f.size*.25*(1+q)).endFill();ad.lineStyle(2,COL.crimson,.8*(1-q)).drawEllipse(f.x,f.y+6,f.size*(.3+q),f.size*(.15+q*.5)).lineStyle(0);}
    else if(f.kind==='residue'){gr.beginFill(0x1a0608,.4*(1-q)).drawEllipse(f.x,f.y+12,30,12).endFill();gr.lineStyle(1,COL.ember,.5*(1-q)).drawEllipse(f.x,f.y+12,24+6*q,9+2*q).lineStyle(0);if(!paused&&Math.random()<.35*(1-q)){j.parts.push({x:f.x+(Math.random()-.5)*40,y:f.y+8+(Math.random()-.5)*12,vx:0,vy:-14-Math.random()*10,age:0,life:.8,size:1.2,color:COL.ember});}}
-   else if(f.kind==='introPortal'){const k=Math.min(1,age/.5)*(q>.78?Math.max(0,(1-q)/.22):1),x=f.x,y=f.y-4;
-    j.top.lineStyle(4,COL.crimson,.95*k).drawEllipse(x,y-20,46*k,62*k).lineStyle(2,COL.violet,.85*k).drawEllipse(x,y-20,34*k,48*k).lineStyle(0);
-    for(let n=0;n<8;n++){const t=j.now*2+n*Math.PI/4;diamond(j.top,x+Math.cos(t)*56*k,y-20+Math.sin(t)*72*k,4,7,n%2?COL.card:COL.crimson,.85*k);}
-    circle(j.top,x,y+12,70*k,1,j.now*1.2,.8*k);}
    return true;});
-  // intro: darken the battlefield, then let the light return; title card on the campaign UI layer
-  const I=j.intro;
-  if(I){const q=(j.now-I.start)/C.Intro.Duration,R=scene.__campaignRun;
-   if(q>=1){j.intro=null;if(j.title){j.title.destroy({children:true});j.title=null;}}
-   else{const dark=C.Intro.Darken*Math.min(1,q/.14)*(q>.62?Math.max(0,1-(q-.62)/.3):1);j.shade.beginFill(0x05010a,dark).drawRect(-20000,-20000,40000,40000).endFill();
-    if(R&&!j.title){const t=j.title=new PIXI.Container();R.root.addChild(t);t.name_=R.text(C.Intro.Title,52,0xffe4e8,true,t);t.sub=R.text(C.Intro.Subtitle,20,0xff5a6e,true,t);t.chap=R.text(C.Intro.Chapter,13,0xc8b9d8,false,t);t.line=new PIXI.Graphics();t.addChild(t.line);
-     for(const x of [t.name_,t.sub,t.chap]){x.style.letterSpacing=x===t.name_?14:4;x.style.dropShadow=true;x.style.dropShadowColor=0x000000;x.style.dropShadowBlur=6;x.style.dropShadowDistance=0;}}
-    if(j.title&&R){const {W,H,s}=R.screen(),t=j.title,a=Math.min(1,Math.max(0,(q-.32)/.14))*(q>.84?Math.max(0,1-(q-.84)/.14):1);t.alpha=a;t.visible=a>0;
-     t.name_.style.fontSize=Math.max(30,52*s);t.sub.style.fontSize=Math.max(13,20*s);t.chap.style.fontSize=Math.max(10,13*s);const y=H*.3;
-     t.name_.position.set(W/2,y);t.sub.position.set(W/2,y+44*s);t.chap.position.set(W/2,y+74*s);t.line.clear().lineStyle(1,0xff5a6e,.8).moveTo(W/2-150*s*Math.min(1,(q-.32)*4),y+59*s).lineTo(W/2+150*s*Math.min(1,(q-.32)*4),y+59*s);}}}
   // particles
   j.parts=j.parts.filter(p=>{p.age+=fdt;if(p.age>=p.life)return false;const q=p.age/p.life;
    if(p.seek){p.x+=(p.tx-p.x)*Math.min(1,fdt*7);p.y+=(p.ty-p.y)*Math.min(1,fdt*7);}else{p.x+=p.vx*fdt;p.y+=p.vy*fdt;p.vx*=.93;p.vy*=.93;}
    ad.beginFill(p.color,.9*(1-q)).drawCircle(p.x,p.y,p.size*(1-q*.4)).endFill();return true;});
  };
- j.dispose=()=>{for(const k of ['ground','g','add','shade','top'])if(j[k]&&!j[k].destroyed)j[k].destroy();if(j.title&&!j.title.destroyed)j.title.destroy({children:true});};
+ j.dispose=()=>{for(const k of ['ground','g','add','shade','top'])if(j[k]&&!j[k].destroyed)j[k].destroy();j.dropTitle();if(j.fallen)j.fallen.pup.destroy();};
 }
-if(j){j.now+=gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene);j.update();}
+if(j){j.dt=gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(scene);j.now+=j.dt;j.update();}

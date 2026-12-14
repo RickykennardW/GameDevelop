@@ -1,0 +1,40 @@
+{
+  "result": {
+    "checks": [
+      "Stage 1-5 opens from Levels with its story",
+      "portal, fireball and hound sheets are loaded",
+      "Jack is the boss of the last wave",
+      "the soundtrack is released when Jack falls",
+      "the last wave is cleared",
+      "no Mission Complete before the ending",
+      "Jack is still kneeling on the field",
+      "final state: stage completed, everyone gone, portal closed",
+      "the 1-5 story record is unlocked",
+      "the result screen follows"
+    ],
+    "mode": "5endskip",
+    "info": {
+      "phases": [
+        "gather",
+        "fallenTalk",
+        "cast",
+        "shock",
+        "suction"
+      ],
+      "seen": {
+        "crossOut": 0,
+        "crossIn": 0,
+        "cut": false,
+        "feet": 0
+      },
+      "stats": {
+        "opened": 2,
+        "closed": 1,
+        "passes": 3,
+        "crossed": 1
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

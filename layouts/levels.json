@@ -309,7 +309,7 @@
                     {
                       "name": "Name",
                       "type": "string",
-                      "value": "Jack, the Vanguard"
+                      "value": "Jack, the Undead Commander"
                     },
                     {
                       "name": "HP",
@@ -369,7 +369,7 @@
                     {
                       "name": "Pattern",
                       "type": "string",
-                      "value": "Spawn Troop: Jack stops, raises his glaive and opens a crimson portal that sends 2-3 Emberfall troops onto the road (18-22 s cooldown, at most 6 at once). He is not shielded while summoning: keep firing."
+                      "value": "Undead Hound Summon: Jack plants his burning sword and ten Void Hounds climb out of the ground, five at a time (25-30 s cooldown after the last one). Between summons his sword strike staggers the nearest tower. He is never shielded: keep firing."
                     },
                     {
                       "name": "Type",
@@ -37528,12 +37528,12 @@
                     {
                       "name": "Title",
                       "type": "string",
-                      "value": "The Rift Commander"
+                      "value": "The Undead Commander"
                     },
                     {
                       "name": "Color",
                       "type": "string",
-                      "value": "#ffac97"
+                      "value": "#ff9a6a"
                     },
                     {
                       "name": "Portraits",
@@ -37543,6 +37543,31 @@
                           "name": "neutral",
                           "type": "string",
                           "value": "assets/enemies/jack/Jack_Portrait.png"
+                        },
+                        {
+                          "name": "angry",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait_Angry.png"
+                        },
+                        {
+                          "name": "threatening",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait_Threatening.png"
+                        },
+                        {
+                          "name": "laugh",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait_Laugh.png"
+                        },
+                        {
+                          "name": "defeated",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait_Defeated.png"
+                        },
+                        {
+                          "name": "portal",
+                          "type": "string",
+                          "value": "assets/enemies/jack/Jack_Portrait_Portal.png"
                         }
                       ]
                     }
@@ -42395,7 +42420,7 @@
                             {
                               "name": "Expression",
                               "type": "string",
-                              "value": "neutral"
+                              "value": "threatening"
                             },
                             {
                               "name": "Text",
@@ -42411,6 +42436,11 @@
                               "name": "Beat",
                               "type": "string",
                               "value": "jack"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackThreatGrowl"
                             }
                           ]
                         },
@@ -42599,6 +42629,1043 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Mission1-5",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Kind",
+                      "type": "string",
+                      "value": "Mission"
+                    },
+                    {
+                      "name": "Level",
+                      "type": "string",
+                      "value": "1-5"
+                    },
+                    {
+                      "name": "Chapter",
+                      "type": "number",
+                      "value": 1
+                    },
+                    {
+                      "name": "Title",
+                      "type": "string",
+                      "value": "THE FALLEN COMMANDER"
+                    },
+                    {
+                      "name": "Subtitle",
+                      "type": "string",
+                      "value": "Ruined District  -  Emberfall"
+                    },
+                    {
+                      "name": "RecordTitle",
+                      "type": "string",
+                      "value": "1-5  -  The Fallen Commander"
+                    },
+                    {
+                      "name": "RecordSummary",
+                      "type": "string",
+                      "value": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in."
+                    },
+                    {
+                      "name": "Category",
+                      "type": "string",
+                      "value": "Emberfall Chronicles"
+                    },
+                    {
+                      "name": "StartBanner",
+                      "type": "string",
+                      "value": "MISSION START"
+                    },
+                    {
+                      "name": "StageClear",
+                      "type": "string",
+                      "value": "MISSION COMPLETE"
+                    },
+                    {
+                      "name": "Secured",
+                      "type": "string",
+                      "value": "JACK HAS FALLEN"
+                    },
+                    {
+                      "name": "Finale",
+                      "type": "string",
+                      "value": "jack"
+                    },
+                    {
+                      "name": "HubDistance",
+                      "type": "number",
+                      "value": 70
+                    },
+                    {
+                      "name": "Ambience",
+                      "type": "string",
+                      "value": "assets/audio/story/outpost_ambience.ogg"
+                    },
+                    {
+                      "name": "Layout",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Decor",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_SHIP_001/C01_ENV_OUTPOST_SHIP_001_idle.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 158
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 650
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 190
+                                },
+                                {
+                                  "name": "Rotation",
+                                  "type": "number",
+                                  "value": 0.42
+                                },
+                                {
+                                  "name": "Tint",
+                                  "type": "string",
+                                  "value": "#5f7f92"
+                                },
+                                {
+                                  "name": "Anchor",
+                                  "type": "number",
+                                  "value": 0.64
+                                },
+                                {
+                                  "name": "Z",
+                                  "type": "number",
+                                  "value": 94
+                                }
+                              ]
+                            },
+                            {
+                              "name": "1",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_001/C01_ENV_OUTPOST_CRATER_001_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 166
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 668
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 230
+                                },
+                                {
+                                  "name": "Z",
+                                  "type": "number",
+                                  "value": 90
+                                }
+                              ]
+                            },
+                            {
+                              "name": "2",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_001/C01_ENV_OUTPOST_DEBRIS_001_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 262
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 640
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 84
+                                }
+                              ]
+                            },
+                            {
+                              "name": "3",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_DEBRIS_002/C01_ENV_OUTPOST_DEBRIS_002_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 118
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 742
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 90
+                                }
+                              ]
+                            },
+                            {
+                              "name": "4",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_CRATER_002/C01_ENV_OUTPOST_CRATER_002_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 352
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 470
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 96
+                                },
+                                {
+                                  "name": "Z",
+                                  "type": "number",
+                                  "value": 90
+                                }
+                              ]
+                            },
+                            {
+                              "name": "5",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_WRECK_001/C01_ENV_OUTPOST_WRECK_001_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 360
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 800
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 96
+                                }
+                              ]
+                            },
+                            {
+                              "name": "6",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Image",
+                                  "type": "string",
+                                  "value": "assets/environment/chapter01/C01_ENV_OUTPOST_CRACKS_001/C01_ENV_OUTPOST_CRACKS_001_default.png"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 300
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 540
+                                },
+                                {
+                                  "name": "Width",
+                                  "type": "number",
+                                  "value": 120
+                                },
+                                {
+                                  "name": "Z",
+                                  "type": "number",
+                                  "value": 89
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Start",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "name": "0",
+                                  "type": "number",
+                                  "value": 318
+                                },
+                                {
+                                  "name": "1",
+                                  "type": "number",
+                                  "value": 716
+                                }
+                              ]
+                            },
+                            {
+                              "name": "1",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "name": "0",
+                                  "type": "number",
+                                  "value": 262
+                                },
+                                {
+                                  "name": "1",
+                                  "type": "number",
+                                  "value": 752
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Posts",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "name": "0",
+                                  "type": "number",
+                                  "value": 196
+                                },
+                                {
+                                  "name": "1",
+                                  "type": "number",
+                                  "value": 912
+                                }
+                              ]
+                            },
+                            {
+                              "name": "1",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "name": "0",
+                                  "type": "number",
+                                  "value": 242
+                                },
+                                {
+                                  "name": "1",
+                                  "type": "number",
+                                  "value": 912
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Portal",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "number",
+                              "value": 540
+                            },
+                            {
+                              "name": "1",
+                              "type": "number",
+                              "value": 690
+                            },
+                            {
+                              "name": "2",
+                              "type": "number",
+                              "value": -1
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Look",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "number",
+                              "value": 330
+                            },
+                            {
+                              "name": "1",
+                              "type": "number",
+                              "value": 440
+                            },
+                            {
+                              "name": "2",
+                              "type": "number",
+                              "value": 640
+                            },
+                            {
+                              "name": "3",
+                              "type": "number",
+                              "value": 600
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Lines",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Warden... are you there?"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_01"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "1",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "I've got you. Easy. Can you stand?"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_02"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "2",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "I think so. The ship won't fly again."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_03"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "3",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "The whole district is gone."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_04"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "4",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "That energy... It's a rift. Right in front of us!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_05"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "5",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "You fell from the sky, and still you stand."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_06"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackLowGrowl"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "6",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Who are you?"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_07"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "7",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "threatening"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "I am Jack. I commanded the dead before your stars were lit."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_08"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackThreatGrowl"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "laugh"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "My hounds hunt first. If you live, you will face me."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_09"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackLaughShort"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "9",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "He isn't afraid of us at all."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_10"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "10",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "neutral"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Then we'll give him a reason to be."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.lines_11"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Shield",
+                      "type": "array",
+                      "children": []
+                    },
+                    {
+                      "name": "Comms",
+                      "type": "array",
+                      "children": []
+                    },
+                    {
+                      "name": "Cinematic",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Astra"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "happy"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "He fell! Warden, we did it!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_01"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "1",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Warden"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "worried"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "Stay behind me. He's still moving."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_02"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "2",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "defeated"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "You fought well. And you stand exactly where I wanted you."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_03"
+                            },
+                            {
+                              "name": "Voice",
+                              "type": "string",
+                              "value": "JackLowGrowl"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "3",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Wardens"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "surprised"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "!!!"
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_04"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "4",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "Jack"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": "portal"
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "The Rift is hungry."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.emberfall_01_05.cinematic_05"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Ending",
+                      "type": "array",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "story_emberfall_01_05",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Kind",
+                      "type": "string",
+                      "value": "Record"
+                    },
+                    {
+                      "name": "Chapter",
+                      "type": "number",
+                      "value": 1
+                    },
+                    {
+                      "name": "Title",
+                      "type": "string",
+                      "value": "The Fallen Commander"
+                    },
+                    {
+                      "name": "RecordTitle",
+                      "type": "string",
+                      "value": "The Fallen Commander"
+                    },
+                    {
+                      "name": "Category",
+                      "type": "string",
+                      "value": "Emberfall Chronicles"
+                    },
+                    {
+                      "name": "RecordSummary",
+                      "type": "string",
+                      "value": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in."
+                    },
+                    {
+                      "name": "Lines",
+                      "type": "array",
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "FieldLog"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": ""
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "The defenders’ ship came down in a ruined district. Both of them walked away from the wreck."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.story_emberfall_01_05.lines_01"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "1",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "FieldLog"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": ""
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "The creature from the spaceport calls itself Jack, the Undead Commander. Burning cracks run from his chest to his helmet."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.story_emberfall_01_05.lines_02"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "2",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "FieldLog"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": ""
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "He calls hounds out of the ground, ten at a time, and fights with a burning sword."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.story_emberfall_01_05.lines_03"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "3",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Speaker",
+                              "type": "string",
+                              "value": "FieldLog"
+                            },
+                            {
+                              "name": "Expression",
+                              "type": "string",
+                              "value": ""
+                            },
+                            {
+                              "name": "Text",
+                              "type": "string",
+                              "value": "He was beaten, but the Rift he opened took Warden and Astra. Their position is unknown."
+                            },
+                            {
+                              "name": "Key",
+                              "type": "string",
+                              "value": "story.story_emberfall_01_05.lines_04"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -42660,6 +43727,16 @@
                   "name": "10",
                   "type": "string",
                   "value": "story_emberfall_01_04"
+                },
+                {
+                  "name": "11",
+                  "type": "string",
+                  "value": "Mission1-5"
+                },
+                {
+                  "name": "12",
+                  "type": "string",
+                  "value": "story_emberfall_01_05"
                 }
               ]
             },
@@ -42760,6 +43837,22 @@
                       "name": "1",
                       "type": "string",
                       "value": "story_emberfall_01_04"
+                    }
+                  ]
+                },
+                {
+                  "name": "1-5",
+                  "type": "array",
+                  "children": [
+                    {
+                      "name": "0",
+                      "type": "string",
+                      "value": "Mission1-5"
+                    },
+                    {
+                      "name": "1",
+                      "type": "string",
+                      "value": "story_emberfall_01_05"
                     }
                   ]
                 }

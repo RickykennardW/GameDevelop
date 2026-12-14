@@ -1,12 +1,12 @@
 {
-  "Note": "JACK, THE VANGUARD: Chapter 1 boss (user, 2026-12-10). Visuals and Spawn Troop behaviour; HP, armour, speed and reward come from the Chapter 1 Boss block of tools/campaign-config.json. Built into the JackConfig scene variable and EnemyTypes.Jack by tools/build-jack.py.",
+  "Note": "JACK, THE UNDEAD COMMANDER: Chapter 1 boss (user, 2026-12-14; replaces the 2026-12-10 Vanguard look). HP, armour, speed and reward come from the Chapter 1 Boss block of tools/campaign-config.json. Built into the JackConfig scene variable and EnemyTypes.Jack by tools/build-jack.py. Summon is the card-portal troop call that the Chapter 5 Joker borrows; Jack himself uses HoundSummon.",
   "Type": "Jack",
   "EnemyType": {
-    "Name": "Jack, the Vanguard",
-    "Role": "Commander of the Ember Vanguard. A summoner: every few seconds he stops, raises his glaive and opens a crimson card-marked portal that sends troops onto the road.",
-    "Hint": "A crowned silhouette waits where the Emberfall road ends. It never marches alone.",
+    "Name": "Jack, the Undead Commander",
+    "Role": "The Rift Commander. An undead knight whose armor burns from within. He strikes towers with his greatsword and, every 25 to 30 seconds, tears the ground open to call ten Void Hounds.",
+    "Hint": "A horned shadow waits where the Emberfall road ends. Its armor burns from the inside.",
     "Classification": "Boss",
-    "SpecialAbility": "Spawn Troop",
+    "SpecialAbility": "Undead Hound Summon",
     "FirstAppearance": "STAGE 1-5 BOSS",
     "DiscoverOn": "Defeat",
     "MinimumWave": 9999,
@@ -14,20 +14,8 @@
     "Tint": "255;255;255"
   },
   "LogicalSize": 72,
-  "RenderSize": 190,
-  "Modes": [
-    "Idle",
-    "Move",
-    "Prep",
-    "Summon",
-    "Recover",
-    "Hit",
-    "Death"
-  ],
-  "IdleDuration": 1.4,
-  "MoveDuration": 0.95,
   "HitDuration": 0.2,
-  "DeathDuration": 1.5,
+  "DeathDuration": 2.4,
   "Summon": {
     "FirstDelay": 7,
     "CooldownMin": 18,
@@ -55,16 +43,116 @@
     "TroopSpacing": 22
   },
   "Intro": {
-    "Duration": 3.4,
-    "Darken": 0.6,
+    "Duration": 5.2,
+    "Darken": 0.5,
     "Title": "JACK",
-    "Subtitle": "THE VANGUARD",
-    "Chapter": "CHAPTER 1 — EMBERFALL"
+    "Subtitle": "THE UNDEAD COMMANDER",
+    "Chapter": "THE RIFT COMMANDER",
+    "StepForward": 95
   },
   "Colors": {
     "Crimson": "#ff2a44",
     "Ember": "#ff7a3a",
     "Violet": "#a05cff",
-    "Card": "#ffd0d6"
+    "Card": "#ffd0d6",
+    "Fire": "#ff621c",
+    "Amber": "#ffb240",
+    "Blood": "#ba1e1a",
+    "Rift": "#9658ec"
+  },
+  "PixelScale": 1.35,
+  "FootOffset": 18,
+  "Animations": {
+    "Idle": {
+      "Frames": 6,
+      "Duration": 1.5,
+      "Loop": true
+    },
+    "Move": {
+      "Frames": 8,
+      "Duration": 1.05,
+      "Loop": true
+    },
+    "Entrance": {
+      "Frames": 8,
+      "Duration": 1.7,
+      "Loop": false
+    },
+    "Attack": {
+      "Frames": 8,
+      "Duration": 1.0,
+      "Loop": false
+    },
+    "Cast": {
+      "Frames": 8,
+      "Duration": 1.9,
+      "Loop": false
+    },
+    "Summon": {
+      "Frames": 8,
+      "Duration": 2.0,
+      "Loop": false
+    },
+    "Hit": {
+      "Frames": 2,
+      "Duration": 0.2,
+      "Loop": false
+    },
+    "Phase": {
+      "Frames": 8,
+      "Duration": 1.9,
+      "Loop": false
+    },
+    "Defeat": {
+      "Frames": 8,
+      "Duration": 2.4,
+      "Loop": false
+    },
+    "Kneel": {
+      "Frames": 4,
+      "Duration": 1.8,
+      "Loop": true
+    },
+    "PortalCast": {
+      "Frames": 8,
+      "Duration": 1.5,
+      "Loop": false
+    },
+    "Rise": {
+      "Frames": 4,
+      "Duration": 1.1,
+      "Loop": false
+    }
+  },
+  "Attack": {
+    "FirstDelay": 6,
+    "Cooldown": 9,
+    "Range": 300,
+    "ImpactAt": 0.52,
+    "SlashSpeed": 640,
+    "Stagger": 1.5
+  },
+  "HoundSummon": {
+    "Type": "VoidHound",
+    "FirstDelay": 12,
+    "CooldownMin": 25,
+    "CooldownMax": 30,
+    "BatchSize": 5,
+    "Batches": 2,
+    "BatchDelay": 1.0,
+    "Windup": 1.05,
+    "RiseDuration": 1.3,
+    "EmergeAt": 0.62,
+    "RecoverDuration": 0.6,
+    "WarningLead": 3,
+    "Reward": 1,
+    "Spacing": 30,
+    "Lateral": 15,
+    "TowerClearance": 10,
+    "MaxRouteProgress": 0.78
+  },
+  "Fury": {
+    "Threshold": 0.5,
+    "Duration": 1.9
   }
 }

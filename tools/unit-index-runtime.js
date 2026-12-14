@@ -200,8 +200,8 @@ if(selected){
    paragraph('golemSkill','Stops to cast '+e.SpecialAbility+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');
   }
   if(e.id==='Jack'&&sv.has('JackConfig')){
-   const sum=sv.get('JackConfig').toJSObject().Summon;
-   paragraph('jackSkill','Stops, raises his glaive and opens a crimson portal: '+sum.CountMin+'-'+sum.CountMax+' troops every '+sum.CooldownMin+'-'+sum.CooldownMax+' s, at most '+sum.MaxActive+' at once. Not shielded while summoning.');
+   const jc=sv.get('JackConfig').toJSObject(),H=jc.HoundSummon;
+   paragraph('jackSkill','Plants his burning sword and tears the ground open: '+H.BatchSize*H.Batches+' Void Hounds rise in two packs. Cooldown: '+H.CooldownMin+'-'+H.CooldownMax+' s after the last hound. His sword strike staggers one tower for '+jc.Attack.Stagger+' s. Never shielded.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
   if(e.id==='Queen'&&sv.has('QueenConfig')){

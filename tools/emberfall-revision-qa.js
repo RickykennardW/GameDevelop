@@ -313,7 +313,7 @@
  ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack.sprite.visible&&P.rift===1&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
  ok(M.d.full()===(mode.includes('-id')?'Aku menemukanmu.':'I found you.')&&M.def.Cinematic.filter(l=>l.Speaker==='Jack').length===1,'Jack has one localized dialogue line');
  if(shared){step(2);ok(M.d.portrait.texture===kit.portrait('Jack','neutral')&&M.d.portrait.texture!==sharedTexture(),'Stage 1-4 finale switches to Jack’s own portrait after Command departs');}
- await checkVocal('EmberJack');
+ await checkVocal('JackThreatGrowl');
  if(mode.includes('shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info,speeds,shots:P.shots};}
  next();ok(M.d.full()==='!!!','Shared shocked reaction stays one line');next();
  ok(runUntil(()=>P.fireLaunched),'Jack charges then launches a fireball');

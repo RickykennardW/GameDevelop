@@ -247,10 +247,10 @@ if(!jk&&sv.has('JokerConfig')){
    if(!st.dying)jk.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
    const mode=st.mode,o=st.seq,period={Idle:C.IdleDuration,Move:C.MoveDuration,Cards:.8,Cast:.6,Transition:.8,Recover:P.RecoverDuration,Hit:C.HitDuration,Death:C.DeathDuration}[mode]??(o?.prepLen||1.3);
    const age=mode==='Death'?jk.now-st.deathStart:mode.endsWith('Prep')||mode==='Recover'?jk.now-st.phaseStart:jk.now-st.modeStart;
-   const frame=Math.min(3,Math.floor((['Idle','Move','Cards','Cast','Transition'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(frame);e.setOpacity(0);
+   const frame=Math.min(C.Views.Down.Columns-1,Math.floor((['Idle','Move','Cards','Cast','Transition'].includes(mode)?age%period:Math.max(0,age))/period*C.Views.Down.Columns));e.setAnimationFrame(frame);e.setOpacity(0);
    if(mode==='Move'&&jk.now-st.lastFloat>2.6){st.lastFloat=jk.now;play('JokerFloat');}
    const rig=jk.rig(e),set=st.stage>=1&&!!C.ViewsCorrupt?1:0,view=(set?C.ViewsCorrupt:C.Views)[st.direction]||C.Views.Right,cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),bob=st.dying?0:2.5*Math.sin(jk.now*1.7+st.id);
-   rig.body.texture=jk.texture(set,st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.RenderSize/320);
+   rig.body.texture=jk.texture(set,st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.PixelScale/(scene.__worldStyle?.enemyVisualMultiplier||1));
    rig.shadow.clear().beginFill(0x000000,.26).drawEllipse(0,14,30-bob,10).endFill();
    let tint=jk.now<st.hitUntil?0xf0d8ff:0xffffff,alpha=st.dying?Math.max(0,1-Math.max(0,jk.now-st.deathStart-C.DeathDuration*.55)/(C.DeathDuration*.45)):1,rise=0,cardsShown=!st.dying;
    const I=jk.intro&&jk.intro.id===st.id?jk.intro:null;
@@ -263,7 +263,7 @@ if(!jk&&sv.has('JokerConfig')){
    const flying=st.flight?.cat||(o&&['prep','cast'].includes(st.phase)?o.cat:'');
    rig.back.removeChildren();rig.front.removeChildren();
    if(cardsShown)CATS.forEach((cat,i)=>{
-    if(cat===flying)return;const s=rig.cards[i],q=st.orbit+i*Math.PI/2,R=st.stage>=2?52:46,x=Math.cos(q)*R,y=-66+Math.sin(q)*R*.32+2*Math.sin(jk.now*2+i)+bob,d=Math.sin(q);
+    if(cat===flying)return;const s=rig.cards[i],q=st.orbit+i*Math.PI/2,R=st.stage>=2?78:71,x=Math.cos(q)*R,y=-88+Math.sin(q)*R*.32+2*Math.sin(jk.now*2+i)+bob,d=Math.sin(q);
     s.texture=jk.card(CARD[cat].Frame);const flip=Math.cos(jk.now*.9+i*1.7);s.scale.set(cardScale*(.8+.2*d)*(.35+.65*Math.abs(flip)),cardScale*(.8+.2*d));s.position.set(x,y);s.rotation=.15*Math.sin(q);
     s.alpha=(.75+.25*d)*alpha;s.tint=st.stage>=2?0xffffff:0xe6dcf5;(d<0?rig.back:rig.front).addChild(s);
     if(d>0)ad.beginFill(CARD[cat].color,(st.stage>=2?.18:.08)*alpha).drawCircle(cx+x,cy+y,8).endFill();});
@@ -271,15 +271,15 @@ if(!jk&&sv.has('JokerConfig')){
    // aura by phase: controlled royal aura; the Unraveling burns stronger; the Final Act erupts from the chest
    const p=.5+.5*Math.sin(jk.now*2.2),aura=[.07,.12,.2][st.stage],col=o&&['prep','cast'].includes(st.phase)?CARD[o.cat].color:COL.purple;
    gr.beginFill(COL.deep,.3).drawEllipse(cx,cy+14,40+st.stage*8,15+st.stage*3).endFill();
-   ad.beginFill(COL.purple,aura+.04*p).drawEllipse(cx,cy-40,34+st.stage*10,62+st.stage*10).endFill();
+   ad.beginFill(COL.purple,aura+.04*p).drawEllipse(cx,cy-72,46+st.stage*10,88+st.stage*10).endFill();
    ad.lineStyle(1.4+st.stage*.6,col,.3+.15*st.stage+.2*p).drawEllipse(cx,cy+14,46+st.stage*10+4*p,18+st.stage*3).lineStyle(0);
    if(st.stage>=1&&!paused&&Math.random()<.3+.3*st.stage)jk.parts.push({x:cx+(Math.random()-.5)*60,y:cy+(Math.random()-.5)*20-20,vx:(Math.random()-.5)*8,vy:-26-Math.random()*24,age:0,life:1,size:1+Math.random()*1.4,color:Math.random()<.5?COL.purple:COL.magenta});
-   if(st.stage>=2){ad.beginFill(COL.magenta,.25+.2*p).drawCircle(cx,cy-60+bob,7+4*p).endFill();ad.beginFill(COL.ivory,.35+.2*p).drawCircle(cx,cy-60+bob,2.5+1.5*p).endFill();
-    ad.beginFill(COL.magenta,.5).drawCircle(cx-4,cy-98+bob,1.6).drawCircle(cx+4,cy-97+bob,1.6).endFill();   // eyes burn
-    if(!paused&&Math.random()<.5){const q=Math.random()*Math.PI*2;jk.parts.push({x:cx,y:cy-60,vx:Math.cos(q)*60,vy:Math.sin(q)*40-30,age:0,life:.6,size:1.4,color:Math.random()<.5?COL.magenta:COL.gold});}}
+   if(st.stage>=2){ad.beginFill(COL.magenta,.25+.2*p).drawCircle(cx,cy-76+bob,7+4*p).endFill();ad.beginFill(COL.ivory,.35+.2*p).drawCircle(cx,cy-76+bob,2.5+1.5*p).endFill();
+    ad.beginFill(COL.magenta,.5).drawCircle(cx-8.6,cy-120+bob,2.2).drawCircle(cx+8.6,cy-120+bob,2.2).endFill();   // eyes burn
+    if(!paused&&Math.random()<.5){const q=Math.random()*Math.PI*2;jk.parts.push({x:cx,y:cy-76,vx:Math.cos(q)*60,vy:Math.sin(q)*40-30,age:0,life:.6,size:1.4,color:Math.random()<.5?COL.magenta:COL.gold});}}
    // the drawn card: rises from its orbit slot to above his head, turns face up, glows in its colour, then is flung at the cast
    if(flying||st.phase==='recover'){
-    const cat=flying||o?.cat,i=CATS.indexOf(cat),q0=st.orbit+i*Math.PI/2,sx=cx+Math.cos(q0)*46,sy=cy-66+Math.sin(q0)*15,tx=cx,ty=cy-158+bob;
+    const cat=flying||o?.cat,i=CATS.indexOf(cat),q0=st.orbit+i*Math.PI/2,sx=cx+Math.cos(q0)*64,sy=cy-80+Math.sin(q0)*20,tx=cx,ty=cy-222+bob;
     if(cat){const k=st.phase==='select'?Math.min(1,(jk.now-st.phaseStart)/P.SelectDuration):1,e2=1-(1-k)*(1-k),x=sx+(tx-sx)*e2,y=sy+(ty-sy)*e2;
      const turn=st.phase==='select'?Math.cos(Math.PI*Math.min(1,k*1.4)):1,lit=st.phase==='select'?k:1,scale=cardScale*(1+1.1*e2);
      if(st.phase!=='recover'){const glow=.5+.5*Math.sin(jk.now*9);top.beginFill(CARD[cat].color,(.18+.2*glow)*lit).drawEllipse(x,y,26*scale/cardScale*.5,34*scale/cardScale*.5).endFill();
@@ -323,7 +323,7 @@ if(!jk&&sv.has('JokerConfig')){
    else{const dark=C.Intro.Darken*Math.min(1,p/.12)*(p>.8?Math.max(0,1-(p-.8)/.18):1);jk.shade.beginFill(0x05010c,dark).drawRect(-20000,-20000,40000,40000).endFill();
     if(p<.5&&!paused&&Math.random()<.9){const a=Math.random()*Math.PI*2,d=260+Math.random()*200;jk.parts.push({x:x+Math.cos(a)*d,y:y-60+Math.sin(a)*d*.6,tx:x,ty:y-90,age:0,life:.9,size:1.2+Math.random(),color:[COL.purple,CARD.Jack.color,CARD.Queen.color,CARD.King.color,CARD.Ace.color][Math.floor(Math.random()*5)],seek:true,over:true,slow:true});}
     if(p<.78)CATS.forEach((cat,i)=>{const at=.12+.07*i;if(p<at)return;const k=Math.min(1,(p-at)/.06),spin=jk.now*1.4+i*Math.PI/2,toOrbit=Math.max(0,Math.min(1,(p-.62)/.14)),
-      cxA=x+Math.cos(spin)*80,cyA=y-120+Math.sin(spin)*24,cxB=x+Math.cos(spin)*46,cyB=y-66+Math.sin(spin)*15,px=cxA+(cxB-cxA)*toOrbit,py=cyA+(cyB-cyA)*toOrbit,sc=cardScale*(1.6-.6*toOrbit)*k;
+      cxA=x+Math.cos(spin)*80,cyA=y-120+Math.sin(spin)*24,cxB=x+Math.cos(spin)*64,cyB=y-80+Math.sin(spin)*20,px=cxA+(cxB-cxA)*toOrbit,py=cyA+(cyB-cyA)*toOrbit,sc=cardScale*(1.6-.6*toOrbit)*k;
      if(k<1)top.beginFill(CARD[cat].color,.7*(1-k)).drawCircle(px,py,30*k+6).endFill();top.beginFill(CARD[cat].color,.2).drawEllipse(px,py,14*sc/cardScale,18*sc/cardScale).endFill();
      jk.sprite(jk.card(CARD[cat].Frame),px,py,sc*Math.max(.1,Math.abs(Math.cos(spin*.5))),sc,k,0);});
     for(let i=jk.poolUsed;i<jk.pool.length;i++)jk.pool[i].visible=false;

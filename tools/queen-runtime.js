@@ -180,15 +180,15 @@ if(!q&&sv.has('QueenConfig')){
    if(!st.dying)q.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
    const mode=st.mode,period={Idle:C.IdleDuration,Move:C.MoveDuration,Hit:C.HitDuration,Death:C.DeathDuration,Prep:T.PrepDuration,Cast:T.PulseDuration,Recover:T.RecoverDuration}[mode];
    const age=mode==='Death'?q.now-st.deathStart:['Prep','Cast','Recover'].includes(mode)?q.now-st.phaseStart:q.now-st.modeStart;
-   const frame=Math.min(3,Math.floor((['Idle','Move'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(frame);e.setOpacity(0);
+   const frame=Math.min(C.Views.Down.Columns-1,Math.floor((['Idle','Move'].includes(mode)?age%period:Math.max(0,age))/period*C.Views.Down.Columns));e.setAnimationFrame(frame);e.setOpacity(0);
    if(mode==='Move'&&frame!==st.lastFrame&&frame===0)play('QueenStep');st.lastFrame=frame;
    const rig=q.rig(e),view=C.Views[st.direction]||C.Views.Right,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
-   rig.body.texture=q.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.RenderSize/320);rig.body.position.set(0,14);
+   rig.body.texture=q.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.PixelScale/(scene.__worldStyle?.enemyVisualMultiplier||1));rig.body.position.set(0,14);
    rig.shadow.clear().beginFill(0x000000,.3).drawEllipse(0,14,30,11).endFill();
    let tint=q.now<st.hitUntil?0xc8f4ff:0xffffff,alpha=st.dying?Math.max(0,1-Math.max(0,q.now-st.deathStart-C.DeathDuration*.55)/(C.DeathDuration*.45)):1,rise=0;
    if(q.intro&&q.intro.id===st.id){const p=(q.now-q.intro.start)/C.Intro.Duration;if(p<1){rig.container.zIndex=29500;const em=Math.max(0,Math.min(1,(p-.2)/.32)),lit=Math.max(0,Math.min(1,(p-.55)/.25));
     alpha*=em;rise=(1-em)*30;const k=Math.round(255*lit);tint=(k<<16)|(k<<8)|k;if(lit<1)tint=Math.max(tint,0x041420);
-    if(lit>0&&lit<1)ad.beginFill(COL.cyan,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-100,6+10*lit).endFill();}}   // her crown lights
+    if(lit>0&&lit<1)ad.beginFill(COL.cyan,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-135,6+10*lit).endFill();}}   // her crown lights
    rig.body.tint=tint;rig.body.alpha=alpha;rig.body.position.y=14+rise;rig.shadow.alpha=alpha;
    if(st.dying)continue;
    // empowered phase (below 50% HP): a slow cyan-violet aura and rising motes
@@ -199,12 +199,12 @@ if(!q&&sv.has('QueenConfig')){
     const total=Math.max(.01,st.nextCast-(st.lastCastEnd??(st.introUntil||0))),left=Math.max(0,st.nextCast-q.now),f=1-Math.min(1,left/total),warn=left<=T.WarningLead;
     gr.lineStyle(2,0x062030,.7).drawEllipse(cx,cy+14,36,14).lineStyle(2.5,warn?COL.cyan:COL.teal,warn?.6+.4*Math.sin(q.now*12):.75);
     const steps=Math.max(2,Math.round(48*f));for(let k=0;k<=steps;k++){const t=-Math.PI/2+f*Math.PI*2*k/steps,x=cx+Math.cos(t)*36,y=cy+14+Math.sin(t)*14;k?gr.lineTo(x,y):gr.moveTo(x,y);}gr.lineStyle(0);
-    if(warn){dashedEllipse(gr,cx,cy+8,T.Radius,T.Radius*.5,COL.cyan,.35+.25*Math.sin(q.now*8),1.5,q.now*.4);const p=.5+.5*Math.sin(q.now*10);diamond(ad,cx,cy-118,6+2*p,10+3*p,COL.cyan,.55+.4*p);diamond(ad,cx,cy-118,2.5,4,COL.silver,.9);
+    if(warn){dashedEllipse(gr,cx,cy+8,T.Radius,T.Radius*.5,COL.cyan,.35+.25*Math.sin(q.now*8),1.5,q.now*.4);const p=.5+.5*Math.sin(q.now*10);diamond(ad,cx,cy-212,6+2*p,10+3*p,COL.cyan,.55+.4*p);diamond(ad,cx,cy-212,2.5,4,COL.silver,.9);
      if(!st.warned){st.warned=true;play('QueenScepter');}}
    }
    if(st.phase!=='walk')st.warned=false;
    // charge: energy gathers at the raised scepter during Prep; the ability radius is drawn on the ground
-   if(st.phase==='prep'){const p=(q.now-st.phaseStart)/T.PrepDuration,tx=cx+(st.direction==='Left'?-16:st.direction==='Right'?16:-26),ty=cy-78-34*p;
+   if(st.phase==='prep'){const p=(q.now-st.phaseStart)/T.PrepDuration,tx=cx+(st.direction==='Left'?-35:st.direction==='Up'?43:st.direction==='Right'?35:-43),ty=cy-141-46*Math.min(1,p*1.6);
     dashedEllipse(gr,cx,cy+8,T.Radius,T.Radius*.5,COL.cyan,.5+.3*p,2,q.now*.8);
     ad.beginFill(COL.cyan,.22+.4*p).drawCircle(tx,ty,4+9*p*(st.empowered?1.4:1)).endFill().beginFill(COL.silver,.6+.3*p).drawCircle(tx,ty,2+3*p).endFill();
     if(!paused&&Math.random()<.85){const a=Math.random()*Math.PI*2,d=40+Math.random()*34;q.parts.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d*.7,tx,ty,age:0,life:.45,size:1.4+Math.random(),color:Math.random()<.5?COL.cyan:COL.violet,seek:true});}}

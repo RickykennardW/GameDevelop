@@ -272,20 +272,20 @@ if(!a&&sv.has('AceConfig')){
    if(!st.dying)a.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
    const mode=st.mode,T=st.kind==='rain'?Rn:H,period={Idle:C.IdleDuration,Move:C.MoveDuration,Attack:C.AttackDuration,Ready:.8,Hit:C.HitDuration,Death:C.DeathDuration,HailPrep:H.PrepDuration,RainPrep:Rn.PrepDuration,HailCast:.8,RainCast:.8,Recover:T.RecoverDuration}[mode];
    const age=mode==='Death'?a.now-st.deathStart:['HailPrep','RainPrep','Recover'].includes(mode)?a.now-st.phaseStart:a.now-st.modeStart;
-   const frame=Math.min(3,Math.floor((['Idle','Move','HailCast','RainCast'].includes(mode)?age%period:Math.max(0,age))/period*4));e.setAnimationFrame(frame);e.setOpacity(0);
+   const frame=Math.min(C.Views.Down.Columns-1,Math.floor((['Idle','Move','HailCast','RainCast'].includes(mode)?age%period:Math.max(0,age))/period*C.Views.Down.Columns));e.setAnimationFrame(frame);e.setOpacity(0);
    if(mode==='Move'&&frame!==st.lastFrame&&frame%2===0)play('AceStep');st.lastFrame=frame;
    const rig=a.rig(e),view=C.Views[st.direction]||C.Views.Right,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
-   rig.body.texture=a.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.RenderSize/320);
+   rig.body.texture=a.texture(st.direction,mode,frame);rig.body.anchor.set(view.Anchor[0],view.Anchor[1]);rig.body.scale.set(C.PixelScale/(scene.__worldStyle?.enemyVisualMultiplier||1));
    rig.shadow.clear().beginFill(0x000000,.32).drawEllipse(0,14,30,11).endFill();
    let tint=a.now<st.hitUntil?0xd8f0ff:0xffffff,alpha=st.dying?Math.max(0,1-Math.max(0,a.now-st.deathStart-C.DeathDuration*.55)/(C.DeathDuration*.45)):1,rise=0;
    if(a.intro&&a.intro.id===st.id){const p=(a.now-a.intro.start)/C.Intro.Duration;if(p<1){rig.container.zIndex=29500;const em=p<.5?0:Math.min(1,(p-.5)/.12),lit=Math.max(0,Math.min(1,(p-.58)/.18));
     alpha*=em;rise=(1-em)*20;const v=Math.round(255*(.25+.75*lit));tint=(Math.round(v*.85)<<16)|(Math.round(v*.95)<<8)|v;
-    if(lit>0&&lit<1){ad.beginFill(COL.ice,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-60,6+10*lit).endFill();ad.beginFill(COL.cyan,.5*(1-Math.abs(lit-.5)*2)).drawCircle(cx-24,cy-128,5+9*lit).endFill();}
+    if(lit>0&&lit<1){ad.beginFill(COL.ice,.6*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-71,6+10*lit).endFill();ad.beginFill(COL.cyan,.5*(1-Math.abs(lit-.5)*2)).drawCircle(cx,cy-122,5+9*lit).endFill();}
     if(p>.72&&!a.intro.raised){a.intro.raised=true;st.readyUntil=a.now+C.Intro.Duration*.2;st.modeStart=a.now;play('AceSwing');}}}   // armour lights, he raises the glaive
    rig.body.tint=tint;rig.body.alpha=alpha;rig.body.position.set(0,14+rise);rig.shadow.alpha=alpha;
    if(st.dying)continue;
    if(st.empowered){const p=.5+.5*Math.sin(a.now*2.4);gr.beginFill(COL.pale,.1+.05*p).drawEllipse(cx,cy+14,50+6*p,19+2*p).endFill();ad.lineStyle(1.6,COL.cyan,.35+.25*p).drawEllipse(cx,cy+14,54+6*p,21+2*p).lineStyle(0);
-    ad.beginFill(COL.ice,.15+.15*p).drawCircle(cx,cy-60,5+3*p).endFill();
+    ad.beginFill(COL.ice,.15+.15*p).drawCircle(cx,cy-71,5+3*p).endFill();
     if(!paused&&Math.random()<.5)a.parts.push({x:cx+(Math.random()-.5)*60,y:cy-80-Math.random()*40,vx:(Math.random()-.5)*10,vy:18+Math.random()*12,age:0,life:1.1,size:1+Math.random(),color:COL.pale});}
    // cooldown ring at his feet (the next ability); the last seconds show his reach
    if(st.phase==='walk'&&a.now>=st.introUntil){

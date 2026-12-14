@@ -173,7 +173,7 @@ const zoom = Math.max(0.001,Math.min((mapFrame.right-mapFrame.left)/(bounds.righ
   const roomX=Math.max(1,Math.max(...xs)-Math.min(...xs)+120);
   const roomY=Math.max(1,Math.max(...ys)-Math.min(...ys)+180);
   const usableH=frameH*(cf.dialogue?.78:1);
-  const target=Math.max(zoom,Math.min(zoom*1.7,cover*1.1,frameW/roomX,usableH/roomY));
+  const target=Math.max(zoom,Math.min(zoom*(cf.reach?2.4:1.7),cover*(cf.reach||1.1),frameW/roomX,usableH/roomY));
   const z=zoom+(target-zoom)*k;
   const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
   const axis=(aim,lo,hi,span,subjects,padStart,padEnd)=>{

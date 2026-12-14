@@ -43,7 +43,7 @@ STORY_SFX = {   # key: (file, group, gain, duration, cooldown), Stage 1-1 field 
     'ElectricalInterference': ('electrical_interference', 'medium', .35, 2.2, 1.0), 'EnergyPulse': ('energy_pulse', 'medium', .55, 2.4, .8),
     'StationShutdown': ('station_shutdown', 'medium', .5, 3.0, 1.0), 'ScannerDetection': ('scanner_detection', 'ui', .45, 1.2, .5)}
 MUSIC = {'WarmBeginning': 'a_warm_beginning', 'CalderaSignal': 'the_caldera_signal'}
-LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal'}
+LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal', '1-5': 'FallenCommander'}   # FallenCommander is registered by compose-undead-audio.py
 
 # ---------------------------------------------------------------- campaign config (Levels scene and source json)
 campaign = load('tools/campaign-config.json')

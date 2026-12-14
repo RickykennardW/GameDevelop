@@ -12,6 +12,7 @@
  step(4);if(mode==='id'){const L=G.__i18n;ok(L.set('id')&&L.lang==='id','Bahasa Indonesia selected');}const C=G.__campaign;C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.filter(l=>l.Index<5).map(l=>[l.Id,true]));C.persist();
  const U=S.__levelsUI;U.chooseChapter(1);U.chooseLevel('1-5');step(3);button(U.launch);await enter('Game Scene');await wait(400);step(6);
  const R=S.__campaignRun,V=S.getVariables(),J=S.__jack,HN=S.__hitNumbers,last=R.level.Waves.length,P=S.__freePlacement;
+ S.__missionStory.director.skip();step(4);
  ok(!!HN&&HN.enabled,'hit number system is live in the campaign scene');
  // boss wave through the native wave manager
  V.get('Wave').setNumber(last-1);R.started=new Set(Array.from({length:last-1},(_,i)=>i+1));R.pendingWave=true;step(2);
@@ -66,9 +67,8 @@
  if(mode==='shot-bar'){step(2);return{checks,mode,info};}
  // pool and cleanup: the system never leaks text objects
  const box=HN.box.children.length;for(let n=0;n<60;n++)step(1,50);ok(HN.live.length<=HN.max&&HN.box.children.length<=HN.max,'live hit numbers stay under the cap ('+HN.live.length+' live, '+box+' drawn at peak)');
- // Jack's own troop
- for(let n=0;n<900&&!J.squires.size;n++){step(1,50);if(h.Health()<h.MaxHealth()*.2)h.SetHealth(h.MaxHealth()*.6);}
- ok(J.squires.size>0&&[...J.squires.values()].every(t=>t.getVariables().get('EnemyType').getAsString()==='JackSquire'),'Jack summons his own Vanguard Squires');
- if(mode==='shot-squires'){for(let n=0;n<40;n++){step(1,50);if(h.Health()<h.MaxHealth()*.2)h.SetHealth(h.MaxHealth()*.6);}return{checks,mode,info};}
+ // Jack's own pack
+ for(let n=0;n<900&&!J.stats.hounds;n++){step(1,50);if(h.Health()<h.MaxHealth()*.2)h.SetHealth(h.MaxHealth()*.6);}
+ ok(J.stats.hounds>=1&&J.config.HoundSummon.Type==='VoidHound','Jack calls Void Hounds out of the ground');
  return{checks,mode,info};
 })()

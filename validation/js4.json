@@ -1,0 +1,45 @@
+{
+  "result": {
+    "checks": [
+      "Stage 1-4 opens from Levels with its story",
+      "portal, fireball and hound sheets are loaded",
+      "no portal or Jack on the field before the ending",
+      "Warden and Astra lift off in their own small ship",
+      "Jack crosses the upright portal, cut by its plane (57 masked frames)",
+      "Jack stands in front of the portal with the pixel sheet",
+      "Jack: I found you.",
+      "one growl for the line",
+      "he raises his hand and the fireball grows in it",
+      "gather, throw and impact sounds follow the animation",
+      "the ship is knocked off the right side of the map",
+      "Jack walks back inside and only then the portal closes (57 masked frames)",
+      "portal and Jack are cleaned up"
+    ],
+    "mode": "4",
+    "info": {
+      "phases": [
+        "liftoff",
+        "rift",
+        "jackDialogue",
+        "shipReaction",
+        "fireball",
+        "jackReturns",
+        "fade"
+      ],
+      "seen": {
+        "crossOut": 57,
+        "crossIn": 57,
+        "cut": true,
+        "feet": 0
+      },
+      "stats": {
+        "opened": 1,
+        "closed": 1,
+        "passes": 2,
+        "crossed": 2
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

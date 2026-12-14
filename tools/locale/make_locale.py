@@ -189,25 +189,27 @@ SECTIONS = [
   ('The Astral Colossus  /  {n} Gold per boss defeat', 'The Astral Colossus  /  {n} Gold tiap bos dikalahkan'),
   ('The Void Sovereign  /  {n} Gold per boss defeat', 'The Void Sovereign  /  {n} Gold tiap bos dikalahkan'),
  ('FIRST APPEARANCE  /  WAVE {n}+', 'KEMUNCULAN PERTAMA  /  GELOMBANG {n}+'),
-  # Jack, the Vanguard (Chapter 1 boss, 2026-12-10)
+  # Jack, the Undead Commander (Chapter 1 boss, 2026-12-14)
   ('SEALED', 'TERSEGEL'),
-  ('Jack, the Vanguard', 'Jack, Sang Garda Depan'), ('JACK, THE VANGUARD', 'JACK, SANG GARDA DEPAN'), ('THE VANGUARD', 'SANG GARDA DEPAN'),
-  ('CHAPTER 1 — EMBERFALL', 'BAB 1 — EMBERFALL'), ('THE VANGUARD ARRIVES', 'SANG GARDA DEPAN TIBA'),
+  ('Jack, the Undead Commander', 'Jack, Sang Komandan Mayat Hidup'), ('JACK, THE UNDEAD COMMANDER', 'JACK, SANG KOMANDAN MAYAT HIDUP'), ('THE UNDEAD COMMANDER', 'SANG KOMANDAN MAYAT HIDUP'), ('THE RIFT COMMANDER', 'KOMANDAN RIFT'),
+  ('CHAPTER 1 — EMBERFALL', 'BAB 1 — EMBERFALL'), ('THE RIFT COMMANDER ARRIVES', 'KOMANDAN RIFT TIBA'),
   ('SUMMONING TROOPS - KEEP FIRING', 'MEMANGGIL PASUKAN - TERUS MENEMBAK'), ('TROOPS ON THE ROAD', 'PASUKAN DI JALUR'),
   ('TROOP LIMIT REACHED', 'BATAS PASUKAN TERCAPAI'), ('SUMMON IMMINENT', 'PEMANGGILAN SEGERA TERJADI'), ('NEXT SUMMON IN {n} S', 'PEMANGGILAN BERIKUTNYA {n} D'),
   ('FIRST APPEARANCE  /  STAGE 1-5 BOSS', 'KEMUNCULAN PERTAMA  /  BOS TAHAP 1-5'), ('SPECIAL ABILITY  /  Spawn Troop', 'KEMAMPUAN KHUSUS  /  Panggil Pasukan'),
-  ('Jack, the Vanguard  /  {n} Gold per boss defeat', 'Jack, Sang Garda Depan  /  {n} Gold tiap bos dikalahkan'),
-  ('Stops, raises his glaive and opens a crimson portal: {n}-{n} troops every {n}-{n} s, at most {n} at once. Not shielded while summoning.',
-   'Berhenti, mengangkat glaive-nya, dan membuka portal merah tua: {n}-{n} pasukan setiap {n}-{n} d, paling banyak {n} sekaligus. Tidak terlindungi saat memanggil.'),
-  ('Commander of the Ember Vanguard. A summoner: every few seconds he stops, raises his glaive and opens a crimson card-marked portal that sends troops onto the road.',
-   'Komandan Garda Depan Bara. Seorang pemanggil: setiap beberapa detik ia berhenti, mengangkat glaive-nya, dan membuka portal merah tua bertanda kartu yang mengirim pasukan ke jalur.'),
-  ('A crowned silhouette waits where the Emberfall road ends. It never marches alone.', 'Sosok bermahkota menunggu di ujung jalan Emberfall. Ia tak pernah berbaris sendirian.'),
+  ('Jack, the Undead Commander  /  {n} Gold per boss defeat', 'Jack, Sang Komandan Mayat Hidup  /  {n} Gold tiap bos dikalahkan'),
+  ('Plants his burning sword and tears the ground open: {n} Void Hounds rise in two packs. Cooldown: {n}-{n} s after the last hound. His sword strike staggers one tower for {n} s. Never shielded.',
+   'Menancapkan pedang membaranya dan merobek tanah: {n} Void Hound bangkit dalam dua kawanan. Jeda: {n}-{n} d setelah anjing terakhir. Tebasan pedangnya membuat satu menara goyah selama {n} d. Tidak pernah terlindungi.'),
+  ('SPECIAL ABILITY  /  Undead Hound Summon', 'KEMAMPUAN KHUSUS  /  Panggilan Anjing Mayat Hidup'), ('VOID HOUNDS RISING  x{n}', 'ANJING KEHAMPAAN BANGKIT  x{n}'),
+  ('VOID HOUNDS RISING - KEEP FIRING', 'ANJING KEHAMPAAN BANGKIT - TERUS MENEMBAK'), ('THE COMMANDER BURNS WITH FURY', 'SANG KOMANDAN TERBAKAR AMARAH'), ('SWORD STRIKE', 'TEBASAN PEDANG'),
+  ('The Rift Commander. An undead knight whose armor burns from within. He strikes towers with his greatsword and, every 25 to 30 seconds, tears the ground open to call ten Void Hounds.',
+   'Sang Komandan Rift. Kesatria mayat hidup yang zirahnya membara dari dalam. Ia menebas menara dengan pedang besarnya dan, setiap 25 hingga 30 detik, merobek tanah untuk memanggil sepuluh Void Hound.'),
+  ('A horned shadow waits where the Emberfall road ends. Its armor burns from the inside.', 'Bayangan bertanduk menunggu di ujung jalan Emberfall. Zirahnya membara dari dalam.'),
   # Vanguard Squire (Jack's own troop) and the new boss bar (2026-12-10)
   ('Vanguard Squire', 'Squire Garda Depan'), ("Jack's Summoned Troop", 'Pasukan Panggilan Jack'), ('Summoned ENEMY', 'MUSUH Panggilan'),
-  ('A card-marked soldier steps out of a crimson portal. Only the Vanguard commands them.', 'Prajurit bertanda kartu keluar dari portal merah tua. Hanya Sang Garda Depan yang memerintah mereka.'),
-  ('FIRST APPEARANCE  /  STAGE 1-5 (SUMMONED BY JACK)', 'KEMUNCULAN PERTAMA  /  TAHAP 1-5 (DIPANGGIL JACK)'),
+  ('A card-marked soldier steps out of a crimson portal. Only a master of the cards commands them.', 'Prajurit bertanda kartu keluar dari portal merah tua. Hanya penguasa kartu yang memerintah mereka.'),
+  ('FIRST APPEARANCE  /  SUMMONED TROOP (ORIGIN UNKNOWN)', 'KEMUNCULAN PERTAMA  /  PASUKAN PANGGILAN (ASAL TIDAK DIKETAHUI)'),
   ('SQUIRES SUMMONED  x{n}', 'SQUIRE DIPANGGIL  x{n}'), ('TROOPS SUMMONED  x{n}', 'PASUKAN DIPANGGIL  x{n}'),
-  ('COMMANDER OF THE EMBER VANGUARD', 'KOMANDAN GARDA DEPAN BARA'), ('CHAPTER {n} BOSS', 'BOS BAB {n}'),
+  ('CHAPTER {n} BOSS', 'BOS BAB {n}'),
   # Queen, the Drowned Sovereign (Chapter 2 boss, 2026-12-10)
   ('Queen, the Drowned Sovereign', 'Queen, Sang Ratu Tenggelam'), ('QUEEN', 'QUEEN'), ('THE DROWNED SOVEREIGN', 'SANG RATU TENGGELAM'),
   ('CHAPTER 2 — TIDELANDS', 'BAB 2 — TIDELANDS'), ('Royal Tide', 'Pasang Agung'), ('SPECIAL ABILITY  /  Royal Tide', 'KEMAMPUAN KHUSUS  /  Pasang Agung'),
@@ -709,8 +711,42 @@ STORY_ID.update({
 })
 SECTIONS.append(('story', [('NEXT STAGE 1-5 — THE RIFT COMMANDER', 'STAGE BERIKUTNYA 1-5 — KOMANDAN RIFT', 'story.emberfall_next_command')]))
 
+# Stage 1-5 The Fallen Commander (2026-12-14)
+STORY_ID.update({
+    'story.emberfall_01_05.lines_01': 'Warden... kamu di sana?',
+    'story.emberfall_01_05.lines_02': 'Aku di sini. Pelan-pelan. Kamu bisa berdiri?',
+    'story.emberfall_01_05.lines_03': 'Sepertinya bisa. Kapal ini tidak akan terbang lagi.',
+    'story.emberfall_01_05.lines_04': 'Seluruh distrik ini hancur.',
+    'story.emberfall_01_05.lines_05': 'Energi itu... itu celah Rift. Tepat di depan kita!',
+    'story.emberfall_01_05.lines_06': 'Kalian jatuh dari langit, dan masih bisa berdiri.',
+    'story.emberfall_01_05.lines_07': 'Siapa kamu?',
+    'story.emberfall_01_05.lines_08': 'Aku Jack. Aku memimpin yang mati sebelum bintang kalian menyala.',
+    'story.emberfall_01_05.lines_09': 'Anjing-anjingku berburu lebih dulu. Jika kalian selamat, kalian akan menghadapiku.',
+    'story.emberfall_01_05.lines_10': 'Dia sama sekali tidak takut pada kita.',
+    'story.emberfall_01_05.lines_11': 'Kalau begitu, kita beri dia alasan untuk takut.',
+    'story.emberfall_01_05.cinematic_01': 'Dia tumbang! Warden, kita berhasil!',
+    'story.emberfall_01_05.cinematic_02': 'Tetap di belakangku. Dia masih bergerak.',
+    'story.emberfall_01_05.cinematic_03': 'Kalian bertarung dengan baik. Dan kalian berdiri tepat di tempat yang kuinginkan.',
+    'story.emberfall_01_05.cinematic_04': '!!!',
+    'story.emberfall_01_05.cinematic_05': 'Rift sedang lapar.',
+    'story.emberfall_01_05.title': 'KOMANDAN YANG TUMBANG',
+    'story.emberfall_01_05.subtitle': 'Distrik yang Hancur  -  Emberfall',
+    'story.emberfall_01_05.recordTitle': '1-5  -  Komandan yang Tumbang',
+    'story.emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari jatuhnya kapal dan menghadapi Jack, Sang Komandan Mayat Hidup. Ia tumbang, lalu membuka Rift dan menyeret mereka masuk.',
+    'story.emberfall_01_05.stageClear': 'MISI SELESAI',
+    'story.emberfall_01_05.secured': 'JACK TELAH TUMBANG',
+    'story.story_emberfall_01_05.title': 'Komandan yang Tumbang',
+    'story.story_emberfall_01_05.recordTitle': 'Komandan yang Tumbang',
+    'story.story_emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari jatuhnya kapal dan menghadapi Jack, Sang Komandan Mayat Hidup. Ia tumbang, lalu membuka Rift dan menyeret mereka masuk.',
+    'story.story_emberfall_01_05.lines_01': 'Kapal kedua penjaga jatuh di sebuah distrik yang hancur. Keduanya keluar dari bangkai kapal dengan selamat.',
+    'story.story_emberfall_01_05.lines_02': 'Makhluk dari bandar antariksa itu menyebut dirinya Jack, Sang Komandan Mayat Hidup. Retakan membara menjalar dari dada hingga helmnya.',
+    'story.story_emberfall_01_05.lines_03': 'Ia memanggil anjing-anjing dari dalam tanah, sepuluh sekaligus, dan bertarung dengan pedang yang membara.',
+    'story.story_emberfall_01_05.lines_04': 'Ia dikalahkan, tetapi Rift yang dibukanya menelan Warden dan Astra. Posisi mereka tidak diketahui.',
+    'story.speaker.jack.title': 'Komandan Mayat Hidup',
+})
+
 # Canonical chapter revisions replace individual dialogue sections.
-for _number in (2, 3, 4):
+for _number in (2, 3, 4, 5):
     _mission = json.loads((HERE.parent / 'story-config.json').read_text(encoding='utf-8'))['Scenes'][f'Mission1-{_number}']
     _prefix = f'story.emberfall_01_0{_number}.'
     _sections = ('lines_', 'shield_', 'comms_', 'cinematic_', 'ending_')

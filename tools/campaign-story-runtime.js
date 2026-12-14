@@ -300,7 +300,7 @@ if(M.field){
     if(mv<=step){a.x=q.x;a.y=q.y;a.path.shift();}else{a.x+=dx*step/mv;a.y+=dy*step/mv;}
    }
   }
-  if(!['1-1','1-2','1-3','1-4'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
+  if(!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
   a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);
   a.sprite.alpha=a.caveAlpha??1;a.sprite.visible=a.sprite.alpha>0;
   a.shadow.clear().beginFill(0x000000,.28*(a.caveAlpha??1)).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
@@ -383,8 +383,8 @@ if(M.comm&&!held){
 if(run.finished&&!M.released&&!M.victoryStarted&&!defeat&&(run.validVictory?.()??true)){   // FINAL_WAVE_RESOLVED only on a verified victory (every wave started, none alive, Lives left)
  M.victoryStarted=true;M.state='FINAL_WAVE_RESOLVED';
  if(M.talk)M.endTalk();M.comms.length=0;M.comm=null;M.c.visible=false;
- if(!['1-1','1-2','1-3','1-4'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
- if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
+ if(!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
+ if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:def.Finale==='jack'?M.startJack:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
  M.root.visible=true;
 }
 M.state=M.released?'STAGE_CLEAR_DISPLAYED':M.phase==='approach'?'CHARACTER_APPROACH':M.phase==='cinematic'?'STORY_CINEMATIC':M.phase==='transition'?'ENDING_TRANSITION':M.phase==='ending'?'POST_STAGE_DIALOGUE':M.phase==='clear'?'STAGE_CLEAR_READY':run.finished?'FINAL_WAVE_RESOLVED':'PLAYING';
@@ -568,13 +568,14 @@ if(run.level.Id==='1-1'){
   const mouth=M.cave?.mouth;if(mouth)for(const a of Object.values(M.actors))a.face=calderaFacing(mouth.x-a.x,mouth.y-a.y);
  }
 }
-M.shade.clear();const outpost=scene.__outpost?.plan;if(['fade','gatherRecovery','boardRecovery'].includes(outpost?.phase))M.shade.beginFill(0x000000,Math.min(1,outpost.age/(outpost.phase==='fade'?1.2:.58))).drawRect(0,0,W,H).endFill();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
+M.shade.clear();const outpost=scene.__outpost?.plan||M.director?.plan;if(['fade','gatherRecovery','boardRecovery'].includes(outpost?.phase))M.shade.beginFill(0x000000,Math.min(1,outpost.age/(outpost.phase==='fade'?1.2:.58))).drawRect(0,0,W,H).endFill();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();
 const panelW=Math.min(860*s,mapW-32*s,awayRight?Math.max(480*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),panelH=Math.max(150*s,110/display),px=awayRight?mapW-panelW-16*s:(mapW-panelW)/2,py=H-panelH-22*s;
 if(M.phase==='card'||M.phase==='intro'||M.phase==='shield'){
  const a=M.phase==='card'?Math.max(0,Math.min(1,M.age/.4,(3.4-M.age)/.6)):Math.min(1,M.age/.4);
  if(M.phase==='card'&&M.age>3.4){M.phase='';M.startCard=false;}
  if(M.phase==='intro'||M.phase==='shield'){for(let n=0;n<8;n++)M.shade.beginFill(0x040310,.5*a*(1-n/8)).drawRect(0,n*H*.025,W,H*.025).endFill();M.shade.beginFill(0x040310,.45*a).drawRect(0,py-14*s,W,H-py+14*s).endFill();}
- if(M.phase){M.kicker.visible=M.title.visible=M.sub.visible=true;M.kicker.text=M.startCard?def.StartBanner:'MISSION '+run.level.Id+'   /   '+String(def.Category||'').toUpperCase();M.title.text=def.Title;M.sub.text=def.Subtitle||'';
+ if(M.phase==='intro'&&M.untitled)M.kicker.visible=M.title.visible=M.sub.visible=false;
+ else if(M.phase){M.kicker.visible=M.title.visible=M.sub.visible=true;M.kicker.text=M.startCard?def.StartBanner:'MISSION '+run.level.Id+'   /   '+String(def.Category||'').toUpperCase();M.title.text=def.Title;M.sub.text=def.Subtitle||'';
   M.kicker.style.fontSize=f(11,8);M.title.style.fontSize=f(30,16);M.sub.style.fontSize=f(14,10);
   const cy=Math.max(H*.085,100*s);/* below the HUD buttons */M.kicker.position.set(mapW/2,cy-24*s);M.title.position.set(mapW/2,cy+4*s);M.sub.position.set(mapW/2,cy+32*s);for(const t of [M.kicker,M.title,M.sub])t.alpha=a;}
 }
@@ -606,7 +607,8 @@ const act=buttons.length?u.input(buttons):'';if(d.root.visible)d.paint(u.hover);
 const heldKey=gdjs.evtTools.input.isKeyPressed(scene,'Space')||gdjs.evtTools.input.isKeyPressed(scene,'Return');
 const key=(story||M.phase==='clear')&&!M.keyHeld&&(gdjs.evtTools.input.wasKeyJustPressed(scene,'Space')||gdjs.evtTools.input.wasKeyJustPressed(scene,'Return'));
 M.keyHeld=heldKey;
-if(scene.__outpost?.plan&&(act==='story_skip'||act==='story_scene_skip'))scene.__outpost.skip();
+if(M.director&&(act==='story_skip'||act==='story_scene_skip'))M.director.skip();
+else if(scene.__outpost?.plan&&(act==='story_skip'||act==='story_scene_skip'))scene.__outpost.skip();
 else if(M.junction&&(act==='story_skip'||act==='story_scene_skip'))M.junction.skip();
 else if(run.level.Id==='1-1'&&M.victoryStarted&&(act==='story_skip'||act==='story_scene_skip')&&M.phase!=='clear'){
  M.stats.skipped=true;finishCaveDeparture(M);M.release();
@@ -614,7 +616,7 @@ else if(run.level.Id==='1-1'&&M.victoryStarted&&(act==='story_skip'||act==='stor
 else if(M.phase==='clear'&&(act==='story_scene_skip'||key||act==='story_clear'))M.release();
 else if(act==='story_scene_skip'){M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}
 else if(story){
- const auto=!['1-1','1-2','1-3','1-4'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
+ const auto=!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
  if(act==='story_skip'){if(M.phase==='intro'||M.phase==='shield'){M.shieldOn=true;M.afterIntro();M.d.root.visible=false;M.startRefinery();}else{M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}}
  else if(act==='story_next'||act==='story_panel'||key||auto){
  if(['1-1','1-2'].includes(run.level.Id)&&Object.values(M.actors).some(a=>a.path?.length))return;
@@ -778,7 +780,7 @@ function followCaveActors(scene,M,dt,subject=null,shake=0,actors=Object.values(M
  camera.x+=(x-camera.x)*ease;camera.y+=(y-camera.y)*ease;
  camera.k+=(1-camera.k)*ease;
  scene.__cameraFocus={x:camera.x,y:camera.y,shakeX:Math.sin((M.junction?.age||M.age)*83)*shake*18,shakeY:Math.cos((M.junction?.age||M.age)*71)*shake*13,
-  k:camera.k,subjects,cave:true,dialogue:M.d.root.visible};
+  k:camera.k,subjects,cave:true,reach:M.cameraReach||0,dialogue:M.d.root.visible};
 }
 
 function configureSignalJunction(M,scene,run,kit,C){
