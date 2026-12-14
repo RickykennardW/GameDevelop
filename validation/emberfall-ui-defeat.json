@@ -1,0 +1,271 @@
+{
+  "result": {
+    "resizeSequence": [
+      {
+        "checks": [
+          "Gameplay opens via Levels",
+          "defeat animation finishes while world is inactive",
+          "native touch continues exactly once",
+          "title stays centered inside actual viewport",
+          "single overlay covers actual logical viewport",
+          "button centered and bounded: Restart",
+          "base size and artwork aspect ratio stable: Restart",
+          "physical text remains readable: Restart",
+          "button centered and bounded: MainMenu",
+          "base size and artwork aspect ratio stable: MainMenu",
+          "physical text remains readable: MainMenu",
+          "button centered and bounded: Levels",
+          "base size and artwork aspect ratio stable: Levels",
+          "physical text remains readable: Levels",
+          "menu buttons never overlap",
+          "resize reuses one overlay and one button pair",
+          "unchanged viewport does not rebuild geometry",
+          "invalid viewport retains last layout: 0",
+          "invalid viewport retains last layout: NaN",
+          "resize never advances gameplay or retriggers defeat"
+        ],
+        "physical": [
+          1280,
+          720
+        ],
+        "logical": [
+          1280,
+          720
+        ],
+        "layoutCount": 1,
+        "buttons": [
+          {
+            "x": 480,
+            "y": 336,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 419,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 502,
+            "w": 320,
+            "h": 72
+          }
+        ],
+        "invalidSizeSimulation": true
+      },
+      {
+        "checks": [
+          "title stays centered inside actual viewport",
+          "single overlay covers actual logical viewport",
+          "button centered and bounded: Restart",
+          "base size and artwork aspect ratio stable: Restart",
+          "physical text remains readable: Restart",
+          "button centered and bounded: MainMenu",
+          "base size and artwork aspect ratio stable: MainMenu",
+          "physical text remains readable: MainMenu",
+          "button centered and bounded: Levels",
+          "base size and artwork aspect ratio stable: Levels",
+          "physical text remains readable: Levels",
+          "menu buttons never overlap",
+          "resize reuses one overlay and one button pair",
+          "unchanged viewport does not rebuild geometry",
+          "invalid viewport retains last layout: 0",
+          "invalid viewport retains last layout: NaN",
+          "resize never advances gameplay or retriggers defeat"
+        ],
+        "physical": [
+          640,
+          360
+        ],
+        "logical": [
+          960,
+          540
+        ],
+        "layoutCount": 2,
+        "buttons": [
+          {
+            "x": 360,
+            "y": 252,
+            "w": 240,
+            "h": 54
+          },
+          {
+            "x": 360,
+            "y": 314.25,
+            "w": 240,
+            "h": 54
+          },
+          {
+            "x": 360,
+            "y": 376.5,
+            "w": 240,
+            "h": 54
+          }
+        ],
+        "invalidSizeSimulation": true
+      },
+      {
+        "checks": [
+          "title stays centered inside actual viewport",
+          "single overlay covers actual logical viewport",
+          "button centered and bounded: Restart",
+          "base size and artwork aspect ratio stable: Restart",
+          "physical text remains readable: Restart",
+          "button centered and bounded: MainMenu",
+          "base size and artwork aspect ratio stable: MainMenu",
+          "physical text remains readable: MainMenu",
+          "button centered and bounded: Levels",
+          "base size and artwork aspect ratio stable: Levels",
+          "physical text remains readable: Levels",
+          "menu buttons never overlap",
+          "resize reuses one overlay and one button pair",
+          "unchanged viewport does not rebuild geometry",
+          "invalid viewport retains last layout: 0",
+          "invalid viewport retains last layout: NaN",
+          "resize never advances gameplay or retriggers defeat"
+        ],
+        "physical": [
+          1920,
+          1080
+        ],
+        "logical": [
+          1920,
+          1080
+        ],
+        "layoutCount": 3,
+        "buttons": [
+          {
+            "x": 720,
+            "y": 504,
+            "w": 480,
+            "h": 108
+          },
+          {
+            "x": 720,
+            "y": 628.5,
+            "w": 480,
+            "h": 108
+          },
+          {
+            "x": 720,
+            "y": 753,
+            "w": 480,
+            "h": 108
+          }
+        ],
+        "invalidSizeSimulation": true
+      },
+      {
+        "checks": [
+          "title stays centered inside actual viewport",
+          "single overlay covers actual logical viewport",
+          "button centered and bounded: Restart",
+          "base size and artwork aspect ratio stable: Restart",
+          "physical text remains readable: Restart",
+          "button centered and bounded: MainMenu",
+          "base size and artwork aspect ratio stable: MainMenu",
+          "physical text remains readable: MainMenu",
+          "button centered and bounded: Levels",
+          "base size and artwork aspect ratio stable: Levels",
+          "physical text remains readable: Levels",
+          "menu buttons never overlap",
+          "resize reuses one overlay and one button pair",
+          "unchanged viewport does not rebuild geometry",
+          "invalid viewport retains last layout: 0",
+          "invalid viewport retains last layout: NaN",
+          "resize never advances gameplay or retriggers defeat"
+        ],
+        "physical": [
+          1280,
+          720
+        ],
+        "logical": [
+          1280,
+          720
+        ],
+        "layoutCount": 4,
+        "buttons": [
+          {
+            "x": 480,
+            "y": 336,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 419,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 502,
+            "w": 320,
+            "h": 72
+          }
+        ],
+        "invalidSizeSimulation": true
+      }
+    ],
+    "windowMinimize": {
+      "minimized": "minimized",
+      "hidden": true,
+      "restored": "normal",
+      "afterRestore": {
+        "checks": [
+          "title stays centered inside actual viewport",
+          "single overlay covers actual logical viewport",
+          "button centered and bounded: Restart",
+          "base size and artwork aspect ratio stable: Restart",
+          "physical text remains readable: Restart",
+          "button centered and bounded: MainMenu",
+          "base size and artwork aspect ratio stable: MainMenu",
+          "physical text remains readable: MainMenu",
+          "button centered and bounded: Levels",
+          "base size and artwork aspect ratio stable: Levels",
+          "physical text remains readable: Levels",
+          "menu buttons never overlap",
+          "resize reuses one overlay and one button pair",
+          "unchanged viewport does not rebuild geometry",
+          "invalid viewport retains last layout: 0",
+          "invalid viewport retains last layout: NaN",
+          "resize never advances gameplay or retriggers defeat"
+        ],
+        "physical": [
+          1280,
+          720
+        ],
+        "logical": [
+          1280,
+          720
+        ],
+        "layoutCount": 4,
+        "buttons": [
+          {
+            "x": 480,
+            "y": 336,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 419,
+            "w": 320,
+            "h": 72
+          },
+          {
+            "x": 480,
+            "y": 502,
+            "w": 320,
+            "h": 72
+          }
+        ],
+        "invalidSizeSimulation": true
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

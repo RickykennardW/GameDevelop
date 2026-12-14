@@ -201,8 +201,8 @@ SECTIONS = [
    'Menancapkan pedang membaranya dan merobek tanah: {n} Void Hound bangkit dalam dua kawanan. Jeda: {n}-{n} d setelah anjing terakhir. Tebasan pedangnya membuat satu menara goyah selama {n} d. Tidak pernah terlindungi.'),
   ('SPECIAL ABILITY  /  Undead Hound Summon', 'KEMAMPUAN KHUSUS  /  Panggilan Anjing Mayat Hidup'), ('VOID HOUNDS RISING  x{n}', 'ANJING KEHAMPAAN BANGKIT  x{n}'),
   ('VOID HOUNDS RISING - KEEP FIRING', 'ANJING KEHAMPAAN BANGKIT - TERUS MENEMBAK'), ('THE COMMANDER BURNS WITH FURY', 'SANG KOMANDAN TERBAKAR AMARAH'), ('SWORD STRIKE', 'TEBASAN PEDANG'),
-  ('The Rift Commander. An undead knight whose armor burns from within. He strikes towers with his greatsword and, every 25 to 30 seconds, tears the ground open to call ten Void Hounds.',
-   'Sang Komandan Rift. Kesatria mayat hidup yang zirahnya membara dari dalam. Ia menebas menara dengan pedang besarnya dan, setiap 25 hingga 30 detik, merobek tanah untuk memanggil sepuluh Void Hound.'),
+  ('The Rift Commander. An undead knight whose armor burns from within. He hurls a fireball and tears the ground open to call twenty Void Hounds in two packs.',
+   'Sang Komandan Rift. Kesatria mayat hidup yang zirahnya membara dari dalam. Ia melempar bola api dan merobek tanah untuk memanggil dua puluh Void Hound dalam dua kawanan.'),
   ('A horned shadow waits where the Emberfall road ends. Its armor burns from the inside.', 'Bayangan bertanduk menunggu di ujung jalan Emberfall. Zirahnya membara dari dalam.'),
   # Vanguard Squire (Jack's own troop) and the new boss bar (2026-12-10)
   ('Vanguard Squire', 'Squire Garda Depan'), ("Jack's Summoned Troop", 'Pasukan Panggilan Jack'), ('Summoned ENEMY', 'MUSUH Panggilan'),
@@ -701,6 +701,39 @@ SECTIONS.append(('creature', [x for c in _CR['Creatures'] for x in ((c['Title'],
 
 
 STORY_ID.update({'story.emberfall_01_02.cinematic_01': 'Berhasil! Semua datanya sudah tersimpan!', 'story.emberfall_01_02.cinematic_02': 'W-Warden?! Apa yang terjadi?!', 'story.emberfall_01_02.cinematic_03': 'Gempa?! Kita harus segera keluar dari sini!', 'story.emberfall_01_02.cinematic_04': 'Setidaknya datanya sudah kita dapatkan.', 'story.emberfall_01_02.ending_01': 'Kita harus kembali dan melaporkan ini ke Komando!', 'story.emberfall_01_02.ending_02': 'Setuju! Ayo keluar lewat jalan tadi!', 'story.emberfall_01_03.lines_01': 'Warden... kota ini kacau sekali...', 'story.emberfall_01_03.lines_02': 'Kita harus cari tahu situasinya.', 'story.emberfall_01_03.lines_03': 'Syukurlah kalian datang. Kota ini diserang oleh makhluk-makhluk yang tidak diketahui asalnya.', 'story.emberfall_01_03.lines_04': 'Kami membutuhkan bantuan kalian untuk menahan monster agar aku bisa mengevakuasi para warga.', 'story.emberfall_01_03.lines_05': 'Dimengerti.', 'story.emberfall_01_03.lines_06': 'Kami akan menahan mereka.', 'story.emberfall_01_03.comms_01': 'Rumah pertama sudah diperiksa! Beberapa warga sedang menuju titik berkumpul!', 'story.emberfall_01_03.comms_02': 'Dimengerti! Kami akan menjaga jalurnya!', 'story.emberfall_01_03.comms_03': 'Masih ada beberapa rumah yang harus kuperiksa! Jangan biarkan monster mendekati warga!', 'story.emberfall_01_03.comms_04': 'Tenang! Kami masih bisa menahan mereka!', 'story.emberfall_01_03.comms_05': 'Rumah terakhir sudah diperiksa! Semua warga sedang menuju kapal!', 'story.emberfall_01_03.comms_06': 'Bagus! Pastikan tidak ada yang tertinggal!', 'story.emberfall_01_03.cinematic_01': 'Semua rumah sudah diperiksa. Warga berhasil kita kumpulkan!', 'story.emberfall_01_03.cinematic_02': 'Syukurlah... akhirnya mereka aman.', 'story.emberfall_01_03.cinematic_03': 'Kalau begitu, kita harus segera membawa mereka pergi.', 'story.emberfall_01_03.cinematic_04': 'Aku akan menyiapkan kapal-kapal evakuasi. Tapi ada masalah...', 'story.emberfall_01_03.cinematic_05': 'Masalah apa?', 'story.emberfall_01_03.cinematic_06': 'Mengaktifkan generator membutuhkan lima menit. Energi yang dihasilkan juga akan menarik lebih banyak monster!', 'story.emberfall_01_03.cinematic_07': 'Lima menit?! Berarti serangan berikutnya bisa jauh lebih besar!', 'story.emberfall_01_03.cinematic_08': 'Kita akan menahannya. Kau fokus siapkan kapal-kapal itu.', 'story.emberfall_01_03.cinematic_09': 'Baik. Aku mengandalkan kalian!', 'story.emberfall_01_04.lines_01': 'Generator mulai aktif! Kita membutuhkan lima menit sampai seluruh kapal bisa berangkat!', 'story.emberfall_01_04.lines_02': 'Energinya semakin kuat... ini pasti menarik perhatian monster!', 'story.emberfall_01_04.lines_03': 'Kalau begitu, kita harus bertahan sampai kapal terakhir pergi!', 'story.emberfall_01_04.lines_04': 'Aku akan mengatur evakuasinya. Jangan biarkan mereka mencapai area ini!', 'story.emberfall_01_04.lines_05': 'Dimengerti!', 'story.emberfall_01_04.lines_06': 'Lima menit. Kita pasti bisa!', 'story.emberfall_01_04.comms_01': 'Kapal pertama berhasil lepas landas! Empat kapal lagi!', 'story.emberfall_01_04.comms_02': 'Kapal kedua sudah berangkat! Pertahankan posisi kalian!', 'story.emberfall_01_04.comms_03': 'Kapal ketiga berhasil pergi! Kita sudah melewati setengah waktu!', 'story.emberfall_01_04.comms_04': 'Tinggal satu kapal terakhir! Aku akan memastikan semua warga naik!', 'story.emberfall_01_04.comms_05': 'Seluruh warga sudah siap! Aku akan berangkat bersama kapal terakhir!', 'story.emberfall_01_04.cinematic_01': 'Kita berhasil, Warden... semua warga sudah selamat!', 'story.emberfall_01_04.cinematic_02': 'Ya. Sekarang giliran kita.', 'story.emberfall_01_04.cinematic_03': 'Akhirnya... kita bisa pergi dari sini.', 'story.emberfall_01_04.cinematic_04': 'Ayo pulang.', 'story.emberfall_01_04.cinematic_05': 'Aku menemukanmu.', 'story.emberfall_01_04.cinematic_06': '!!!', 'story.story_emberfall_01_03.recordSummary': 'Komando memeriksa rumah-rumah dan mengumpulkan warga. Generator membutuhkan lima menit.', 'story.story_emberfall_01_03.lines_01': 'Komando memeriksa rumah-rumah dan mengumpulkan warga. Generator membutuhkan lima menit.', 'story.story_emberfall_01_04.recordSummary': 'Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift.', 'story.story_emberfall_01_04.lines_01': 'Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift.', 'story.emberfall_01_03.title': 'KOTA DALAM KEPUNGAN', 'story.emberfall_01_03.subtitle': 'Distrik Permukiman Emberfall', 'story.emberfall_01_03.recordTitle': '1-3  -  Kota dalam Kepungan', 'story.emberfall_01_03.recordSummary': 'Komando mengumpulkan warga. Generator membutuhkan lima menit.', 'story.emberfall_01_04.recordSummary': 'Lima kapal membawa warga ke tempat aman. Jack membuat kapal pribadi kedua penjaga terpental keluar kota, lalu kembali melalui Rift.', 'story.story_emberfall_01_03.title': 'Kota dalam Kepungan', 'story.story_emberfall_01_03.recordTitle': 'Kota dalam Kepungan'})
+STORY_ID.update({
+    'story.emberfall_01_05.lines_01': 'Warden... kamu baik-baik saja?',
+    'story.emberfall_01_05.lines_02': 'Aku baik-baik saja. Bagaimana denganmu?',
+    'story.emberfall_01_05.lines_03': 'Aku juga... tapi kapal kita...',
+    'story.emberfall_01_05.lines_04': 'Sepertinya kita tidak bisa pergi dengan kapal ini.',
+    'story.emberfall_01_05.lines_05': 'Makhluk berarmor itu... dia mengucapkan kalimat yang sama seperti Nova Wisp.',
+    'story.emberfall_01_05.lines_06': 'Ya. Dan kekuatannya jauh berbeda dari monster yang kita hadapi.',
+    'story.emberfall_01_05.lines_07': 'Menurutmu... dia akan kembali?',
+    'story.emberfall_01_05.lines_08': 'Aku yakin dia belum selesai dengan kita.',
+    'story.emberfall_01_05.lines_09': 'Kita harus mempersiapkan pertahanan sebelum dia kembali.',
+    'story.emberfall_01_05.lines_10': 'Baik! Kali ini kita tidak boleh lengah!',
+    'story.emberfall_01_05.cinematic_01': 'Dia... sudah kalah?',
+    'story.emberfall_01_05.cinematic_02': 'Sepertinya begitu. Tapi jangan lengah.',
+    'story.emberfall_01_05.cinematic_03': 'Siapa sebenarnya kau...? Kenapa kau mencari kami?',
+    'story.emberfall_01_05.cinematic_04': 'Jika aku tak bisa membawamu...',
+    'story.emberfall_01_05.cinematic_05': '...mungkin dia bisa.',
+    'story.emberfall_01_05.cinematic_06': 'Astra! Menjauh!',
+    'story.emberfall_01_05.cinematic_07': 'Warden! Apa yang dia lakukan?!',
+    'story.emberfall_01_05.cinematic_08': 'Warden!!',
+    'story.emberfall_01_05.cinematic_09': 'Pegang tanganku!',
+    'story.emberfall_01_05.cinematic_10': 'WARDEN!!',
+    'story.emberfall_01_05.cinematic_11': 'ASTRA!!',
+    'story.emberfall_01_05.cinematic_12': 'Yang Mulia pasti senang.',
+    'story.story_emberfall_01_05.lines_01': 'Kapal kedua penjaga jatuh di distrik yang hancur. Keduanya selamat.',
+    'story.story_emberfall_01_05.lines_02': 'Jack kembali melalui Rift setelah kedua penjaga mempersiapkan pertahanan.',
+    'story.story_emberfall_01_05.lines_03': 'Jack meninggal di Emberfall. Rift terakhir hanya menarik Warden dan Astra sebelum menutup.',
+    'story.emberfall_01_05.title': 'KOMANDAN RIFT',
+    'story.emberfall_01_05.recordTitle': '1-5  -  Komandan Rift',
+    'story.emberfall_01_05.stageClear': 'BAB 01 SELESAI',
+    'story.emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari kecelakaan. Jack meninggal di Emberfall setelah membuka Rift yang menarik keduanya.',
+    'story.story_emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari kecelakaan. Jack meninggal di Emberfall setelah membuka Rift yang menarik keduanya.',
+})
+SECTIONS.append(('jack_finale', [('CHAPTER 01 COMPLETE', 'BAB 01 SELESAI'), ('TO BE CONTINUED...', 'BERSAMBUNG...'), ('CHAPTER 2 — TIDELANDS', 'BAB 2 — TIDELANDS'), ('The Rift Commander', 'Komandan Rift'), ('FIREBALL CHARGING', 'BOLA API SEDANG DIISI'), ('{n} Void Hounds rise in two packs. Cooldown: {n}-{n} s after recovery. His fireball stuns one tower for {n} s.', '{n} Void Hound bangkit dalam dua kawanan. Jeda: {n}–{n} d setelah pemulihan. Bola apinya melumpuhkan satu menara selama {n} d.')]))
 SECTIONS.append(('story', [('COMMAND','KOMANDO','story.command'), ('COMMAND  -  COMMS','KOMANDO  -  KOMUNIKASI','story.command_comms'), ('WARDEN & ASTRA','WARDEN & ASTRA','story.wardens'), ('City Under Siege','Kota dalam Kepungan','story.city_siege')]))
 
 
@@ -711,37 +744,11 @@ STORY_ID.update({
 })
 SECTIONS.append(('story', [('NEXT STAGE 1-5 — THE RIFT COMMANDER', 'STAGE BERIKUTNYA 1-5 — KOMANDAN RIFT', 'story.emberfall_next_command')]))
 
-# Stage 1-5 The Fallen Commander (2026-12-14)
 STORY_ID.update({
-    'story.emberfall_01_05.lines_01': 'Warden... kamu di sana?',
-    'story.emberfall_01_05.lines_02': 'Aku di sini. Pelan-pelan. Kamu bisa berdiri?',
-    'story.emberfall_01_05.lines_03': 'Sepertinya bisa. Kapal ini tidak akan terbang lagi.',
-    'story.emberfall_01_05.lines_04': 'Seluruh distrik ini hancur.',
-    'story.emberfall_01_05.lines_05': 'Energi itu... itu celah Rift. Tepat di depan kita!',
-    'story.emberfall_01_05.lines_06': 'Kalian jatuh dari langit, dan masih bisa berdiri.',
-    'story.emberfall_01_05.lines_07': 'Siapa kamu?',
-    'story.emberfall_01_05.lines_08': 'Aku Jack. Aku memimpin yang mati sebelum bintang kalian menyala.',
-    'story.emberfall_01_05.lines_09': 'Anjing-anjingku berburu lebih dulu. Jika kalian selamat, kalian akan menghadapiku.',
-    'story.emberfall_01_05.lines_10': 'Dia sama sekali tidak takut pada kita.',
-    'story.emberfall_01_05.lines_11': 'Kalau begitu, kita beri dia alasan untuk takut.',
-    'story.emberfall_01_05.cinematic_01': 'Dia tumbang! Warden, kita berhasil!',
-    'story.emberfall_01_05.cinematic_02': 'Tetap di belakangku. Dia masih bergerak.',
-    'story.emberfall_01_05.cinematic_03': 'Kalian bertarung dengan baik. Dan kalian berdiri tepat di tempat yang kuinginkan.',
-    'story.emberfall_01_05.cinematic_04': '!!!',
-    'story.emberfall_01_05.cinematic_05': 'Rift sedang lapar.',
-    'story.emberfall_01_05.title': 'KOMANDAN YANG TUMBANG',
     'story.emberfall_01_05.subtitle': 'Distrik yang Hancur  -  Emberfall',
-    'story.emberfall_01_05.recordTitle': '1-5  -  Komandan yang Tumbang',
-    'story.emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari jatuhnya kapal dan menghadapi Jack, Sang Komandan Mayat Hidup. Ia tumbang, lalu membuka Rift dan menyeret mereka masuk.',
-    'story.emberfall_01_05.stageClear': 'MISI SELESAI',
     'story.emberfall_01_05.secured': 'JACK TELAH TUMBANG',
     'story.story_emberfall_01_05.title': 'Komandan yang Tumbang',
     'story.story_emberfall_01_05.recordTitle': 'Komandan yang Tumbang',
-    'story.story_emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari jatuhnya kapal dan menghadapi Jack, Sang Komandan Mayat Hidup. Ia tumbang, lalu membuka Rift dan menyeret mereka masuk.',
-    'story.story_emberfall_01_05.lines_01': 'Kapal kedua penjaga jatuh di sebuah distrik yang hancur. Keduanya keluar dari bangkai kapal dengan selamat.',
-    'story.story_emberfall_01_05.lines_02': 'Makhluk dari bandar antariksa itu menyebut dirinya Jack, Sang Komandan Mayat Hidup. Retakan membara menjalar dari dada hingga helmnya.',
-    'story.story_emberfall_01_05.lines_03': 'Ia memanggil anjing-anjing dari dalam tanah, sepuluh sekaligus, dan bertarung dengan pedang yang membara.',
-    'story.story_emberfall_01_05.lines_04': 'Ia dikalahkan, tetapi Rift yang dibukanya menelan Warden dan Astra. Posisi mereka tidak diketahui.',
     'story.speaker.jack.title': 'Komandan Mayat Hidup',
 })
 
@@ -754,6 +761,45 @@ for _number in (2, 3, 4, 5):
     for _key in list(STORY_ID):
         if _key.startswith(_prefix) and _key[len(_prefix):].startswith(_sections) and _key not in _current:
             STORY_ID.pop(_key)
+
+SECTIONS.append(('typography', [
+    ('NEXT STAGE', 'STAGE BERIKUTNYA'),
+    ('RETURN TO STAGES', 'PILIH STAGE'),
+    ('Evacuated {count}/{total}', 'Dievakuasi {count}/{total}', 'evac.evacuated'),
+    ('Waiting {count}', 'Menunggu {count}', 'evac.waiting'),
+    ('Ship Readiness {percent}%', 'Kesiapan Kapal {percent}%', 'evac.ready'),
+]))
+
+SECTIONS.append(('campaign_card', [
+    ('At the western caldera post, a lone Nova Wisp refuses to fade.', 'Di pos kaldera barat, satu Nova Wisp menolak lenyap.', 'campaign.briefing.1-1'),
+    ('Astra and Warden trace the signal to a relay and rush to save its data.', 'Astra dan Warden melacak sinyal ke relai dan bergegas menyalin datanya.', 'campaign.briefing.1-2'),
+    ('Ember Hollow is under siege. Command calls for help as families flee their homes.', 'Ember Hollow dikepung. Komando meminta bantuan saat warga mengungsi.', 'campaign.briefing.1-3'),
+    ('Ember Hollow burns below the landing pad. The last ship is the city\'s final hope.', 'Ember Hollow terbakar. Kapal terakhir menjadi harapan kota.', 'campaign.briefing.1-4'),
+    ('Amid Emberfall\'s wreckage, Jack returns to face Astra and Warden.', 'Di reruntuhan Emberfall, Jack kembali menghadang Astra dan Warden.', 'campaign.briefing.1-5'),
+    ('A lonely outpost watches the lights stirring beneath the reef.', 'Pos terpencil mengawasi cahaya yang bergerak di bawah terumbu.', 'campaign.briefing.2-1'),
+    ('The coral road winds past ruins the tide never carried away.', 'Jalur karang berkelok melewati reruntuhan yang bertahan diterjang pasang.', 'campaign.briefing.2-2'),
+    ('Far below the reef, a shadow moves through the drowned trench.', 'Jauh di bawah terumbu, sebuah bayangan bergerak di palung.', 'campaign.briefing.2-3'),
+    ('The tide retreats, revealing a causeway thought lost to the sea.', 'Air surut dan menyingkap jalan yang lama ditelan laut.', 'campaign.briefing.2-4'),
+    ('The sovereign of the Tidelands rises from her drowned court.', 'Penguasa Tidelands bangkit dari istananya yang tenggelam.', 'campaign.briefing.2-5'),
+    ('An overgrown gate opens onto a grove that still remembers starlight.', 'Gerbang berlumut membuka jalan ke rimba yang masih mengingat cahaya bintang.', 'campaign.briefing.3-1'),
+    ('Pale flowers light the pass, where old sentries stir beneath the vines.', 'Bunga pucat menerangi celah tempat para penjaga tua terbangun di balik sulur.', 'campaign.briefing.3-2'),
+    ('Ancient roots split the road. Something stirs in the stones below.', 'Akar purba membelah jalan. Sesuatu bergerak di balik bebatuan.', 'campaign.briefing.3-3'),
+    ('The gardens have gone quiet, but their stone guardians still keep watch.', 'Taman telah sunyi, tetapi para penjaga batunya masih berjaga.', 'campaign.briefing.3-4'),
+    ('The grove falls silent as its crowned conqueror steps onto the old road.', 'Rimba terdiam saat sang penakluk bermahkota melangkah ke jalan tua.', 'campaign.briefing.3-5'),
+    ('A frozen road leads down through a storm that never lifts.', 'Jalan beku menurun menembus badai yang tak kunjung reda.', 'campaign.briefing.4-1'),
+    ('At the rim of the glacier, dark silhouettes gather beyond the snow.', 'Di tepi gletser, sosok gelap berkumpul di balik salju.', 'campaign.briefing.4-2'),
+    ('Shattered ice reveals a crossing over the sleeping abyss.', 'Es yang retak menyingkap jalan ke seberang jurang.', 'campaign.briefing.4-3'),
+    ('An old relic waits beneath the frost, guarded long after its keepers vanished.', 'Relik tua masih dijaga di balik es, lama setelah pemiliknya lenyap.', 'campaign.briefing.4-4'),
+    ('The silence breaks as the sovereign emerges from the frozen wastes.', 'Keheningan pecah saat sang penguasa muncul dari hamparan es.', 'campaign.briefing.4-5'),
+    ('The hidden road ends at the Nexus, where ancient starlight still burns.', 'Jalan rahasia berakhir di Nexus, tempat cahaya bintang purba masih menyala.', 'campaign.briefing.5-1'),
+    ('A tear in the Nexus bends the road toward an unfamiliar sky.', 'Retakan di Nexus membelokkan jalan ke langit yang asing.', 'campaign.briefing.5-2'),
+    ('The scattered paths meet beneath a sky threaded with fractured light.', 'Jalur-jalur bertemu di bawah langit yang tersayat cahaya.', 'campaign.briefing.5-3'),
+    ('The last crossing hangs above the void, within reach of the Nexus heart.', 'Penyeberangan terakhir menggantung di atas kehampaan, dekat jantung Nexus.', 'campaign.briefing.5-4'),
+    ('At the heart of the Nexus, its architect waits among the ruins.', 'Di jantung Nexus, sang arsitek menanti di antara reruntuhan.', 'campaign.briefing.5-5'),
+    ('WAVES', 'GELOMBANG', 'campaign.stat.waves'),
+    ('GOLD', 'GOLD', 'campaign.stat.gold'),
+    ('SURVIVAL', 'BERTAHAN', 'campaign.stat.survival'),
+]))
 
 def slug(s):
     return re.sub(r'_+', '_', re.sub(r'[^a-z0-9]+', '_', s.lower())).strip('_')[:56] or 'x'

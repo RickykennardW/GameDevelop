@@ -3,7 +3,7 @@
   "Type": "Jack",
   "EnemyType": {
     "Name": "Jack, the Undead Commander",
-    "Role": "The Rift Commander. An undead knight whose armor burns from within. He strikes towers with his greatsword and, every 25 to 30 seconds, tears the ground open to call ten Void Hounds.",
+    "Role": "The Rift Commander. An undead knight whose armor burns from within. He hurls a fireball and tears the ground open to call twenty Void Hounds in two packs.",
     "Hint": "A horned shadow waits where the Emberfall road ends. Its armor burns from the inside.",
     "Classification": "Boss",
     "SpecialAbility": "Undead Hound Summon",
@@ -44,7 +44,7 @@
   },
   "Intro": {
     "Duration": 5.2,
-    "Darken": 0.5,
+    "Darken": 0.25,
     "Title": "JACK",
     "Subtitle": "THE UNDEAD COMMANDER",
     "Chapter": "THE RIFT COMMANDER",
@@ -130,14 +130,14 @@
     "Range": 300,
     "ImpactAt": 0.52,
     "SlashSpeed": 640,
-    "Stagger": 1.5
+    "Stagger": 3
   },
   "HoundSummon": {
     "Type": "VoidHound",
     "FirstDelay": 12,
     "CooldownMin": 25,
     "CooldownMax": 30,
-    "BatchSize": 5,
+    "BatchSize": 10,
     "Batches": 2,
     "BatchDelay": 1.0,
     "Windup": 1.05,
@@ -145,10 +145,9 @@
     "EmergeAt": 0.62,
     "RecoverDuration": 0.6,
     "WarningLead": 3,
-    "Reward": 1,
     "Spacing": 30,
     "Lateral": 15,
-    "TowerClearance": 10,
+    "TowerClearance": 24,
     "MaxRouteProgress": 0.78
   },
   "Fury": {

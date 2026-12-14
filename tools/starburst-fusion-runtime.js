@@ -43,7 +43,9 @@ if(!f){
   const g=sidebar.graphics;g.clear();for(const t of sidebar.texts.values())t.visible=false;for(const p of sidebar.portraits.values())p.sprite.visible=false;
   const text=(key,value,tx,ty,width,size=12,color=0xece4fa,bold=false)=>{
    let t=sidebar.texts.get(key);if(!t){t=new PIXI.Text('',{fontFamily:'Arial'});t.interactive=false;sidebar.root.addChild(t);sidebar.texts.set(key,t);}
-   t.text=value;t.style.fontSize=size;t.style.fill=color;t.style.fontWeight=bold?'bold':'normal';t.style.wordWrap=true;t.style.wordWrapWidth=width;t.style.breakWords=true;t.position.set(tx,ty);t.visible=true;return t;
+   t.text=value;t.style.fill=color;t.style.fontWeight=bold?'bold':'normal';
+   scene.getGame().__typography.fit(t,bold?'card':'tooltip',{size,width,rows:5,preserve:true,min:Math.min(size,10)});
+   t.position.set(tx,ty);t.visible=true;return t;
   };
   const image=(key,type,animation,frame,locked=false)=>{
    const meta=portraitCatalog[type],fallback=sceneData.objects.find(o=>o.name==='IndexTowerImage')?.animations.find(a=>a.name===animation||a.name===type),resource=meta?.Image||fallback?.directions[0].sprites[0].image;

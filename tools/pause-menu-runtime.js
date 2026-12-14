@@ -69,7 +69,8 @@ p.after=()=>{
  const ids=p.confirming?['stay','return']:['resume','chapters'];
  p.buttons.forEach(b=>{const i=ids.indexOf(b.id),visible=i>=0;b.g.visible=b.t.visible=visible;b.rect=null;if(!visible)return;
   const bh=Math.max(47*scale,28/display),row=Math.max(61*scale,bh+10*scale),r=b.rect={x:cx-w/2+28*scale,y:cy-12*scale+i*row,w:w-56*scale,h:bh};const hit=mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;if(hit)hover=b.id;
-  b.g.clear().lineStyle(1,hit?0xedd195:0x526d90,.9).beginFill(hit?0x233952:0x14223a,.97).drawRoundedRect(r.x,r.y,r.w,r.h,5).endFill();b.t.position.set(cx,r.y+r.h/2);b.t.style.fontSize=Math.max(12*scale,9/display);
+  b.g.clear().lineStyle(1,hit?0xedd195:0x526d90,.9).beginFill(hit?0x233952:0x14223a,.97).drawRoundedRect(r.x,r.y,r.w,r.h,5).endFill();b.t.position.set(cx,r.y+r.h/2);
+  game.__typography.fit(b.t,'button',{width:r.w-20*scale,height:r.h-4*scale,scale,display,rows:2});
  });
  if(down&&!p.down)p.pressed=hover;
  if(!down&&p.down){const action=p.pressed===hover?hover:'';p.pressed='';if(action==='resume')p.resume();else if(action==='chapters'){p.confirming=true;p.alignInputs();}else if(action==='stay'){p.confirming=false;p.alignInputs();}else if(action==='return')p.returnToChapters();}

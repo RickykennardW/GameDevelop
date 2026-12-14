@@ -74,7 +74,7 @@ if(!ui){
   layer.setCameraZoom(s);layer.setCameraX(game.getGameResolutionWidth()/2/s-x/s);layer.setCameraY(game.getGameResolutionHeight()/2/s-y/s);
   ui.screenRect={x,y,w:w*s,h:h*s};
   const panel=(k,x,y,w,h,name='SelectedPanelPlaque',color='255;255;255',z=2)=>{const o=ui.ensure(k,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.hide(false);};
-  const text=(k,t,x,y,w,size,color='234;224;255',bold=false,align='left')=>{const o=ui.ensure(k,'SelectedPanelText',5);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(w);if(o.getString()!==t)o.setString(t);if(o.getCharacterSize()!==size)o.setCharacterSize(size);if(o.isBold()!==bold)o.setBold(bold);o.setColor(color);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.hide(false);};
+  const text=(k,t,x,y,w,size,color='234;224;255',bold=false,align='left')=>{const o=ui.ensure(k,'SelectedPanelText',5);o.setPosition(x,y);if(o.getString()!==t)o.setString(t);scene.getGame().__typography.native(o,size,{width:w,wrap:true});if(o.isBold()!==bold)o.setBold(bold);o.setColor(color);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.hide(false);};
   const button=(id,x,y,w,h,label,tone,enabled=true)=>{
    const hover=ui.hover===id&&enabled;ui.buttons.push({id,x,y,w,h,enabled});
    panel(id,x,y,w,h,'SelectedPanelPlaque',!enabled?'110;102;128':tone==='gold'?(hover?'255;244;214':'255;230;176'):(hover?'211;230;255':'176;164;204'));

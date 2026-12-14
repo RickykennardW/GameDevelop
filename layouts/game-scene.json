@@ -711,7 +711,7 @@
             {
               "name": "Role",
               "type": "string",
-              "value": "The Rift Commander. An undead knight whose armor burns from within. He strikes towers with his greatsword and, every 25 to 30 seconds, tears the ground open to call ten Void Hounds."
+              "value": "The Rift Commander. An undead knight whose armor burns from within. He hurls a fireball and tears the ground open to call twenty Void Hounds in two packs."
             },
             {
               "name": "Hint",
@@ -766,7 +766,7 @@
             {
               "name": "HP",
               "type": "number",
-              "value": 2800
+              "value": 50000
             },
             {
               "name": "Armor",
@@ -776,7 +776,7 @@
             {
               "name": "Speed",
               "type": "number",
-              "value": 34
+              "value": 32.3
             },
             {
               "name": "Reward",
@@ -63249,870 +63249,6 @@
               ]
             },
             {
-              "name": "DistantExplosion",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 4.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.2
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/outpost_explosion.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.45
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "MetalCollapse",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 4.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/metal_collapse.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.45
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "FireFlare",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 2.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.6
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/fire_flare.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "low"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "OutpostAlarm",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 8.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.6
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/outpost_alarm.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.3
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "CivilianPanic",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 2.5
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/civilian_panic.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "low"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "CivilianSteps",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.5
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.2
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/civilian_steps.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.35
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "low"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "name": "RescueChime",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/rescue_chime.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.45
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "ui"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "SparkCrackle",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.2
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.7
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/spark_crackle.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.3
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "low"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "name": "EngineFail",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/engine_fail.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.6
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "Tremor",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 2.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 3.0
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/tremor.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.65
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EvacAlarm",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 3.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/evac_alarm.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EngineStartup",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 3.2
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/engine_startup.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.55
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "BoardingChime",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.8
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/boarding_chime.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "ui"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "BoardingStep",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.6
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.0
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/boarding_step.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "low"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "name": "BoardingRegister",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.3
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.8
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/boarding_register.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "ui"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "RampMotor",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 1.8
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ramp_motor.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.45
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "ShipInstability",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 3.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.2
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ship_instability.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.45
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "medium"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "ThrusterIgnite",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 1.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 2.0
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/thruster_ignite.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.65
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "ShipLiftoff",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 2.0
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 5.0
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ship_liftoff.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.7
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "CountdownTick",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.5
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.4
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/countdown_tick.ogg"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.35
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "ui"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EmberCommand",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.06
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.33
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ember_command.wav"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.67
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EmberWarden",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.06
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.26
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ember_warden.wav"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.67
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EmberAstra",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.06
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.23
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ember_astra.wav"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.67
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
-              "name": "EmberJack",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Cooldown",
-                  "type": "number",
-                  "value": 0.06
-                },
-                {
-                  "name": "Duration",
-                  "type": "number",
-                  "value": 0.72
-                },
-                {
-                  "name": "File",
-                  "type": "string",
-                  "value": "assets/audio/story/ember_jack.wav"
-                },
-                {
-                  "name": "Gain",
-                  "type": "number",
-                  "value": 0.67
-                },
-                {
-                  "name": "Group",
-                  "type": "string",
-                  "value": "high"
-                },
-                {
-                  "name": "VaryPitch",
-                  "type": "boolean",
-                  "value": false
-                }
-              ]
-            },
-            {
               "name": "JackIdleBreath",
               "persistentUuid": "ea649f08-33a8-4cb2-933b-fd5e8e255661",
               "type": "structure",
@@ -65268,6 +64404,870 @@
                 {
                   "name": "VaryPitch",
                   "persistentUuid": "cf95de1a-da1b-44b3-89e5-52c1bba81ddd",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "DistantExplosion",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 4.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.2
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/outpost_explosion.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.45
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "MetalCollapse",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 4.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/metal_collapse.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.45
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "FireFlare",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 2.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.6
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/fire_flare.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "low"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "OutpostAlarm",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 8.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.6
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/outpost_alarm.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.3
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "CivilianPanic",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 2.5
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/civilian_panic.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "low"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "CivilianSteps",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.5
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.2
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/civilian_steps.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.35
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "low"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "name": "RescueChime",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/rescue_chime.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.45
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "ui"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "SparkCrackle",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.2
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.7
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/spark_crackle.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.3
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "low"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "name": "EngineFail",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/engine_fail.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.6
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "Tremor",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 2.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 3.0
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/tremor.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.65
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EvacAlarm",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 3.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/evac_alarm.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EngineStartup",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 3.2
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/engine_startup.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.55
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "BoardingChime",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.8
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/boarding_chime.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "ui"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "BoardingStep",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.6
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.0
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/boarding_step.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "low"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "name": "BoardingRegister",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.3
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.8
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/boarding_register.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "ui"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "RampMotor",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 1.8
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ramp_motor.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.45
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "ShipInstability",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 3.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.2
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ship_instability.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.45
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "medium"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "ThrusterIgnite",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 1.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 2.0
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/thruster_ignite.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.65
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "ShipLiftoff",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 2.0
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 5.0
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ship_liftoff.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.7
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "CountdownTick",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.5
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.4
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/countdown_tick.ogg"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.35
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "ui"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EmberCommand",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.06
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.33
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ember_command.wav"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.67
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EmberWarden",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.06
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.26
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ember_warden.wav"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.67
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EmberAstra",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.06
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.23
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ember_astra.wav"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.67
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
+                  "type": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            {
+              "name": "EmberJack",
+              "type": "structure",
+              "children": [
+                {
+                  "name": "Cooldown",
+                  "type": "number",
+                  "value": 0.06
+                },
+                {
+                  "name": "Duration",
+                  "type": "number",
+                  "value": 0.72
+                },
+                {
+                  "name": "File",
+                  "type": "string",
+                  "value": "assets/audio/story/ember_jack.wav"
+                },
+                {
+                  "name": "Gain",
+                  "type": "number",
+                  "value": 0.67
+                },
+                {
+                  "name": "Group",
+                  "type": "string",
+                  "value": "high"
+                },
+                {
+                  "name": "VaryPitch",
                   "type": "boolean",
                   "value": false
                 }
@@ -94106,7 +94106,7 @@
             {
               "name": "Darken",
               "type": "number",
-              "value": 0.5
+              "value": 0.25
             },
             {
               "name": "Title",
@@ -94491,7 +94491,7 @@
             {
               "name": "Stagger",
               "type": "number",
-              "value": 1.5
+              "value": 3
             }
           ]
         },
@@ -94523,7 +94523,7 @@
             {
               "name": "BatchSize",
               "type": "number",
-              "value": 5
+              "value": 10
             },
             {
               "name": "Batches",
@@ -94561,11 +94561,6 @@
               "value": 3
             },
             {
-              "name": "Reward",
-              "type": "number",
-              "value": 1
-            },
-            {
               "name": "Spacing",
               "type": "number",
               "value": 30
@@ -94578,7 +94573,7 @@
             {
               "name": "TowerClearance",
               "type": "number",
-              "value": 10
+              "value": 24
             },
             {
               "name": "MaxRouteProgress",
@@ -148517,32 +148512,6 @@
                         {
                           "name": "0",
                           "type": "string",
-                          "value": "RouteBase"
-                        },
-                        {
-                          "name": "1",
-                          "type": "number",
-                          "value": 132.0
-                        },
-                        {
-                          "name": "2",
-                          "type": "number",
-                          "value": 938.0
-                        },
-                        {
-                          "name": "3",
-                          "type": "number",
-                          "value": 4.6875
-                        }
-                      ]
-                    },
-                    {
-                      "name": "2",
-                      "type": "array",
-                      "children": [
-                        {
-                          "name": "0",
-                          "type": "string",
                           "value": "Refinery"
                         },
                         {
@@ -148563,7 +148532,7 @@
                       ]
                     },
                     {
-                      "name": "3",
+                      "name": "2",
                       "type": "array",
                       "children": [
                         {
@@ -148589,7 +148558,7 @@
                       ]
                     },
                     {
-                      "name": "4",
+                      "name": "3",
                       "type": "array",
                       "children": [
                         {
@@ -148615,7 +148584,7 @@
                       ]
                     },
                     {
-                      "name": "5",
+                      "name": "4",
                       "type": "array",
                       "children": [
                         {
@@ -148641,7 +148610,7 @@
                       ]
                     },
                     {
-                      "name": "6",
+                      "name": "5",
                       "type": "array",
                       "children": [
                         {
@@ -148667,7 +148636,7 @@
                       ]
                     },
                     {
-                      "name": "7",
+                      "name": "6",
                       "type": "array",
                       "children": [
                         {
@@ -150576,364 +150545,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "name": "RouteBase",
-                      "type": "array",
-                      "children": [
-                        {
-                          "name": "0",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.2891
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.625
-                            }
-                          ]
-                        },
-                        {
-                          "name": "1",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3281
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4531
-                            }
-                          ]
-                        },
-                        {
-                          "name": "2",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3359
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4375
-                            }
-                          ]
-                        },
-                        {
-                          "name": "3",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3516
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4219
-                            }
-                          ]
-                        },
-                        {
-                          "name": "4",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.375
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4141
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6172
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4141
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6406
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4219
-                            }
-                          ]
-                        },
-                        {
-                          "name": "7",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6562
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4375
-                            }
-                          ]
-                        },
-                        {
-                          "name": "8",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6641
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.4531
-                            }
-                          ]
-                        },
-                        {
-                          "name": "9",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.7031
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.625
-                            }
-                          ]
-                        },
-                        {
-                          "name": "10",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.7031
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.6406
-                            }
-                          ]
-                        },
-                        {
-                          "name": "11",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6875
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.6797
-                            }
-                          ]
-                        },
-                        {
-                          "name": "12",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6484
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7578
-                            }
-                          ]
-                        },
-                        {
-                          "name": "13",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6406
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7656
-                            }
-                          ]
-                        },
-                        {
-                          "name": "14",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.6016
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7812
-                            }
-                          ]
-                        },
-                        {
-                          "name": "15",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.5078
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.8125
-                            }
-                          ]
-                        },
-                        {
-                          "name": "16",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.4844
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.8125
-                            }
-                          ]
-                        },
-                        {
-                          "name": "17",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3906
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7812
-                            }
-                          ]
-                        },
-                        {
-                          "name": "18",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3516
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7656
-                            }
-                          ]
-                        },
-                        {
-                          "name": "19",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3438
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.7578
-                            }
-                          ]
-                        },
-                        {
-                          "name": "20",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.3047
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.6797
-                            }
-                          ]
-                        },
-                        {
-                          "name": "21",
-                          "type": "array",
-                          "children": [
-                            {
-                              "name": "0",
-                              "type": "number",
-                              "value": 0.2891
-                            },
-                            {
-                              "name": "1",
-                              "type": "number",
-                              "value": 0.6406
-                            }
-                          ]
-                        }
-                      ]
                     }
                   ]
                 },
@@ -151000,11 +150611,6 @@
                       "name": "RouteSpawn",
                       "type": "string",
                       "value": "C01_ENV_SPAWN_001_default"
-                    },
-                    {
-                      "name": "RouteBase",
-                      "type": "string",
-                      "value": "C01_ENV_BASE_001_default"
                     }
                   ]
                 },
@@ -151020,7 +150626,7 @@
                     {
                       "name": "Base",
                       "type": "boolean",
-                      "value": true
+                      "value": false
                     }
                   ]
                 },
@@ -316894,7 +316500,7 @@
                         {
                           "name": "Interval",
                           "type": "number",
-                          "value": 2.9
+                          "value": 2.3
                         },
                         {
                           "name": "Mix",
@@ -316903,7 +316509,7 @@
                             {
                               "name": "Basic",
                               "type": "number",
-                              "value": 3
+                              "value": 6
                             },
                             {
                               "name": "VoidHound",
@@ -316921,6 +316527,52 @@
                           "name": "SpeedScale",
                           "type": "number",
                           "value": 0.92
+                        },
+                        {
+                          "name": "Pattern",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "1",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "2",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "3",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "4",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "5",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "6",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "7",
+                              "type": "string",
+                              "value": "VoidHound"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -316936,7 +316588,7 @@
                         {
                           "name": "Interval",
                           "type": "number",
-                          "value": 2.6
+                          "value": 2.08
                         },
                         {
                           "name": "Mix",
@@ -316945,12 +316597,12 @@
                             {
                               "name": "Basic",
                               "type": "number",
-                              "value": 4
+                              "value": 3
                             },
                             {
                               "name": "VoidHound",
                               "type": "number",
-                              "value": 3
+                              "value": 2
                             }
                           ]
                         },
@@ -316963,6 +316615,37 @@
                           "name": "SpeedScale",
                           "type": "number",
                           "value": 0.95
+                        },
+                        {
+                          "name": "Pattern",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "1",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "2",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "3",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "4",
+                              "type": "string",
+                              "value": "VoidHound"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -316978,7 +316661,7 @@
                         {
                           "name": "Interval",
                           "type": "number",
-                          "value": 2.4
+                          "value": 1.86
                         },
                         {
                           "name": "Mix",
@@ -316987,7 +316670,7 @@
                             {
                               "name": "Basic",
                               "type": "number",
-                              "value": 6
+                              "value": 5
                             },
                             {
                               "name": "VoidHound",
@@ -317005,6 +316688,47 @@
                           "name": "SpeedScale",
                           "type": "number",
                           "value": 0.97
+                        },
+                        {
+                          "name": "Pattern",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "1",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "2",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "3",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "4",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "5",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "6",
+                              "type": "string",
+                              "value": "Basic"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -317020,7 +316744,7 @@
                         {
                           "name": "Interval",
                           "type": "number",
-                          "value": 2.2
+                          "value": 1.7
                         },
                         {
                           "name": "Mix",
@@ -317029,7 +316753,7 @@
                             {
                               "name": "Basic",
                               "type": "number",
-                              "value": 6
+                              "value": 3
                             },
                             {
                               "name": "VoidHound",
@@ -317047,6 +316771,42 @@
                           "name": "SpeedScale",
                           "type": "number",
                           "value": 1.0
+                        },
+                        {
+                          "name": "Pattern",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "1",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "2",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "3",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "4",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "5",
+                              "type": "string",
+                              "value": "Basic"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -317062,7 +316822,7 @@
                         {
                           "name": "Interval",
                           "type": "number",
-                          "value": 2.0
+                          "value": 1.49
                         },
                         {
                           "name": "Mix",
@@ -317071,7 +316831,7 @@
                             {
                               "name": "Basic",
                               "type": "number",
-                              "value": 6
+                              "value": 3
                             },
                             {
                               "name": "VoidHound",
@@ -317089,6 +316849,42 @@
                           "name": "SpeedScale",
                           "type": "number",
                           "value": 1.0
+                        },
+                        {
+                          "name": "Pattern",
+                          "type": "array",
+                          "children": [
+                            {
+                              "name": "0",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "1",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "2",
+                              "type": "string",
+                              "value": "Basic"
+                            },
+                            {
+                              "name": "3",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "4",
+                              "type": "string",
+                              "value": "VoidHound"
+                            },
+                            {
+                              "name": "5",
+                              "type": "string",
+                              "value": "Basic"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -317124,6 +316920,11 @@
                       "value": 300
                     }
                   ]
+                },
+                {
+                  "name": "ActiveLimit",
+                  "type": "number",
+                  "value": 44
                 },
                 {
                   "name": "Kinds",
@@ -415333,6 +415134,48 @@
             "// The language is a device preference (localStorage), apart from campaign saves: Fresh Start, Prologue replay and",
             "// campaign resets never touch it.",
             "const game=runtimeScene.getGame();",
+            "if(!game.__typography){",
+            " const serif=\"'Cinzel','Palatino Linotype',Georgia,serif\",body=\"'Cormorant Garamond','Palatino Linotype',Georgia,serif\",ui=\"Arial,sans-serif\";",
+            " const roles={",
+            "  display:[serif,36,600,1.16,1,19],screen:[serif,32,700,1.17,.65,17],",
+            "  section:[serif,23,700,1.2,.35,14],card:[serif,18,700,1.2,.2,12],",
+            "  body:[ui,16,500,1.28,0,12],dialogue:[body,20,600,1.22,0,13],",
+            "  button:[ui,16,700,1.18,.3,11],caption:[ui,13,500,1.22,.2,10],",
+            "  numeric:[ui,18,700,1.16,.1,12],tooltip:[ui,14,500,1.25,0,11]",
+            " };",
+            " const type=game.__typography={roles};",
+            " type.fit=(text,role,{width=Infinity,height=Infinity,scale=1,display=1,rows=1,size,min,preserve=false,value}={})=>{",
+            "  const [family,base,weight,leading,tracking,minimum]=roles[role],style=text.style;",
+            "  const floor=(min??minimum)/Math.max(.01,display),target=Math.max(floor,(size??base)*scale);",
+            "  if(!preserve){style.fontFamily=family;style.fontWeight=String(weight);style.letterSpacing=tracking*scale;}",
+            "  const full=value??text._text??text.text??'', finiteWidth=Number.isFinite(width);",
+            "  const key=[role,full,width,height,scale,display,rows,size,min,preserve,style.fontFamily,style.fontWeight,style.letterSpacing].join('\\u001f');",
+            "  const previous=text.__typographyFit;",
+            "  if(previous?.key===key&&previous.size===style.fontSize&&previous.wrap===style.wordWrap&&previous.width===style.wordWrapWidth)return previous.result;",
+            "  style.wordWrapWidth=finiteWidth?Math.max(1,width):10000;",
+            "  style.breakWords=rows!==1&&finiteWidth;",
+            "  const measure=(n,wrap)=>{",
+            "   style.fontSize=n;style.lineHeight=n*leading;style.wordWrap=wrap;",
+            "   return PIXI.TextMetrics.measureText(full,style);",
+            "  };",
+            "  const fits=m=>m.width<=width+.5&&m.height<=height+.5&&m.lines.length<=rows;",
+            "  let m=measure(target,false);",
+            "  if(rows>1&&!fits(m))m=measure(target,true);",
+            "  for(let n=target;!fits(m)&&n>floor;){n=Math.max(floor,n-.5);m=measure(n,rows>1);}",
+            "  const result={width:m.width,height:m.height,lines:m.lines.length,fit:fits(m)};",
+            "  text.__typographyFit={key,size:style.fontSize,wrap:style.wordWrap,width:style.wordWrapWidth,result};",
+            "  return result;",
+            " };",
+            " type.native=(text,size,{width,min=11,wrap=false}={})=>{",
+            "  const value=text.getString(),key=[value,game.__i18n?.lang,size,width,min,wrap].join('\\u001f');",
+            "  if(text.__nativeFit===key&&text.getCharacterSize()===text.__nativeFitSize)return text;",
+            "  text.setWrapping(wrap);if(wrap&&Number.isFinite(width))text.setWrappingWidth(width);",
+            "  if(text.getCharacterSize()!==size)text.setCharacterSize(size);",
+            "  if(Number.isFinite(width)&&!wrap)while(text.getWidth()>width&&text.getCharacterSize()>min)text.setCharacterSize(text.getCharacterSize()-1);",
+            "  text.__nativeFit=key;text.__nativeFitSize=text.getCharacterSize();",
+            "  return text;",
+            " };",
+            "}",
             "if(!game.__i18n){",
             " const raw=game.getVariables().has('Localization')?game.getVariables().get('Localization').toJSObject():{};",
             " const I=game.__i18n={languages:raw.Languages||['en','id'],lang:'en',storageKey:raw.StorageKey||'starfallBastion.language',",
@@ -415602,7 +415445,7 @@
             "    for(const [name,point]of [['SpawnMarker',layout.Points[0]],['BaseMarker',layout.Points.at(-1)]]){",
             "      const object=first(name);object.setPosition(point.X-object.getWidth()/2,point.Y-object.getHeight()/2);",
             "      // A chapter spawn/bastion structure stands at this route end: the portal marker stays as the (invisible) blocker.",
-            "      if(layout.RouteEnds?.[name==='SpawnMarker'?'Spawn':'Base']&&!object.isHidden())object.hide();",
+            "      if((layout.RouteEnds?.[name==='SpawnMarker'?'Spawn':'Base']||name==='BaseMarker'&&layout.Id==='1-5')&&!object.isHidden())object.hide();",
             "    }",
             "    const props=get('Ground_Decoration').slice();",
             "    props.forEach((object,i)=>{const spec=layout.Decorations[i];if(!spec){object.deleteFromScene();return;}",
@@ -415687,13 +415530,12 @@
             "const label = (o, value, size, maxWidth, cx, cy, align = \"center\") => {",
             "  if (!o) return o;",
             "  // Fit only when the text or its limits change: restyling every frame would re-rasterise the text every frame.",
-            "  const key = value + \"|\" + size + \"|\" + maxWidth + \"|\" + (o.__tracking || 0);",
+            "  const key = value + \"|\" + size + \"|\" + maxWidth + \"|\" + (o.__tracking || 0) + \"|\" + game.__i18n?.lang;",
             "  if (o.__labelKey !== key) {",
             "    o.setWrapping(false); if (o.getString() !== value) o.setString(value);",
             "    const pixi = o.getRendererObject && o.getRendererObject();",
             "    if (pixi && pixi.style && pixi.style.letterSpacing !== (o.__tracking || 0)) pixi.style.letterSpacing = o.__tracking || 0;",
-            "    let s = size; if (o.getCharacterSize() !== s) o.setCharacterSize(s);",
-            "    while (o.getWidth() > maxWidth && s > 7) o.setCharacterSize(--s);",
+            "    game.__typography.native(o,size,{width:maxWidth,min:Math.min(size,9)});",
             "    o.__labelKey = key; o.__labelSize = [o.getWidth(), o.getHeight()];",
             "  }",
             "  const [w, h] = o.__labelSize;",
@@ -416065,7 +415907,11 @@
             " toast.geometry=()=>{",
             "  const area=scene.__towerShopUI.gameArea,hud=scene.getObjects('HUDPanel')[0];",
             "  const top=scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY(),0,[0,0]);",
-            "  const w=272,h=60;return{x:area.right-12-w,y:Math.max(4,top[1]-8),w,h,scale:1};",
+            "  const w=272,h=60,x=area.right-12-w;",
+            "  let y=Math.max(4,top[1]-8);",
+            "  const run=scene.__campaignRun,boss=run?.bossUI.visible?run.jackBarRect:null;",
+            "  if(boss&&x<boss.x+boss.w&&x+w>boss.x&&y+h>boss.y&&y<boss.y+boss.h)y=boss.y+boss.h+10;",
+            "  return{x,y,w,h,scale:1};",
             " };",
             " toast.create=z=>{",
             "  const root=new PIXI.Container(),mask=new PIXI.Graphics();root.interactive=false;root.interactiveChildren=false;root.visible=false;root.zIndex=z;mask.zIndex=z-1;mask.interactive=false;parent.addChild(mask,root);root.mask=mask;",
@@ -416083,6 +415929,8 @@
             "  const g=toast.geometry(),smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);},enter=smooth(age/.2),exit=smooth((age-2.9)/.3),reveal=smooth((age-.2)/.45);",
             "  view.screenRect=g;const key=[g.x,g.y,g.w,g.h].join(':');if(view.maskKey!==key){view.mask.clear().beginFill(0xffffff).drawRect(g.x,g.y,g.w,g.h).endFill();view.maskKey=key;}",
             "  view.mask.visible=true;view.root.visible=true;view.root.alpha=enter*(1-exit);view.root.scale.set(1);view.root.position.set(g.x,g.y-(1-enter)*8-exit*8);",
+            "  game.__typography.fit(view.heading,'caption',{width:198,size:10,rows:1,preserve:true});",
+            "  game.__typography.fit(view.detail,'caption',{width:198,size:10,rows:1,preserve:true});",
             "  const c=Math.round(255*reveal);view.icon.tint=(c<<16)|(c<<8)|c;view.name.alpha=smooth((age-.65)/.2);",
             "  view.stars.forEach((star,i)=>{star.position.set(27+Math.cos(age+i*2.1)*20,30+Math.sin(age+i*2.1)*20);star.alpha=reveal*.3*Math.sin(age*2+i)**2;});",
             " };",
@@ -416193,7 +416041,9 @@
             "  const g=sidebar.graphics;g.clear();for(const t of sidebar.texts.values())t.visible=false;for(const p of sidebar.portraits.values())p.sprite.visible=false;",
             "  const text=(key,value,tx,ty,width,size=12,color=0xece4fa,bold=false)=>{",
             "   let t=sidebar.texts.get(key);if(!t){t=new PIXI.Text('',{fontFamily:'Arial'});t.interactive=false;sidebar.root.addChild(t);sidebar.texts.set(key,t);}",
-            "   t.text=value;t.style.fontSize=size;t.style.fill=color;t.style.fontWeight=bold?'bold':'normal';t.style.wordWrap=true;t.style.wordWrapWidth=width;t.style.breakWords=true;t.position.set(tx,ty);t.visible=true;return t;",
+            "   t.text=value;t.style.fill=color;t.style.fontWeight=bold?'bold':'normal';",
+            "   scene.getGame().__typography.fit(t,bold?'card':'tooltip',{size,width,rows:5,preserve:true,min:Math.min(size,10)});",
+            "   t.position.set(tx,ty);t.visible=true;return t;",
             "  };",
             "  const image=(key,type,animation,frame,locked=false)=>{",
             "   const meta=portraitCatalog[type],fallback=sceneData.objects.find(o=>o.name==='IndexTowerImage')?.animations.find(a=>a.name===animation||a.name===type),resource=meta?.Image||fallback?.directions[0].sprites[0].image;",
@@ -416483,7 +416333,8 @@
             " const level=C.known.get(C.active),chapter=C.config.Chapters[level.Chapter-1],u=game.__campaignWidgets(scene),destroyUI=u.dispose;",
             " r=scene.__campaignRun=Object.assign(u,{scene,level,chapter,now:0,realAge:0,killCount:0,started:new Set(),pendingWave:false,boss:null,bossKilled:false,bossEscaped:false,finished:false,resultAge:0,transition:null,disposed:false});",
             " sv.get('Money').setNumber(level.StartingGold);sv.get('Lives').setNumber(level.StartingLives);sv.get('MaximumWave').setNumber(level.Waves.length);sv.get('CampaignLevelId').setString(level.Id);sv.get('WaveMode').setString('Waiting');",
-            " r.result=new PIXI.Container();u.root.addChild(r.result);r.resultShade=new PIXI.Graphics();r.result.addChild(r.resultShade);r.resultTitle=u.text('',33,0xf0e1b3,true,r.result);r.resultInfo=u.text('',15,0xbdcce1,false,r.result);r.resultProgress=u.text('',12,0xc8ba94,false,r.result);r.resultButtons=[u.button('nextmission','NEXT MISSION',r.result),u.button('levels','RETURN TO LEVELS',r.result),u.button('menu','MAIN MENU',r.result)];",
+            " r.result=new PIXI.Container();u.root.addChild(r.result);r.resultShade=new PIXI.Graphics();r.result.addChild(r.resultShade);r.resultTitle=u.text('',32,0xf0e1b3,true,r.result);r.resultInfo=u.text('',18,0xbdcce1,false,r.result);r.resultProgress=u.text('',13,0xc8ba94,false,r.result);r.resultButtons=[u.button('nextmission','NEXT STAGE',r.result),u.button('levels','RETURN TO STAGES',r.result),u.button('menu','MAIN MENU',r.result)];",
+            " r.nextStageInfo=u.text('',13,0xc8ba94,false,r.resultButtons[0].container);",
             " r.bossUI=new PIXI.Container();u.root.addChild(r.bossUI);r.bossPanel=new PIXI.Graphics();r.bossUI.addChild(r.bossPanel);r.bossBar=new PIXI.Graphics();r.bossUI.addChild(r.bossBar);r.bossMask=new PIXI.Graphics();r.bossUI.addChild(r.bossMask);r.bossSub=u.text('',9,0x9aa0c0,true,r.bossUI);r.bossBurst=u.text('',13,0xffe2a8,true,r.bossUI);r.bossFx={trail:1,hold:0,flash:0,shake:0,lastHP:-1,burst:0,burstAge:9,shown:0};r.bossName=u.text('',14,0xe9cb97,true,r.bossUI);r.bossHealth=u.text('',10,0xcdd6ed,false,r.bossUI);r.bossHint=u.text('',11,0xc0c4dc,false,r.bossUI);r.bossRing=new PIXI.Graphics();r.bossRing.zIndex=11980;scene.getLayer('').getRenderer().getRendererObject().addChild(r.bossRing);",
             " r.rewardFor=(type,boss=false)=>boss?chapter.Boss.Reward:level.EnemyRewards?.[type]??sv.get('EnemyTypes').getChild(type).getChild('Reward').getAsNumber();",
             " r.wavePlan=wave=>{",
@@ -416497,13 +416348,14 @@
             "   queue.splice(0,queue.length,...ordinary);",
             "  }",
             "  // chapter.Boss.Type picks the boss archetype (Chapter 1: Jack, the Undead Commander; Chapter 2: Queen, the Drowned Sovereign; Chapter 3: King, the Conqueror; Chapter 4: Ace, the Frost Executioner; Chapter 5: Joker, the Final Conductor); default is the Void Golem.",
+            "  if(level.Survival&&scene.__outpost?.slots)queue.splice(0,queue.length,...scene.__outpost.slots.map(slot=>slot.type));",
             "  if(spec.Boss)queue.unshift(chapter.Boss.Type||'VoidGolem');r.started.add(wave);const budget=queue.reduce((n,t,i)=>n+r.rewardFor(t,spec.Boss&&i===0),0);return{wave,queue,budget,spent:budget,unused:0,milestone:spec.Boss||wave%5===0,bossIndex:spec.Boss?0:-1,campaign:true,expectedIncome:spec.ExpectedGold};",
             " };",
             " // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.",
             " // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).",
             " r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready);",
             " r.spawned=(enemy,type,index)=>{",
-            "  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.())||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();",
+            "  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.(index))||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();",
             "  const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);",
             "  v.get('GoldReward').setNumber(r.rewardFor(type,isBoss));v.get('CampaignBoss').setBoolean(isBoss);",
             "  health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;",
@@ -416537,6 +416389,38 @@
             "  if(!b.reservesQueued&&c.Reserves.length&&h.Health()/h.MaxHealth()<=c.ReserveThreshold){b.reservesQueued=true;b.reservesNoticeUntil=r.now+3;const m=scene.__waveManager,price=c.Reserves.reduce((n,t)=>n+r.rewardFor(t),0);m.queue.push(...c.Reserves);m.elapsed=0;m.composition.budget+=price;m.composition.spent+=price;sv.get('WaveBudget').add(price);sv.get('WaveBudgetSpent').add(price);sv.get('EnemiesToSpawn').setNumber(m.queue.length-m.index);sv.get('WaveSpawningFinished').setBoolean(false);sv.get('WaveEnemyCount').add(c.Reserves.length);}",
             "  if(!jack&&(state.casting||r.now<b.shieldUntil||b.age<1.3)){const x=e.getCenterXInScene(),y=e.getCenterYInScene(),entrance=b.age<1.3;r.bossRing.lineStyle(2,state.casting?0xd4a3ed:0x91cce4,entrance?1-b.age/1.3:.75).beginFill(0x8d6bc9,.05).drawCircle(x,y,entrance?30+75*b.age/1.3:state.casting?100:74).endFill();}",
             " };",
+            " r.drawJackPanel=(W,display)=>{",
+            "  const unit=1/Math.max(.01,display),cheats=scene.__devCheats;",
+            "  const dev=cheats?.enabled()?cheats.geometry().button:scene.__audio.geometry().button;",
+            "  const shop=scene.__towerShopUI?.gameArea.right??W,right=shop-20*unit;",
+            "  const next=dev.x+dev.w+12*unit,inline=right-next>=230*unit;",
+            "  const x=inline?next:12*unit,y=inline?dev.y:dev.y+dev.h+10*unit;",
+            "  const w=Math.max(1,Math.min((inline?416:310)*unit,right-x)),h=72*unit;",
+            "  r.jackBarRect={x,y,w,h,inline};",
+            "  const e=r.boss.enemy,health=e.getBehavior('Health'),max=health.MaxHealth(),hp=Math.max(0,health.Health());",
+            "  const ratio=Math.min(1,hp/max),locale=game.__i18n?.lang==='id'?'id-ID':'en-US';",
+            "  const px=x+32*unit,py=y+h/2,rx=x+65*unit,rw=Math.max(1,x+w-10*unit-rx),barY=y+34*unit;",
+            "  const panel=r.bossPanel.clear(),bar=r.bossBar.clear();",
+            "  panel.lineStyle(unit,0xb98c57).beginFill(0x0d1023,.97).drawRoundedRect(x,y,w,h,7*unit).endFill();",
+            "  panel.lineStyle(unit,0xbe715e).beginFill(0x39152a).drawCircle(px,py,25*unit).endFill();",
+            "  bar.lineStyle(unit,0xb98c57).beginFill(0x25152a).drawRoundedRect(rx,barY,rw,18*unit,3*unit).endFill().lineStyle(0);",
+            "  if(ratio>0)bar.beginFill(ratio<=.5?0xbe3d34:0xa02843).drawRoundedRect(rx,barY,rw*ratio,18*unit,3*unit).endFill();",
+            "  bar.lineStyle(unit,0xffe1b4,.7).moveTo(rx+rw*.5,barY).lineTo(rx+rw*.5,barY+3*unit).lineStyle(0);",
+            "  const text=(node,value,row,size,center=false)=>{",
+            "   node.text=value;node.visible=true;node.alpha=1;node.scale.set(1);node.anchor.set(center?.5:0,.5);",
+            "   node.style.fontSize=size*unit;node.position.set(center?rx+rw/2:rx,y+row*unit);",
+            "   if(node.width>rw)node.scale.x=rw/node.width;",
+            "  };",
+            "  text(r.bossName,'JACK',19,17);",
+            "  r.bossSub.visible=false;",
+            "  text(r.bossHealth,Math.ceil(hp).toLocaleString(locale)+' / '+max.toLocaleString(locale)+'  •  '+Math.floor(ratio*100)+'%',43,11,true);",
+            "  text(r.bossHint,scene.__jack.hint(e),61,10);",
+            "  r.bossSub.style.fill=0xe3a39b;r.bossHint.style.fill=ratio<=.5?0xffb08a:0xc9cce4;r.bossBurst.visible=false;",
+            "  const portrait=r.bossPortrait;",
+            "  portrait.position.set(px,py);portrait.scale.set(52*unit/portrait.texture.height);",
+            "  r.bossMask.clear().beginFill(0xffffff).drawCircle(px,py,24*unit).endFill();portrait.mask=r.bossMask;",
+            "  r.bossUI.addChild(portrait);",
+            " };",
             " r.after=()=>{",
             "  if(r.disposed)return;const time=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,time.getElapsedTime()/1000)),real=time.getTimeScale()>0?dt/time.getTimeScale():0;r.realAge+=real;",
             "  if(r.bossEscaped){sv.get('Lives').setNumber(0);scene.getObjects('LivesText')[0]?.setString('0');}",
@@ -416546,7 +416430,8 @@
             "  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4','1-5'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}",
             "  const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);",
             "  r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();",
-            "  if(r.bossUI.visible){",
+            "  if(r.bossUI.visible&&level.Id==='1-5')r.drawJackPanel(W,display);",
+            "  else if(r.bossUI.visible){",
             "   // Boss bar (user, 2026-12-10): framed portrait, thick bar with a lagging damage trail, hit flash and shake,",
             "   // 10% notches, fill-up on arrival, low-HP pulse and a running damage counter beside the bar.",
             "   const b=r.boss,e=b.enemy,h=e.getBehavior('Health'),F=r.bossFx,jack=!!e.__jackState,queen=!!e.__queenState,king=!!e.__kingState,ace=!!e.__aceState,joker=!!e.__jokerState,mw=scene.__towerShopUI?.sidebarX||W,bw=Math.min(360*s,mw*.46),hud=scene.getObjects('HUDPanel')[0],hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(Number.isFinite),y0=Math.max(83*s,hudBottom+28*s,...notices.map(bottom=>bottom+32*s));",
@@ -416587,14 +416472,40 @@
             "   fit(r.bossHealth,bw-8*s,font(10,8),font(8,6));",
             "   r.bossPortrait.position.set(ox,oy);r.bossPortrait.scale.set(orad*2.15/r.bossPortrait.texture.height);r.bossPortrait.tint=F.flash>.3?0xffc4c4:0xffffff;r.bossMask.clear().beginFill(0xffffff).drawCircle(ox,oy,orad).endFill();r.bossPortrait.mask=r.bossMask;r.bossUI.addChild(r.bossPortrait);",
             "  }",
-            "  if(level.Id==='1-4')r.resultButtons[0].text.text='NEXT STAGE 1-5 — THE RIFT COMMANDER';",
             "  const allowed=[];",
             "  if(r.result.visible){",
-            "   r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();r.resultTitle.text=level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':level.Boss?'BOSS DEFEATED':'MISSION COMPLETE';r.resultTitle.position.set(W/2,H/2-133*s);r.resultTitle.style.fontSize=font(32,18);r.resultInfo.text=level.Id+'  /  '+level.Name;r.resultInfo.position.set(W/2,H/2-85*s);r.resultInfo.style.fontSize=font(16,11);r.resultProgress.text=sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';r.resultProgress.position.set(W/2,H/2-48*s);r.resultProgress.style.fontSize=font(12,9);r.resultButtons.forEach((b,i)=>{r.place(b,W/2,H/2+(20+72*i)*s,300*s,Math.max(48*s,28/display),font(14,10));b.visible=i!==0||level.Index<C.config.Levels.length&&C.chapterVisible(C.config.Levels[level.Index].Chapter);b.enabled=i!==0||C.available(C.config.Levels[level.Index]?.Id);if(b.visible)allowed.push(b);});",
+            "   r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();",
+            "   const next=C.config.Levels[level.Index],chapterEnd=level.Id==='1-5',tr=t=>game.__i18n?.tr(t)||t;",
+            "   r.resultTitle.text=chapterEnd?'CHAPTER 01 COMPLETE':level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':'MISSION COMPLETE';",
+            "   r.resultInfo.text=chapterEnd?'EMBERFALL':level.Id+'  /  '+tr(level.Name);",
+            "   r.resultProgress.text=chapterEnd?'TO BE CONTINUED...':sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';",
+            "   r.resultButtons[0].text.text=chapterEnd?'RETURN TO CHAPTERS':'NEXT STAGE';",
+            "   r.nextStageInfo.text=next?chapterEnd?tr('CHAPTER 2 — TIDELANDS'):next.Id+' · '+tr(next.Name):'';",
+            "   const type=game.__typography,headingWidth=Math.min(W-32/display,640*s),column=Math.min(W-36/display,Math.max(330*s,258/display));",
+            "   const gap=Math.max(10*s,8/display),bh=Math.max(56*s,44/display);",
+            "   const headings=[[r.resultTitle,'screen'],[r.resultInfo,'card'],[r.resultProgress,'caption']];",
+            "   const metrics=headings.map(([t,role])=>type.fit(t,role,{width:headingWidth,scale:s,display,rows:2}));",
+            "   for(const [i,b] of r.resultButtons.entries()){",
+            "    b.visible=i!==0||!!next&&C.chapterVisible(next.Chapter);",
+            "    b.enabled=i!==0||C.available(next?.Id);",
+            "    if(b.visible)allowed.push(b);",
+            "   }",
+            "   const height=metrics.reduce((sum,m)=>sum+m.height,0)+gap*(headings.length+allowed.length)+allowed.length*bh;",
+            "   let y=Math.max(12/display,(H-height)/2);",
+            "   for(const [i,[t]] of headings.entries()){t.position.set(W/2,y+metrics[i].height/2);y+=metrics[i].height+gap;}",
+            "   y+=gap;",
+            "   for(const b of allowed){r.place(b,W/2,y+bh/2,column,bh,font(16,11));y+=bh+gap;}",
+            "   r.nextStageInfo.visible=!!next;",
+            "   type.fit(r.nextStageInfo,'caption',{width:column-24,height:bh/2,display,scale:s,rows:2});",
+            "   r.nextStageInfo.position.set(0,bh*.2);",
+            "   if(next)r.resultButtons[0].text.position.y=-bh*.18;",
             "  }",
             "  if(level.Prologue&&scene.__prologue)scene.__prologue.after(real,dt);",
             "  const action=r.input(r.transition?[]:allowed);for(const b of r.resultButtons)r.paint(b,r.hover===b.id);",
-            "  if(action==='levels')r.leave(C.config.LevelsScene);else if(action==='menu')r.leave(C.config.MenuScene);else if(action==='nextmission')r.leave(C.config.GameplayScene,C.config.Levels[level.Index].Id);",
+            "  if(action==='levels')r.leave(C.config.LevelsScene);else if(action==='menu')r.leave(C.config.MenuScene);else if(action==='nextmission'){",
+            "   if(level.Id==='1-5'){C.chapter=2;C.selected='2-1';r.leave(C.config.LevelsScene);}",
+            "   else r.leave(C.config.GameplayScene,C.config.Levels[level.Index].Id);",
+            "  }",
             "  if(r.transition){r.transition.age+=real;r.root.alpha=Math.max(0,1-r.transition.age/.3);if(r.transition.age>=.3&&!r.transition.requested){r.transition.requested=true;gdjs.evtTools.runtimeScene.replaceScene(scene,r.transition.target,false);}}",
             "  r.before();",
             " };",
@@ -416717,7 +416628,9 @@
             " d.text=(value,size=12,color=0xcdd2e8,bold=false,parent=root)=>{const t=new PIXI.Text(value,{fontFamily:'Arial',fontSize:size,fill:color,fontWeight:bold?'bold':'normal'});parent.addChild(t);return t;};",
             " d.button=(id,label,parent=root)=>{const container=new PIXI.Container(),frame=new PIXI.Graphics();container.addChild(frame);parent.addChild(container);const text=d.text(label,12,0xe2e2f0,true,container);text.anchor.set(.5);const b={id,container,frame,text};d.buttons.push(b);return b;};",
             " d.place=(b,x,y,w,h)=>{b.r={x,y,w,h};b.container.position.set(x,y);b.text.position.set(w/2,h/2);};",
-            " d.paint=(b,hot=false,active=false)=>{if(!b.r)return;const {w,h}=b.r,key=[w,h,hot,active].join(':');if(b.key===key)return;b.key=key;b.frame.clear().lineStyle(1,b.danger?0xc58b82:active?0xa7cae9:hot?0xb5a8dc:0x60527e,.9).beginFill(b.danger?(hot?0x63354d:0x3b253e):active?0x353052:hot?0x302747:0x1a1b35,.97).drawRoundedRect(0,0,w,h,5).endFill();};",
+            " d.paint=(b,hot=false,active=false)=>{if(!b.r)return;const {w,h}=b.r,key=[w,h,hot,active].join(':');",
+            "  game.__typography.fit(b.text,'button',{width:w-8,height:h-4,size:b.id==='toggle'?10:12,min:10,rows:2,preserve:true});",
+            "  if(b.key===key)return;b.key=key;b.frame.clear().lineStyle(1,b.danger?0xc58b82:active?0xa7cae9:hot?0xb5a8dc:0x60527e,.9).beginFill(b.danger?(hot?0x63354d:0x3b253e):active?0x353052:hot?0x302747:0x1a1b35,.97).drawRoundedRect(0,0,w,h,5).endFill();};",
             " d.launcher=d.button('toggle','DEV');d.launcher.text.style.fontSize=10;",
             " d.panel=new PIXI.Container();root.addChild(d.panel);d.frame=new PIXI.Graphics();d.panel.addChild(d.frame);d.title=d.text('DEVELOPER TOOLS',14,0xddcff1,true,d.panel);d.subtitle=d.text('SESSION TESTING',9,0x88bed1,false,d.panel);d.exit=d.button('close','X',d.panel);",
             " d.body=new PIXI.Container();d.content=new PIXI.Container();d.mask=new PIXI.Graphics();d.panel.addChild(d.body,d.mask);d.body.addChild(d.content);d.body.mask=d.mask;",
@@ -417763,7 +417676,8 @@
             " const ids=p.confirming?['stay','return']:['resume','chapters'];",
             " p.buttons.forEach(b=>{const i=ids.indexOf(b.id),visible=i>=0;b.g.visible=b.t.visible=visible;b.rect=null;if(!visible)return;",
             "  const bh=Math.max(47*scale,28/display),row=Math.max(61*scale,bh+10*scale),r=b.rect={x:cx-w/2+28*scale,y:cy-12*scale+i*row,w:w-56*scale,h:bh};const hit=mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;if(hit)hover=b.id;",
-            "  b.g.clear().lineStyle(1,hit?0xedd195:0x526d90,.9).beginFill(hit?0x233952:0x14223a,.97).drawRoundedRect(r.x,r.y,r.w,r.h,5).endFill();b.t.position.set(cx,r.y+r.h/2);b.t.style.fontSize=Math.max(12*scale,9/display);",
+            "  b.g.clear().lineStyle(1,hit?0xedd195:0x526d90,.9).beginFill(hit?0x233952:0x14223a,.97).drawRoundedRect(r.x,r.y,r.w,r.h,5).endFill();b.t.position.set(cx,r.y+r.h/2);",
+            "  game.__typography.fit(b.t,'button',{width:r.w-20*scale,height:r.h-4*scale,scale,display,rows:2});",
             " });",
             " if(down&&!p.down)p.pressed=hover;",
             " if(!down&&p.down){const action=p.pressed===hover?hover:'';p.pressed='';if(action==='resume')p.resume();else if(action==='chapters'){p.confirming=true;p.alignInputs();}else if(action==='stay'){p.confirming=false;p.alignInputs();}else if(action==='return')p.returnToChapters();}",
@@ -419341,15 +419255,17 @@
             "   const tex=kit.portrait(d.line.Speaker,d.line.Expression);if(tex&&d.portrait.texture!==tex)d.portrait.texture=tex;d.portrait.visible=!!tex;d.hint.text=d.typing()?'':'CLICK  /  SPACE';d.hint.alpha=.55+.45*Math.sin(d.age*4);};",
             "  // rect: {x,y,w,h} panel; s: UI scale; display: CSS px per game px.",
             "  d.layout=(x,y,w,h,s,display,canSkip=true)=>{",
-            "   if(d.caldera){",
+            "   {",
             "    // All three bands (heading, full translated line, controls) share the inner rectangle.",
             "    const pad=12*s,gap=8*s,pw=Math.min(138*s,h-2*pad,w*.22),tx=x+2*pad+pw,tw=x+w-pad-tx;",
             "    const fs=(size,min)=>Math.max(size*s,min/display),bh=fs(28,21);",
-            "    d.name.style.fontSize=fs(16,11);d.title.style.fontSize=fs(10,8);",
+            "    const typography=game.__typography;",
+            "    typography.fit(d.name,'card',{width:tw,scale:s,display,rows:2});",
+            "    typography.fit(d.title,'caption',{width:tw,scale:s,display,rows:2,preserve:true});",
             "    const stack=d.name.width+d.title.width+gap>tw;",
-            "    d.body.style.fontSize=fs(19,13);d.body.style.lineHeight=d.body.style.fontSize*1.16;d.body.style.wordWrapWidth=tw;",
+            "    const content=typography.fit(d.body,'dialogue',{width:tw,scale:s,display,rows:8,value:d.full()});",
             "    const top=d.name.height+(stack?d.title.height:0)+gap;",
-            "    const bodyH=PIXI.TextMetrics.measureText(d.full(),d.body.style).height;",
+            "    const bodyH=content.height;",
             "    const height=Math.max(h,2*pad+top+bodyH+gap+bh);y-=height-h;h=height;",
             "    d.rect={x,y,w,h};d.name.position.set(tx,y+pad);",
             "    d.title.position.set(stack?tx:tx+d.name.width+gap,stack?y+pad+d.name.height:y+pad+(d.name.height-d.title.height)/2);",
@@ -419362,20 +419278,8 @@
             "    d.portrait.position.set(cx,cy+d.portrait.height/2);",
             "    const bw=Math.min(104*s,(tw-gap)/2),right=x+w-pad,by=y+h-pad-bh/2;",
             "    u.place(d.next,right-bw/2,by,bw,bh,fs(12,9));u.place(d.skip,right-1.5*bw-gap,by,bw,bh,fs(12,9));",
-            "    d.skip.visible=canSkip;d.next.text.text='NEXT';return;",
+            "    d.skip.visible=canSkip;d.next.text.text='NEXT';",
             "   }",
-            "   const f=(n,min)=>Math.max(n*s,min/display),pw=Math.min(h*1.25,170*s),ph=pw;",
-            "   d.plate.clear().beginFill(0x07050f,.94).lineStyle(1.4*s,0xc9a45e,.95).drawRoundedRect(x,y,w,h,8*s).endFill();",
-            "   d.plate.lineStyle(1*s,0x7c5cc0,.45).drawRoundedRect(x+5*s,y+5*s,w-10*s,h-10*s,5*s);",
-            "   d.plate.lineStyle(0).beginFill(0xff8a3d,.5).drawRect(x+18*s,y+h-3*s,w*.28,1.5*s).endFill().beginFill(0xc9a45e,.9).drawPolygon([x+w/2,y-5*s,x+w/2+6*s,y,x+w/2,y+5*s,x+w/2-6*s,y]).endFill();",
-            "   const px=x+14*s+pw/2,py=y+h-10*s;d.portraitFrame.clear().beginFill(0x1b1233,.95).lineStyle(1.2*s,0xc9a45e,.9).drawRoundedRect(px-pw/2,py-ph,pw,ph,8*s).endFill();",
-            "   d.portraitFrame.lineStyle(0).beginFill(0x8a6bc4,.18).drawEllipse(px,py-ph*.45,pw*.42,ph*.38).endFill();",
-            "   if(d.portrait.texture&&d.portrait.texture.width>1){const k=(ph-6*s)/d.portrait.texture.height;d.portrait.scale.set(k);}d.portrait.position.set(px,py-3*s);",
-            "   const tx=px+pw/2+18*s,tw=x+w-tx-18*s;d.name.style.fontSize=f(17,12);d.name.position.set(tx,y+12*s);d.title.style.fontSize=f(9.5,8);d.title.position.set(tx+d.name.width+12*s,y+17*s);",
-            "   d.body.style.fontSize=f(20,13);d.body.style.lineHeight=f(20,13)*1.22;d.body.style.wordWrapWidth=Math.max(60,tw);d.body.position.set(tx,y+40*s);",
-            "   d.hint.style.fontSize=f(9,7);d.hint.position.set(x+w-20*s,y+h-46*s);",
-            "   const bh=Math.max(30*s,22/display);u.place(d.next,x+w-74*s,y+h-bh/2-12*s,110*s,bh,f(12,9));u.place(d.skip,x+w-196*s,y+h-bh/2-12*s,96*s,bh,f(11,8));d.skip.visible=canSkip;",
-            "   d.rect={x,y,w,h};d.next.text.text=d.typing()?'...':'NEXT';",
             "  };",
             "  d.paint=hover=>{u.paint(d.next,hover===d.next.id);u.paint(d.skip,hover===d.skip.id);};",
             "  return d;",
@@ -420103,12 +420007,13 @@
             " if(M.commAge>=life){M.endComm?.(M.comm);M.comm=null;}",
             " else{",
             "  const sp=kit.story().Speakers[M.comm.Speaker]||{},tex=kit.portrait(M.comm.Speaker,M.comm.Expression),pw=tex?46*s:0,w=Math.min(400*s,mapW*.46),x=awayRight?mapW-w-12*s:12*s,textW=w-pw-30*s;",
-            "  M.cText.style.fontSize=f(14,10);M.cText.style.lineHeight=f(14,10)*1.2;M.cText.style.wordWrapWidth=Math.max(60,textW);",
-            "  M.cText.text=text.slice(0,Math.ceil(M.commAge*60));M.cName.text=(sp.Name||M.comm.Speaker)+'  -  COMMS';M.cName.style.fill=sp.Color||'#f2dca4';M.cName.style.fontSize=f(10,8);",
-            "  const full=PIXI.TextMetrics.measureText(text,M.cText.style),h=Math.max(pw+14*s,full.height+34*s),y=H-h-14*s;",
+            "  M.cText.text=text.slice(0,Math.ceil(M.commAge*60));M.cName.text=(sp.Name||M.comm.Speaker)+'  -  COMMS';M.cName.style.fill=sp.Color||'#f2dca4';",
+            "  const type=game.__typography,wText=Math.max(60,textW);",
+            "  const title=type.fit(M.cName,'caption',{width:wText,scale:s,display,rows:2}),full=type.fit(M.cText,'body',{width:wText,scale:s,display,rows:5,value:text,preserve:true});",
+            "  const h=Math.max(pw+14*s,full.height+title.height+22*s),y=H-h-14*s;",
             "  M.cPlate.clear().beginFill(0x07050f,.86).lineStyle(1*s,0xc9a45e,.8).drawRoundedRect(x,y,w,h,6*s).endFill();",
             "  M.cPortrait.visible=!!tex;if(tex){M.cPortrait.texture=tex;M.cPortrait.scale.set(pw/tex.height);M.cPortrait.position.set(x+8*s+pw/2,y+h/2);}",
-            "  M.cName.position.set(x+pw+18*s,y+8*s);M.cText.position.set(x+pw+18*s,y+24*s);M.c.alpha=Math.max(0,k);",
+            "  M.cName.position.set(x+pw+18*s,y+8*s);M.cText.position.set(x+pw+18*s,y+12*s+title.height);M.c.alpha=Math.max(0,k);",
             " }",
             "}",
             "// ---------------------------------------------------------------- victory: unlock, then the cinematic (after C.complete)",
@@ -420305,6 +420210,8 @@
             " }",
             "}",
             "M.shade.clear();const outpost=scene.__outpost?.plan||M.director?.plan;if(['fade','gatherRecovery','boardRecovery'].includes(outpost?.phase))M.shade.beginFill(0x000000,Math.min(1,outpost.age/(outpost.phase==='fade'?1.2:.58))).drawRect(0,0,W,H).endFill();if(M.phase==='junctionFade')M.shade.beginFill(0x000000,Math.min(1,M.junction.fade/1.2)).drawRect(0,0,W,H).endFill();if(M.phase==='fade')M.shade.beginFill(0x000000,Math.min(1,M.fadeAge/1.2)).drawRect(0,0,W,H).endFill();",
+            "if(M.director?.plan.phase==='wake'&&outpost.age<.85)M.shade.beginFill(0x000000,1-outpost.age/.85).drawRect(0,0,W,H).endFill();",
+            "if(M.director?.plan.flash>0)M.shade.beginFill(0xb06cf0,.7*outpost.flash).drawRect(0,0,W,H).endFill();",
             "const panelW=Math.min(860*s,mapW-32*s,awayRight?Math.max(480*s,mapW-hubS[0]-(M.hub.rx+40)*s):1e9),panelH=Math.max(150*s,110/display),px=awayRight?mapW-panelW-16*s:(mapW-panelW)/2,py=H-panelH-22*s;",
             "if(M.phase==='card'||M.phase==='intro'||M.phase==='shield'){",
             " const a=M.phase==='card'?Math.max(0,Math.min(1,M.age/.4,(3.4-M.age)/.6)):Math.min(1,M.age/.4);",
@@ -420668,18 +420575,20 @@
             "  const right=area?.right||mapW,ui=scene.getLayer('UI'),hud=scene.getObjects('HUDPanel')[0];",
             "  const hudBottom=hud?ui.convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:50*s;",
             "  const audio=scene.__audio?.geometry?.().button,dev=scene.__devCheats?.g?.button;",
-            "  const width=Math.min(244*s,right-24*s),height=42*s;",
+            "  const game=scene.getGame(),{display}=run.screen(),inset=Math.max(12*s,8/display);",
+            "  const width=Math.min(Math.max(244*s,192/display),right-2*inset);",
+            "  J.hud.text=game.__i18n.t('story.download',{percent:J.percent});",
+            "  const label=game.__typography.fit(J.hud,'numeric',{size:13,width:width-2*inset,scale:s,display,rows:2});",
+            "  const barHeight=Math.max(5*s,3/display),barY=label.height+1.5*inset,height=barY+barHeight+inset*.65;",
             "  const y=Math.max(hudBottom,audio?audio.y+audio.h:0,dev?dev.y+dev.h:0)+8*s;",
             "  J.cardRect={x:(right-width)/2,y,w:width,h:height};",
             "  J.card.position.set(J.cardRect.x,y);",
-            "  const game=scene.getGame();",
-            "  J.hud.text=game.__i18n?.t('story.download',{percent:J.percent})||'DATA DOWNLOAD — '+J.percent+'%';J.hud.style.fontSize=13*s;",
-            "  J.hud.position.set(width/2,15*s);",
-            "  const inset=12*s,barWidth=width-inset*2,fill=barWidth*J.percent/100,barY=29*s;",
+            "  J.hud.position.set(width/2,inset+label.height/2);",
+            "  const barWidth=width-inset*2,fill=barWidth*J.percent/100;",
             "  const plate=J.hudPanel;",
             "  plate.lineStyle(s,0xc5a171,.95).beginFill(0x100d24,.94).drawRoundedRect(0,0,width,height,5*s).endFill();",
-            "  plate.lineStyle(0).beginFill(0x302640).drawRoundedRect(inset,barY,barWidth,5*s,2*s).endFill();",
-            "  if(fill>0)plate.beginFill(0xbca0f0,.83+.13*pulse).drawRoundedRect(inset,barY,fill,5*s,2*s).endFill();",
+            "  plate.lineStyle(0).beginFill(0x302640).drawRoundedRect(inset,barY,barWidth,barHeight,2*s).endFill();",
+            "  if(fill>0)plate.beginFill(0xbca0f0,.83+.13*pulse).drawRoundedRect(inset,barY,fill,barHeight,2*s).endFill();",
             " };",
             "}"
           ]
@@ -420820,7 +420729,10 @@
             " };",
             " const commandHome=nearest(generator)||home[0];",
             " snap(command,commandHome);",
-            " const guardHomes=home.map(p=>nearest(p)||p);",
+            " const guardHomes=isCity?home.map(p=>nearest(p)||p):[",
+            "  nearest({x:O.end.x-65,y:O.end.y-12})||home[0],",
+            "  nearest({x:O.end.x-100,y:O.end.y+24})||home[1]",
+            " ];",
             " const meeting=nearest({x:guardHomes[0].x+40,y:guardHomes[0].y-34})||commandHome;",
             " const endingGuard=guardHomes.map((p,i)=>nearest({x:commandHome.x-56+i*44,y:commandHome.y+37})||p);",
             " const shelterCount=isCity?L.Houses.reduce((count,h)=>count+h.Types.length,0):L.Civilians;",
@@ -420887,6 +420799,9 @@
             "  lineGroup('intro',M.def.Lines.slice(0,2),'cityArrival');",
             " }else{",
             "  const box=O.ship.a.box;",
+            "  align(crew,guardHomes);",
+            "  for(const [i,a] of crew.entries()){a.hx=guardHomes[i].x;a.hy=guardHomes[i].y;}",
+            "  M.hub.cx=(guardHomes[0].x+guardHomes[1].x)/2;M.hub.cy=guardHomes[0].y-40;",
             "  for(const c of O.civs)snap(c,nearest(c)||guardHomes[0]);",
             "  const lands=[{x:1300,y:147},{x:1450,y:203},{x:1650,y:150},{x:1420,y:340},{x:box.x+box.w/2,y:box.y+box.h*.64}];",
             "  P.fleet=lands.map((pad,i)=>{",
@@ -420894,8 +420809,9 @@
             "   return {id:i+1,at:L.Departures[i],pad,gate:nearest({x:pad.x,y:pad.y+49})||commandHome,",
             "    width:i===4?box.w:225,angle:(i%2?-1:1)*.035,sprite:vessel,passengers:O.civs.filter((_,n)=>n%5===i),lift:0,departed:false};",
             "  });",
-            "  const personalPad=nearest({x:surface.right-167,y:O.end.y+120})||guardHomes[0];",
-            "  P.personal={sprite:sprite(),pad:personalPad,x:personalPad.x,y:personalPad.y,onboard:false};P.personal.sprite.anchor.set(.5,.64);P.personal.sprite.tint=0x8feaff;",
+            "  const personalPad={x:surface.right-82,y:O.end.y-17};",
+            "  const boarding=nearest({x:personalPad.x-32,y:personalPad.y+32})||guardHomes[0];",
+            "  P.personal={sprite:sprite(),pad:personalPad,boarding,x:personalPad.x,y:personalPad.y,onboard:false};P.personal.sprite.anchor.set(.5,.64);P.personal.sprite.tint=0x8feaff;",
             "  P.gate={x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2+70};P.portal=null;P.jack=null;   // the vertical portal and Jack appear only in the ending",
             "  lineGroup('intro',M.def.Lines,'departureIntro');",
             " }",
@@ -420954,7 +420870,7 @@
             "   case 'cityBriefing':case 'departureIntro':enable();break;",
             "   case 'cityFinal':P.prepared=true;cin('fade');break;",
             "   case 'everyoneSafe':",
-            "    crew.forEach((a,i)=>{boardRoute(a,P.personal.pad);a.delay=i*.38;});",
+            "    crew.forEach((a,i)=>{boardRoute(a,P.personal.boarding);a.delay=i*.38;});P.privateBoardFrom=null;",
             "    cin('boardPrivate');break;",
             "   case 'privateDialogue':cin('liftoff');O.sound('EngineStartup');break;",
             "   case 'jackDialogue':lineGroup('cinematic',M.def.Cinematic.slice(5),'shipReaction');break;",
@@ -421111,7 +421027,13 @@
             "   const walking=crew.map(a=>walk(a,dt,154));",
             "   if(!walking.some(Boolean)&&crew.every(a=>a.reachable&&!a.path.length)){",
             "    P.privateBoard=(P.privateBoard||0)+dt;",
-            "    for(const [i,a] of crew.entries())a.caveAlpha=1-progress(P.privateBoard,i*.24,i*.24+.5);",
+            "    P.privateBoardFrom||=crew.map(a=>({x:a.x,y:a.y}));",
+            "    for(const [i,a] of crew.entries()){",
+            "     const q=progress(P.privateBoard,i*.24,i*.24+.5),from=P.privateBoardFrom[i];",
+            "     a.tx=privateShip.x;a.ty=privateShip.y+6;",
+            "     a.x=from.x+(a.tx-from.x)*q;a.y=from.y+(a.ty-from.y)*q;",
+            "     a.caveAlpha=1-q;",
+            "    }",
             "    if(P.privateBoard<.75)return;",
             "    finishPrivateBoarding();",
             "   }else if(t>32||!walking.some(Boolean)&&crew.every(a=>!a.path.length)){",
@@ -421333,11 +421255,11 @@
             " O.sound=key=>scene.__audio?.play(key);",
             " O.say=(filter)=>{const M=scene.__missionStory;if(!M?.def?.Comms||M.none)return;for(const c of M.def.Comms.filter(filter))M.comms.push(c);};",
             " // ---- 1-4 spawning (the native wave queue)",
-            " O.spawnSpec=()=>O.mode==='Evacuation'&&O.phase>=0?L.Phases[O.phase]:null;",
-            " O.pick=ph=>{const mix=Object.entries(ph.Mix),tot=mix.reduce((n,[,w])=>n+w,0);let r=O.rand()*tot;for(const [t,w] of mix){if((r-=w)<0)return t;}return mix[0][0];};",
+            " if(O.mode==='Evacuation')O.slots=L.Phases.flatMap((phase,i)=>",
+            "  Array.from({length:Math.floor(60/phase.Interval)},(_,j)=>({at:i*60+(j+.7)*phase.Interval,type:phase.Pattern[j%phase.Pattern.length],phase:i})));",
+            " O.spawnSpec=index=>O.slots?.[index]?L.Phases[O.slots[index].phase]:null;",
             " O.feed=()=>{const m=scene.__waveManager;if(!m||!sv.get('WaveActive').getAsBoolean())return;",
-            "  const ph=L.Phases[O.phase];if(O.T<L.Duration){",
-            "   if(O.interval!==ph.Interval){O.interval=ph.Interval;sv.get('SpawnInterval').setNumber(ph.Interval);}   /* set on each phase change only, so other scripts may adjust it */while(m.queue.length-m.index<2){m.queue.push(O.pick(ph));O.stats.phaseSpawns[O.phase]++;}",
+            "  if(O.T<L.Duration){",
             "   sv.get('WaveSpawningFinished').setBoolean(false);sv.get('WaveEnemyCount').setNumber(m.queue.length);",
             "  }else if(m.queue.length>m.index)m.queue.length=m.index;   // 00:00: spawning stops",
             "  sv.get('EnemiesToSpawn').setNumber(Math.max(m.queue.length-m.index,O.departed?0:1));   // the wave stays open until the vessel has left",
@@ -421347,6 +421269,10 @@
             " O.ui=new PIXI.Container();run.root.addChild(O.ui);O.uiBg=new PIXI.Graphics();O.ui.addChild(O.uiBg);",
             " const T=(size,fill)=>{const t=run.text('',size,fill,true,O.ui);t.anchor.set(.5);return t;};",
             " O.uiMain=T(18,0xf2dca4);O.uiSub=T(11,0xc8d2e6);O.uiNote=T(10,0xffb08a);",
+            " if(O.mode==='Evacuation'){",
+            "  O.uiClock=T(22,0xffe3a8);",
+            "  O.uiMetrics=Array.from({length:3},()=>T(13,0xc8d2e6));",
+            " }",
             " O.float=[];O.floatText=(s,x,y,col)=>{const t=new PIXI.Text(s,{fontFamily:'Arial',fontSize:13,fill:col||0xffe7a8,fontWeight:'bold',stroke:0x140a06,strokeThickness:3});t.anchor.set(.5,1);t.zIndex=29500;world.addChild(t);t.position.set(x,y);O.float.push({t,age:0});};",
             " O.dispose=()=>{for(const d of [O.back,O.glow,O.fire,O.smoke,O.top,O.ui,O.scarG,O.ground])d?.destroy({children:true});for(const c of O.civs)c.sprite.destroy();for(const f of O.float)f.t.destroy();if(O.ship){O.ship.sprite.destroy();O.ship.shadow.destroy();}};",
             "",
@@ -421444,17 +421370,42 @@
             "if(O.started&&!run.finished&&step>0&&O.age>=O.oneShotAt){O.oneShotAt=O.age+6+O.rand()*8;const pool=O.mode==='Rescue'?['DistantExplosion','MetalCollapse','OutpostAlarm','FireFlare']:['DistantExplosion','MetalCollapse','ShipInstability'];O.sound(pool[Math.floor(O.rand()*pool.length)]);}",
             "// ---------------------------------------------------------------- the compact panel",
             "const {W,H,s:us,display}=run.screen(),font=(n,min=8)=>Math.max(n*us,min/display),hud=scene.getObjects('HUDPanel')[0],",
-            " hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56*us,mw=scene.__towerShopUI?.sidebarX||W;",
+            " hudBottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56*us,mw=scene.__towerShopUI?.gameArea?.right||W;",
             "const show=O.started&&!(run.finished&&M?.released)&&!(M?.modal?.()&&run.finished);O.ui.visible=show||O.mode==='Evacuation'&&!O.started&&!M?.modal?.();",
             "if(O.mode==='Evacuation')for(const o of scene.getObjects('WaveText'))o.hide();",
-            "if(O.ui.visible){",
+            "if(O.ui.visible&&O.mode==='Evacuation'){",
+            " const remaining=Math.ceil(Math.max(0,L.Duration-O.T)),clock=[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');",
+            " const dev=scene.__devCheats?.enabled()?scene.__devCheats.geometry().button:scene.__audio.geometry().button;",
+            " const type=game.__typography,margin=12/display,scale=Math.max(us,.8),width=Math.min(mw-2*margin,Math.max(470*us,330/display));",
+            " const x=(mw-width)/2,y=Math.max(hudBottom,dev.y+dev.h)+8/display,pad=10/display,cx=mw/2;",
+            " const evacuated=O.plan.fleet.reduce((sum,ship)=>sum+(ship.departed?ship.passengers.length:0),0);",
+            " const ready=Math.round(Math.min(1,O.T/L.Duration)*100);",
+            " O.uiClock.text=clock;",
+            " O.uiMain.text=O.state==='EVACUATION ACTIVE'?'EVACUATION IN PROGRESS':O.state;",
+            " const tr=game.__i18n,values=[",
+            "  tr.t('evac.evacuated',{count:evacuated,total:L.Civilians}),",
+            "  tr.t('evac.waiting',{count:L.Civilians-evacuated}),",
+            "  tr.t('evac.ready',{percent:ready})",
+            " ];",
+            " const clockSize=type.fit(O.uiClock,'numeric',{size:22,scale,display});",
+            " const status=type.fit(O.uiMain,'card',{size:15,scale,display,width:width-2*pad-clockSize.width-12/display,rows:2});",
+            " const row1=Math.max(clockSize.height,status.height),w=(width-2*pad)/3;",
+            " const measures=O.uiMetrics.map((t,i)=>{",
+            "  t.__i18nRaw=true;t.text=values[i];",
+            "  return type.fit(t,'caption',{width:w-6/display,scale,display,rows:2});",
+            " });",
+            " const row2=Math.max(...measures.map(m=>m.height)),h=2*pad+row1+row2+6/display;",
+            " O.uiClock.position.set(cx-(clockSize.width+status.width+12/display)/2+clockSize.width/2,y+pad+row1/2);",
+            " O.uiMain.position.set(O.uiClock.x+clockSize.width/2+12/display+status.width/2,y+pad+row1/2);",
+            " for(const [i,t] of O.uiMetrics.entries())t.position.set(x+pad+(i+.5)*w,y+pad+row1+6/display+row2/2);",
+            " O.uiSub.visible=O.uiNote.visible=false;",
+            " O.evacHUD={x,y,w:width,h,evacuated,waiting:L.Civilians-evacuated,ready};",
+            " O.uiBg.clear().lineStyle(1.2/display,0xc9a96a,.9).beginFill(0x0b0e22,.94).drawRoundedRect(x,y,width,h,7/display).endFill();",
+            " O.uiBg.lineStyle(.7/display,0x86629c,.55).moveTo(x+pad,y+pad+row1+3/display).lineTo(x+width-pad,y+pad+row1+3/display);",
+            "}",
+            "if(O.ui.visible&&O.mode==='Rescue'){",
             " let main,sub='',note='';",
-            " if(O.mode==='Evacuation'){",
-            "  const clk=O.T<L.Duration?String(Math.floor(Math.ceil(L.Duration-O.T)/60)).padStart(2,'0')+':'+String(Math.ceil(L.Duration-O.T)%60).padStart(2,'0'):'00:00';",
-            "  main=!O.started?'05:00  -  MISSION STARTING':clk+'  -  '+(O.state==='EVACUATION ACTIVE'?'EVACUATION IN PROGRESS':O.state);",
-            "  sub='EVACUATED '+O.aboard+' / '+L.Civilians+'     WAITING '+O.civs.filter(c=>c.state==='wait').length+'     SHIP READINESS '+Math.round(Math.min(1,O.T/L.Duration)*100)+'%';",
-            "  note=!O.started?'PRESS PLAY TO BEGIN THE EVACUATION':O.T>=L.Duration&&O.aboard<L.Civilians?'FINAL BOARDING':'';",
-            " }else{main='SURVIVORS RESCUED '+O.rescued+' / '+L.Houses.reduce((n,h)=>n+h.Types.length,0);sub='';}",
+            " main='SURVIVORS RESCUED '+O.rescued+' / '+L.Houses.reduce((n,h)=>n+h.Types.length,0);",
             " O.uiMain.text=main;O.uiSub.text=sub;O.uiNote.text=note;O.uiNote.visible=!!note;O.uiSub.visible=!!sub;",
             " const fit=(t,max,size,min)=>{t.style.fontSize=size;while(t.width>max&&t.style.fontSize>min)t.style.fontSize=Math.max(min,t.style.fontSize-.5);};",
             " const maxW=Math.min(520*us,mw*.62);fit(O.uiMain,maxW-24*us,font(O.mode==='Evacuation'?17:14,10),font(9,7));fit(O.uiSub,maxW-24*us,font(10.5,8),font(7.5,6));fit(O.uiNote,maxW-24*us,font(10,8),font(7.5,6));",
@@ -421555,13 +421506,7 @@
           "parameterObjects": "",
           "useStrict": true,
           "inlineCode": [
-            "// STAGE 1-5, opening and ending (scene.__missionStory.director, def.Finale 'jack'; user 2026-12-14).",
-            "// OPENING: the defenders' small ship lies wrecked in another part of the city. Warden helps Astra up, they look around, the vertical",
-            "// portal opens, Jack steps out, names himself (name card + soundtrack), sends his hounds and walks back; then the stage starts.",
-            "// He returns through the portal as the boss of the last wave (tools/jack-runtime.js), with his HP bar, sword strike and hound summon.",
-            "// ENDING (after a verified victory): Jack is still kneeling where he fell (scene.__jack.fallen). He raises one hand, laughs, the portal",
-            "// charges and pulls Warden and Astra in; he gets up, walks in after them and it closes. Skip gives the same final state.",
-            "// Presentation only: no waves, Gold, Lives or towers are touched. Actors are cut by the portal (scene.__rift), never just faded.",
+            "// Stage 1-5 follows the crash, then the fallen commander's final Rift.",
             "const scene=runtimeScene,M=scene.__missionStory,run=scene.__campaignRun;",
             "if(!M||M.none||!run||run.disposed||M.def?.Finale!=='jack'||!scene.__jack||!scene.__rift||!scene.__freePlacement)return;",
             "const time=scene.getTimeManager(),real=Math.min(.1,Math.max(0,time.getElapsedTime()/1000/Math.max(.01,time.getTimeScale()>0?time.getTimeScale():1)));",
@@ -421571,7 +421516,7 @@
             "",
             "function install(){",
             " const C=scene.getGame().__campaign,J=scene.__jack,R=scene.__rift,images=scene.getGame().getImageManager(),surface=scene.__chapterMap.config.Surface,world=scene.getLayer('').getRenderer().getRendererObject();",
-            " const {Warden,Astra}=M.actors,crew=[Warden,Astra],SC=J.config.PixelScale,PX=SC*2,L=M.def.Layout,A=J.config.Animations;",
+            " const {Warden,Astra}=M.actors,crew=[Warden,Astra],PX=J.config.PixelScale*2,L=M.def.Layout,A=J.config.Animations;",
             " const D=M.director={plan:{phase:'',age:0,shots:[]},ready:false,music:false,clock:0},P=D.plan;",
             " const sound=key=>scene.__audio?.play(key),clamp=v=>Math.max(0,Math.min(1,v)),span=(t,a,b)=>clamp((t-a)/(b-a)),smooth=q=>q*q*(3-2*q),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);",
             " const face=(a,b)=>Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?b.x<a.x?'Left':'Right':b.y<a.y?'Up':'Down';",
@@ -421586,7 +421531,7 @@
             " const ship={x:L.Decor[0].X,y:L.Decor[0].Y};let smoke=[],emit=0;const smokeG=new PIXI.Graphics();smokeG.zIndex=100+ship.y+20;world.addChild(smokeG);",
             " const posts=[];for(const q of L.Posts)posts.push(nearest({x:q[0],y:q[1]},posts));",
             " const start=[];for(const q of L.Start)start.push(nearest({x:q[0],y:q[1]},start));",
-            " // these two stand beside the finish gate of the map: no dome and no extra placement blocker on this stage",
+            " // The shield is visual. The existing finish and buildable area keep their footprints.",
             " M.shieldOn=false;M.shieldFade=0;scene.__freePlacement.extraBlockers=[];scene.__freePlacement.refresh();M.hub.x=posts[0].x;M.hub.y=posts[0].y;M.hub.cx=(posts[0].x+posts[1].x)/2;M.hub.cy=posts[0].y-46;",
             " crew.forEach((a,i)=>{a.hx=posts[i].x;a.hy=posts[i].y;snap(a,start[i]);a.caveAlpha=1;});",
             " Astra.down=1;Warden.face=face(Warden,Astra);",
@@ -421594,46 +421539,74 @@
             " const set=name=>{P.phase=name;P.age=0;P.shots.push(name);M.untitled=name!=='wakeTalk';};   // the stage title belongs to the first dialogue only",
             " const act=name=>{M.phase='outpostAction';M.d.root.visible=false;set(name);};",
             " const talk=(name,phase,a,b)=>{set(name);M.say(phase,(phase==='intro'?M.def.Lines:M.def.Cinematic).slice(a,b));};",
-            " const cues=()=>new Set([...Object.keys(scene.__audio?.voices?{}:{}),...(scene.__audio?.voices||[]).map(v=>v.key).filter(k=>/^(Jack|Rift|Ember|Fire|Tremor|MetalCollapse|GroundRumble|StoneCrack)/.test(k))]);",
-            " const quiet=()=>{const a=scene.__audio,own=cues();for(const v of a?.voices||[])if(own.has(v.key)){v.sound?.stop();v.end=a.now;}};",
+            " const quiet=()=>{const a=scene.__audio;for(const v of a?.voices||[])if(/^(Jack|Rift|Ember|Fire|Tremor|MetalCollapse|GroundRumble|StoneCrack)/.test(v.key)){v.sound?.stop();v.end=a.now;}};",
             " const old={line:M.onLine,modal:M.modal,release:M.release,dispose:M.dispose,next:M.next};",
             " M.onLine=line=>{old.line(line);if(!line)return;if(line.Voice)sound(line.Voice);else if(line.Speaker==='Warden'||line.Speaker==='Astra')sound('Ember'+line.Speaker);};",
             " M.modal=()=>old.modal()||M.phase==='outpostAction';",
-            " const card=()=>{P.card=0;D.music=true;};",
-            " const jackAt=(x,y,dir)=>{if(!P.jack||P.jack.dead)P.jack=J.puppet({x,y,dir,z:29570});return P.jack;};",
             " const openPortal=(x,y,side)=>{P.portal=R.open({x,y,side,z:29560});P.portal.story=true;return P.portal;};",
-            " const clearRift=()=>{if(P.portal&&!P.portal.done)P.portal.destroy();P.portal=null;if(P.jack&&!P.jack.dead)P.jack.destroy();P.jack=null;graphic.clear();glow.clear();};",
+            " const clearRift=()=>{P.portal?.destroy();P.portal=null;P.dust=[];graphic.clear();glow.clear();};",
             " const camera=(dt,subjects)=>{M.cameraReach=subjects?1.9:0;if(subjects)M.followOutpost(dt,subjects);else{M.caveCamera=null;scene.__cameraFocus=null;}};",
             " const enable=skipped=>{",
-            "  if(D.ready)return;quiet();clearRift();Astra.down=0;crew.forEach((a,i)=>{if(skipped)snap(a,posts[i]);a.face=i?'Left':'Right';a.caveAlpha=1;});",
-            "  J.dropTitle();P.card=null;D.music=true;D.ready=true;M.phase='';M.lines=null;M.d.root.visible=false;set('play');camera();M.afterIntro();if(M.phase==='card')M.age=0;",
+            "  if(D.ready)return;",
+            "  quiet();Astra.down=0;",
+            "  crew.forEach((a,i)=>{if(skipped)snap(a,posts[i]);a.face=i?'Left':'Right';a.caveAlpha=1;});",
+            "  M.shieldOn=true;M.shieldFade=0;sound('ShieldActivate');",
+            "  D.ready=true;M.phase='';M.lines=null;M.d.root.visible=false;set('play');camera();M.afterIntro();",
+            " };",
+            " const expireJack=()=>{",
+            "  if(P.jackDead)return;",
+            "  const j=P.jack;",
+            "  j.portal=null;j.heat=0;j.parts=[];j.tint=0x72717f;j.unlit=true;",
+            "  j.play('Defeat',true);j.frame=A.Defeat.Frames-1;j.draw();",
+            "  P.jackDead=true;",
             " };",
             " const finish=()=>{",
-            "  if(M.released)return;quiet();clearRift();if(J.fallen){J.fallen.pup.destroy();J.fallen=null;}",
-            "  for(const a of crew){a.path=[];a.caveAlpha=0;a.sprite.visible=false;a.shadow.clear();}",
-            "  D.music=false;M.comms.length=0;M.comm=null;camera();if(C.complete(run))M.unlock();old.release();",
+            "  if(M.released)return;",
+            "  quiet();expireJack();clearRift();P.closed=true;P.flash=0;",
+            "  for(const a of crew){snap(a,P.gate||{x:P.jack.x,y:P.jack.y});a.gone=true;a.caveAlpha=0;a.sprite.visible=false;a.shadow.clear();}",
+            "  D.music=false;M.comms.length=0;M.comm=null;camera();",
+            "  if(C.complete(run)){",
+            "   M.unlock();",
+            "   if(!C.save.JackDiedInEmberfall||!C.save.EmberfallDefendersInRift){",
+            "    C.save.JackDiedInEmberfall=true;C.save.EmberfallDefendersInRift=true;C.persist();",
+            "   }",
+            "  }",
+            "  old.release();",
             " };",
             " D.skip=()=>{M.stats.skipped=true;if(run.finished)finish();else enable(true);};",
-            " M.startJack=()=>{   // verified victory: the ending scene",
-            "  M.stats.cinematic=true;M.audioDuck(1);nav=M.outpostNavigation();const f=J.fallen,at=f||{x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2};if(f)f.story=true;",
-            "  P.jack=f?f.pup:J.puppet({x:at.x,y:at.y,dir:'Down',z:29570});P.jack.z=29570;P.jack.play('Kneel');P.jack.portal=null;J.fallen=null;",
-            "  P.dir=at.x<(surface.left+surface.right)/2?1:-1;P.gate={x:at.x+P.dir*240,y:Math.max(surface.top+275,Math.min(surface.bottom-20,at.y+14))};   // the whole disc stays on the map",
-            "  const goals=[];for(const [i,dx] of [[0,98],[1,142]])goals.push(nearest({x:at.x+P.dir*dx,y:at.y+(i?32:6)},goals));",
-            "  crew.forEach((a,i)=>{const from=nearest({x:goals[i].x+P.dir*190,y:goals[i].y+60});if(dist(a,goals[i])>520)snap(a,from);a.path=nav.route(a,goals[i]);a.goal=goals[i];a.delay=i*.25;a.caveAlpha=1;});act('gather');",
+            " M.startJack=()=>{",
+            "  M.stats.cinematic=true;M.audioDuck(.4);nav=M.outpostNavigation();",
+            "  const fallen=J.fallen,at=fallen||{x:run.boss.enemy.getCenterXInScene(),y:run.boss.enemy.getCenterYInScene()};",
+            "  P.jack=fallen?.pup||J.puppet({x:at.x,y:at.y,dir:'Down'});",
+            "  J.fallen=null;P.jack.z=29570;P.jack.play('Kneel');P.jack.portal=null;",
+            "  talk('fallenLook','cinematic',0,2);",
+            " };",
+            " const approach=()=>{",
+            "  const j=P.jack,s=j.x<(surface.left+surface.right)/2?1:-1;",
+            "  const goals=[];",
+            "  for(const [i,dx] of [[0,100],[1,150]])goals.push(nearest({x:j.x+s*dx,y:j.y+(i?38:12)},goals));",
+            "  crew.forEach((a,i)=>{a.path=nav.route(a,goals[i]);a.delay=i*.3;a.caveAlpha=1;});act('gather');",
+            " };",
+            " const lastRift=()=>{",
+            "  const mid={x:(Warden.x+Astra.x)/2,y:(Warden.y+Astra.y)/2};",
+            "  const j=P.jack,side=mid.x>j.x?1:-1;",
+            "  const x=Math.min(surface.right-100,Math.max(surface.left+100,mid.x+side*145));",
+            "  P.gate={x,y:Math.min(surface.bottom-24,Math.max(surface.top+260,mid.y+30))};",
+            "  act('cast');j.dir=x>j.x?'Right':'Left';j.play('PortalCast',true);sound('RiftCharge');",
             " };",
             " M.next=()=>{",
             "  switch(P.phase){",
-            "   case 'wakeTalk':act('lookAround');sound('DistantExplosion');break;",
-            "   case 'ruinTalk':act('rift');sound('RiftCharge');sound('GroundRumble');break;",
-            "   case 'jackTalk':act('reveal');P.jack.play('Phase',true);sound('JackAngryRoar');card();break;",
-            "   case 'jackLeave':act('withdraw');break;",
-            "   case 'vow':crew.forEach((a,i)=>{a.path=nav.route(a,posts[i]);a.delay=i*.3;});act('posts');break;",
-            "   case 'fallenTalk':act('cast');P.jack.play('PortalCast',true);sound('JackPortalLaugh');break;",
-            "   case 'shock':act('suction');sound('RiftSuction');P.portal?.suction();break;",
+            "   case 'wakeTalk':act('lookAround');break;",
+            "   case 'ruinTalk':act('armDefense');sound('StoryChime');break;",
+            "   case 'fallenLook':approach();break;",
+            "   case 'fallenTalk':lastRift();break;",
+            "   case 'struggleTalk':act('grip');break;",
+            "   case 'lastWords':act('die');break;",
+            "   case 'farewell':act('suction');break;",
             "   default:old.next();",
             "  }",
             " };",
-            " M.dispose=()=>{quiet();clearRift();for(const s of decor)s.destroy();graphic.destroy();glow.destroy();smokeG.destroy();old.dispose();};",
+            " M.dispose=()=>{quiet();clearRift();P.jack?.destroy();for(const s of decor)s.destroy();graphic.destroy();glow.destroy();smokeG.destroy();old.dispose();};",
             " // ---------------------------------------------------------------- drawing helpers",
             " const drawSmoke=dt=>{   // the wreck burns while the opening plays, then only smoulders",
             "  emit+=dt*(D.ready?2.2:9);while(emit>1){emit--;smoke.push({x:ship.x+(Math.random()-.4)*70,y:ship.y-18-Math.random()*24,age:0,life:1.4+Math.random()*1.5,hot:Math.random()<(D.ready?.12:.4),r:2+Math.floor(Math.random()*3)});}",
@@ -421652,49 +421625,101 @@
             "   if(!fly)for(let k=0;k<3;k++)graphic.beginFill(0x8a7c88,.8).drawRect(Math.round((px+s*(8+k*9)+Math.sin(D.clock*30+k)*4)/PX)*PX,Math.round(py/PX)*PX,PX*2,PX).endFill();}",
             "  a.x=a.tx=px;a.y=a.ty=py;",
             " };",
-            " // Jack crosses the disc: q 0 = fully inside the void, 1 = clear of it",
-            " const cross=(q,inward)=>{const p=P.jack,s=P.portal.side;p.portal=P.portal;p.x=P.portal.x+s*(-88+176*q);p.y=P.portal.y-6+4*q;p.depth=clamp(q*2.6);p.dir=(inward?-s:s)>0?'Right':'Left';p.play('Move');};",
+            " const handhold=()=>{",
+            "  const a=Warden,b=Astra,x=(a.x+b.x)/2,y=(a.y+b.y)/2-32,skin=0xffd6b1;",
+            "  graphic.lineStyle(5,0x332741,.9).moveTo(a.x,y+3).lineTo(x,y).lineTo(b.x,y+3)",
+            "   .lineStyle(3,skin,1).moveTo(a.x,y+3).lineTo(x,y).lineTo(b.x,y+3).lineStyle(0);",
+            "  graphic.beginFill(skin).drawRect(Math.round(x)-3,Math.round(y)-2,6,4).endFill();",
+            " };",
             " // ---------------------------------------------------------------- one frame",
             " D.tick=dt=>{",
             "  if(M.released)return;D.clock+=dt;P.age+=dt;const t=P.age;graphic.clear();glow.clear();drawSmoke(dt);",
             "  if(run.bossKilled)D.music=false;   // \"The Fallen Commander\" fades out with him",
-            "  if(P.card!=null){P.card+=dt/3.6;J.nameCard(P.card);if(P.card>=1)P.card=null;}",
             "  const j=P.jack,look=q=>{for(const a of crew)a.face=face(a,q);};",
             "  switch(P.phase){",
             "   case 'wake':   // Warden reaches Astra and helps her up",
-            "    if(t<1.1)Warden.face=face(Warden,Astra);else if(!P.helped){P.helped=true;Warden.path=[{x:Astra.x+(Warden.x<Astra.x?-38:38),y:Astra.y+2}];}",
+            "    if(t<1.1)Warden.face=face(Warden,Astra);else if(!P.helped){P.helped=true;const q=nearest({x:Astra.x+(Warden.x<Astra.x?-38:38),y:Astra.y+2},[Astra]);Warden.path=nav.route(Warden,q);}",
             "    walk(Warden,dt,92);if(t>1.1&&!Warden.path.length){P.lift=(P.lift||0)+dt;Warden.face=face(Warden,Astra);Astra.down=1-smooth(span(P.lift,.35,1.25));if(P.lift>1.7){Astra.face=face(Astra,Warden);talk('wakeTalk','intro',0,3);}}",
             "    camera(dt,[ship,...crew]);break;",
             "   case 'wakeTalk':camera(dt,[ship,...crew]);break;",
-            "   case 'lookAround':{const k=Math.floor(t/.62);Warden.face=['Left','Up','Right','Right'][Math.min(3,k)];Astra.face=['Right','Down','Left','Up'][Math.min(3,k)];camera(dt,t<.5||t>2.5?[ship,...crew]:[{x:L.Look[0],y:L.Look[1]},{x:L.Look[2],y:L.Look[3]}]);if(t>3.1)talk('ruinTalk','intro',3,5);break;}",
-            "   case 'ruinTalk':camera(dt,crew);break;",
-            "   case 'rift':{const g=L.Portal,s=g[2];if(!P.portal&&t>.7)openPortal(g[0],g[1],s);look({x:g[0],y:g[1]});",
-            "    if(t>2.1){if(!P.jack)jackAt(g[0],g[1],s>0?'Right':'Left');const q=span(t,2.1,4.0);if(q<1)cross(q,false);else{P.jack.portal=null;P.jack.x=g[0]+s*88;P.jack.y=g[1]-2;}if(!P.passed&&q>.35){P.passed=true;sound('RiftPass');sound('JackStep');for(const a of crew)a.hop=.6;}",
-            "     if(q>=1&&!P.rose){P.rose=true;P.jack.play('Entrance',true);sound('JackLowGrowl');}P.jack.heat=q>=1?.8:.2;if(P.rose&&t>4.0+A.Entrance.Duration)talk('jackTalk','intro',5,8);}",
-            "    camera(dt,[{x:g[0],y:g[1]-60},...(P.jack?[P.jack]:[]),...(t<1.6?crew:[])]);break;}",
-            "   case 'jackTalk':j.heat=.3;camera(dt,[j,...crew]);break;",
-            "   case 'reveal':j.heat=1;camera(dt,[{x:j.x,y:j.y-42}]);if(t>2.9){j.play('Idle');talk('jackLeave','intro',8,9);}break;",
-            "   case 'jackLeave':j.heat=.3;camera(dt,[j,...crew]);break;",
-            "   case 'withdraw':{const q=span(t,.2,2.1);if(t<.2)j.play('Idle');else if(q<1)cross(1-q,true);else if(!P.closed){P.closed=true;j.visible=false;j.portal=null;P.portal.close();}",
-            "    if(!P.back&&q>.4){P.back=true;sound('RiftPass');}camera(dt,[{x:P.portal?.x??L.Portal[0],y:(P.portal?.y??L.Portal[1])-50},...crew]);if(P.closed&&P.portal?.done){clearRift();P.closed=P.passed=P.back=false;look({x:L.Portal[0],y:L.Portal[1]});talk('vow','intro',9,11);}break;}",
-            "   case 'vow':camera(dt,crew);break;",
-            "   case 'posts':{const moving=crew.map(a=>walk(a,dt,165));camera(dt,crew);if(!moving.some(Boolean)||t>7)enable(true);break;}",
-            "   case 'gather':{const moving=crew.map(a=>walk(a,dt,185));j.play('Kneel');camera(dt,[j,...crew]);if(!moving.some(Boolean)||t>5){crew.forEach(a=>snap(a,a.goal));look(j);talk('fallenTalk','cinematic',0,3);}break;}",
-            "   case 'fallenTalk':look(j);camera(dt,[j,...crew]);break;",
-            "   case 'cast':{j.heat=span(t,.2,1.2);j.dir=P.dir>0?'Right':'Left';if(!P.portal&&t>1.15){openPortal(P.gate.x,P.gate.y,-P.dir);sound('GroundRumble');}if(P.portal&&t>2.6&&!P.charged){P.charged=true;P.portal.charge();sound('RiftCharge');}if(t>1.5)look(P.gate);",
-            "    camera(dt,t<1.1?[j,...crew]:[j,{x:P.gate.x,y:P.gate.y-60}]);if(t>3.8){for(const a of crew)a.hop=.8;talk('shock','cinematic',3,5);}break;}",
-            "   case 'shock':j.heat=1;dust(dt,.35);camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);break;",
-            "   case 'suction':{if(!P.from){P.from=true;for(const a of crew)a.from={x:a.x,y:a.y};}j.heat=1;dust(dt,t<3.4?1:.3);pull(Astra,span(t,.2,2.6));pull(Warden,span(t,.7,3.2));if(!P.in1&&Astra.gone){P.in1=true;sound('RiftPass');}if(!P.in2&&Warden.gone){P.in2=true;sound('RiftPass');}",
-            "    camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);if(t>3.9){P.portal.idle();sound('JackLaughSinister');act('rise');j.play('Rise',true);}break;}",
-            "   case 'rise':{j.heat=.6;const go=A.Rise.Duration+.25,s=P.portal.side,x0=P.x0??=j.x,y0=P.y0??=j.y,x1=P.portal.x+s*88,d=Math.abs(x1-x0),w=d/95,q=span(t,go,go+w);",
-            "    if(q>0&&q<1){j.play('Move');j.dir=-s>0?'Right':'Left';j.x=x0+(x1-x0)*q;j.y=y0+(P.portal.y-2-y0)*q;}else if(q>=1){const k=span(t,go+w,go+w+1.8);if(k<1)cross(1-k,true);else if(!P.closed){P.closed=true;j.visible=false;j.portal=null;P.portal.close();}if(!P.back&&k>.4){P.back=true;sound('RiftPass');}}",
-            "    camera(dt,[...(j.visible?[j]:[]),{x:P.gate.x,y:P.gate.y-60}]);if(P.closed&&P.portal.done)act('fade');break;}",
-            "   case 'fade':camera(dt,[{x:P.gate.x,y:P.gate.y-60}]);if(t>1.35)finish();break;",
+            "   case 'lookAround':{",
+            "    const k=Math.floor(t/.62);Warden.face=['Left','Up','Right','Right'][Math.min(3,k)];Astra.face=['Right','Down','Left','Up'][Math.min(3,k)];",
+            "    camera(dt,t<.5||t>2.5?[ship,...crew]:[{x:L.Look[0],y:L.Look[1]},{x:L.Look[2],y:L.Look[3]}]);",
+            "    if(t>3.1)talk('ruinTalk','intro',3,10);break;}",
+            "   case 'ruinTalk':look(M.i<2?ship:{x:L.Look[2],y:L.Look[3]});camera(dt,[ship,...crew]);break;",
+            "   case 'armDefense':{",
+            "    const x=Astra.x+19,y=Astra.y-32,k=span(t,.04,.75);",
+            "    glow.beginFill(0x6acbf8,.7).drawRect(x-3,y-3,6,6).endFill()",
+            "     .lineStyle(2,0xb584ff,.7*(1-k)).drawCircle(x,y,6+k*54).lineStyle(0);",
+            "    camera(dt,crew);",
+            "    if(t>.8){crew.forEach((a,i)=>{a.path=nav.route(a,posts[i]);a.delay=i*.3;});act('posts');}",
+            "    break;}",
+            "   case 'posts':{",
+            "    const moving=crew.map(a=>walk(a,dt,165));camera(dt,crew);",
+            "    if(!moving.some(Boolean))enable(crew.some((a,i)=>dist(a,posts[i])>1));break;}",
+            "   case 'play':",
+            "    if(J.intro){D.music=true;P.entrance=true;camera(dt,[J.intro.e.__jackState.pup]);}",
+            "    else if(P.entrance){P.entrance=false;camera();}",
+            "    break;",
+            "   case 'fallenLook':look(j);camera(dt,[j,...crew]);break;",
+            "   case 'gather':{",
+            "    const moving=crew.map(a=>walk(a,dt,220));camera(dt,[j,...crew]);",
+            "    if(!moving.some(Boolean)){look(j);talk('fallenTalk','cinematic',2,7);}break;}",
+            "   case 'fallenTalk':j.heat=.15+j.clock%1*.18;look(j);camera(dt,[j,...crew]);break;",
+            "   case 'cast':",
+            "    if(t>.65&&!P.portal){",
+            "     openPortal(P.gate.x,P.gate.y,P.gate.x>Warden.x?-1:1);sound('GroundRumble');sound('StoneCrack');",
+            "    }",
+            "    j.heat=1-span(t,.7,2.8);",
+            "    if(P.portal){dust(dt,.45);look(P.gate);}",
+            "    camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);",
+            "    if(t>1.7){P.portal.suction();sound('RiftSuction');for(const a of crew){a.from={x:a.x,y:a.y};a.hop=.42;}talk('struggleTalk','cinematic',7,9);}",
+            "    break;",
+            "   case 'struggleTalk':",
+            "    dust(dt,.7);pull(Astra,.14+Math.sin(D.clock*7)*.025);camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);break;",
+            "   case 'grip':{",
+            "    dust(dt,.76);",
+            "    const q=smooth(span(t,0,.85)),s=P.portal.side;",
+            "    Warden.x=Warden.tx=Warden.from.x+(Astra.x+s*24-Warden.from.x)*q;",
+            "    Warden.y=Warden.ty=Warden.from.y+(Astra.y-Warden.from.y)*q;",
+            "    pull(Astra,.19);handhold();camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);",
+            "    if(t>1){P.gripped=true;for(const a of crew)a.from={x:a.x,y:a.y};j.play('Kneel');talk('farewell','cinematic',9,11);}break;}",
+            "   case 'lastWords':",
+            "    dust(dt,.3);camera(dt,[j]);break;",
+            "   case 'die':",
+            "    dust(dt,.25);camera(dt,[j]);",
+            "    if(!P.laughed){P.laughed=true;sound('JackLaughSinister');}",
+            "    if(t>.8&&!P.exhale){P.exhale=true;j.play('Defeat',true);sound('JackDeath');}",
+            "    j.dyingGlow=1-span(t,.8,.8+A.Defeat.Duration);j.heat=.3*j.dyingGlow;",
+            "    if(t>=.8+A.Defeat.Duration){",
+            "     expireJack();sound('JackIdleBreath');P.flash=1;sound('RiftPass');P.portal.close();act('collapse');",
+            "    }",
+            "    break;",
+            "   case 'farewell':",
+            "    dust(dt,.8);pull(Astra,.15);pull(Warden,.15);handhold();camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);break;",
+            "   case 'suction':{",
+            "    dust(dt,1);pull(Astra,span(t,-.45,2.55));pull(Warden,span(t,-.42,2.7));",
+            "    if(!Astra.gone&&!Warden.gone)handhold();",
+            "    camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);",
+            "    if(Astra.gone&&Warden.gone){",
+            "     for(const a of crew)P.portal.leave(a.name);",
+            "     P.portal.idle();act('afterAbsorption');",
+            "    }",
+            "    break;}",
+            "   case 'afterAbsorption':",
+            "    dust(dt,.32);j.dir=P.gate.x>j.x?'Right':'Left';j.heat=.08;camera(dt,[j]);",
+            "    if(t>.9)talk('lastWords','cinematic',11,12);break;",
+            "   case 'collapse':",
+            "    P.flash=Math.max(0,1-t*2);if(!P.portal.done)dust(dt,.38);",
+            "    camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);",
+            "    if(P.portal.done&&t>2.1){P.closed=true;act('fade');}",
+            "    break;",
+            "   case 'fade':camera(dt,[j]);if(t>1.35)finish();break;",
             "  }",
             "  // Astra lying on the ground beside the wreck (the same sprite, turned), then helped upright",
             "  Astra.sprite.rotation=-1.45*(Astra.down||0);if(Astra.down)Astra.sprite.position.set(Astra.x+18*Astra.down,Astra.y-8*Astra.down);",
             "  if(!D.ready||run.finished)for(const a of crew)if(a.sprite.visible)a.sprite.zIndex=29540+Math.round((a.y-surface.top)/60);",
-            "  if(P.portal&&!P.portal.done)P.portal.tick(dt);if(P.jack&&!P.jack.dead){P.jack.tick(dt);P.jack.draw();}",
+            "  if(P.portal&&!P.portal.done)P.portal.tick(dt);if(P.jack&&!P.jackDead){P.jack.tick(dt);P.jack.draw();}",
             " };",
             " // plays every time, like 1-3 and 1-4; Skip is always offered",
             " M.lines=null;M.i=0;M.d.root.visible=false;M.startCard=false;act('wake');sound('MetalCollapse');",
@@ -421834,7 +421859,7 @@
                 "const box=(layer,r,fill,border=C.border,radius=10,alpha=1)=>index.graphics[layer].lineStyle(1,border,.8).beginFill(fill,alpha).drawRoundedRect(r.x,r.y,r.w,r.h,radius).endFill();",
                 "const line=(layer,a,b,c,d,color=C.border)=>index.graphics[layer].lineStyle(1,color,.6).moveTo(a,b).lineTo(c,d);",
                 "const text=(key,value,px,py,ww,size=13,color=C.white,bold=false,layer='IndexUI')=>{",
-                " const o=index.ensure(key,'IndexText',layer,3);o.setString(String(value));o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.setWrapping(true);o.setWrappingWidth(Math.max(20,ww));o.setPosition(px,py);o.hide(false);index.measuredTexts.push({key,object:o,x:px,y:py,w:ww});return o;",
+                " const o=index.ensure(key,'IndexText',layer,3);o.setString(String(value));o.setBold(bold);o.setColor(color);game.__typography.native(o,size,{width:Math.max(20,ww),wrap:true});o.setPosition(px,py);o.hide(false);index.measuredTexts.push({key,object:o,x:px,y:py,w:ww});return o;",
                 "};",
                 "const label=(key,value,px,py,ww,layer='IndexDetail',color='192;173;123')=>text(key,value,px,py,ww,10,color,true,layer);",
                 "const g=index.graphics.IndexUI;g.beginFill(0x050610,.88).drawRect(0,0,width,height).endFill();box('IndexUI',{x,y,w,h},0x101024,0x797098,15,.99);",
@@ -421945,7 +421970,7 @@
                 "  }",
                 "  if(e.id==='Jack'&&sv.has('JackConfig')){",
                 "   const jc=sv.get('JackConfig').toJSObject(),H=jc.HoundSummon;",
-                "   paragraph('jackSkill','Plants his burning sword and tears the ground open: '+H.BatchSize*H.Batches+' Void Hounds rise in two packs. Cooldown: '+H.CooldownMin+'-'+H.CooldownMax+' s after the last hound. His sword strike staggers one tower for '+jc.Attack.Stagger+' s. Never shielded.');",
+                "   paragraph('jackSkill',H.BatchSize*H.Batches+' Void Hounds rise in two packs. Cooldown: '+H.CooldownMin+'-'+H.CooldownMax+' s after recovery. His fireball stuns one tower for '+jc.Attack.Stagger+' s.');",
                 "   if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');",
                 "  }",
                 "  if(e.id==='Queen'&&sv.has('QueenConfig')){",
@@ -422063,7 +422088,7 @@
                 "  const evolutionId=evolution?.type(tower),tier=evolutionId?evolution.tier(tower):0;",
                 "  const hasUpgrades=!evolutionId,cfg=hasUpgrades?sv.get(isNebula?'NebulaBloomConfig':isPrism?'SolarPrismConfig':'StarCannonConfig').toJSObject():null;",
                 "  const panel=(key,x,y,width,height,color=\"255;255;255\",name=\"SelectedPanelBackground\",z=1)=>{const o=ui.ensure(key,name,z);o.setPosition(x,y);o.setWidth(width);o.setHeight(height);o.setColor(color);o.setOpacity(255);o.hide(false);return o;};",
-                "  const text=(key,value,x,y,width,size=13,color=\"240;230;255\",bold=false)=>{const o=ui.ensure(key,\"SelectedPanelText\",4);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(width);o.setTextAlignment(\"left\");o.setString(String(value));o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.hide(false);return o;};",
+                "  const text=(key,value,x,y,width,size=13,color=\"240;230;255\",bold=false)=>{const o=ui.ensure(key,\"SelectedPanelText\",4);o.setPosition(x,y);o.setTextAlignment(\"left\");o.setString(String(value));o.setBold(bold);scene.getGame().__typography.native(o,size,{width,wrap:true});o.setColor(color);o.hide(false);return o;};",
                 "  panel(\"frame\",0,0,w,h);",
                 "  panel(\"header\",12,10,w-24,42,\"255;255;255\",\"SelectedPanelPlaque\",2);",
                 "  text(\"title\",v.get(\"TowerName\").getAsString().toUpperCase(),22,22,w-66,17,\"243;234;255\",true);",
@@ -422230,7 +422255,7 @@
                 "  layer.setCameraZoom(s);layer.setCameraX(game.getGameResolutionWidth()/2/s-x/s);layer.setCameraY(game.getGameResolutionHeight()/2/s-y/s);",
                 "  ui.screenRect={x,y,w:w*s,h:h*s};",
                 "  const panel=(k,x,y,w,h,name='SelectedPanelPlaque',color='255;255;255',z=2)=>{const o=ui.ensure(k,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.hide(false);};",
-                "  const text=(k,t,x,y,w,size,color='234;224;255',bold=false,align='left')=>{const o=ui.ensure(k,'SelectedPanelText',5);o.setPosition(x,y);o.setWrapping(true);o.setWrappingWidth(w);if(o.getString()!==t)o.setString(t);if(o.getCharacterSize()!==size)o.setCharacterSize(size);if(o.isBold()!==bold)o.setBold(bold);o.setColor(color);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.hide(false);};",
+                "  const text=(k,t,x,y,w,size,color='234;224;255',bold=false,align='left')=>{const o=ui.ensure(k,'SelectedPanelText',5);o.setPosition(x,y);if(o.getString()!==t)o.setString(t);scene.getGame().__typography.native(o,size,{width:w,wrap:true});if(o.isBold()!==bold)o.setBold(bold);o.setColor(color);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.hide(false);};",
                 "  const button=(id,x,y,w,h,label,tone,enabled=true)=>{",
                 "   const hover=ui.hover===id&&enabled;ui.buttons.push({id,x,y,w,h,enabled});",
                 "   panel(id,x,y,w,h,'SelectedPanelPlaque',!enabled?'110;102;128':tone==='gold'?(hover?'255;244;214':'255;230;176'):(hover?'211;230;255':'176;164;204'));",
@@ -423047,7 +423072,8 @@
         "  return {owner:o,x,y,r};",
         " };",
         " p.refresh=()=>{",
-        "  p.blockers=[...get('Ground_Decoration').filter(o=>o.getVariables().get('Blocking').getAsBoolean()),...get('SpawnMarker'),...get('BaseMarker')].map(p.blockedCircle).concat(p.extraBlockers||[]);   // extraBlockers: story actors' shield (1-1)",
+        "  const baseMarkers=scene.__campaignRun?.level.Id==='1-5'?[]:get('BaseMarker');",
+        "  p.blockers=[...get('Ground_Decoration').filter(o=>o.getVariables().get('Blocking').getAsBoolean()),...get('SpawnMarker'),...baseMarkers].map(p.blockedCircle).concat(p.extraBlockers||[]);   // extraBlockers: story actors' shield (1-1)",
         "",
         " };",
         " p.footprintMargin=6;",
@@ -423812,9 +423838,8 @@
                     "// Art: a pixel sheet per view plus a glow sheet (burning cracks, eyes, fire) drawn on top with a pulse. j.puppet() is the one",
                     "// actor that draws him, in combat and in the Stage 1-4 / 1-5 story scenes; scene.__rift (rift-portal-runtime.js) cuts him at the portal.",
                     "// ARRIVAL: the vertical portal opens on the road, he steps through it, raises his head and ignites; name card.",
-                    "// SWORD STRIKE: stops, swings, and a wave of fire staggers the nearest tower for a moment (read through scene.__king.stunned).",
-                    "// UNDEAD HOUND SUMMON: raises and plants his sword; five Void Hounds climb out of the road near him, five more one second later.",
-                    "//   The cooldown (25-30 s) starts when the last hound is out. His defeat cancels every hound that has not emerged.",
+                    "// FIREBALL: one tower is staggered for three simulation seconds through scene.__king.stunned.",
+                    "// UNDEAD HOUND SUMMON: ten hounds rise at a time, one second apart; cooldown starts after recovery.",
                     "// FURY: at half HP he roars and his cracks burn brighter (looks only; no stat changes).",
                     "// DEFEAT: he kneels on his sword and stays on the field (j.fallen) until the ending scene (tools/jack-story-runtime.js) takes him.",
                     "// The card portal and Vanguard Squires below (config.Summon) are no longer Jack's: the Chapter 5 Joker still calls them.",
@@ -423903,7 +423928,7 @@
                     "  for(let k=0;k<26;k++)j.spark(st.spot.x,st.spot.y-10,k%3?COL.crimson:COL.violet,90);j.stats.portals++;play('JackPortal');j.fx.push({kind:'callout',x:st.spot.x,y:st.spot.y-70,start:j.now,life:1.8,count:st.planned});};",
                     " j.closePortal=(st,cancel=false)=>{const p=st.portal;if(!p||p.closing)return;p.closing=true;p.closeStart=j.now;j.stats.closed++;if(cancel)j.stats.cancelled++;",
                     "  j.fx.push({kind:'residue',x:p.x,y:p.y,start:j.now,life:3.2});for(let k=0;k<12;k++)j.spark(p.x,p.y,COL.ember,45);};",
-                    " // One enemy placed on the road by a boss skill: native type, native AI, the wave's HP / speed scaling, a small fixed reward,",
+                    " // One enemy placed on the road by a boss skill: native type, native AI, the wave's HP / speed scaling and the caller's reward,",
                     " // counted by the wave like the boss reserves.",
                     " j.fieldEnemy=(type,at,facing,reward,owner)=>{",
                     "  const stats=types[type],e=scene.createObject('Enemy'),v=e.getVariables(),prefix=stats.AnimationPrefix||(type==='VoidHound'?'Hound':'Nova'),own=!!Q&&type===Q.Type;",
@@ -423954,7 +423979,7 @@
                     "  p.draw=()=>{",
                     "   if(p.dead)return;const v=C.Views[p.dir],t=j.texture(p.dir,p.mode,p.frame),g=j.texture(p.dir,p.mode,p.frame,true),low=['Defeat','Kneel'].includes(p.mode);",
                     "   // the lava breathes: the glow sheet is added on top with a slow pulse, stronger while he casts, rages or roars",
-                    "   const pulse=.5+.5*Math.sin(p.clock*(low?1.6:2.8)),lit=Math.min(1,(low?.1:.3)+(low?.2:.34)*pulse+.4*p.heat);",
+                    "   const pulse=.5+.5*Math.sin(p.clock*(low?1.6:2.8)),lit=p.unlit?0:Math.min(1,(low?.1:.3)+(low?.2:.34)*pulse+.4*p.heat)*(p.dyingGlow??1);",
                     "   box.zIndex=p.z??100+Math.round(p.y);box.position.set(p.x,p.y);box.visible=p.visible;box.alpha=p.alpha;",
                     "   const P=p.portal&&!p.portal.done?p.portal:null,out=P?Math.max(0,Math.min(1,((p.x-P.x)*P.side+40)/90)):1;",
                     "   for(const s of [body,glow,haze])s.anchor.set(v.Anchor[0],v.Anchor[1]);",
@@ -423987,37 +424012,43 @@
                     " const enter=(e,st,phase)=>{st.phase=phase;st.phaseStart=j.now;st.hold=null;j.hold(e,st);};",
                     " const resume=(e,st)=>{st.phase='walk';st.phaseStart=j.now;st.hold=null;st.casting=false;const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Moving');};",
                     " // ---------------------------------------------------------------- Undead Hound Summon",
-                    " // Ten places on the road around him, two abreast: never in a tower, never off the route, never close to the Finish.",
+                    " // Reserve both packs before casting. Route samples keep every hound on a native waypoint.",
                     " j.houndSpots=e=>{",
                     "  const R=j.route(),q=j.progress(e),late=q>HS.MaxRouteProgress,P=scene.__freePlacement,towers=P?P.towers().map(t=>[...P.center(t),P.radius(t)]):[],out=[],want=HS.BatchSize*HS.Batches;if(late)j.stats.fallback++;",
-                    "  const clear=(x,y)=>towers.every(([a,b,r])=>Math.hypot(a-x,b-y)>r+HS.TowerClearance)&&out.every(o=>Math.hypot(o.x-x,o.y-y)>=HS.Spacing*.85);",
-                    "  for(let k=2;k<60&&out.length<want;k++)for(const s of late?[-1]:[1,-1])for(const side of [1,-1]){",
+                    "  const surface=scene.__chapterMap.config.Surface,clearance=HS.TowerClearance;",
+                    "  const clear=(x,y)=>x>=surface.left+clearance&&x<=surface.right-clearance&&y>=surface.top+clearance&&y<=surface.bottom-clearance&&",
+                    "   towers.every(([a,b,r])=>Math.hypot(a-x,b-y)>r+clearance)&&",
+                    "   (P?.blockers||[]).every(o=>o.poly?!P.polygon(x,y,clearance+o.margin,o.poly):Math.hypot(x-o.x,y-o.y)>clearance+o.r)&&",
+                    "   out.every(o=>Math.hypot(o.x-x,o.y-y)>=HS.Spacing*.85);",
+                    "  for(let k=2;k<=Math.ceil(R.total/(HS.Spacing*.6))&&out.length<want;k++)for(const s of late?[-1]:[1,-1])for(const side of [1,-1]){",
                     "   if(out.length>=want)break;const at=q+s*(k*HS.Spacing*.6+10)/R.total;if(at<.004||at>.93)continue;const p=j.pointAt(at),a=R.pts[p.waypoint-1],b=R.pts[p.waypoint],L=Math.hypot(b.x-a.x,b.y-a.y)||1;",
                     "   const x=p.x-(b.y-a.y)/L*HS.Lateral*side,y=p.y+(b.x-a.x)/L*HS.Lateral*side;",
                     "   if(clear(x,y))out.push({x,y,waypoint:p.waypoint,progress:at,dir:Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?b.x<a.x?'Left':'Right':b.y<a.y?'Up':'Down'});}",
                     "  return out;",
                     " };",
                     " j.beginSummon=(e,st)=>{",
-                    "  enter(e,st,'summon');st.casting=true;st.castStart=j.now;st.castCount++;st.batches=0;st.spots=j.houndSpots(e);st.rumbled=false;",
-                    "  const v=e.getVariables();v.get('IsCasting').setBoolean(true);v.get('EnemyState').setString('Summoning');v.get('SkillAppliedThisCast').setBoolean(false);j.stats.charges++;play('JackSummonRoar');",
+                    "  const spots=j.houndSpots(e);",
+                    "  if(spots.length!==HS.BatchSize*HS.Batches){st.nextSummon=j.now+2;return false;}",
+                    "  enter(e,st,'summon');st.casting=true;st.castStart=j.now;st.castCount++;st.batches=0;st.spots=spots;st.rumbled=false;",
+                    "  const v=e.getVariables();v.get('IsCasting').setBoolean(true);v.get('EnemyState').setString('Summoning');v.get('SkillAppliedThisCast').setBoolean(false);j.stats.charges++;play('JackSummonRoar');return true;",
                     " };",
                     " j.riseBatch=(e,st)=>{",
                     "  const batch=st.spots.slice(st.batches*HS.BatchSize,(st.batches+1)*HS.BatchSize);st.batches++;j.stats.batches++;",
-                    "  batch.forEach((s,k)=>j.rifts.push({...s,owner:st.id,start:j.now+k*.045,out:false}));play('RiftEmerge');play('StoneCrack');",
+                    "  batch.forEach((s,k)=>j.rifts.push({...s,owner:st.id,start:j.now+k*.025,out:false}));play('RiftEmerge');play('StoneCrack');",
                     "  if(st.batches===1){st.releaseCount++;j.stats.summons++;e.getVariables().get('SkillAppliedThisCast').setBoolean(true);j.fx.push({kind:'callout',x:e.getCenterXInScene(),y:e.getCenterYInScene()-165,start:j.now,life:1.9,label:'VOID HOUNDS RISING  x',count:st.spots.length});}",
                     " };",
                     " j.cancelRifts=id=>{for(const r of j.rifts)if(r.owner===id&&!r.out&&!r.cancelled){r.cancelled=j.now;j.stats.cancelled++;}};",
-                    " // ---------------------------------------------------------------- Sword Strike: a wave of fire staggers one tower",
+                    " // ---------------------------------------------------------------- Fireball: the existing one-tower target and stagger contract",
                     " j.staggered=t=>{const r=t&&j.staggers.get(t.getUniqueId());return !!r&&r.tower===t&&j.now<r.until;};",
                     " j.target=e=>{const P=scene.__freePlacement;if(!P)return null;const x=e.getCenterXInScene(),y=e.getCenterYInScene();let best=null,d=AT.Range;",
                     "  for(const t of P.towers()){const [a,b]=P.center(t),n=Math.hypot(a-x,b-y);if(n<d&&!j.staggered(t)){best=t;d=n;}}return best;};",
                     " j.beginAttack=(e,st,tower)=>{",
                     "  const [tx,ty]=scene.__freePlacement.center(tower),dx=tx-e.getCenterXInScene(),dy=ty-e.getCenterYInScene();enter(e,st,'attack');st.facing=Math.abs(dx)>Math.abs(dy)?dx<0?'Left':'Right':dy<0?'Up':'Down';",
-                    "  st.target=tower;st.struck=false;st.pup.play('Attack',true);j.stats.attacks++;play('JackAttackGrunt');",
+                    "  st.target=tower;st.struck=false;st.pup.play('Cast',true);j.stats.attacks++;play('JackAttackGrunt');play('FireGather');",
                     " };",
                     " j.strike=(e,st)=>{",
-                    "  st.struck=true;play('SwordSwing');const P=scene.__freePlacement,t=st.target;if(!P.towers().includes(t))return;const [tx,ty]=P.center(t),x=e.getCenterXInScene(),y=e.getCenterYInScene()-40;",
-                    "  j.slashes.push({x,y,tx,ty:ty-14,tower:t,start:j.now,dur:Math.max(.12,Math.hypot(tx-x,ty-y)/AT.SlashSpeed),hit:false});",
+                    "  st.struck=true;const P=scene.__freePlacement,t=st.target;if(!P.towers().includes(t))return;const [tx,ty]=P.center(t),{x,y}=j.palm(st.pup);",
+                    "  play('FireThrow');j.slashes.push({x,y,tx,ty:ty-14,tower:t,owner:st.id,start:j.now,dur:Math.max(.12,Math.hypot(tx-x,ty-y)/AT.SlashSpeed),hit:false});",
                     " };",
                     " // ---------------------------------------------------------------- one frame of behaviour",
                     " j.beforeMove=e=>{",
@@ -424030,7 +424061,7 @@
                     "  if(st.phase==='walk'){",
                     "   st.hold=null;v.get('SkillCooldown').setNumber(Math.max(0,st.nextSummon-j.now));",
                     "   if(!st.fury&&h.Health()<=h.MaxHealth()*C.Fury.Threshold){st.fury=true;j.stats.furies++;enter(e,st,'fury');play('JackAngryRoar');v.get('EnemyState').setString('Enraged');return false;}",
-                    "   if(j.now+1e-8>=st.nextSummon){j.beginSummon(e,st);return false;}",
+                    "   if(j.now+1e-8>=st.nextSummon&&j.beginSummon(e,st))return false;",
                     "   if(j.now+1e-8>=st.nextAttack&&st.nextSummon-j.now>1.2){const t=j.target(e);if(t){j.beginAttack(e,st,t);v.get('EnemyState').setString('Attacking');return false;}}",
                     "   v.get('EnemyState').setString('Moving');return true;",
                     "  }",
@@ -424038,32 +424069,42 @@
                     " };",
                     " j.update=()=>{",
                     "  for(const e of j.actors.values()){",
-                    "   const st=e.__jackState;if(st.dying||!alive(e))continue;const age=j.now-st.phaseStart+1e-8;",
+                    "   const st=e.__jackState;",
+                    "   if(st.dying||!alive(e)){j.cancelRifts(st.id);continue;}",
+                    "   const age=j.now-st.phaseStart+1e-8;",
                     "   if(st.phase==='summon'){",
                     "    if(!st.rumbled&&age>=HS.Windup*.55){st.rumbled=true;play('GroundRumble');}",
                     "    while(st.batches<HS.Batches&&age>=HS.Windup+st.batches*HS.BatchDelay)j.riseBatch(e,st);",
-                    "    if(st.batches>=HS.Batches&&!j.rifts.some(r=>r.owner===st.id&&!r.out)&&age>=HS.Windup+(HS.Batches-1)*HS.BatchDelay+HS.RiseDuration+HS.RecoverDuration){st.nextSummon=j.now+j.cooldown(st);st.nextAttack=Math.max(st.nextAttack,j.now+3);st.warned=false;play('JackSummonDone');resume(e,st);}",
+                    "    if(st.batches>=HS.Batches&&!j.rifts.some(r=>r.owner===st.id)&&age>=HS.Windup+(HS.Batches-1)*HS.BatchDelay+HS.RiseDuration+HS.RecoverDuration){st.nextSummon=j.now+j.cooldown(st);st.nextAttack=Math.max(st.nextAttack,j.now+3);st.warned=false;play('JackSummonDone');resume(e,st);}",
                     "   }else if(st.phase==='attack'){",
-                    "    if(!st.struck&&age>=C.Animations.Attack.Duration*AT.ImpactAt)j.strike(e,st);",
-                    "    if(age>=C.Animations.Attack.Duration){st.nextAttack=j.now+AT.Cooldown;resume(e,st);}",
+                    "    if(!st.struck&&age>=C.Animations.Cast.Duration*AT.ImpactAt)j.strike(e,st);",
+                    "    if(age>=C.Animations.Cast.Duration){st.nextAttack=j.now+AT.Cooldown;resume(e,st);}",
                     "   }else if(st.phase==='fury'&&age>=C.Fury.Duration)resume(e,st);",
                     "  }",
-                    "  for(const r of j.rifts)if(!r.out&&!r.cancelled&&j.now-r.start>=HS.RiseDuration*HS.EmergeAt){r.out=true;const e=j.fieldEnemy(HS.Type,r,r.dir,HS.Reward,r.owner);j.stats.hounds++;j.stats.houndSpots.push([Math.round(e.getCenterXInScene()),Math.round(e.getCenterYInScene())]);if(j.stats.hounds%5===1)play('HoundGrowl');}",
+                    "  for(const r of j.rifts){",
+                    "   if(r.out||r.cancelled||j.now-r.start<HS.RiseDuration*HS.EmergeAt)continue;",
+                    "   r.out=true;",
+                    "   const reward=scene.__campaignRun?.rewardFor(HS.Type)??types[HS.Type].Reward;",
+                    "   const e=j.fieldEnemy(HS.Type,r,r.dir,reward,r.owner);j.stats.hounds++;",
+                    "   j.stats.houndSpots.push([Math.round(e.getCenterXInScene()),Math.round(e.getCenterYInScene())]);",
+                    "   if(j.stats.hounds%5===1)play('HoundGrowl');",
+                    "  }",
                     "  j.rifts=j.rifts.filter(r=>{const gone=r.cancelled?j.now-r.cancelled>.35:j.now-r.start>=HS.RiseDuration;if(gone&&r.art){r.hound.mask=null;r.art.destroy({children:true,texture:false,baseTexture:false});r.art=null;}return !gone;});",
-                    "  for(const s of j.slashes)if(!s.hit&&j.now-s.start>=s.dur){s.hit=true;play('SwordImpact');if(scene.__freePlacement?.towers().includes(s.tower)){j.staggers.set(s.tower.getUniqueId(),{tower:s.tower,start:j.now,until:j.now+AT.Stagger});j.stats.staggers++;}}",
+                    "  for(const s of j.slashes)if(!s.hit&&j.now-s.start>=s.dur){s.hit=true;play('FireImpact');if(scene.__freePlacement?.towers().includes(s.tower)){j.staggers.set(s.tower.getUniqueId(),{tower:s.tower,start:j.now,until:j.now+AT.Stagger});j.stats.staggers++;}}",
                     "  j.slashes=j.slashes.filter(s=>{const gone=j.now-s.start>=s.dur+.5;if(gone)s.art?.destroy();return !gone;});",
                     "  if(j.staggers.size){const standing=new Set(scene.__freePlacement?.towers()||[]);for(const [id,r] of j.staggers)if(j.now>=r.until||!standing.has(r.tower))j.staggers.delete(id);}",
                     " };",
                     " j.setAnimation=(e,requested)=>{",
                     "  if(j.isSquire(e))return j.sqSetAnimation(e,requested);",
                     "  const st=j.ensure(e),v=e.getVariables(),dir=st.phase==='attack'?st.facing:st.hold?.facing||v.get('Facing').getAsString()||'Right';",
-                    "  const moving=(requested||'').includes('Move'),mode=st.dying?'Defeat':st.phase==='summon'?'Summon':st.phase==='attack'?'Attack':st.phase==='fury'?'Phase':moving?'Move':j.now<st.hitUntil?'Hit':'Idle',name='Jack'+(moving?'Move_':'Idle_')+(v.get('Facing').getAsString()||'Right');",
+                    "  const moving=(requested||'').includes('Move'),mode=st.dying?'Defeat':st.phase==='summon'?'Summon':st.phase==='attack'?'Cast':st.phase==='fury'?'Phase':moving?'Move':j.now<st.hitUntil?'Hit':'Idle',name='Jack'+(moving?'Move_':'Idle_')+(v.get('Facing').getAsString()||'Right');",
                     "  if(e.getAnimationName()!==name){const cx=e.getCenterXInScene(),cy=e.getCenterYInScene(),L=C.LogicalSize;e.setAnimationName(name);e.setWidth(L);e.setHeight(L);e.setPosition(cx-L/2,cy-L/2);}",
                     "  st.mode=mode;st.direction=dir;",
                     " };",
                     " j.beginDeath=e=>{",
                     "  if(j.isSquire(e))return j.sqBeginDeath(e);",
                     "  const st=j.ensure(e);if(st.dying)return;st.dying=true;st.deathStart=j.now;st.casting=false;st.hitUntil=0;st.introUntil=0;j.cancelRifts(st.id);if(j.intro){j.intro.portal?.close();j.intro=null;j.dropTitle();}",
+                    "  j.slashes=j.slashes.filter(s=>{if(s.owner!==st.id||s.hit)return true;s.art?.destroy();return false;});",
                     "  const v=e.getVariables();v.get('IsCasting').setBoolean(false);v.get('EnemyState').setString('Dying');v.get('IsMoving').setBoolean(false);j.setAnimation(e,'Death');st.pup.portal=null;st.pup.play('Defeat',true);",
                     "  play('JackDefeatGroan');play('JackDeath');",
                     " };",
@@ -424074,20 +424115,21 @@
                     "  st.hold=null;st.lastHP=boss.HP;st.nextSummon=j.now+HS.FirstDelay+I.Duration;st.nextAttack=j.now+AT.FirstDelay+I.Duration;j.startIntro(e);",
                     " };",
                     " j.startIntro=e=>{const st=j.ensure(e),left=(st.hold?.facing||e.getVariables().get('Facing').getAsString())==='Left',side=left?-1:1,x=e.getCenterXInScene(),y=e.getCenterYInScene()+C.FootOffset;",
-                    "  st.introUntil=j.now+C.Intro.Duration;j.intro={id:st.id,e,start:j.now,x,y,side,portal:scene.__rift?.open({x:x-side*78,y:y+6,side,z:29490})};j.stats.intros++;st.pup.visible=false;st.pup.dir=left?'Left':'Right';play('JackAppear');play('RiftCharge');};",
+                    "  const lift=48;",
+                    "  st.introUntil=j.now+C.Intro.Duration;j.intro={id:st.id,e,start:j.now,x,y,side,lift,portal:scene.__rift?.open({x:x-side*78,y:y+lift,side,z:29490})};j.stats.intros++;st.pup.visible=false;st.pup.dir=left?'Left':'Right';play('JackAppear');play('RiftCharge');};",
                     " j.hint=e=>{const st=e.__jackState;if(!st)return '';if(j.now<st.introUntil)return 'THE RIFT COMMANDER ARRIVES';",
-                    "  if(st.phase==='summon')return 'VOID HOUNDS RISING - KEEP FIRING';if(st.phase==='fury')return 'THE COMMANDER BURNS WITH FURY';if(st.phase==='attack')return 'SWORD STRIKE';",
+                    "  if(st.phase==='summon')return 'VOID HOUNDS RISING - KEEP FIRING';if(st.phase==='fury')return 'THE COMMANDER BURNS WITH FURY';if(st.phase==='attack')return 'FIREBALL CHARGING';",
                     "  const left=Math.max(0,Math.ceil(st.nextSummon-j.now));return left<=HS.WarningLead?'SUMMON IMMINENT':'NEXT SUMMON IN '+left+' S';};",
                     " j.portraitTexture=()=>IM.getPIXITexture(C.Portrait);",
                     " j.dropTitle=()=>{if(j.title&&!j.title.destroyed)j.title.destroy({children:true});j.title=null;};",
-                    " // Name card on the campaign UI layer; q = 0..1 of its life. Shared by the arrival in combat and the Stage 1-5 opening.",
+                    " // Name card on the campaign UI layer during the boss-wave arrival.",
                     " j.nameCard=q=>{",
                     "  const R=scene.__campaignRun;if(!R)return;if(q>=1){j.dropTitle();return;}",
                     "  if(!j.title){const t=j.title=new PIXI.Container();R.root.addChild(t);t.zIndex=60;t.name_=R.text(C.Intro.Title,56,0xffe7c4,true,t);t.sub=R.text(C.Intro.Subtitle,22,0xff7a3a,true,t);t.chap=R.text(C.Intro.Chapter,13,0xc8a8ff,false,t);t.line=new PIXI.Graphics();t.addChildAt(t.line,0);",
                     "   for(const x of [t.name_,t.sub,t.chap]){x.anchor.set(.5);x.style.letterSpacing=x===t.name_?16:5;x.style.dropShadow=true;x.style.dropShadowColor=0x000000;x.style.dropShadowBlur=6;x.style.dropShadowDistance=0;}}",
                     "  const {W,H,s}=R.screen(),mw=scene.__towerShopUI?.sidebarX||W,t=j.title,a=Math.min(1,q/.16)*Math.min(1,(1-q)/.18),y=H*.24,w=230*s*Math.min(1,q*4);t.alpha=Math.max(0,a);",
                     "  t.name_.style.fontSize=Math.max(30,56*s);t.sub.style.fontSize=Math.max(14,22*s);t.chap.style.fontSize=Math.max(10,13*s);",
-                    "  t.name_.position.set(mw/2,y);t.sub.position.set(mw/2,y+48*s);t.chap.position.set(mw/2,y+82*s);t.line.clear();for(let k=0;k<5;k++)t.line.beginFill(0x07040c,.2).drawRect(mw/2-w*(1.5-k*.12),y-(48-k*4)*s,w*2*(1.5-k*.12),(148-k*8)*s).endFill();t.line.lineStyle(1.5*s,0xff621c,.85).moveTo(mw/2-w,y+66*s).lineTo(mw/2+w,y+66*s);",
+                    "  t.sub.visible=false;t.name_.position.set(mw/2,y);t.chap.position.set(mw/2,y+58*s);t.line.clear();for(let k=0;k<5;k++)t.line.beginFill(0x07040c,.2).drawRect(mw/2-w*(1.5-k*.12),y-(48-k*4)*s,w*2*(1.5-k*.12),(126-k*8)*s).endFill();t.line.lineStyle(1.5*s,0xff621c,.85).moveTo(mw/2-w,y+41*s).lineTo(mw/2+w,y+41*s);",
                     " };",
                     " // ---------------------------------------------------------------- drawing",
                     " j.rig=e=>{",
@@ -424135,7 +424177,7 @@
                     "   p.tint=j.now<st.hitUntil?0xffc9b0:0xffffff;const want=st.phase==='summon'||st.phase==='fury'?1:st.phase==='attack'?.6:st.fury?.5:.1;p.heat+=(want-p.heat)*Math.min(1,j.dt*4);",
                     "   const I=j.intro;",
                     "   if(I&&I.id===st.id){const t=j.now-I.start,q=t/C.Intro.Duration,walk=Math.max(0,Math.min(1,(t-1.1)/1.5)),s=I.side;",
-                    "    p.z=29495;p.dir=s<0?'Left':'Right';p.visible=t>1.05;p.portal=t<3.1?I.portal:null;p.x=I.x-s*(1-walk)*168;p.y=I.y-(1-Math.min(1,walk*1.6))*14;p.depth=Math.min(1,walk*2.4);",
+                    "    p.z=29495;p.dir=s<0?'Left':'Right';p.visible=t>1.05;p.portal=t<3.1?I.portal:null;p.x=I.x-s*(1-walk)*168;p.y=I.y+(1-walk)*I.lift;p.depth=Math.min(1,walk*2.4);",
                     "    if(t<2.2)p.play('Move');else if(!I.up){I.up=true;p.play('Entrance',true);play('JackLowGrowl');}",
                     "    if(!I.step&&walk>.35){I.step=true;play('RiftPass');play('JackStep');}if(t>3.1&&!I.closed){I.closed=true;I.portal?.close();}p.heat=t>3.4?1:.2;",
                     "    const dark=C.Intro.Darken*Math.min(1,q/.12)*Math.min(1,Math.max(0,(1-q)/.2));j.shade.beginFill(0x05010a,dark).drawRect(-20000,-20000,40000,40000).endFill();",
@@ -424477,7 +424519,7 @@
                     " k.towers=()=>{if(scene.__freePlacement?.towers)return scene.__freePlacement.towers();const out=new Set();for(const n of TOWERS)for(const t of scene.getObjects(n))out.add(t);for(const s of scene.__fusionEvolution?.rigs?.values?.()||[])if(s.tower&&scene.getObjects(s.tower.getName()).includes(s.tower))out.add(s.tower);return [...out];};",
                     " k.towerAlive=t=>!!t&&scene.getObjects(t.getName()).includes(t)&&!t.isHidden();",
                     " // ---------------------------------------------------------------- tower stun (read by every tower loop)",
-                    " k.stunned=t=>{if(!t)return false;if(scene.__jack?.staggered?.(t))return true;   // Jack's sword strike (tools/jack-runtime.js)",
+                    " k.stunned=t=>{if(!t)return false;if(scene.__jack?.staggered?.(t))return true;   // Jack's fireball (tools/jack-runtime.js)",
                     "  const r=k.stuns.get(t.getUniqueId());return !!r&&r.tower===t&&k.now<r.until;};",
                     " k.stunLeft=t=>{const r=t&&k.stuns.get(t.getUniqueId());return r&&r.tower===t?Math.max(0,r.until-k.now):0;};",
                     " k.stun=t=>{",
@@ -425663,8 +425705,11 @@
                 "if (state && sv.get(\"WaveActive\").getAsBoolean() && !sv.get(\"GameOver\").getAsBoolean() && sv.get(\"Lives\").getAsNumber()>0) {",
                 "  state.elapsed += gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(runtimeScene);",
                 "  const interval=sv.get(\"SpawnInterval\").getAsNumber();",
-                "  while (state.index<state.queue.length && state.elapsed>=interval) {",
-                "    state.elapsed-=interval;",
+                "  const outpost=runtimeScene.__outpost,survival=outpost?.slots;",
+                "  let capacity=survival?outpost.L.ActiveLimit-runtimeScene.getObjects('Enemy').length:Infinity;",
+                "  while (state.index<state.queue.length && (survival?capacity>0&&outpost.T<outpost.L.Duration&&outpost.T>=survival[state.index].at:state.elapsed>=interval)) {",
+                "    if(survival){capacity--;outpost.stats.phaseSpawns[survival[state.index].phase]++;}",
+                "    else state.elapsed-=interval;",
                 "    // Respect the authored Nova Wisp stage list for this queue.",
                 "    const type=runtimeScene.__creatures?.spawnType(state.queue[state.index++])??state.queue[state.index-1];state.queue[state.index-1]=type;",
                 "    const stats=sv.get(\"EnemyTypes\").getChild(type).toJSObject();",
@@ -427267,7 +427312,7 @@
             "  // Open/close easing (real time, unaffected by game speed).",
             "  a.ui.anim=Math.max(0,Math.min(1,(a.ui.anim||0)+(a.ui.open?1:-1)*(a.dt||.016)/.16));const t=a.ui.anim,e=t*t*(3-2*t);",
             "  const box=(key,name,x,y,w,h,z,color='255;255;255',opacity=255)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.setOpacity(opacity);o.hide(false);return o;};",
-            "  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);if(o.getCharacterSize()!==cs)o.setCharacterSize(cs);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};",
+            "  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);game.__typography.native(o,cs,{width:w,wrap:true});o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};",
             "  // Toggle: gold octagon with the speaker emblem; dimmed with a red bar while everything is silent.",
             "  const silent=S.Master===0||S.MuteMusic&&S.MuteSFX,hot=over(b)||a.ui.open,press=a.ui.pressed==='Speaker'&&a.ui.down&&over(b);",
             "  const bs=press?.92:hot?1.06:1,bx=b.x+b.w*(1-bs)/2,by=b.y+b.h*(1-bs)/2;",
@@ -427313,8 +427358,10 @@
             "  if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}",
             "  const mapping={MENU:'SacredVoidTemple',PREPARATION:'AncientGalaxyAmbience',NORMAL_COMBAT:'CosmicDefense',MILESTONE_COMBAT:'VoidAwakening',GAME_OVER:'',VICTORY:''};",
             "  // A stage may own its soundtrack (AudioConfig.LevelMusic[level id]); result screens keep the existing silence/stingers.",
-            "  // Stage 1-5: its track waits for Jack's name (director.music) and fades out once he has fallen.",
-            "  const own=config.LevelMusic?.[scene.__campaignRun?.level?.Id],song=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?scene.__missionStory?.director?.music===false?'':own:mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);",
+            "  // Stage 1-5 keeps the preparation track until Jack enters on the boss wave.",
+            "  const run=scene.__campaignRun,own=config.LevelMusic?.[run?.level?.Id];",
+            "  const song=run?.level?.Id==='1-5'&&run.bossKilled?'':own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'&&scene.__missionStory?.director?.music!==false?own:mapping[flow];",
+            "  if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);",
             "  a.updateMusic(a.dt||0);",
             "  if(a.goldPending&&a.now-a.goldStarted>=.35&&a.now-a.lastGold>=.8){a.play('GoldReward');a.stats.goldBatches++;a.lastGold=a.now;a.goldPending=0;}",
             "  a.last={wave,reward,lives,index,category,selected,mode};a.draw();",
@@ -427481,7 +427528,8 @@
             "  if(go.layoutKey!==key){",
             "   go.layoutKey=key;go.layoutCount=(go.layoutCount||0)+1;overlay.clear().beginFill(0xffffff).drawRect(0,0,W,H).endFill();",
             "   ornament.clear().lineStyle(1,0xc2a5aa,.55).moveTo(-146,0).lineTo(-18,0).moveTo(18,0).lineTo(146,0).beginFill(0xd6b7bd,.7).drawPolygon([0,-4,4,0,0,4,-4,0]).endFill();",
-            "   title.style.fontSize=52*scale;title.style.letterSpacing=3*scale;prompt.style.fontSize=Math.max(11*scale,10/display);prompt.style.letterSpacing=1.5*scale;",
+            "   game.__typography.fit(title,'display',{width:W*.85,scale,display,rows:2});",
+            "   game.__typography.fit(prompt,'caption',{width:W*.65,scale,display,rows:2});",
             "   for(const b of go.buttons){b.label.setCharacterSize(Math.max(b.id==='Restart'?18:15,Math.ceil((b.id==='Restart'?12:11)/(scale*display))));b.label.setWrapping(true);b.label.setWrappingWidth(320*scale);b.label.setTextAlignment('center');}",
             "  }",
             "  const black=go.blackStart!==undefined?smooth((go.age-go.blackStart)/config.BlackSeconds):0;",

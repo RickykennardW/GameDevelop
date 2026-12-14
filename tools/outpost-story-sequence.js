@@ -40,7 +40,10 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
  };
  const commandHome=nearest(generator)||home[0];
  snap(command,commandHome);
- const guardHomes=home.map(p=>nearest(p)||p);
+ const guardHomes=isCity?home.map(p=>nearest(p)||p):[
+  nearest({x:O.end.x-65,y:O.end.y-12})||home[0],
+  nearest({x:O.end.x-100,y:O.end.y+24})||home[1]
+ ];
  const meeting=nearest({x:guardHomes[0].x+40,y:guardHomes[0].y-34})||commandHome;
  const endingGuard=guardHomes.map((p,i)=>nearest({x:commandHome.x-56+i*44,y:commandHome.y+37})||p);
  const shelterCount=isCity?L.Houses.reduce((count,h)=>count+h.Types.length,0):L.Civilians;
@@ -107,6 +110,9 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
   lineGroup('intro',M.def.Lines.slice(0,2),'cityArrival');
  }else{
   const box=O.ship.a.box;
+  align(crew,guardHomes);
+  for(const [i,a] of crew.entries()){a.hx=guardHomes[i].x;a.hy=guardHomes[i].y;}
+  M.hub.cx=(guardHomes[0].x+guardHomes[1].x)/2;M.hub.cy=guardHomes[0].y-40;
   for(const c of O.civs)snap(c,nearest(c)||guardHomes[0]);
   const lands=[{x:1300,y:147},{x:1450,y:203},{x:1650,y:150},{x:1420,y:340},{x:box.x+box.w/2,y:box.y+box.h*.64}];
   P.fleet=lands.map((pad,i)=>{
@@ -114,8 +120,9 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
    return {id:i+1,at:L.Departures[i],pad,gate:nearest({x:pad.x,y:pad.y+49})||commandHome,
     width:i===4?box.w:225,angle:(i%2?-1:1)*.035,sprite:vessel,passengers:O.civs.filter((_,n)=>n%5===i),lift:0,departed:false};
   });
-  const personalPad=nearest({x:surface.right-167,y:O.end.y+120})||guardHomes[0];
-  P.personal={sprite:sprite(),pad:personalPad,x:personalPad.x,y:personalPad.y,onboard:false};P.personal.sprite.anchor.set(.5,.64);P.personal.sprite.tint=0x8feaff;
+  const personalPad={x:surface.right-82,y:O.end.y-17};
+  const boarding=nearest({x:personalPad.x-32,y:personalPad.y+32})||guardHomes[0];
+  P.personal={sprite:sprite(),pad:personalPad,boarding,x:personalPad.x,y:personalPad.y,onboard:false};P.personal.sprite.anchor.set(.5,.64);P.personal.sprite.tint=0x8feaff;
   P.gate={x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2+70};P.portal=null;P.jack=null;   // the vertical portal and Jack appear only in the ending
   lineGroup('intro',M.def.Lines,'departureIntro');
  }
@@ -174,7 +181,7 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
    case 'cityBriefing':case 'departureIntro':enable();break;
    case 'cityFinal':P.prepared=true;cin('fade');break;
    case 'everyoneSafe':
-    crew.forEach((a,i)=>{boardRoute(a,P.personal.pad);a.delay=i*.38;});
+    crew.forEach((a,i)=>{boardRoute(a,P.personal.boarding);a.delay=i*.38;});P.privateBoardFrom=null;
     cin('boardPrivate');break;
    case 'privateDialogue':cin('liftoff');O.sound('EngineStartup');break;
    case 'jackDialogue':lineGroup('cinematic',M.def.Cinematic.slice(5),'shipReaction');break;
@@ -331,7 +338,13 @@ function installOutpostStory(O,M,scene,run,sv,world,tex){
    const walking=crew.map(a=>walk(a,dt,154));
    if(!walking.some(Boolean)&&crew.every(a=>a.reachable&&!a.path.length)){
     P.privateBoard=(P.privateBoard||0)+dt;
-    for(const [i,a] of crew.entries())a.caveAlpha=1-progress(P.privateBoard,i*.24,i*.24+.5);
+    P.privateBoardFrom||=crew.map(a=>({x:a.x,y:a.y}));
+    for(const [i,a] of crew.entries()){
+     const q=progress(P.privateBoard,i*.24,i*.24+.5),from=P.privateBoardFrom[i];
+     a.tx=privateShip.x;a.ty=privateShip.y+6;
+     a.x=from.x+(a.tx-from.x)*q;a.y=from.y+(a.ty-from.y)*q;
+     a.caveAlpha=1-q;
+    }
     if(P.privateBoard<.75)return;
     finishPrivateBoarding();
    }else if(t>32||!walking.some(Boolean)&&crew.every(a=>!a.path.length)){

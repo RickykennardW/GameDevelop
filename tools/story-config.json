@@ -1248,13 +1248,13 @@
       "Kind": "Mission",
       "Level": "1-5",
       "Chapter": 1,
-      "Title": "THE FALLEN COMMANDER",
+      "Title": "THE RIFT COMMANDER",
       "Subtitle": "Ruined District  -  Emberfall",
-      "RecordTitle": "1-5  -  The Fallen Commander",
-      "RecordSummary": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in.",
+      "RecordTitle": "1-5  -  The Rift Commander",
+      "RecordSummary": "The defenders survive their crash. Jack dies in Emberfall after opening a Rift that takes them both.",
       "Category": "Emberfall Chronicles",
       "StartBanner": "MISSION START",
-      "StageClear": "MISSION COMPLETE",
+      "StageClear": "CHAPTER 01 COMPLETE",
       "Secured": "JACK HAS FALLEN",
       "Finale": "jack",
       "HubDistance": 70,
@@ -1323,18 +1323,13 @@
         ],
         "Posts": [
           [
-            196,
-            912
+            205,
+            948
           ],
           [
-            242,
-            912
+            155,
+            927
           ]
-        ],
-        "Portal": [
-          540,
-          690,
-          -1
         ],
         "Look": [
           330,
@@ -1347,71 +1342,62 @@
         {
           "Speaker": "Astra",
           "Expression": "worried",
-          "Text": "Warden... are you there?",
+          "Text": "Warden... are you all right?",
           "Key": "story.emberfall_01_05.lines_01"
         },
         {
           "Speaker": "Warden",
           "Expression": "worried",
-          "Text": "I've got you. Easy. Can you stand?",
+          "Text": "I’m all right. How about you?",
           "Key": "story.emberfall_01_05.lines_02"
         },
         {
           "Speaker": "Astra",
-          "Expression": "neutral",
-          "Text": "I think so. The ship won't fly again.",
+          "Expression": "worried",
+          "Text": "I am too... but our ship...",
           "Key": "story.emberfall_01_05.lines_03"
         },
         {
           "Speaker": "Warden",
-          "Expression": "worried",
-          "Text": "The whole district is gone.",
+          "Expression": "neutral",
+          "Text": "Looks like we aren’t leaving on this ship.",
           "Key": "story.emberfall_01_05.lines_04"
         },
         {
           "Speaker": "Astra",
-          "Expression": "surprised",
-          "Text": "That energy... It's a rift. Right in front of us!",
+          "Expression": "worried",
+          "Text": "That armored creature... it said the same thing as the Nova Wisp.",
           "Key": "story.emberfall_01_05.lines_05"
-        },
-        {
-          "Speaker": "Jack",
-          "Expression": "neutral",
-          "Text": "You fell from the sky, and still you stand.",
-          "Key": "story.emberfall_01_05.lines_06",
-          "Voice": "JackLowGrowl"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Who are you?",
-          "Key": "story.emberfall_01_05.lines_07"
-        },
-        {
-          "Speaker": "Jack",
-          "Expression": "threatening",
-          "Text": "I am Jack. I commanded the dead before your stars were lit.",
-          "Key": "story.emberfall_01_05.lines_08",
-          "Voice": "JackThreatGrowl"
-        },
-        {
-          "Speaker": "Jack",
-          "Expression": "laugh",
-          "Text": "My hounds hunt first. If you live, you will face me.",
-          "Key": "story.emberfall_01_05.lines_09",
-          "Voice": "JackLaughShort"
+          "Text": "Yes. And its power was nothing like the monsters we’ve faced.",
+          "Key": "story.emberfall_01_05.lines_06"
         },
         {
           "Speaker": "Astra",
           "Expression": "worried",
-          "Text": "He isn't afraid of us at all.",
-          "Key": "story.emberfall_01_05.lines_10"
+          "Text": "Do you think he’ll come back?",
+          "Key": "story.emberfall_01_05.lines_07"
         },
         {
           "Speaker": "Warden",
           "Expression": "neutral",
-          "Text": "Then we'll give him a reason to be.",
-          "Key": "story.emberfall_01_05.lines_11"
+          "Text": "I’m sure he isn’t finished with us.",
+          "Key": "story.emberfall_01_05.lines_08"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "We need to prepare our defenses before he returns.",
+          "Key": "story.emberfall_01_05.lines_09"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Right! We can’t let our guard down this time!",
+          "Key": "story.emberfall_01_05.lines_10"
         }
       ],
       "Shield": [],
@@ -1419,34 +1405,78 @@
       "Cinematic": [
         {
           "Speaker": "Astra",
-          "Expression": "happy",
-          "Text": "He fell! Warden, we did it!",
+          "Expression": "worried",
+          "Text": "Is he... defeated?",
           "Key": "story.emberfall_01_05.cinematic_01"
         },
         {
           "Speaker": "Warden",
           "Expression": "worried",
-          "Text": "Stay behind me. He's still moving.",
+          "Text": "I think so. But stay alert.",
           "Key": "story.emberfall_01_05.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Who are you, really...? Why were you looking for us?",
+          "Key": "story.emberfall_01_05.cinematic_03"
         },
         {
           "Speaker": "Jack",
           "Expression": "defeated",
-          "Text": "You fought well. And you stand exactly where I wanted you.",
-          "Key": "story.emberfall_01_05.cinematic_03",
-          "Voice": "JackLowGrowl"
-        },
-        {
-          "Speaker": "Wardens",
-          "Expression": "surprised",
-          "Text": "!!!",
-          "Key": "story.emberfall_01_05.cinematic_04"
+          "Text": "If I cannot take you...",
+          "Key": "story.emberfall_01_05.cinematic_04",
+          "Voice": "JackDefeatGroan"
         },
         {
           "Speaker": "Jack",
           "Expression": "portal",
-          "Text": "The Rift is hungry.",
-          "Key": "story.emberfall_01_05.cinematic_05"
+          "Text": "...perhaps he can.",
+          "Key": "story.emberfall_01_05.cinematic_05",
+          "Voice": "JackLowGrowl"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "surprised",
+          "Text": "Astra! Get back!",
+          "Key": "story.emberfall_01_05.cinematic_06"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Warden! What’s he doing?!",
+          "Key": "story.emberfall_01_05.cinematic_07"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Warden!!",
+          "Key": "story.emberfall_01_05.cinematic_08"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "Take my hand!",
+          "Key": "story.emberfall_01_05.cinematic_09"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "WARDEN!!",
+          "Key": "story.emberfall_01_05.cinematic_10"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "surprised",
+          "Text": "ASTRA!!",
+          "Key": "story.emberfall_01_05.cinematic_11"
+        },
+        {
+          "Speaker": "Jack",
+          "Expression": "defeated",
+          "Text": "His Majesty will be pleased.",
+          "Key": "story.emberfall_01_05.cinematic_12",
+          "Voice": "JackLowGrowl"
         }
       ],
       "Ending": []
@@ -1457,31 +1487,25 @@
       "Title": "The Fallen Commander",
       "RecordTitle": "The Fallen Commander",
       "Category": "Emberfall Chronicles",
-      "RecordSummary": "The defenders survive the crash and face Jack, the Undead Commander. He falls, then opens the Rift and drags them in.",
+      "RecordSummary": "The defenders survive their crash. Jack dies in Emberfall after opening a Rift that takes them both.",
       "Lines": [
         {
           "Speaker": "FieldLog",
           "Expression": "",
-          "Text": "The defenders’ ship came down in a ruined district. Both of them walked away from the wreck.",
+          "Text": "The defenders’ ship crashed in a ruined district. Both survived the crash.",
           "Key": "story.story_emberfall_01_05.lines_01"
         },
         {
           "Speaker": "FieldLog",
           "Expression": "",
-          "Text": "The creature from the spaceport calls itself Jack, the Undead Commander. Burning cracks run from his chest to his helmet.",
+          "Text": "Jack returned through a Rift after the defenders prepared the battlefield.",
           "Key": "story.story_emberfall_01_05.lines_02"
         },
         {
           "Speaker": "FieldLog",
           "Expression": "",
-          "Text": "He calls hounds out of the ground, ten at a time, and fights with a burning sword.",
+          "Text": "Jack died in Emberfall. The final Rift took only Warden and Astra before it collapsed.",
           "Key": "story.story_emberfall_01_05.lines_03"
-        },
-        {
-          "Speaker": "FieldLog",
-          "Expression": "",
-          "Text": "He was beaten, but the Rift he opened took Warden and Astra. Their position is unknown.",
-          "Key": "story.story_emberfall_01_05.lines_04"
         }
       ]
     }

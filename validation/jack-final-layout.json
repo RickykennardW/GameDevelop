@@ -1,0 +1,173 @@
+{
+  "result": {
+    "resizeSequence": [
+      {
+        "checks": [
+          "native transition reaches Game Scene",
+          "Stage 1-5 boss block selects Jack, the Undead Commander",
+          "waves wait for the opening scene",
+          "SKIP opens the stage",
+          "Monster Index lists Jack as a locked silhouette with a cryptic hint",
+          "boss wave queue opens with Jack",
+          "native Jack spawns at exactly 50,000 HP",
+          "Jack\u2019s speed is 95% of 34",
+          "he keeps his invisible logical hitbox",
+          "the compact panel shows Jack\u2019s name and title",
+          "boss panel preserves the Tower Shop margin",
+          "discovery notifications clear the boss panel",
+          "boss panel starts 12 px to the right of DEV",
+          "50,000 max HP appears in localized text",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel"
+        ],
+        "mode": "layout-id",
+        "info": {
+          "layout": {
+            "x": 468,
+            "y": 22,
+            "w": 416,
+            "h": 72,
+            "inline": true,
+            "display": 1,
+            "shop": 1038,
+            "dev": {
+              "x": 420,
+              "y": 22,
+              "w": 36,
+              "h": 36
+            }
+          }
+        }
+      },
+      {
+        "checks": [
+          "boss panel preserves the Tower Shop margin",
+          "discovery notifications clear the boss panel",
+          "narrow panel fits below HUD without overlap",
+          "50,000 max HP appears in localized text",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel"
+        ],
+        "mode": "layout-id",
+        "info": {
+          "layout": {
+            "x": 18,
+            "y": 91,
+            "w": 465,
+            "h": 108,
+            "inline": false,
+            "display": 0.6666666666666666,
+            "shop": 718,
+            "dev": {
+              "x": 420,
+              "y": 22,
+              "w": 54,
+              "h": 54
+            }
+          }
+        }
+      },
+      {
+        "checks": [
+          "boss panel preserves the Tower Shop margin",
+          "discovery notifications clear the boss panel",
+          "boss panel starts 12 px to the right of DEV",
+          "50,000 max HP appears in localized text",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel"
+        ],
+        "mode": "layout-id",
+        "info": {
+          "layout": {
+            "x": 612.2,
+            "y": 27.600000000000023,
+            "w": 416,
+            "h": 72,
+            "inline": true,
+            "display": 1,
+            "shop": 1596.8,
+            "dev": {
+              "x": 564.2,
+              "y": 27.600000000000023,
+              "w": 36,
+              "h": 36
+            }
+          }
+        }
+      },
+      {
+        "checks": [
+          "boss panel preserves the Tower Shop margin",
+          "discovery notifications clear the boss panel",
+          "boss panel starts 12 px to the right of DEV",
+          "50,000 max HP appears in localized text",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel"
+        ],
+        "mode": "layout-id",
+        "info": {
+          "layout": {
+            "x": 468,
+            "y": 22,
+            "w": 416,
+            "h": 72,
+            "inline": true,
+            "display": 1,
+            "shop": 1038,
+            "dev": {
+              "x": 420,
+              "y": 22,
+              "w": 36,
+              "h": 36
+            }
+          }
+        }
+      }
+    ],
+    "windowMinimize": {
+      "minimized": "minimized",
+      "hidden": true,
+      "restored": "normal",
+      "afterRestore": {
+        "checks": [
+          "boss panel preserves the Tower Shop margin",
+          "discovery notifications clear the boss panel",
+          "boss panel starts 12 px to the right of DEV",
+          "50,000 max HP appears in localized text",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel",
+          "boss text stays inside the panel"
+        ],
+        "mode": "layout-id",
+        "info": {
+          "layout": {
+            "x": 468,
+            "y": 22,
+            "w": 416,
+            "h": 72,
+            "inline": true,
+            "display": 1,
+            "shop": 1038,
+            "dev": {
+              "x": 420,
+              "y": 22,
+              "w": 36,
+              "h": 36
+            }
+          }
+        }
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

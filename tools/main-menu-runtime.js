@@ -77,20 +77,33 @@ if(!menu){
   menu.settingsFrame=(mx,my,down,dt)=>{
    S.age+=dt;const a=S.open?Math.min(1,S.age/.18):0;root.visible=S.open;if(!S.open)return;
    const W=game.getGameResolutionWidth(),H=game.getGameResolutionHeight(),s=Math.min(W/1280,H/720,1.5),I=game.__i18n,lang=I?I.lang:'en';
-   const pw=Math.min(520*s,W-24),ph=330*s,px=(W-pw)/2,py=(H-ph)/2,in_=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
+   const type=game.__typography,display=game.getRenderer().getCanvas().getBoundingClientRect().width/W||1;
+   const pad=Math.max(22*s,12/display),gap=Math.max(11*s,6/display),pw=Math.min(W-2*pad,Math.max(520*s,290/display));
+   const px=(W-pw)/2,in_=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h,ow=pw-2*pad;
+   S.label.text='LANGUAGE  /  BAHASA';
+   S.note.text='Applies to menus, story and battle text. Your choice is saved on this device.';
+   S.close.tx.text='CLOSE';
+   const fit=(t,role,size,width=ow,rows=1)=>type.fit(t,role,{size,width,rows,scale:s,display,preserve:true});
+   const title=fit(S.title,'screen',30),label=fit(S.label,'caption',13),note=fit(S.note,'body',15,ow,3);
+   const cw=200*s+pad,ch=Math.max(44*s,30/display),hits=[];
+   fit(S.close.tx,'button',16,cw-2*gap);
+   const oh=Math.max(46*s,30/display),ph=2*pad+5*gap+title.height+label.height+2*oh+note.height+ch,py=(H-ph)/2;
    S.shade.clear().beginFill(0x030510,.72*a).drawRect(0,0,W,H).endFill();
    S.panel.clear().beginFill(0x0b0918,.96*a).lineStyle(Math.max(1,2*s),0xc9a45e,.9*a).drawRoundedRect(px,py,pw,ph,10*s).endFill().lineStyle(Math.max(1,s),0x6d5a9a,.6*a).drawRoundedRect(px+6*s,py+6*s,pw-12*s,ph-12*s,7*s);
-   S.title.style.fontSize=Math.max(30*s,18);S.title.position.set(W/2,py+38*s);S.title.alpha=a;
-   S.label.text='LANGUAGE  /  BAHASA';S.label.style.fontSize=Math.max(13*s,10);S.label.position.set(W/2,py+80*s);S.label.alpha=a;
-   const ow=pw-80*s,oh=Math.max(46*s,30),hits=[];
-   S.options.forEach((o,i)=>{const x=px+40*s,y=py+104*s+i*(oh+12*s),r={x,y,w:ow,h:oh},sel=o.lang===lang,hot=in_(r);o.rect=r;hits.push(o);
+   let y=py+pad;
+   S.title.position.set(W/2,y+title.height/2);S.title.alpha=a;y+=title.height+gap;
+   S.label.position.set(W/2,y+label.height/2);S.label.alpha=a;y+=label.height+gap;
+   for(const o of S.options){
+    const x=px+pad,r={x,y,w:ow,h:oh},sel=o.lang===lang,hot=in_(r);o.rect=r;hits.push(o);
     o.g.clear().beginFill(sel?0x2a2148:hot?0x1c1730:0x120f22,a).lineStyle(Math.max(1,(sel?2:1)*s),sel?0xf0d08a:hot?0xb48cff:0x5a4b7c,a).drawRoundedRect(x,y,ow,oh,6*s).endFill();
     o.g.lineStyle(Math.max(1,1.5*s),sel?0xf0d08a:0x7f70a0,a).drawCircle(x+24*s,y+oh/2,8*s);if(sel)o.g.lineStyle(0).beginFill(0xf0d08a,a).drawCircle(x+24*s,y+oh/2,4.5*s).endFill();
-    I?.rawSet?I.rawSet.call(o.tx,I.name(o.lang)):(o.tx.text=o.lang==='en'?'English':'Bahasa Indonesia');o.tx.__i18nSrc=undefined;o.tx.style.fontSize=Math.max(18*s,12);o.tx.position.set(x+44*s,y+oh/2);o.tx.alpha=a;});
-   S.note.text='Applies to menus, story and battle text. Your choice is saved on this device.';S.note.style.fontSize=Math.max(15*s,11);S.note.style.wordWrapWidth=pw-60*s;S.note.position.set(W/2,py+104*s+2*(oh+12*s)+26*s);S.note.alpha=a;
-   const cw=200*s,ch=Math.max(44*s,28),cr={x:W/2-cw/2,y:py+ph-ch-22*s,w:cw,h:ch},chot=in_(cr);S.close.rect=cr;hits.push(S.close);
+    I?.rawSet?I.rawSet.call(o.tx,I.name(o.lang)):(o.tx.text=o.lang==='en'?'English':'Bahasa Indonesia');o.tx.__i18nSrc=undefined;
+    fit(o.tx,'button',18,ow-44*s-gap);o.tx.position.set(x+44*s,y+oh/2);o.tx.alpha=a;y+=oh+gap;
+   }
+   S.note.position.set(W/2,y+note.height/2);S.note.alpha=a;y+=note.height+gap;
+   const cr={x:W/2-cw/2,y,w:cw,h:ch},chot=in_(cr);S.close.rect=cr;hits.push(S.close);
    S.close.g.clear().beginFill(chot?0x3a2b16:0x221a10,a).lineStyle(Math.max(1,1.5*s),chot?0xf7dc9a:0xc9a45e,a).drawRoundedRect(cr.x,cr.y,cw,ch,6*s).endFill();
-   S.close.tx.text='CLOSE';S.close.tx.style.fontSize=Math.max(16*s,11);S.close.tx.position.set(W/2,cr.y+ch/2);S.close.tx.alpha=a;
+   S.close.tx.position.set(W/2,cr.y+ch/2);S.close.tx.alpha=a;
    const hit=hits.find(o=>in_(o.rect))?.id||'';S.hover=hit;
    const pressed=down&&!menu.down,released=!down&&menu.down;
    if(pressed){S.pressed=hit;if(!hit&&!in_({x:px,y:py,w:pw,h:ph}))S.pressed='outside';}
@@ -150,7 +163,8 @@ function layoutTitle(W,H,s,X,Y,CX){
  ui.tagline.text=O.MenuSubtitle.getString();ui.tagline.style.fontSize=min(22,14);ui.tagline.style.wordWrap=true;ui.tagline.style.wordWrapWidth=520*s;ui.tagline.style.align='center';ui.tagline.position.set(CX,Y(366));
  for(const p of ui.plates){const b=p.button;p.c.position.set(b.x,b.y);const w=(b.id==='Start'?340:290)*s,h=(b.id==='Start'?66:56)*s;b.rect={x:b.x-w/2,y:b.y-h/2,w,h};
   for(const sp of [p.plate,p.shine]){if(sp.texture.width>1){sp.width=w;sp.height=h;}else sp.scale.set(0);}
-  p.halo.width=w*1.35;p.halo.height=h*2.2;p.label.text=b.label?b.label.getString().toUpperCase():'SETTINGS';p.label.style.fontSize=min(b.id==='Start'?24:19,13);p.label.style.letterSpacing=5*s;p.w=w;p.h=h;}
+  p.halo.width=w*1.35;p.halo.height=h*2.2;p.label.text=b.label?b.label.getString().toUpperCase():'SETTINGS';p.label.style.letterSpacing=2*s;
+  game.__typography.fit(p.label,'button',{size:b.id==='Start'?22:18,width:w*.83,height:h*.8,scale:s,rows:2,preserve:true});p.w=w;p.h=h;}
  ui.status.style.fontSize=min(18,12);ui.status.style.wordWrapWidth=560*s;ui.status.position.set(CX,Y(636));
  ui.footer.style.fontSize=min(10,8);ui.footer.position.set(W-24*s,H-20*s);
 }

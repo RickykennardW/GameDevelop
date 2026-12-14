@@ -22,9 +22,12 @@
  const bottom=ui.convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1];
  if(!J.card.visible||box.x<0||Math.abs(box.x+box.w/2-shop.right/2)>.15||box.x+box.w>=shop.sidebarX||box.y<bottom||box.y+box.h>=shop.bottom*.35||J.hud.text!=='UNDUHAN DATA — 0%')throw Error('Incorrect download card placement '+JSON.stringify({box,shop,bottom,label:J.hud.text}));
  const previous=JSON.stringify(box);
- const world=S.getLayer(''),cameraX=world.getCameraX();world.setCameraX(cameraX+150);
- const r=J.card.getBounds();world.setCameraX(cameraX);step();
- if(JSON.stringify(J.cardRect)!==previous||Math.abs(r.x-box.x)>2||Math.abs(r.y-box.y)>2)throw Error('Camera moved the screen-space card');
+ const world=S.getLayer(''),cameraX=world.getCameraX(),before=J.card.getBounds().clone();
+ world.setCameraX(cameraX+150);
+ const after=J.card.getBounds().clone();world.setCameraX(cameraX);step();
+ if(JSON.stringify(J.cardRect)!==previous||Math.abs(after.x-before.x)>.1||Math.abs(after.y-before.y)>.1)throw Error('Camera moved the screen-space card '+JSON.stringify({box,updated:J.cardRect,before,after}));
+ const label=J.hud.getBounds();
+ if(label.x<box.x||label.right>box.x+box.w||label.y<box.y||label.bottom>box.y+box.h)throw Error('Download label exceeds its allocated area');
  return{viewport:[innerWidth,innerHeight],resolution:[G.getGameResolutionWidth(),G.getGameResolutionHeight()],box,shop:shop.sidebarX,label:J.hud.text};
 })()
 

@@ -1,0 +1,68 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 1-5 boss block selects Jack, the Undead Commander",
+      "waves wait for the opening scene",
+      "SKIP opens the stage",
+      "Audio Settings opens in Stage 1-5 preparation",
+      "native SFX mute toggle persists its actual value",
+      "native SFX mute toggle persists its actual value",
+      "Audio Settings closes without starting the wave",
+      "Monster Index lists Jack as a locked silhouette with a cryptic hint",
+      "boss wave queue opens with Jack",
+      "native Jack spawns at exactly 50,000 HP",
+      "Jack\u2019s speed is 95% of 34",
+      "he keeps his invisible logical hitbox",
+      "the compact panel only labels its boss JACK",
+      "a normal wave Void Hound pays the configured 10 Gold",
+      "he arrives through the vertical portal, masked by it for 41 frames",
+      "the field darkens and the name card JACK shows",
+      "arrival ends cleanly; the portal is closed",
+      "he walks the route with the Move animation",
+      "body and burning cracks come from the pixel sheets",
+      "drawn at the same pixel scale as Warden and Astra (1.35, nearest)",
+      "boss bar counts down: NEXT SUMMON IN 10 S",
+      "a Star Cannon stands near the road",
+      "the fireball uses the existing tower stun check",
+      "fireball adds precisely three simulation seconds",
+      "pause freezes the active stun",
+      "stun uses \u00d75 simulation time",
+      "stun uses \u00d710 simulation time",
+      "the same tower recovers from stun without being replaced",
+      "Undead Hound Summon begins, boss bar: VOID HOUNDS RISING - KEEP FIRING",
+      "he is not shielded while summoning",
+      "pause stops the summon timer",
+      "twenty hounds in two packs of ten",
+      "the second pack follows 1.00 s later",
+      "all twenty are native Void Hounds with their own AI",
+      "the wave counts them",
+      "no hound rises inside a tower or on another hound",
+      "Jack stays in place while summoning",
+      "cooldown after the sequence: 25.43 s (25-30)",
+      "the native wave supplied a nonzero reward reference",
+      "an actual tower projectile targets a summoned Hound",
+      "tower projectile pays normal Gold for a summoned Hound",
+      "all 9 same-frame deaths pay normal Gold at x5",
+      "no duplicate payout after death cleanup at x5",
+      "all 10 same-frame deaths pay normal Gold at x10",
+      "no duplicate payout after death cleanup at x10",
+      "one complete cast pays 200 Gold for 20 kills"
+    ],
+    "normalHound": 10,
+    "summonedCount": 20,
+    "gold": 200,
+    "bySpeed": {
+      "5": {
+        "count": 9,
+        "gold": 90
+      },
+      "10": {
+        "count": 10,
+        "gold": 100
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

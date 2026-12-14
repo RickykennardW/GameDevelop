@@ -14,6 +14,38 @@
  const button=b=>{const {x,y,w,h}=b.rect;click(x+w/2,y+h/2,'CampaignUI');};
  const play=()=>{const o=S.getObjects('ShopPlayButton')[0];click(o.getCenterXInScene(),o.getCenterYInScene(),o.getLayer());};
  const key=code=>{I.onKeyPressed(code);step();I.onKeyReleased(code);step(3);};
+ const typographyLayout=()=>{
+  step(4);
+  const run=S.__campaignRun,modeResult=mode.includes('result-layout'),outline=(object,rect,tag)=>{
+   const b=object.getBounds();
+   ok(b.x>=rect.x-1&&b.y>=rect.y-1&&b.right<=rect.x+rect.w+1&&b.bottom<=rect.y+rect.h+1,tag+' stays inside its panel');
+  };
+  const lang=G.__i18n.lang;
+  for(const language of ['en','id']){
+   G.__i18n.set(language);G.__i18n.refresh(S.getRenderer().getRendererObject());step(3);
+   if(modeResult){
+    ok(run.result.visible&&run.nextStageInfo.visible,'Victory uses a separate destination subtitle');
+    const b=run.resultButtons[0];
+    ok(b.text._text===(language==='id'?'STAGE BERIKUTNYA':'NEXT STAGE'),'Victory label is short and localized');
+    for(const button of run.resultButtons.filter(b=>b.visible))outline(button.text,button.rect,button.id);
+    outline(run.nextStageInfo,b.rect,'next stage subtitle');
+    ok(b.text.getBounds().bottom<=run.nextStageInfo.getBounds().y+1,'Victory label and subtitle have separate lines');
+    ok(run.resultProgress.getBounds().bottom<b.rect.y,'Victory information clears its buttons');
+   }else{
+    const o=S.__outpost,rect=o.evacHUD;
+    ok(rect.evacuated+rect.waiting===12&&rect.ready>=0&&rect.ready<=100,'evacuation data is conserved');
+    ok(Math.abs(rect.x+rect.w/2-S.__towerShopUI.gameArea.right/2)<1&&rect.x+rect.w<S.__towerShopUI.gameArea.right,'evacuation panel is centered in gameplay and clears the Tower Shop');
+    for(const t of [o.uiClock,o.uiMain,...o.uiMetrics])outline(t,rect,t.text);
+    const money=S.getVariables().get('Money'),old=money.getAsNumber(),label=S.getObjects('MoneyText')[0],hud=S.getObjects('HUDPanel')[0];
+    money.setNumber(999999);step(2);
+    ok(label.getString().replace(/\D/g,'')==='999999'&&label.getX()+label.getWidth()<=hud.getX()+hud.getWidth()+1,'six-digit Gold stays inside the native HUD');
+    money.setNumber(old);step(2);
+   }
+  }
+  G.__i18n.set(lang);G.__i18n.refresh(S.getRenderer().getRendererObject());step(3,16.667,true);
+  return {checks,viewport:[innerWidth,innerHeight]};
+ };
+ if((mode.includes('hud-layout')&&S.__outpost?.evacHUD)||(mode.includes('result-layout')&&S.__campaignRun?.result.visible))return typographyLayout();
  const framing=()=>{
   step(8);const Q=S.__missionStory,world=S.getLayer(''),right=S.__towerShopUI.gameArea.right;
   const feet=Object.values(Q.actors).map(a=>world.convertInverseCoords(a.x,a.y,0,[0,0]));
@@ -22,14 +54,15 @@
   step(1,16.667,true);return{checks,feet,viewport:[innerWidth,innerHeight]};
  };
  if(mode.includes('resize')&&S.__outpost?.plan?.phase==='cityWalk')return framing();
- step(5);const C=G.__campaign;
+ step(5);const C=G.__campaign;C.save.PrologueDone=true;
  if(mode.includes('-id'))G.__i18n.set('id');
  for(let n=1;n<stage;n++)C.save.Completed['1-'+n]=true;
  const U=S.__levelsUI;U.chooseChapter(1);U.chooseLevel('1-'+stage);step(3);button(U.launch);
  for(let i=0;i<550;i++){
   step();const q=stack.getCurrentScene();if(q?.__missionStory&&(q.__outpost?.plan||stage===2&&q.__missionStory.junction)){S=q;break;}
-  await wait(6);
+  await wait(12);
  }
+ ok(stack.getCurrentScene()?.__campaignRun?.level?.Id==='1-'+stage,'requested Game Scene opened from Levels');
  step(4);await wait(350);step(2);
  const M=S.__missionStory,O=S.__outpost,P=O?.plan,R=S.__campaignRun,V=S.getVariables();
  const num=k=>V.get(k).getAsNumber(),clear=()=>{
@@ -249,6 +282,10 @@
  while(M.phase==='intro')next();
  step(4);
  ok(O.started&&O.T>0&&O.T<1&&S.getObjects('WaveText').every(o=>o.isHidden()),'Opening starts the timer from 05:00 with no wave counter');
+ const guardXs=Object.values(M.actors).map(a=>a.hx);
+ ok(P.personal.x-Math.max(...guardXs)>100&&P.personal!==P.fleet[4],'Personal ship is clear to the right of both guards and separate from the fleet');
+ ok(O.evacHUD.evacuated+O.evacHUD.waiting===O.L.Civilians&&O.evacHUD.x+O.evacHUD.w<=S.__towerShopUI.gameArea.right,'Evacuation HUD counts all passengers in the gameplay viewport');
+ if(mode.includes('hud-layout'))return typographyLayout();
  if(mode.includes('defeat')){
   S.__devCheats.selectSpeed(10);
   ok(runUntil(()=>num('Lives')===0),'Undefended evacuation reaches native defeat');
@@ -286,8 +323,10 @@
   }
  }
  gdjs.callbacksRuntimeScenePostEvents.splice(gdjs.callbacksRuntimeScenePostEvents.indexOf(despawn),1);
- watch();info.types=types;info.resolved=resolved;info.leaks=leaks;info.frames=frames;info.lives=num('Lives');info.paused=S.__pauseUI.active;info.scale=S.getTimeManager().getTimeScale();info.flags=[V.get('GameOver').getAsBoolean(),V.get('WaveActive').getAsBoolean()];info.boards=O.aboard;info.fleet=P.departures;info.command=[O.command.x,O.command.y];
+ watch();info.types=types;info.resolved=resolved;info.leaks=leaks;info.frames=frames;info.lives=num('Lives');info.paused=S.__pauseUI.active;info.scale=S.getTimeManager().getTimeScale();info.flags=[V.get('GameOver').getAsBoolean(),V.get('WaveActive').getAsBoolean()];info.boards=O.aboard;info.phaseSpawns=O.stats.phaseSpawns;info.fleet=P.departures;info.command=[O.command.x,O.command.y];
+ ok(O.evacHUD.ready===100&&O.evacHUD.evacuated===12&&O.evacHUD.waiting===0,'Evacuation HUD reaches 100% and all 12 citizens are counted');
  ok(R.finished&&P.commandAboard&&O.aboard===O.L.Civilians&&O.departed&&!P.boardingRecovery,'All passengers and Command have departed before Jack, while victory remains hidden');
+ ok(Object.values(types).reduce((sum,n)=>sum+n,0)===O.slots.length&&O.slots.length===161&&Object.keys(types).every(t=>['Basic','VoidHound'].includes(t)),'161 native spawn slots resolve with no duplicated or extra monster types');
  ok(P.departures.length===5&&P.departures.every((v,i)=>v.id===i+1&&Math.abs(v.elapsed-v.at)<.07),'Each threshold schedules exactly one departure at 60/120/180/240/300 simulation seconds');
  ok(!C.available('1-5')&&!R.result.visible&&M.phase==='cinematic'&&S.getTimeManager().getTimeScale()===1,'Cutscene owns normal speed and end-of-stage unlock');
  if(shared){
@@ -300,7 +339,7 @@
  }
  if(mode.includes('blocked')){
   const surface=S.__chapterMap.config.Surface;
-  P.personal.pad={x:surface.right+300,y:surface.bottom+300};
+  P.personal.boarding={x:surface.right+300,y:surface.bottom+300};
   next();next();
   ok(runUntil(()=>P.phase==='privateDialogue')&&P.privateBoardRecovery&&P.personal.onboard,'An unreachable boarding route falls back to a safe cut');
   button(M.d.skip);step(4);
@@ -310,21 +349,40 @@
  next();next();
  ok(runUntil(()=>P.phase==='privateDialogue')&&P.personal.onboard&&!P.privateBoardRecovery,'Both defenders walk to and board the same separate ship');
  next();next();
- ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack.sprite.visible&&P.rift===1&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
+ ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack?.body.visible&&P.portal&&!P.portal.done&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
  ok(M.d.full()===(mode.includes('-id')?'Aku menemukanmu.':'I found you.')&&M.def.Cinematic.filter(l=>l.Speaker==='Jack').length===1,'Jack has one localized dialogue line');
  if(shared){step(2);ok(M.d.portrait.texture===kit.portrait('Jack','neutral')&&M.d.portrait.texture!==sharedTexture(),'Stage 1-4 finale switches to Jack’s own portrait after Command departs');}
  await checkVocal('JackThreatGrowl');
  if(mode.includes('shot')){M.d.finishTyping();step(2,16.667,true);return{checks,info,speeds,shots:P.shots};}
  next();ok(M.d.full()==='!!!','Shared shocked reaction stays one line');next();
- ok(runUntil(()=>P.fireLaunched),'Jack charges then launches a fireball');
+ ok(runUntil(()=>P.fireFrom),'Jack charges then launches a fireball');
  if(mode.includes('late-skip')){
   button(M.skip);step(4);
   ok(M.released&&P.closed&&P.personal.x>S.__chapterMap.config.Surface.right&&R.result.visible&&C.available('1-5'),'Skip during Fireball completes state and unlocks 1-5');
   return{checks,info,speeds,shots:P.shots};
  }
  ok(runUntil(()=>P.personal.knocked)&&P.personal.impact,'Fireball hits the private ship');
- ok(runUntil(()=>P.closed)&&P.personal.x>S.__chapterMap.config.Surface.right&&!P.personal.sprite.visible&&!P.jack.sprite.visible,'Ship exits right and Jack returns before the portal finishes closing');
- ok(runUntil(()=>M.released)&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text.includes('THE RIFT COMMANDER'),'Fade and Mission Complete unlock 1-5 after the cinematic');
+ ok(runUntil(()=>P.closed)&&P.personal.x>S.__chapterMap.config.Surface.right&&!P.personal.sprite.visible&&(!P.jack||!P.jack.body.visible),'Ship exits right and Jack returns before the portal finishes closing');
+ ok(runUntil(()=>M.released)&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text==='NEXT STAGE'&&R.nextStageInfo.text.includes('1-5'),'Fade and Mission Complete unlock 1-5 after the cinematic');
+ if(mode.includes('result-layout'))return typographyLayout();
+ if(mode.includes('next-action')){
+  button(R.resultButtons[0]);ok(C.active==='1-5'&&R.transition?.target===C.config.GameplayScene,'NEXT STAGE is clickable and starts Stage 1-5');
+ }
+ if(mode.includes('replay')){
+  const enter=async name=>{
+   for(let i=0;i<600;i++){
+    step();const current=stack.getCurrentScene();
+    if(current!==S&&current?.getName()===name){S=current;step(5);return;}
+    await wait(8);
+   }
+   throw Error('Replay did not reach '+name);
+  };
+  button(R.resultButtons[1]);await enter('Levels');
+  const levels=S.__levelsUI;levels.chooseChapter(1);levels.chooseLevel('1-4');step(3);
+  button(levels.launch);await enter('Game Scene');
+  ok(S.__outpost?.T===0&&S.__outpost?.plan?.departures.length===0,'Replay resets evacuation clock and ship departures');
+  ok(G.__i18n.lang==='id'&&C.save.Completed['1-4'],'Replay preserves Indonesian language and saved completion');
+ }
  if(shared)await verifyReadAndReplay();
  return{checks,info,speeds,shots:P.shots,frames};
 })()

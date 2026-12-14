@@ -2,8 +2,11 @@ const sv=runtimeScene.getVariables(), state=runtimeScene.__waveManager;
 if (state && sv.get("WaveActive").getAsBoolean() && !sv.get("GameOver").getAsBoolean() && sv.get("Lives").getAsNumber()>0) {
   state.elapsed += gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(runtimeScene);
   const interval=sv.get("SpawnInterval").getAsNumber();
-  while (state.index<state.queue.length && state.elapsed>=interval) {
-    state.elapsed-=interval;
+  const outpost=runtimeScene.__outpost,survival=outpost?.slots;
+  let capacity=survival?outpost.L.ActiveLimit-runtimeScene.getObjects('Enemy').length:Infinity;
+  while (state.index<state.queue.length && (survival?capacity>0&&outpost.T<outpost.L.Duration&&outpost.T>=survival[state.index].at:state.elapsed>=interval)) {
+    if(survival){capacity--;outpost.stats.phaseSpawns[survival[state.index].phase]++;}
+    else state.elapsed-=interval;
     // Respect the authored Nova Wisp stage list for this queue.
     const type=runtimeScene.__creatures?.spawnType(state.queue[state.index++])??state.queue[state.index-1];state.queue[state.index-1]=type;
     const stats=sv.get("EnemyTypes").getChild(type).toJSObject();

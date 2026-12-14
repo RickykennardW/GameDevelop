@@ -162,7 +162,7 @@ if(!a){
   // Open/close easing (real time, unaffected by game speed).
   a.ui.anim=Math.max(0,Math.min(1,(a.ui.anim||0)+(a.ui.open?1:-1)*(a.dt||.016)/.16));const t=a.ui.anim,e=t*t*(3-2*t);
   const box=(key,name,x,y,w,h,z,color='255;255;255',opacity=255)=>{const o=a.ensure(key,name,z);o.setPosition(x,y);o.setWidth(w);o.setHeight(h);o.setColor(color);o.setOpacity(opacity);o.hide(false);return o;};
-  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);if(o.getCharacterSize()!==cs)o.setCharacterSize(cs);o.setWrapping(true);o.setWrappingWidth(w);o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};
+  const text=(key,value,x,y,w,size,color,opacity=255,align='left')=>{const o=a.ensure(key,'AudioText',8),cs=Math.round(size*k);o.setPosition(x,y);o.setString(value);game.__typography.native(o,cs,{width:w,wrap:true});o.setColor(color);if(!o.isBold())o.setBold(true);if(o.getTextAlignment()!==align)o.setTextAlignment(align);o.setOpacity(opacity);o.hide(false);return o;};
   // Toggle: gold octagon with the speaker emblem; dimmed with a red bar while everything is silent.
   const silent=S.Master===0||S.MuteMusic&&S.MuteSFX,hot=over(b)||a.ui.open,press=a.ui.pressed==='Speaker'&&a.ui.down&&over(b);
   const bs=press?.92:hot?1.06:1,bx=b.x+b.w*(1-bs)/2,by=b.y+b.h*(1-bs)/2;
@@ -208,8 +208,10 @@ if(!a){
   if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}
   const mapping={MENU:'SacredVoidTemple',PREPARATION:'AncientGalaxyAmbience',NORMAL_COMBAT:'CosmicDefense',MILESTONE_COMBAT:'VoidAwakening',GAME_OVER:'',VICTORY:''};
   // A stage may own its soundtrack (AudioConfig.LevelMusic[level id]); result screens keep the existing silence/stingers.
-  // Stage 1-5: its track waits for Jack's name (director.music) and fades out once he has fallen.
-  const own=config.LevelMusic?.[scene.__campaignRun?.level?.Id],song=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?scene.__missionStory?.director?.music===false?'':own:mapping[flow];if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
+  // Stage 1-5 keeps the preparation track until Jack enters on the boss wave.
+  const run=scene.__campaignRun,own=config.LevelMusic?.[run?.level?.Id];
+  const song=run?.level?.Id==='1-5'&&run.bossKilled?'':own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'&&scene.__missionStory?.director?.music!==false?own:mapping[flow];
+  if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
   a.updateMusic(a.dt||0);
   if(a.goldPending&&a.now-a.goldStarted>=.35&&a.now-a.lastGold>=.8){a.play('GoldReward');a.stats.goldBatches++;a.lastGold=a.now;a.goldPending=0;}
   a.last={wave,reward,lives,index,category,selected,mode};a.draw();

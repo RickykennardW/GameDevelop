@@ -1,10 +1,4 @@
-// STAGE 1-5, opening and ending (scene.__missionStory.director, def.Finale 'jack'; user 2026-12-14).
-// OPENING: the defenders' small ship lies wrecked in another part of the city. Warden helps Astra up, they look around, the vertical
-// portal opens, Jack steps out, names himself (name card + soundtrack), sends his hounds and walks back; then the stage starts.
-// He returns through the portal as the boss of the last wave (tools/jack-runtime.js), with his HP bar, sword strike and hound summon.
-// ENDING (after a verified victory): Jack is still kneeling where he fell (scene.__jack.fallen). He raises one hand, laughs, the portal
-// charges and pulls Warden and Astra in; he gets up, walks in after them and it closes. Skip gives the same final state.
-// Presentation only: no waves, Gold, Lives or towers are touched. Actors are cut by the portal (scene.__rift), never just faded.
+// Stage 1-5 follows the crash, then the fallen commander's final Rift.
 const scene=runtimeScene,M=scene.__missionStory,run=scene.__campaignRun;
 if(!M||M.none||!run||run.disposed||M.def?.Finale!=='jack'||!scene.__jack||!scene.__rift||!scene.__freePlacement)return;
 const time=scene.getTimeManager(),real=Math.min(.1,Math.max(0,time.getElapsedTime()/1000/Math.max(.01,time.getTimeScale()>0?time.getTimeScale():1)));
@@ -14,7 +8,7 @@ M.director.tick(real);
 
 function install(){
  const C=scene.getGame().__campaign,J=scene.__jack,R=scene.__rift,images=scene.getGame().getImageManager(),surface=scene.__chapterMap.config.Surface,world=scene.getLayer('').getRenderer().getRendererObject();
- const {Warden,Astra}=M.actors,crew=[Warden,Astra],SC=J.config.PixelScale,PX=SC*2,L=M.def.Layout,A=J.config.Animations;
+ const {Warden,Astra}=M.actors,crew=[Warden,Astra],PX=J.config.PixelScale*2,L=M.def.Layout,A=J.config.Animations;
  const D=M.director={plan:{phase:'',age:0,shots:[]},ready:false,music:false,clock:0},P=D.plan;
  const sound=key=>scene.__audio?.play(key),clamp=v=>Math.max(0,Math.min(1,v)),span=(t,a,b)=>clamp((t-a)/(b-a)),smooth=q=>q*q*(3-2*q),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const face=(a,b)=>Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?b.x<a.x?'Left':'Right':b.y<a.y?'Up':'Down';
@@ -29,7 +23,7 @@ function install(){
  const ship={x:L.Decor[0].X,y:L.Decor[0].Y};let smoke=[],emit=0;const smokeG=new PIXI.Graphics();smokeG.zIndex=100+ship.y+20;world.addChild(smokeG);
  const posts=[];for(const q of L.Posts)posts.push(nearest({x:q[0],y:q[1]},posts));
  const start=[];for(const q of L.Start)start.push(nearest({x:q[0],y:q[1]},start));
- // these two stand beside the finish gate of the map: no dome and no extra placement blocker on this stage
+ // The shield is visual. The existing finish and buildable area keep their footprints.
  M.shieldOn=false;M.shieldFade=0;scene.__freePlacement.extraBlockers=[];scene.__freePlacement.refresh();M.hub.x=posts[0].x;M.hub.y=posts[0].y;M.hub.cx=(posts[0].x+posts[1].x)/2;M.hub.cy=posts[0].y-46;
  crew.forEach((a,i)=>{a.hx=posts[i].x;a.hy=posts[i].y;snap(a,start[i]);a.caveAlpha=1;});
  Astra.down=1;Warden.face=face(Warden,Astra);
@@ -37,46 +31,74 @@ function install(){
  const set=name=>{P.phase=name;P.age=0;P.shots.push(name);M.untitled=name!=='wakeTalk';};   // the stage title belongs to the first dialogue only
  const act=name=>{M.phase='outpostAction';M.d.root.visible=false;set(name);};
  const talk=(name,phase,a,b)=>{set(name);M.say(phase,(phase==='intro'?M.def.Lines:M.def.Cinematic).slice(a,b));};
- const cues=()=>new Set([...Object.keys(scene.__audio?.voices?{}:{}),...(scene.__audio?.voices||[]).map(v=>v.key).filter(k=>/^(Jack|Rift|Ember|Fire|Tremor|MetalCollapse|GroundRumble|StoneCrack)/.test(k))]);
- const quiet=()=>{const a=scene.__audio,own=cues();for(const v of a?.voices||[])if(own.has(v.key)){v.sound?.stop();v.end=a.now;}};
+ const quiet=()=>{const a=scene.__audio;for(const v of a?.voices||[])if(/^(Jack|Rift|Ember|Fire|Tremor|MetalCollapse|GroundRumble|StoneCrack)/.test(v.key)){v.sound?.stop();v.end=a.now;}};
  const old={line:M.onLine,modal:M.modal,release:M.release,dispose:M.dispose,next:M.next};
  M.onLine=line=>{old.line(line);if(!line)return;if(line.Voice)sound(line.Voice);else if(line.Speaker==='Warden'||line.Speaker==='Astra')sound('Ember'+line.Speaker);};
  M.modal=()=>old.modal()||M.phase==='outpostAction';
- const card=()=>{P.card=0;D.music=true;};
- const jackAt=(x,y,dir)=>{if(!P.jack||P.jack.dead)P.jack=J.puppet({x,y,dir,z:29570});return P.jack;};
  const openPortal=(x,y,side)=>{P.portal=R.open({x,y,side,z:29560});P.portal.story=true;return P.portal;};
- const clearRift=()=>{if(P.portal&&!P.portal.done)P.portal.destroy();P.portal=null;if(P.jack&&!P.jack.dead)P.jack.destroy();P.jack=null;graphic.clear();glow.clear();};
+ const clearRift=()=>{P.portal?.destroy();P.portal=null;P.dust=[];graphic.clear();glow.clear();};
  const camera=(dt,subjects)=>{M.cameraReach=subjects?1.9:0;if(subjects)M.followOutpost(dt,subjects);else{M.caveCamera=null;scene.__cameraFocus=null;}};
  const enable=skipped=>{
-  if(D.ready)return;quiet();clearRift();Astra.down=0;crew.forEach((a,i)=>{if(skipped)snap(a,posts[i]);a.face=i?'Left':'Right';a.caveAlpha=1;});
-  J.dropTitle();P.card=null;D.music=true;D.ready=true;M.phase='';M.lines=null;M.d.root.visible=false;set('play');camera();M.afterIntro();if(M.phase==='card')M.age=0;
+  if(D.ready)return;
+  quiet();Astra.down=0;
+  crew.forEach((a,i)=>{if(skipped)snap(a,posts[i]);a.face=i?'Left':'Right';a.caveAlpha=1;});
+  M.shieldOn=true;M.shieldFade=0;sound('ShieldActivate');
+  D.ready=true;M.phase='';M.lines=null;M.d.root.visible=false;set('play');camera();M.afterIntro();
+ };
+ const expireJack=()=>{
+  if(P.jackDead)return;
+  const j=P.jack;
+  j.portal=null;j.heat=0;j.parts=[];j.tint=0x72717f;j.unlit=true;
+  j.play('Defeat',true);j.frame=A.Defeat.Frames-1;j.draw();
+  P.jackDead=true;
  };
  const finish=()=>{
-  if(M.released)return;quiet();clearRift();if(J.fallen){J.fallen.pup.destroy();J.fallen=null;}
-  for(const a of crew){a.path=[];a.caveAlpha=0;a.sprite.visible=false;a.shadow.clear();}
-  D.music=false;M.comms.length=0;M.comm=null;camera();if(C.complete(run))M.unlock();old.release();
+  if(M.released)return;
+  quiet();expireJack();clearRift();P.closed=true;P.flash=0;
+  for(const a of crew){snap(a,P.gate||{x:P.jack.x,y:P.jack.y});a.gone=true;a.caveAlpha=0;a.sprite.visible=false;a.shadow.clear();}
+  D.music=false;M.comms.length=0;M.comm=null;camera();
+  if(C.complete(run)){
+   M.unlock();
+   if(!C.save.JackDiedInEmberfall||!C.save.EmberfallDefendersInRift){
+    C.save.JackDiedInEmberfall=true;C.save.EmberfallDefendersInRift=true;C.persist();
+   }
+  }
+  old.release();
  };
  D.skip=()=>{M.stats.skipped=true;if(run.finished)finish();else enable(true);};
- M.startJack=()=>{   // verified victory: the ending scene
-  M.stats.cinematic=true;M.audioDuck(1);nav=M.outpostNavigation();const f=J.fallen,at=f||{x:(surface.left+surface.right)/2,y:(surface.top+surface.bottom)/2};if(f)f.story=true;
-  P.jack=f?f.pup:J.puppet({x:at.x,y:at.y,dir:'Down',z:29570});P.jack.z=29570;P.jack.play('Kneel');P.jack.portal=null;J.fallen=null;
-  P.dir=at.x<(surface.left+surface.right)/2?1:-1;P.gate={x:at.x+P.dir*240,y:Math.max(surface.top+275,Math.min(surface.bottom-20,at.y+14))};   // the whole disc stays on the map
-  const goals=[];for(const [i,dx] of [[0,98],[1,142]])goals.push(nearest({x:at.x+P.dir*dx,y:at.y+(i?32:6)},goals));
-  crew.forEach((a,i)=>{const from=nearest({x:goals[i].x+P.dir*190,y:goals[i].y+60});if(dist(a,goals[i])>520)snap(a,from);a.path=nav.route(a,goals[i]);a.goal=goals[i];a.delay=i*.25;a.caveAlpha=1;});act('gather');
+ M.startJack=()=>{
+  M.stats.cinematic=true;M.audioDuck(.4);nav=M.outpostNavigation();
+  const fallen=J.fallen,at=fallen||{x:run.boss.enemy.getCenterXInScene(),y:run.boss.enemy.getCenterYInScene()};
+  P.jack=fallen?.pup||J.puppet({x:at.x,y:at.y,dir:'Down'});
+  J.fallen=null;P.jack.z=29570;P.jack.play('Kneel');P.jack.portal=null;
+  talk('fallenLook','cinematic',0,2);
+ };
+ const approach=()=>{
+  const j=P.jack,s=j.x<(surface.left+surface.right)/2?1:-1;
+  const goals=[];
+  for(const [i,dx] of [[0,100],[1,150]])goals.push(nearest({x:j.x+s*dx,y:j.y+(i?38:12)},goals));
+  crew.forEach((a,i)=>{a.path=nav.route(a,goals[i]);a.delay=i*.3;a.caveAlpha=1;});act('gather');
+ };
+ const lastRift=()=>{
+  const mid={x:(Warden.x+Astra.x)/2,y:(Warden.y+Astra.y)/2};
+  const j=P.jack,side=mid.x>j.x?1:-1;
+  const x=Math.min(surface.right-100,Math.max(surface.left+100,mid.x+side*145));
+  P.gate={x,y:Math.min(surface.bottom-24,Math.max(surface.top+260,mid.y+30))};
+  act('cast');j.dir=x>j.x?'Right':'Left';j.play('PortalCast',true);sound('RiftCharge');
  };
  M.next=()=>{
   switch(P.phase){
-   case 'wakeTalk':act('lookAround');sound('DistantExplosion');break;
-   case 'ruinTalk':act('rift');sound('RiftCharge');sound('GroundRumble');break;
-   case 'jackTalk':act('reveal');P.jack.play('Phase',true);sound('JackAngryRoar');card();break;
-   case 'jackLeave':act('withdraw');break;
-   case 'vow':crew.forEach((a,i)=>{a.path=nav.route(a,posts[i]);a.delay=i*.3;});act('posts');break;
-   case 'fallenTalk':act('cast');P.jack.play('PortalCast',true);sound('JackPortalLaugh');break;
-   case 'shock':act('suction');sound('RiftSuction');P.portal?.suction();break;
+   case 'wakeTalk':act('lookAround');break;
+   case 'ruinTalk':act('armDefense');sound('StoryChime');break;
+   case 'fallenLook':approach();break;
+   case 'fallenTalk':lastRift();break;
+   case 'struggleTalk':act('grip');break;
+   case 'lastWords':act('die');break;
+   case 'farewell':act('suction');break;
    default:old.next();
   }
  };
- M.dispose=()=>{quiet();clearRift();for(const s of decor)s.destroy();graphic.destroy();glow.destroy();smokeG.destroy();old.dispose();};
+ M.dispose=()=>{quiet();clearRift();P.jack?.destroy();for(const s of decor)s.destroy();graphic.destroy();glow.destroy();smokeG.destroy();old.dispose();};
  // ---------------------------------------------------------------- drawing helpers
  const drawSmoke=dt=>{   // the wreck burns while the opening plays, then only smoulders
   emit+=dt*(D.ready?2.2:9);while(emit>1){emit--;smoke.push({x:ship.x+(Math.random()-.4)*70,y:ship.y-18-Math.random()*24,age:0,life:1.4+Math.random()*1.5,hot:Math.random()<(D.ready?.12:.4),r:2+Math.floor(Math.random()*3)});}
@@ -95,49 +117,101 @@ function install(){
    if(!fly)for(let k=0;k<3;k++)graphic.beginFill(0x8a7c88,.8).drawRect(Math.round((px+s*(8+k*9)+Math.sin(D.clock*30+k)*4)/PX)*PX,Math.round(py/PX)*PX,PX*2,PX).endFill();}
   a.x=a.tx=px;a.y=a.ty=py;
  };
- // Jack crosses the disc: q 0 = fully inside the void, 1 = clear of it
- const cross=(q,inward)=>{const p=P.jack,s=P.portal.side;p.portal=P.portal;p.x=P.portal.x+s*(-88+176*q);p.y=P.portal.y-6+4*q;p.depth=clamp(q*2.6);p.dir=(inward?-s:s)>0?'Right':'Left';p.play('Move');};
+ const handhold=()=>{
+  const a=Warden,b=Astra,x=(a.x+b.x)/2,y=(a.y+b.y)/2-32,skin=0xffd6b1;
+  graphic.lineStyle(5,0x332741,.9).moveTo(a.x,y+3).lineTo(x,y).lineTo(b.x,y+3)
+   .lineStyle(3,skin,1).moveTo(a.x,y+3).lineTo(x,y).lineTo(b.x,y+3).lineStyle(0);
+  graphic.beginFill(skin).drawRect(Math.round(x)-3,Math.round(y)-2,6,4).endFill();
+ };
  // ---------------------------------------------------------------- one frame
  D.tick=dt=>{
   if(M.released)return;D.clock+=dt;P.age+=dt;const t=P.age;graphic.clear();glow.clear();drawSmoke(dt);
   if(run.bossKilled)D.music=false;   // "The Fallen Commander" fades out with him
-  if(P.card!=null){P.card+=dt/3.6;J.nameCard(P.card);if(P.card>=1)P.card=null;}
   const j=P.jack,look=q=>{for(const a of crew)a.face=face(a,q);};
   switch(P.phase){
    case 'wake':   // Warden reaches Astra and helps her up
-    if(t<1.1)Warden.face=face(Warden,Astra);else if(!P.helped){P.helped=true;Warden.path=[{x:Astra.x+(Warden.x<Astra.x?-38:38),y:Astra.y+2}];}
+    if(t<1.1)Warden.face=face(Warden,Astra);else if(!P.helped){P.helped=true;const q=nearest({x:Astra.x+(Warden.x<Astra.x?-38:38),y:Astra.y+2},[Astra]);Warden.path=nav.route(Warden,q);}
     walk(Warden,dt,92);if(t>1.1&&!Warden.path.length){P.lift=(P.lift||0)+dt;Warden.face=face(Warden,Astra);Astra.down=1-smooth(span(P.lift,.35,1.25));if(P.lift>1.7){Astra.face=face(Astra,Warden);talk('wakeTalk','intro',0,3);}}
     camera(dt,[ship,...crew]);break;
    case 'wakeTalk':camera(dt,[ship,...crew]);break;
-   case 'lookAround':{const k=Math.floor(t/.62);Warden.face=['Left','Up','Right','Right'][Math.min(3,k)];Astra.face=['Right','Down','Left','Up'][Math.min(3,k)];camera(dt,t<.5||t>2.5?[ship,...crew]:[{x:L.Look[0],y:L.Look[1]},{x:L.Look[2],y:L.Look[3]}]);if(t>3.1)talk('ruinTalk','intro',3,5);break;}
-   case 'ruinTalk':camera(dt,crew);break;
-   case 'rift':{const g=L.Portal,s=g[2];if(!P.portal&&t>.7)openPortal(g[0],g[1],s);look({x:g[0],y:g[1]});
-    if(t>2.1){if(!P.jack)jackAt(g[0],g[1],s>0?'Right':'Left');const q=span(t,2.1,4.0);if(q<1)cross(q,false);else{P.jack.portal=null;P.jack.x=g[0]+s*88;P.jack.y=g[1]-2;}if(!P.passed&&q>.35){P.passed=true;sound('RiftPass');sound('JackStep');for(const a of crew)a.hop=.6;}
-     if(q>=1&&!P.rose){P.rose=true;P.jack.play('Entrance',true);sound('JackLowGrowl');}P.jack.heat=q>=1?.8:.2;if(P.rose&&t>4.0+A.Entrance.Duration)talk('jackTalk','intro',5,8);}
-    camera(dt,[{x:g[0],y:g[1]-60},...(P.jack?[P.jack]:[]),...(t<1.6?crew:[])]);break;}
-   case 'jackTalk':j.heat=.3;camera(dt,[j,...crew]);break;
-   case 'reveal':j.heat=1;camera(dt,[{x:j.x,y:j.y-42}]);if(t>2.9){j.play('Idle');talk('jackLeave','intro',8,9);}break;
-   case 'jackLeave':j.heat=.3;camera(dt,[j,...crew]);break;
-   case 'withdraw':{const q=span(t,.2,2.1);if(t<.2)j.play('Idle');else if(q<1)cross(1-q,true);else if(!P.closed){P.closed=true;j.visible=false;j.portal=null;P.portal.close();}
-    if(!P.back&&q>.4){P.back=true;sound('RiftPass');}camera(dt,[{x:P.portal?.x??L.Portal[0],y:(P.portal?.y??L.Portal[1])-50},...crew]);if(P.closed&&P.portal?.done){clearRift();P.closed=P.passed=P.back=false;look({x:L.Portal[0],y:L.Portal[1]});talk('vow','intro',9,11);}break;}
-   case 'vow':camera(dt,crew);break;
-   case 'posts':{const moving=crew.map(a=>walk(a,dt,165));camera(dt,crew);if(!moving.some(Boolean)||t>7)enable(true);break;}
-   case 'gather':{const moving=crew.map(a=>walk(a,dt,185));j.play('Kneel');camera(dt,[j,...crew]);if(!moving.some(Boolean)||t>5){crew.forEach(a=>snap(a,a.goal));look(j);talk('fallenTalk','cinematic',0,3);}break;}
-   case 'fallenTalk':look(j);camera(dt,[j,...crew]);break;
-   case 'cast':{j.heat=span(t,.2,1.2);j.dir=P.dir>0?'Right':'Left';if(!P.portal&&t>1.15){openPortal(P.gate.x,P.gate.y,-P.dir);sound('GroundRumble');}if(P.portal&&t>2.6&&!P.charged){P.charged=true;P.portal.charge();sound('RiftCharge');}if(t>1.5)look(P.gate);
-    camera(dt,t<1.1?[j,...crew]:[j,{x:P.gate.x,y:P.gate.y-60}]);if(t>3.8){for(const a of crew)a.hop=.8;talk('shock','cinematic',3,5);}break;}
-   case 'shock':j.heat=1;dust(dt,.35);camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);break;
-   case 'suction':{if(!P.from){P.from=true;for(const a of crew)a.from={x:a.x,y:a.y};}j.heat=1;dust(dt,t<3.4?1:.3);pull(Astra,span(t,.2,2.6));pull(Warden,span(t,.7,3.2));if(!P.in1&&Astra.gone){P.in1=true;sound('RiftPass');}if(!P.in2&&Warden.gone){P.in2=true;sound('RiftPass');}
-    camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);if(t>3.9){P.portal.idle();sound('JackLaughSinister');act('rise');j.play('Rise',true);}break;}
-   case 'rise':{j.heat=.6;const go=A.Rise.Duration+.25,s=P.portal.side,x0=P.x0??=j.x,y0=P.y0??=j.y,x1=P.portal.x+s*88,d=Math.abs(x1-x0),w=d/95,q=span(t,go,go+w);
-    if(q>0&&q<1){j.play('Move');j.dir=-s>0?'Right':'Left';j.x=x0+(x1-x0)*q;j.y=y0+(P.portal.y-2-y0)*q;}else if(q>=1){const k=span(t,go+w,go+w+1.8);if(k<1)cross(1-k,true);else if(!P.closed){P.closed=true;j.visible=false;j.portal=null;P.portal.close();}if(!P.back&&k>.4){P.back=true;sound('RiftPass');}}
-    camera(dt,[...(j.visible?[j]:[]),{x:P.gate.x,y:P.gate.y-60}]);if(P.closed&&P.portal.done)act('fade');break;}
-   case 'fade':camera(dt,[{x:P.gate.x,y:P.gate.y-60}]);if(t>1.35)finish();break;
+   case 'lookAround':{
+    const k=Math.floor(t/.62);Warden.face=['Left','Up','Right','Right'][Math.min(3,k)];Astra.face=['Right','Down','Left','Up'][Math.min(3,k)];
+    camera(dt,t<.5||t>2.5?[ship,...crew]:[{x:L.Look[0],y:L.Look[1]},{x:L.Look[2],y:L.Look[3]}]);
+    if(t>3.1)talk('ruinTalk','intro',3,10);break;}
+   case 'ruinTalk':look(M.i<2?ship:{x:L.Look[2],y:L.Look[3]});camera(dt,[ship,...crew]);break;
+   case 'armDefense':{
+    const x=Astra.x+19,y=Astra.y-32,k=span(t,.04,.75);
+    glow.beginFill(0x6acbf8,.7).drawRect(x-3,y-3,6,6).endFill()
+     .lineStyle(2,0xb584ff,.7*(1-k)).drawCircle(x,y,6+k*54).lineStyle(0);
+    camera(dt,crew);
+    if(t>.8){crew.forEach((a,i)=>{a.path=nav.route(a,posts[i]);a.delay=i*.3;});act('posts');}
+    break;}
+   case 'posts':{
+    const moving=crew.map(a=>walk(a,dt,165));camera(dt,crew);
+    if(!moving.some(Boolean))enable(crew.some((a,i)=>dist(a,posts[i])>1));break;}
+   case 'play':
+    if(J.intro){D.music=true;P.entrance=true;camera(dt,[J.intro.e.__jackState.pup]);}
+    else if(P.entrance){P.entrance=false;camera();}
+    break;
+   case 'fallenLook':look(j);camera(dt,[j,...crew]);break;
+   case 'gather':{
+    const moving=crew.map(a=>walk(a,dt,220));camera(dt,[j,...crew]);
+    if(!moving.some(Boolean)){look(j);talk('fallenTalk','cinematic',2,7);}break;}
+   case 'fallenTalk':j.heat=.15+j.clock%1*.18;look(j);camera(dt,[j,...crew]);break;
+   case 'cast':
+    if(t>.65&&!P.portal){
+     openPortal(P.gate.x,P.gate.y,P.gate.x>Warden.x?-1:1);sound('GroundRumble');sound('StoneCrack');
+    }
+    j.heat=1-span(t,.7,2.8);
+    if(P.portal){dust(dt,.45);look(P.gate);}
+    camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);
+    if(t>1.7){P.portal.suction();sound('RiftSuction');for(const a of crew){a.from={x:a.x,y:a.y};a.hop=.42;}talk('struggleTalk','cinematic',7,9);}
+    break;
+   case 'struggleTalk':
+    dust(dt,.7);pull(Astra,.14+Math.sin(D.clock*7)*.025);camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);break;
+   case 'grip':{
+    dust(dt,.76);
+    const q=smooth(span(t,0,.85)),s=P.portal.side;
+    Warden.x=Warden.tx=Warden.from.x+(Astra.x+s*24-Warden.from.x)*q;
+    Warden.y=Warden.ty=Warden.from.y+(Astra.y-Warden.from.y)*q;
+    pull(Astra,.19);handhold();camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);
+    if(t>1){P.gripped=true;for(const a of crew)a.from={x:a.x,y:a.y};j.play('Kneel');talk('farewell','cinematic',9,11);}break;}
+   case 'lastWords':
+    dust(dt,.3);camera(dt,[j]);break;
+   case 'die':
+    dust(dt,.25);camera(dt,[j]);
+    if(!P.laughed){P.laughed=true;sound('JackLaughSinister');}
+    if(t>.8&&!P.exhale){P.exhale=true;j.play('Defeat',true);sound('JackDeath');}
+    j.dyingGlow=1-span(t,.8,.8+A.Defeat.Duration);j.heat=.3*j.dyingGlow;
+    if(t>=.8+A.Defeat.Duration){
+     expireJack();sound('JackIdleBreath');P.flash=1;sound('RiftPass');P.portal.close();act('collapse');
+    }
+    break;
+   case 'farewell':
+    dust(dt,.8);pull(Astra,.15);pull(Warden,.15);handhold();camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);break;
+   case 'suction':{
+    dust(dt,1);pull(Astra,span(t,-.45,2.55));pull(Warden,span(t,-.42,2.7));
+    if(!Astra.gone&&!Warden.gone)handhold();
+    camera(dt,[...crew,{x:P.gate.x,y:P.gate.y-60}]);
+    if(Astra.gone&&Warden.gone){
+     for(const a of crew)P.portal.leave(a.name);
+     P.portal.idle();act('afterAbsorption');
+    }
+    break;}
+   case 'afterAbsorption':
+    dust(dt,.32);j.dir=P.gate.x>j.x?'Right':'Left';j.heat=.08;camera(dt,[j]);
+    if(t>.9)talk('lastWords','cinematic',11,12);break;
+   case 'collapse':
+    P.flash=Math.max(0,1-t*2);if(!P.portal.done)dust(dt,.38);
+    camera(dt,[j,{x:P.gate.x,y:P.gate.y-60}]);
+    if(P.portal.done&&t>2.1){P.closed=true;act('fade');}
+    break;
+   case 'fade':camera(dt,[j]);if(t>1.35)finish();break;
   }
   // Astra lying on the ground beside the wreck (the same sprite, turned), then helped upright
   Astra.sprite.rotation=-1.45*(Astra.down||0);if(Astra.down)Astra.sprite.position.set(Astra.x+18*Astra.down,Astra.y-8*Astra.down);
   if(!D.ready||run.finished)for(const a of crew)if(a.sprite.visible)a.sprite.zIndex=29540+Math.round((a.y-surface.top)/60);
-  if(P.portal&&!P.portal.done)P.portal.tick(dt);if(P.jack&&!P.jack.dead){P.jack.tick(dt);P.jack.draw();}
+  if(P.portal&&!P.portal.done)P.portal.tick(dt);if(P.jack&&!P.jackDead){P.jack.tick(dt);P.jack.draw();}
  };
  // plays every time, like 1-3 and 1-4; Skip is always offered
  M.lines=null;M.i=0;M.d.root.visible=false;M.startCard=false;act('wake');sound('MetalCollapse');

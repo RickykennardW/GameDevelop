@@ -68,7 +68,11 @@ if(!d){
  toast.geometry=()=>{
   const area=scene.__towerShopUI.gameArea,hud=scene.getObjects('HUDPanel')[0];
   const top=scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY(),0,[0,0]);
-  const w=272,h=60;return{x:area.right-12-w,y:Math.max(4,top[1]-8),w,h,scale:1};
+  const w=272,h=60,x=area.right-12-w;
+  let y=Math.max(4,top[1]-8);
+  const run=scene.__campaignRun,boss=run?.bossUI.visible?run.jackBarRect:null;
+  if(boss&&x<boss.x+boss.w&&x+w>boss.x&&y+h>boss.y&&y<boss.y+boss.h)y=boss.y+boss.h+10;
+  return{x,y,w,h,scale:1};
  };
  toast.create=z=>{
   const root=new PIXI.Container(),mask=new PIXI.Graphics();root.interactive=false;root.interactiveChildren=false;root.visible=false;root.zIndex=z;mask.zIndex=z-1;mask.interactive=false;parent.addChild(mask,root);root.mask=mask;
@@ -86,6 +90,8 @@ if(!d){
   const g=toast.geometry(),smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);},enter=smooth(age/.2),exit=smooth((age-2.9)/.3),reveal=smooth((age-.2)/.45);
   view.screenRect=g;const key=[g.x,g.y,g.w,g.h].join(':');if(view.maskKey!==key){view.mask.clear().beginFill(0xffffff).drawRect(g.x,g.y,g.w,g.h).endFill();view.maskKey=key;}
   view.mask.visible=true;view.root.visible=true;view.root.alpha=enter*(1-exit);view.root.scale.set(1);view.root.position.set(g.x,g.y-(1-enter)*8-exit*8);
+  game.__typography.fit(view.heading,'caption',{width:198,size:10,rows:1,preserve:true});
+  game.__typography.fit(view.detail,'caption',{width:198,size:10,rows:1,preserve:true});
   const c=Math.round(255*reveal);view.icon.tint=(c<<16)|(c<<8)|c;view.name.alpha=smooth((age-.65)/.2);
   view.stars.forEach((star,i)=>{star.position.set(27+Math.cos(age+i*2.1)*20,30+Math.sin(age+i*2.1)*20);star.alpha=reveal*.3*Math.sin(age*2+i)**2;});
  };

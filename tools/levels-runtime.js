@@ -41,10 +41,14 @@ if(!ui){
   const state=caps(10,'#d9d4e8',2,container),boss=T('BOSS',gold(13,{letterSpacing:2}),container);return{id:'level'+(i+1),container,halo,medal,lock,number,tag,state,boss,frame:tag,enabled:true,visible:true};});
  // mission briefing panel
  ui.detailPanel=new PIXI.Graphics();ui.root.addChild(ui.detailPanel);ui.panelFrame=nine('frame_panel',ui.root,56);ui.panel=new PIXI.Container();ui.root.addChild(ui.panel);
- ui.mission=T('',gold(23,{letterSpacing:1}),ui.panel,0);ui.missionArtMask=new PIXI.Graphics();ui.panel.addChild(ui.missionArtMask);ui.missionArtBg=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArtBg.anchor.set(.5);ui.missionArtBg.alpha=.4;try{ui.missionArtBg.filters=[new PIXI.BlurFilter(6)];}catch(e){}ui.panel.addChild(ui.missionArtBg);ui.missionArt=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArt.anchor.set(.5);ui.missionArt.mask=ui.missionArtMask;ui.missionArtBg.mask=ui.missionArtMask;ui.panel.addChild(ui.missionArt);
- ui.missionArtFrame=new PIXI.Graphics();ui.panel.addChild(ui.missionArtFrame);ui.bossTag=caps(11,'#ffcf9a',3,ui.panel);
- ui.details=new PIXI.Container();ui.panel.addChild(ui.details);ui.stats=['waves','gold','lives'].map(k=>({icon:S('icon_'+k,ui.details),label:T('',{fontFamily:SERIF,fontSize:16,fill:'#efe6cf',fontWeight:'bold',letterSpacing:1,dropShadow:true,dropShadowBlur:3,dropShadowAlpha:.9,dropShadowDistance:1},ui.details)}));
- ui.divider=new PIXI.Graphics();ui.panel.addChild(ui.divider);ui.hint=T('',{fontFamily:BODY,fontWeight:'500',fontSize:17,fill:'#d4d0e2',fontStyle:'italic',align:'center',wordWrap:true,wordWrapWidth:300,lineHeight:21},ui.panel);
+ ui.missionId=caps(12,'#e8bf78',3,ui.panel);ui.mission=T('',gold(23,{letterSpacing:.7,align:'center'}),ui.panel);ui.missionArtMask=new PIXI.Graphics();ui.panel.addChild(ui.missionArtMask);ui.missionArtBg=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArtBg.anchor.set(.5);ui.missionArtBg.alpha=.4;try{ui.missionArtBg.filters=[new PIXI.BlurFilter(6)];}catch(e){}ui.panel.addChild(ui.missionArtBg);ui.missionArt=new PIXI.Sprite(PIXI.Texture.EMPTY);ui.missionArt.anchor.set(.5);ui.missionArt.mask=ui.missionArtMask;ui.missionArtBg.mask=ui.missionArtMask;ui.panel.addChild(ui.missionArt);
+ ui.missionArtFrame=new PIXI.Graphics();ui.panel.addChild(ui.missionArtFrame);ui.bossBadge=new PIXI.Graphics();ui.panel.addChild(ui.bossBadge);ui.bossTag=caps(12,'#ffda9a',1,ui.panel);
+ ui.details=new PIXI.Container();ui.panel.addChild(ui.details);ui.stats=['waves','gold','lives'].map(k=>({
+  icon:S('icon_'+k,ui.details),
+  value:T('',{fontSize:18,fill:'#fff0ce'},ui.details),
+  label:T('',{fontSize:12,fill:'#d7cde6'},ui.details)
+ }));
+ ui.divider=new PIXI.Graphics();ui.panel.addChild(ui.divider);ui.hint=T('',{fontFamily:BODY,fontWeight:'500',fontSize:17,fill:'#d4d0e2',fontStyle:'italic',align:'center',wordWrap:true,wordWrapWidth:300,lineHeight:21},ui.panel);ui.hint.__i18nRaw=true;
  ui.launch={id:'launch',container:new PIXI.Container(),enabled:true,visible:true};ui.root.addChild(ui.launch.container);ui.launch.halo=glow(ui.launch.container,0xffc463);ui.launch.plate=S('plate_back',ui.launch.container);ui.launch.shine=S('plate_back',ui.launch.container);ui.launch.shine.blendMode=PIXI.BLEND_MODES.ADD;ui.launch.shine.alpha=0;
  ui.launch.text=T('LAUNCH MISSION',gold(22,{letterSpacing:3}),ui.launch.container);
  // footer progress
@@ -81,11 +85,17 @@ if(Number.isFinite(vw)&&Number.isFinite(vh)&&vw>=64&&vh>=64&&!document.hidden){c
 // One 1280x720 design canvas, scaled uniformly and centred; the backdrop alone covers the full window.
 const {W,H,s,display}=ui.screen(),ox=(W-1280*s)/2,oy=(H-720*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,font=(n,min=9)=>Math.max(n*s,min/display),chapter=C.config.Chapters[ui.chapter-1],level=C.known.get(ui.selected),visibleLevels=C.visibleLevels(),done=visibleLevels.filter(l=>C.save.Completed[l.Id]).length,total=visibleLevels.length;
 if(ui.shown!==ui.selected){ui.shown=ui.selected;ui.panelAge=0;ui.loadMission(ui.selected);}
-const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady,!!C.devOpen].join(':');
+const language=game.__i18n.lang;
+if(ui.language!==language){ui.language=language;game.__i18n.refresh(ui.root);}
+const key=[W,H,display,ui.chapter,ui.selected,C.frontier(),ui.artReady,!!C.devOpen,language,!!C.save.Completed[level.Id]].join(':');
 for(const name of ['','CampaignUI']){const l=scene.getLayer(name);l.setCameraZoom(1);l.setCameraX(W/2);l.setCameraY(H/2);}
 for(const [i,o]of ui.bg.entries()){o.setScale(1);o.setScale(Math.max(W/o.getWidth(),H/o.getHeight())*1.03);o.setPosition((W-o.getWidth())/2+Math.sin(ui.age*.05)*6*s,(H-o.getHeight())/2+Math.cos(ui.age*.04)*3*s);o.setOpacity(255*(i===ui.bgFront?ui.bgMix:1));}
 const fit=(sprite,w,h)=>{const t=sprite.texture;if(t&&t.width>1){const k=Math.min(w/t.width,h/t.height);sprite.scale.set(k);}else sprite.scale.set(0);};
-const setText=(t,value,size,min,maxW)=>{if(t.text!==value)t.text=value;t.style.fontSize=font(size,min);t.scale.set(1);if(maxW&&t.width>maxW)t.scale.set(maxW/t.width);};
+const setText=(t,value,size,min,maxW)=>{
+ if(t.text!==value)t.text=value;t.scale.set(1);
+ if(maxW)game.__typography.fit(t,size>=16?'card':'caption',{width:maxW,size,scale:s,display,min,rows:2,preserve:true});
+ else t.style.fontSize=font(size,min);
+};
 const mapPath=ui.missionImage(level.MapId||level.Id),mapTex=ui.mapTex[mapPath];
 const ACC=[0xff8a3d,0x3fd6e0,0x8be06a,0x8fc8ff,0xb48cff],acc=ACC[(ui.chapter-1)%5];ui.acc=acc;
 if(ui.key!==key||ui.mapShown!==mapTex){
@@ -97,7 +107,7 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  for(let k=0;k<12;k++){const a=.06;g.beginFill(0x000000,a).drawRect(0,0,(12-k)*W*.012,H).drawRect(W-(12-k)*W*.012,0,(12-k)*W*.012,H).endFill();}
  // header
  ui.back.container.position.set(X(98),Y(50));ui.back.rect={x:X(26),y:Y(30),w:150*s,h:42*s};ui.back.plate.width=150*s;ui.back.plate.height=47*s;if(ui.back.plate.texture===PIXI.Texture.EMPTY)ui.back.plate.scale.set(0);
- setText(ui.back.text,'BACK',17,11);ui.back.text.position.set(10*s,0);ui.back.chev.clear().lineStyle(2.4*s,0xe0c27e,1).moveTo(-32*s,-7*s).lineTo(-40*s,0).lineTo(-32*s,7*s);
+ setText(ui.back.text,'BACK',17,11,100*s);ui.back.text.position.set(14*s,0);ui.back.chev.clear().lineStyle(2.4*s,0xe0c27e,1).moveTo(-41*s,-7*s).lineTo(-49*s,0).lineTo(-41*s,7*s);
  setText(ui.kicker,'STARFALL BASTION',12,8);ui.kicker.position.set(X(640),Y(22));setText(ui.title,'GALACTIC CAMPAIGN',42,20);ui.title.position.set(X(640),Y(60));setText(ui.subtitle,'CELESTIAL DEFENSE COMMAND',12,8);ui.subtitle.position.set(X(640),Y(98));
  const o=ui.ornament.clear(),kw=ui.kicker.width/2+16*s;o.lineStyle(1*s,0xb48f4c,.8);for(const sg of [-1,1]){o.moveTo(X(640)+sg*kw,Y(22)).lineTo(X(640)+sg*(kw+230*s),Y(22));o.beginFill(0xe0bd78).drawPolygon([X(640)+sg*kw,Y(22)-3*s,X(640)+sg*(kw+5*s),Y(22),X(640)+sg*kw,Y(22)+3*s,X(640)+sg*(kw-5*s),Y(22)]).endFill();}
  o.lineStyle(1*s,0x8e7547,.6).moveTo(X(400),Y(80)).lineTo(X(880),Y(80));
@@ -141,25 +151,93 @@ if(ui.key!==key||ui.mapShown!==mapTex){
  // connection paths: smooth curves between medallion rims
  for(let i=1;i<ui.path.length;i++){const a=ui.path[i-1],b=ui.path[i],ang=Math.atan2(b.y-a.y,b.x-a.x),sx=a.x+Math.cos(ang)*a.r*.66,sy=a.y+Math.sin(ang)*a.r*.66,ex=b.x-Math.cos(ang)*b.r*.66,ey=b.y-Math.sin(ang)*b.r*.66,mx=(sx+ex)/2,my=(sy+ey)/2-(i%2?14:-14)*s;
   b.seg={sx,sy,mx,my,ex,ey,lit:b.available};ui.links.lineStyle(7*s,0x000000,.5).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);if(b.available){ui.links.lineStyle(10*s,acc,.16).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);ui.links.lineStyle(4*s,0xffcf7a,.35).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);}ui.links.lineStyle(1.6*s,b.available?0xd9b467:0x4c4862,b.available?.95:.75).moveTo(sx,sy).quadraticCurveTo(mx,my,ex,ey);}
- // mission briefing panel
- const px=878,py=236,pw=364,ph=412;ui.detailPanel.clear().beginFill(0x06060f,.86).drawRect(X(px),Y(py),pw*s,ph*s).endFill();for(let k=0;k<10;k++)ui.detailPanel.beginFill(acc,.035*(10-k)/10).drawRect(X(px),Y(py+k*6),pw*s,6*s).endFill();ui.detailPanel.beginFill(acc,.5).drawRect(X(px+20),Y(py+52),(pw-40)*s,1*s).endFill();for(let k=0;k<6;k++)ui.detailPanel.beginFill(0x1a1430,.05).drawRect(X(px),Y(py),pw*s,(ph-k*60)*s).endFill();
+ // A shared briefing card lays out measured text before allocating the remaining height to the map.
+ const compactCard=s*display<.65,pw=compactCard?384:370,px=1240-pw,py=232,ph=compactCard?423:416;
+ const pad=compactCard?17:22,center=X(px+pw/2),type=game.__typography;
+ const width=(pw-2*pad)*s,cardFit=(text,role,options={})=>type.fit(text,role,{width,scale:s,display,...options});
+ const top=Y(py),bottom=Y(py+ph),cardGap=(compactCard?6:10)*s;
+ ui.cardRect={x:X(px),y:top,w:pw*s,h:ph*s};
+ ui.detailPanel.clear().beginFill(0x0b0916,.94).drawRect(X(px),top,pw*s,ph*s).endFill();
+ for(let k=0;k<8;k++)ui.detailPanel.beginFill(acc,.028*(8-k)/8).drawRect(X(px),top+k*10*s,pw*s,10*s).endFill();
  ui.panelFrame.position.set(X(px-8),Y(py-8));ui.panelFrame.width=(pw+16)*s;ui.panelFrame.height=(ph+16)*s;
- ui.panel.position.set(0,0);setText(ui.mission,level.Id+'  /  '+level.Name.toUpperCase(),23,12);ui.mission.position.set(X(px+34),Y(py+34));ui.mission.scale.set(Math.min(1,(pw-96)*s/Math.max(1,ui.mission.width/ui.mission.scale.x)));
- const ax=px+20,ay=py+58,aw=pw-40,ah=128;ui.missionArtMask.clear().beginFill(0xffffff).drawRect(X(ax),Y(ay),aw*s,ah*s).endFill();
- if(mapTex){const fit=Math.min(aw*s/mapTex.width,ah*s/mapTex.height),cover=Math.max(aw*s/mapTex.width,ah*s/mapTex.height);ui.missionArt.texture=mapTex;ui.missionArt.scale.set(fit);ui.missionArtBg.texture=mapTex;ui.missionArtBg.scale.set(cover);ui.missionArt.visible=ui.missionArtBg.visible=true;}else ui.missionArt.visible=ui.missionArtBg.visible=false;
- ui.missionArt.position.set(X(ax+aw/2),Y(ay+ah/2));ui.missionArtBg.position.copyFrom(ui.missionArt.position);
- const mf=ui.missionArtFrame.clear();mf.beginFill(0x0a0912,mapTex?0:.9).drawRect(X(ax),Y(ay),aw*s,ah*s).endFill();for(let k=0;k<6;k++)mf.beginFill(0x05040a,.07).drawRect(X(ax),Y(ay+ah*.55+k*ah*.075),aw*s,ah*.075*s).endFill();mf.lineStyle(1.2*s,0xc9a45e,.9).drawRect(X(ax),Y(ay),aw*s,ah*s);mf.lineStyle(1*s,0x5d4b2c,.8).drawRect(X(ax-4),Y(ay-4),(aw+8)*s,(ah+8)*s);
- setText(ui.bossTag,level.Boss?'BOSS  /  '+chapter.Boss.Name.toUpperCase():'',11,8,(aw-20)*s);ui.bossTag.position.set(X(ax+aw/2),Y(ay+ah-14));ui.bossTag.visible=!!level.Boss;
- const vals=[level.Waves.length+' WAVES',level.StartingGold+' GOLD',level.StartingLives+' LIVES'];ui.stats.forEach((st,i)=>{const cx=px+pw/2+(i-1)*112;st.icon.position.set(X(cx),Y(py+218));fit(st.icon,38*s,38*s);setText(st.label,vals[i],15.5,10,104*s);st.label.position.set(X(cx),Y(py+254));});
- const d=ui.divider.clear();d.lineStyle(1*s,0x9c7d45,.75).moveTo(X(px+40),Y(py+282)).lineTo(X(px+pw-40),Y(py+282));d.lineStyle(0).beginFill(0xe2c27c).drawPolygon([X(px+pw/2),Y(py+277),X(px+pw/2+6),Y(py+282),X(px+pw/2),Y(py+287),X(px+pw/2-6),Y(py+282)]).endFill();
- setText(ui.hint,level.Boss?chapter.Boss.Pattern:'Deploy, upgrade and hold the Finish.\nReplays preserve your archive.',17,11);ui.hint.style.wordWrapWidth=(pw-50)*s;ui.hint.style.lineHeight=font(17,11)*1.3;ui.hint.position.set(X(px+pw/2),Y(py+318));
- ui.launch.enabled=C.available(ui.selected);ui.launch.container.position.set(X(px+pw/2),Y(py+ph-36));ui.launch.rect={x:X(px+pw/2-150),y:Y(py+ph-36-24),w:300*s,h:48*s};ui.launch.w=300*s;ui.launch.h=48*s;
- for(const sp of [ui.launch.plate,ui.launch.shine]){sp.width=316*s;sp.height=60*s;if(sp.texture===PIXI.Texture.EMPTY)sp.scale.set(0);}ui.launch.baseScale=1;
- ui.launch.halo.width=380*s;ui.launch.halo.height=110*s;setText(ui.launch.text,'LAUNCH MISSION',16.5,10,210*s);ui.launch.text.position.set(0,1*s);
- {const B=ui.tutorial,w=168,h=40,cx=214,cy=394;B.visible=ui.chapter===1;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};B.w=w*s;B.h=h*s;
-  B.plate.clear().lineStyle(1.2*s,0xc9a45e,.95).beginFill(0x120d22,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,6*s).endFill().lineStyle(1*s,0x8a6bc4,.55).drawRoundedRect((-w/2+4)*s,(-h/2+4)*s,(w-8)*s,(h-8)*s,4*s);
-  for(const sg of [-1,1])B.plate.lineStyle(0).beginFill(0xe0bd78).drawPolygon([sg*(w/2-14)*s,-4*s,sg*(w/2-10)*s,0,sg*(w/2-14)*s,4*s,sg*(w/2-18)*s,0]).endFill();
-  setText(B.text,'TUTORIAL',15,10,(w-40)*s);B.text.position.set(0,-4*s);setText(B.sub,'PROLOGUE  /  REPLAY',8.5,7,(w-30)*s);B.sub.position.set(0,10*s);B.halo.width=(w+70)*s;B.halo.height=(h+40)*s;}
+ ui.panel.position.set(0,0);
+ ui.missionId.text=level.Id;ui.mission.text=level.Name.toUpperCase();
+ ui.mission.style.letterSpacing=.7*s;ui.missionId.style.letterSpacing=2*s;
+ const idSize=cardFit(ui.missionId,'caption',{preserve:true,min:10});
+ const title=cardFit(ui.mission,'section',{rows:2,preserve:true});
+ ui.missionId.position.set(center,top+(compactCard?18:24)*s+idSize.height/2);
+ ui.mission.position.set(center,ui.missionId.y+idSize.height/2+(compactCard?2:4)*s+title.height/2);
+ const mapY=ui.mission.y+title.height/2+cardGap;
+
+ const L=ui.launch,buttonW=(pw-2*pad-18)*s,buttonH=Math.max(44*s,24/display);
+ L.enabled=C.available(level.Id);L.container.position.set(center,bottom-(compactCard?12:16)*s-buttonH/2);
+ L.rect={x:center-buttonW/2,y:L.container.y-buttonH/2,w:buttonW,h:buttonH};
+ for(const sp of [L.plate,L.shine]){sp.width=buttonW+12*s;sp.height=buttonH+10*s;if(sp.texture===PIXI.Texture.EMPTY)sp.scale.set(0);}
+ L.halo.width=buttonW+52*s;L.halo.height=buttonH+40*s;
+ L.text.text='LAUNCH MISSION';L.text.style.letterSpacing=1.3*s;cardFit(L.text,'button',{width:buttonW-36*s,preserve:true});L.text.position.set(0,0);
+
+ ui.hint.text=game.__i18n.t('campaign.briefing.'+level.Id);
+ const hint=cardFit(ui.hint,'body',{size:17,rows:3,preserve:true});
+ ui.hint.position.set(center,L.rect.y-cardGap-hint.height/2);
+ const dividerY=ui.hint.y-hint.height/2-cardGap;
+ const d=ui.divider.clear();d.lineStyle(1*s,0x9c7d45,.78).moveTo(X(px+pad),dividerY).lineTo(X(px+pw-pad),dividerY);
+ const diamond=3.5*s;d.lineStyle(0).beginFill(0xe2c27c).drawPolygon([center,dividerY-diamond,center+diamond,dividerY,center,dividerY+diamond,center-diamond,dividerY]).endFill();
+
+ const time=level.Survival?.Duration,locale=game.__i18n.lang==='id'?'id-ID':'en-US';
+ const format=n=>n.toLocaleString(locale),clock=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+ const values=[time?clock(time):format(level.Waves.length),format(level.StartingGold),format(level.StartingLives)];
+ const labels=[time?'campaign.stat.survival':'campaign.stat.waves','campaign.stat.gold','tutorial.lives'],column=width/3,icon=22*s,iconGap=5*s;
+ const measures=ui.stats.map((st,i)=>{
+  st.value.text=values[i];st.label.__i18nRaw=true;const caption=game.__i18n.t(labels[i]);st.label.text=caption[0]+caption.slice(1).toLowerCase();
+  return {
+   value:cardFit(st.value,'numeric',{width:column-icon-iconGap-8*s,min:12}),
+   label:cardFit(st.label,'caption',{width:column-8*s,min:10})
+  };
+ });
+ const labelHeight=Math.max(...measures.map(m=>m.label.height)),valueHeight=Math.max(icon,...measures.map(m=>m.value.height));
+ const statLabelY=dividerY-cardGap-labelHeight/2,statValueY=statLabelY-labelHeight/2-3*s-valueHeight/2;
+ for(const [i,st] of ui.stats.entries()){
+  const cx=center+(i-1)*column,v=measures[i].value,group=(st.icon.texture!==PIXI.Texture.EMPTY?icon+iconGap:0)+v.width;
+  st.icon.position.set(cx-group/2+icon/2,statValueY);fit(st.icon,icon,icon);st.value.position.set(cx+group/2-v.width/2,statValueY);
+  st.label.position.set(cx,statLabelY);
+ }
+
+ const x=X(px+pad),mapHeight=Math.max(1,statValueY-valueHeight/2-cardGap-mapY);
+ ui.thumbnailRect={x,y:mapY,w:width,h:mapHeight};
+ ui.missionArtMask.clear().beginFill(0xffffff).drawRect(x,mapY,width,mapHeight).endFill();
+ if(mapTex){
+  ui.missionArt.texture=ui.missionArtBg.texture=mapTex;
+  fit(ui.missionArt,width,mapHeight);ui.missionArtBg.scale.set(Math.max(width/mapTex.width,mapHeight/mapTex.height));
+ }
+ ui.missionArt.visible=ui.missionArtBg.visible=!!mapTex;
+ ui.missionArt.position.set(center,mapY+mapHeight/2);ui.missionArtBg.position.copyFrom(ui.missionArt.position);
+ const mf=ui.missionArtFrame.clear();
+ if(!mapTex)mf.beginFill(0x0a0912,.9).drawRect(x,mapY,width,mapHeight).endFill();
+ mf.lineStyle(1*s,0xc9a45e,.82).drawRect(x,mapY,width,mapHeight);
+ const badge=ui.bossBadge.clear();
+ ui.bossTag.visible=!!level.Boss;
+ if(level.Boss){
+  ui.bossTag.text=C.save.Completed[level.Id]?'BOSS  /  CLEARED':'BOSS';
+  const metric=cardFit(ui.bossTag,'caption',{width:width-28*s,preserve:true});
+  const w=metric.width+18*s,h=metric.height+8*s,y=mapY+mapHeight-h-5*s;
+  badge.lineStyle(1*s,0xc99056,.9).beginFill(0x100b1a,.94).drawRoundedRect(center-w/2,y,w,h,4*s).endFill();
+  ui.bossTag.position.set(center,y+h/2);
+ }
+ ui.cardLayout={mapY,statValueY,statLabelY,dividerY};
+ {
+  const B=ui.tutorial,w=252,x=X(40),y=Y(600);
+  B.visible=ui.chapter===1;B.container.visible=B.visible;
+  B.text.text='TUTORIAL';B.sub.text='PROLOGUE  /  REPLAY';B.text.style.letterSpacing=1.3*s;
+  const a=cardFit(B.text,'button',{width:(w-16)*s,size:15,preserve:true});
+  const b=cardFit(B.sub,'caption',{width:(w-12)*s,size:11,rows:2});
+  const inset=6*s,rowGap=6*s,h=2*inset+rowGap+a.height+b.height;
+  B.container.position.set(x+w*s/2,y+h/2);B.rect={x,y,w:w*s,h};
+  B.plate.clear().lineStyle(1*s,0xb89c69,.9).beginFill(0x100c1b,.94).drawRoundedRect(-w/2*s,-h/2,w*s,h,6*s).endFill();
+  const rule=-h/2+inset+a.height+rowGap/2;
+  B.plate.lineStyle(1*s,0x776096,.68).moveTo(-w/2*s+10*s,rule).lineTo(w/2*s-10*s,rule);
+  B.text.position.set(0,-h/2+inset+a.height/2);B.sub.position.set(0,h/2-inset-b.height/2);
+  B.halo.width=(w+28)*s;B.halo.height=h+18*s;
+ }
  {const B=ui.dev,w=190,h=32,cx=1160,cy=690;B.container.visible=B.visible;B.container.position.set(X(cx),Y(cy));B.rect={x:X(cx-w/2),y:Y(cy-h/2),w:w*s,h:h*s};
   B.plate.clear().lineStyle(1.2*s,C.devOpen?0x7fe0b8:0x4f8f7a,.95).beginFill(C.devOpen?0x123528:0x0c1a18,.92).drawRoundedRect(-w/2*s,-h/2*s,w*s,h*s,5*s).endFill();
   setText(B.text,C.devOpen?'DEV: ALL UNLOCKED':'DEV: UNLOCK ALL',12,8,(w-16)*s);B.text.position.set(0,0);}
@@ -185,9 +263,9 @@ for(const n of ui.nodes){const a=n.style;if(!a)continue;const hot=ui.hover===n.i
 const sp=ui.sparks.clear();for(const p of ui.path||[]){const g=p.seg;if(!g||!g.lit)continue;for(let k=0;k<3;k++){const u=((t*.28+k/3)%1),q=1-u,x=q*q*g.sx+2*q*u*g.mx+u*u*g.ex,y=q*q*g.sy+2*q*u*g.my+u*u*g.ey,al=Math.sin(Math.PI*u);sp.beginFill(0xffd27a,.55*al).drawCircle(x,y,2.4*s).endFill();sp.beginFill(ui.acc,.18*al).drawCircle(x,y,8*s).endFill();}}
 // launch button: hover sheen, press, disabled
 {const L=ui.launch,hot=ui.hover==='launch'&&L.enabled,pressed=hot&&ui.pressed==='launch'&&input.isMouseButtonPressed(0),k=pressed?.96:hot?1.025:1;L.container.scale.x+=(k-L.container.scale.x)*Math.min(1,dt*14);L.container.scale.y=L.container.scale.x;
- L.shine.alpha+=((hot?.28:0)-L.shine.alpha)*Math.min(1,dt*10);L.halo.alpha=L.enabled?.16+.08*pulse+(hot?.14:0):0;L.plate.tint=L.enabled?0xffffff:0x5c5a66;L.text.alpha=L.enabled?1:.55;L.rect={x:L.container.x-150*s,y:L.container.y-24*s,w:300*s,h:48*s};}
-// mission panel eases in when the selection changes
-{const e=1-Math.pow(1-ui.panelAge,3);ui.panel.alpha=e;ui.panel.position.set(0,(1-e)*8*s);}
+ L.shine.alpha+=((hot?.28:0)-L.shine.alpha)*Math.min(1,dt*10);L.halo.alpha=L.enabled?.16+.08*pulse+(hot?.14:0):0;L.plate.tint=L.enabled?0xffffff:0x5c5a66;L.text.alpha=L.enabled?1:.55;}
+// Mission briefing fades in when the selection changes.
+ui.panel.alpha=1-Math.pow(1-ui.panelAge,3);
 {const B=ui.tutorial,hot=ui.hover==='tutorial';B.halo.alpha=B.visible?.1+.06*pulse+(hot?.16:0):0;const k=hot?1.03:1;B.container.scale.x+=(k-B.container.scale.x)*Math.min(1,dt*14);B.container.scale.y=B.container.scale.x;}
 if(action==='back'||!ui.transition&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape'))ui.go(C.config.MenuScene);
 else if(action==='devUnlock'){C.devOpen=!C.devOpen;ui.notice=C.devOpen?'DEV: every level and chapter is open for this session (save unchanged)':'DEV: unlocks restored to your saved progress';ui.noticeAge=3;ui.cue('UIClick');if(!C.devOpen&&!C.available(ui.selected)){const f=C.defaultLevel();ui.chooseChapter(f.Chapter);ui.chooseLevel(f.Id);}}

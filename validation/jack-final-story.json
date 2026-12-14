@@ -1,0 +1,58 @@
+{
+  "result": {
+    "checks": [
+      "Stage 1-5 opens from Levels with its story",
+      "portal, fireball and hound sheets are loaded",
+      "Jack is the boss of the last wave",
+      "the soundtrack is released when Jack falls",
+      "the last wave is cleared",
+      "no Mission Complete before the ending",
+      "Jack is still kneeling on the field",
+      "Jack remains kneeling in Emberfall at zero HP",
+      "Jack gives his first dying line manually",
+      "the second line leaves his superior unidentified",
+      "existing vertical portal opens by the guards while Jack remains at his fall position",
+      "the guards join hands and Jack gives his last line with undead laughter",
+      "Jack dies on the field with his armor dark before the guards are absorbed",
+      "both guards are animated through the vertical depth masks",
+      "the guards are fully absorbed and the portal closes",
+      "save records Jack\u2019s death and both guards in the Rift",
+      "the same lifeless body stays where Jack fell",
+      "Chapter 2 unlocks, Chapter 5 stays hidden and the result does not launch another scene",
+      "repeating cinematic finalization cannot save or reward twice",
+      "the 1-5 story record is unlocked",
+      "the result screen follows"
+    ],
+    "mode": "5end-id",
+    "info": {
+      "phases": [
+        "fallenLook",
+        "gather",
+        "fallenTalk",
+        "cast",
+        "struggleTalk",
+        "grip",
+        "lastWords",
+        "die",
+        "farewell",
+        "suction",
+        "collapse",
+        "fade"
+      ],
+      "seen": {
+        "crossOut": 0,
+        "crossIn": 0,
+        "cut": false,
+        "feet": 0
+      },
+      "stats": {
+        "opened": 2,
+        "closed": 2,
+        "passes": 3,
+        "crossed": 3
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

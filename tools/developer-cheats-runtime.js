@@ -107,7 +107,9 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  d.text=(value,size=12,color=0xcdd2e8,bold=false,parent=root)=>{const t=new PIXI.Text(value,{fontFamily:'Arial',fontSize:size,fill:color,fontWeight:bold?'bold':'normal'});parent.addChild(t);return t;};
  d.button=(id,label,parent=root)=>{const container=new PIXI.Container(),frame=new PIXI.Graphics();container.addChild(frame);parent.addChild(container);const text=d.text(label,12,0xe2e2f0,true,container);text.anchor.set(.5);const b={id,container,frame,text};d.buttons.push(b);return b;};
  d.place=(b,x,y,w,h)=>{b.r={x,y,w,h};b.container.position.set(x,y);b.text.position.set(w/2,h/2);};
- d.paint=(b,hot=false,active=false)=>{if(!b.r)return;const {w,h}=b.r,key=[w,h,hot,active].join(':');if(b.key===key)return;b.key=key;b.frame.clear().lineStyle(1,b.danger?0xc58b82:active?0xa7cae9:hot?0xb5a8dc:0x60527e,.9).beginFill(b.danger?(hot?0x63354d:0x3b253e):active?0x353052:hot?0x302747:0x1a1b35,.97).drawRoundedRect(0,0,w,h,5).endFill();};
+ d.paint=(b,hot=false,active=false)=>{if(!b.r)return;const {w,h}=b.r,key=[w,h,hot,active].join(':');
+  game.__typography.fit(b.text,'button',{width:w-8,height:h-4,size:b.id==='toggle'?10:12,min:10,rows:2,preserve:true});
+  if(b.key===key)return;b.key=key;b.frame.clear().lineStyle(1,b.danger?0xc58b82:active?0xa7cae9:hot?0xb5a8dc:0x60527e,.9).beginFill(b.danger?(hot?0x63354d:0x3b253e):active?0x353052:hot?0x302747:0x1a1b35,.97).drawRoundedRect(0,0,w,h,5).endFill();};
  d.launcher=d.button('toggle','DEV');d.launcher.text.style.fontSize=10;
  d.panel=new PIXI.Container();root.addChild(d.panel);d.frame=new PIXI.Graphics();d.panel.addChild(d.frame);d.title=d.text('DEVELOPER TOOLS',14,0xddcff1,true,d.panel);d.subtitle=d.text('SESSION TESTING',9,0x88bed1,false,d.panel);d.exit=d.button('close','X',d.panel);
  d.body=new PIXI.Container();d.content=new PIXI.Container();d.mask=new PIXI.Graphics();d.panel.addChild(d.body,d.mask);d.body.addChild(d.content);d.body.mask=d.mask;

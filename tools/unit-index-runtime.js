@@ -90,7 +90,7 @@ const C={border:0x494169,gold:0xc5ab72,white:'242;236;255',muted:'172;166;197'};
 const box=(layer,r,fill,border=C.border,radius=10,alpha=1)=>index.graphics[layer].lineStyle(1,border,.8).beginFill(fill,alpha).drawRoundedRect(r.x,r.y,r.w,r.h,radius).endFill();
 const line=(layer,a,b,c,d,color=C.border)=>index.graphics[layer].lineStyle(1,color,.6).moveTo(a,b).lineTo(c,d);
 const text=(key,value,px,py,ww,size=13,color=C.white,bold=false,layer='IndexUI')=>{
- const o=index.ensure(key,'IndexText',layer,3);o.setString(String(value));o.setCharacterSize(size);o.setBold(bold);o.setColor(color);o.setWrapping(true);o.setWrappingWidth(Math.max(20,ww));o.setPosition(px,py);o.hide(false);index.measuredTexts.push({key,object:o,x:px,y:py,w:ww});return o;
+ const o=index.ensure(key,'IndexText',layer,3);o.setString(String(value));o.setBold(bold);o.setColor(color);game.__typography.native(o,size,{width:Math.max(20,ww),wrap:true});o.setPosition(px,py);o.hide(false);index.measuredTexts.push({key,object:o,x:px,y:py,w:ww});return o;
 };
 const label=(key,value,px,py,ww,layer='IndexDetail',color='192;173;123')=>text(key,value,px,py,ww,10,color,true,layer);
 const g=index.graphics.IndexUI;g.beginFill(0x050610,.88).drawRect(0,0,width,height).endFill();box('IndexUI',{x,y,w,h},0x101024,0x797098,15,.99);
@@ -201,7 +201,7 @@ if(selected){
   }
   if(e.id==='Jack'&&sv.has('JackConfig')){
    const jc=sv.get('JackConfig').toJSObject(),H=jc.HoundSummon;
-   paragraph('jackSkill','Plants his burning sword and tears the ground open: '+H.BatchSize*H.Batches+' Void Hounds rise in two packs. Cooldown: '+H.CooldownMin+'-'+H.CooldownMax+' s after the last hound. His sword strike staggers one tower for '+jc.Attack.Stagger+' s. Never shielded.');
+   paragraph('jackSkill',H.BatchSize*H.Batches+' Void Hounds rise in two packs. Cooldown: '+H.CooldownMin+'-'+H.CooldownMax+' s after recovery. His fireball stuns one tower for '+jc.Attack.Stagger+' s.');
    if(mission?.level.Boss)paragraph('bossReward',mission.chapter.Boss.Name+'  /  '+mission.rewardFor(e.id,true)+' Gold per boss defeat');
   }
   if(e.id==='Queen'&&sv.has('QueenConfig')){

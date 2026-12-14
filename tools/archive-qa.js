@@ -25,9 +25,9 @@
  // structure: real roster, right chapters, no strays or duplicates, secret chapter sealed
  const listed=()=>X.entries.map(e=>e.id),open=K.roster.slice(0,4).flatMap(s=>s.ids);
  ok(listed().join()===open.join()&&new Set(listed()).size===listed().length,'lists every enemy of chapters 1-4 once, in chapter order ('+listed().length+')');
- const real=new Set(C.config.Levels.flatMap(l=>l.Waves.flatMap(w=>Object.keys(w.Enemies))).concat(C.config.Chapters.map(c=>c.Boss.Type),'JackSquire'));
+ const real=new Set(C.config.Levels.flatMap(l=>l.Waves.flatMap(w=>Object.keys(w.Enemies))).concat(C.config.Chapters.map(c=>c.Boss.Type)));
  ok(K.roster.flatMap(s=>s.ids).every(id=>real.has(id))&&[...real].every(id=>K.roster.some(s=>s.ids.includes(id))),'the roster is exactly what the campaign spawns ('+real.size+' enemies)');info.hidden=D.ids.filter(id=>!real.has(id));
- ok(info.hidden.join()==='VoidBrute','only the retired Void Brute is left out of the Archive');
+ ok(info.hidden.sort().join()===['JackSquire','VoidBrute'].join(),'retired Void Brute and Jack Squire are omitted from the Archive');
  ok(K.roster.every((s,i)=>s.name===NAMES[i]&&s.ids.every(id=>K.is(id)?T[id].Chapter===i+1:true)),'every creature sits in its own chapter');
  ok(K.roster[0].ids[0]==='Basic'&&!K.roster.slice(1).some(s=>s.ids.includes('Basic')),'Nova Wisp is listed only under Emberfall');
  ok(listed().every(id=>X.entries.find(e=>e.id===id).locked)&&X.cards.every(c=>c.name.getString()==='???'),'undiscovered entries show no names');

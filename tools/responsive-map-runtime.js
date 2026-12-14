@@ -134,7 +134,7 @@ if (!ui.level) {
     for(const [name,point]of [['SpawnMarker',layout.Points[0]],['BaseMarker',layout.Points.at(-1)]]){
       const object=first(name);object.setPosition(point.X-object.getWidth()/2,point.Y-object.getHeight()/2);
       // A chapter spawn/bastion structure stands at this route end: the portal marker stays as the (invisible) blocker.
-      if(layout.RouteEnds?.[name==='SpawnMarker'?'Spawn':'Base']&&!object.isHidden())object.hide();
+      if((layout.RouteEnds?.[name==='SpawnMarker'?'Spawn':'Base']||name==='BaseMarker'&&layout.Id==='1-5')&&!object.isHidden())object.hide();
     }
     const props=get('Ground_Decoration').slice();
     props.forEach((object,i)=>{const spec=layout.Decorations[i];if(!spec){object.deleteFromScene();return;}
@@ -219,13 +219,12 @@ const bold = (o, v) => { if (o && o.isBold() !== v) o.setBold(v); };
 const label = (o, value, size, maxWidth, cx, cy, align = "center") => {
   if (!o) return o;
   // Fit only when the text or its limits change: restyling every frame would re-rasterise the text every frame.
-  const key = value + "|" + size + "|" + maxWidth + "|" + (o.__tracking || 0);
+  const key = value + "|" + size + "|" + maxWidth + "|" + (o.__tracking || 0) + "|" + game.__i18n?.lang;
   if (o.__labelKey !== key) {
     o.setWrapping(false); if (o.getString() !== value) o.setString(value);
     const pixi = o.getRendererObject && o.getRendererObject();
     if (pixi && pixi.style && pixi.style.letterSpacing !== (o.__tracking || 0)) pixi.style.letterSpacing = o.__tracking || 0;
-    let s = size; if (o.getCharacterSize() !== s) o.setCharacterSize(s);
-    while (o.getWidth() > maxWidth && s > 7) o.setCharacterSize(--s);
+    game.__typography.native(o,size,{width:maxWidth,min:Math.min(size,9)});
     o.__labelKey = key; o.__labelSize = [o.getWidth(), o.getHeight()];
   }
   const [w, h] = o.__labelSize;

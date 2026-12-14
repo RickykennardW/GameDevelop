@@ -1,8 +1,18 @@
 // Re-run in one native game while the browser driver changes its actual viewport.
 (async()=>{
- const G=testGame,I=G.getInputManager(),S=G.getSceneStack().getCurrentScene(),checks=[];G.pause(true);
+ const G=testGame,I=G.getInputManager(),stack=G.getSceneStack(),checks=[];let S=stack.getCurrentScene();G.pause(true);
  const ok=(v,m)=>{if(!v)throw Error(m);checks.push(m);},near=(a,b,t=.1)=>Math.abs(a-b)<t;
  const step=(n=1)=>{for(let i=0;i<n;i++){G.getSceneStack().step(16.667);I.onFrameEnded();}};
+ if(S.__levelsUI){
+  const ui=S.__levelsUI,r=ui.launch.rect;
+  I.onMouseMove(...S.getLayer('CampaignUI').convertInverseCoords(r.x+r.w/2,r.y+r.h/2,0,[0,0]));
+  step();I.onMouseButtonPressed(0);step();I.onMouseButtonReleased(0);
+  for(let i=0;i<600&&stack.getCurrentScene()?.getName()!=='Game Scene';i++){
+   step();await new Promise(r=>setTimeout(r,8));
+  }
+  S=stack.getCurrentScene();ok(S?.getName()==='Game Scene','Gameplay opens via Levels');
+ }
+ if(globalThis.BALANCE_MODE==='id')G.__i18n.set('id');
  const V=S.getVariables();step(3);
  if(!S.__gameOverResizeFixture){
   // Keep accelerated layout assertions from unloading audio before its native

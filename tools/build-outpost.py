@@ -92,9 +92,9 @@ first = L['Phases'][0]
 lv['Waves'] = [{'Number': 1, 'Enemies': {'VoidHound': 1, 'Basic': 1}, 'SpawnInterval': first['Interval'], 'HealthScale': first['HealthScale'], 'SpeedScale': first['SpeedScale'],
                 'Boss': False, 'Rhythm': 'Survival', 'ExpectedGold': 18, 'CompletionGold': 150}]
 lv['EnemyRewards'].setdefault('Basic', 10)
-rate = sum(60 / p['Interval'] for p in L['Phases']); pay = lv['EnemyRewards']
-mean = lambda p: sum(pay.get(t, 10) * w for t, w in p['Mix'].items()) / sum(p['Mix'].values())
-lv['ExpectedKillGold'] = round(sum(60 / p['Interval'] * mean(p) for p in L['Phases']) + sum(pay[t] for p in L['Phases'] for t in p.get('Once', [])))
+slots = [p['Pattern'][i % len(p['Pattern'])] for p in L['Phases'] for i in range(int(60 / p['Interval']))]
+rate = len(slots)
+lv['ExpectedKillGold'] = sum(lv['EnemyRewards'][enemy] for enemy in slots)
 lv['Identity'] = 'Last Departure: five minutes, no waves. Hold the landing pad while the survivors board the evacuation vessel.'
 lv['DefaultEnemy'] = 'Basic'
 save('tools/campaign-config.json', campaign)

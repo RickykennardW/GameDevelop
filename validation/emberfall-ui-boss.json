@@ -1,0 +1,373 @@
+{
+  "result": {
+    "checks": [
+      "native transition reaches Game Scene",
+      "Stage 1-5 boss block selects Jack, the Undead Commander",
+      "waves wait for the opening scene",
+      "SKIP opens the stage",
+      "Audio Settings opens in Stage 1-5 preparation",
+      "native SFX mute toggle persists its actual value",
+      "native SFX mute toggle persists its actual value",
+      "Audio Settings closes without starting the wave",
+      "Monster Index lists Jack as a locked silhouette with a cryptic hint",
+      "boss wave queue opens with Jack",
+      "native Jack spawns at exactly 50,000 HP",
+      "Jack\u2019s speed is 95% of 34",
+      "he keeps his invisible logical hitbox",
+      "the compact panel only labels its boss JACK",
+      "he arrives through the vertical portal, masked by it for 41 frames",
+      "the field darkens and the name card JACK shows",
+      "arrival ends cleanly; the portal is closed",
+      "he walks the route with the Move animation",
+      "body and burning cracks come from the pixel sheets",
+      "drawn at the same pixel scale as Warden and Astra (1.35, nearest)",
+      "boss bar counts down: NEXT SUMMON IN 10 S",
+      "a Star Cannon stands near the road",
+      "the fireball uses the existing tower stun check",
+      "fireball adds precisely three simulation seconds",
+      "pause freezes the active stun",
+      "stun uses \u00d75 simulation time",
+      "stun uses \u00d710 simulation time",
+      "the same tower recovers from stun without being replaced",
+      "Undead Hound Summon begins, boss bar: VOID HOUNDS RISING - KEEP FIRING",
+      "he is not shielded while summoning",
+      "pause stops the summon timer",
+      "twenty hounds in two packs of ten",
+      "the second pack follows 1.00 s later",
+      "all twenty are native Void Hounds with their own AI",
+      "the wave counts them",
+      "no hound rises inside a tower or on another hound",
+      "Jack stays in place while summoning",
+      "cooldown after the sequence: 25.43 s (25-30)",
+      "the hounds run along the route",
+      "a killed hound pays 1 Gold once",
+      "a hound that reaches the Finish costs Lives under the normal rule",
+      "late on the route the pack rises behind him, never beside the Finish",
+      "at half HP he roars: phase transition",
+      "his cracks stay brighter",
+      "defeat starts the kneeling animation and cancels 10 pending hounds",
+      "boss defeat pays 300 Gold",
+      "no hound emerges afterwards; Jack stays on the field, kneeling on his sword",
+      "first defeat records Jack in the Monster Archive",
+      "Monster Index now shows Jack, the Undead Commander",
+      "22 voice, portal and skill cues are requested through the audio owner",
+      "the boss wave ends as a verified victory",
+      "the ending scene comes before Mission Complete"
+    ],
+    "mode": "full",
+    "info": {
+      "frames": [
+        "Move1",
+        "Move2",
+        "Move3",
+        "Move4",
+        "Move5",
+        "Move6",
+        "Move7",
+        "Move0"
+      ],
+      "attacks": 1,
+      "spots": [
+        [
+          598,
+          185
+        ],
+        [
+          598,
+          155
+        ],
+        [
+          506,
+          185
+        ],
+        [
+          506,
+          155
+        ],
+        [
+          634,
+          185
+        ],
+        [
+          634,
+          155
+        ],
+        [
+          470,
+          185
+        ],
+        [
+          470,
+          155
+        ],
+        [
+          670,
+          185
+        ],
+        [
+          670,
+          155
+        ],
+        [
+          434,
+          185
+        ],
+        [
+          434,
+          155
+        ],
+        [
+          706,
+          185
+        ],
+        [
+          706,
+          155
+        ],
+        [
+          398,
+          155
+        ],
+        [
+          742,
+          185
+        ],
+        [
+          742,
+          155
+        ],
+        [
+          362,
+          185
+        ],
+        [
+          362,
+          155
+        ],
+        [
+          778,
+          185
+        ]
+      ],
+      "paused": 0,
+      "held": 0,
+      "end": [
+        40,
+        40,
+        false,
+        false,
+        "fallenLook",
+        "Kneel",
+        true,
+        false
+      ],
+      "missing": [],
+      "stats": {
+        "summons": 3,
+        "troops": 0,
+        "hounds": 40,
+        "batches": 5,
+        "blocked": 0,
+        "fallback": 1,
+        "portals": 0,
+        "closed": 0,
+        "cancelled": 10,
+        "intros": 1,
+        "charges": 3,
+        "attacks": 1,
+        "staggers": 1,
+        "furies": 1,
+        "sounds": {
+          "JackAppear": 1,
+          "RiftCharge": 1,
+          "JackStep": 31,
+          "RiftPass": 1,
+          "JackLowGrowl": 1,
+          "JackIdleBreath": 4,
+          "JackAttackGrunt": 1,
+          "FireGather": 1,
+          "JackHit": 16,
+          "FireThrow": 1,
+          "FireImpact": 1,
+          "JackThreatGrowl": 1,
+          "JackSummonRoar": 3,
+          "GroundRumble": 3,
+          "RiftEmerge": 5,
+          "StoneCrack": 5,
+          "HoundGrowl": 8,
+          "JackSummonDone": 2,
+          "JackDamageGrunt": 1,
+          "JackAngryRoar": 1,
+          "JackDefeatGroan": 1,
+          "JackDeath": 1
+        },
+        "spots": [],
+        "houndSpots": [
+          [
+            598,
+            185
+          ],
+          [
+            598,
+            155
+          ],
+          [
+            506,
+            185
+          ],
+          [
+            506,
+            155
+          ],
+          [
+            634,
+            185
+          ],
+          [
+            634,
+            155
+          ],
+          [
+            470,
+            185
+          ],
+          [
+            470,
+            155
+          ],
+          [
+            670,
+            185
+          ],
+          [
+            670,
+            155
+          ],
+          [
+            434,
+            185
+          ],
+          [
+            434,
+            155
+          ],
+          [
+            706,
+            185
+          ],
+          [
+            706,
+            155
+          ],
+          [
+            398,
+            155
+          ],
+          [
+            742,
+            185
+          ],
+          [
+            742,
+            155
+          ],
+          [
+            362,
+            185
+          ],
+          [
+            362,
+            155
+          ],
+          [
+            778,
+            185
+          ],
+          [
+            488,
+            409
+          ],
+          [
+            494,
+            439
+          ],
+          [
+            527,
+            405
+          ],
+          [
+            527,
+            435
+          ],
+          [
+            563,
+            405
+          ],
+          [
+            563,
+            435
+          ],
+          [
+            599,
+            405
+          ],
+          [
+            599,
+            435
+          ],
+          [
+            642,
+            414
+          ],
+          [
+            625,
+            439
+          ],
+          [
+            671,
+            450
+          ],
+          [
+            645,
+            470
+          ],
+          [
+            675,
+            488
+          ],
+          [
+            645,
+            506
+          ],
+          [
+            675,
+            524
+          ],
+          [
+            645,
+            542
+          ],
+          [
+            675,
+            560
+          ],
+          [
+            645,
+            578
+          ],
+          [
+            675,
+            596
+          ],
+          [
+            645,
+            614
+          ]
+        ],
+        "callouts": 3
+      }
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}
