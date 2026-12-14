@@ -122,7 +122,8 @@
   const before=num('Money'),lives=num('Lives');
   object(get('ShopPlayButton')[0]);
   ok(num('Wave')===wave&&flag('WaveActive'),'Native Play starts wave '+wave);
-  object(get('ShopPlayButton')[0]);
+  // Speed has its own button since the 2026-12-15 controls; it keeps 2x between waves.
+  if(scene.__waveControl.speed!==2){const r=scene.__towerShopUI.options.find(o=>o.id==='Speed').rect;click(r[0]+r[2]/2,r[1]+r[3]/2,'UI');}
   ok(scene.getTimeManager().getTimeScale()===2,'Native speed button selects 2x for wave '+wave);
   if(wave===1){
    const beforePause=scene.__waveManager.elapsed;

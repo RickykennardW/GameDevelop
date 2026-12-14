@@ -136,6 +136,9 @@ if(!scene.__hitNumbers){
    n.t.scale.set((1+.28*n.pulse)*sc);n.t.position.set(n.x+n.dx*u,n.y+(n.dy-14*out)*u);n.t.alpha=1-out;return true;
   });
  };
+ // Player preference (pause menu): OFF creates no number objects at all and clears the ones on screen.
+ hn.enable=on=>{hn.enabled=on;if(!on){for(const n of hn.live.slice())drop(n);hn.live=[];hn.stacks.clear();}};
+ hn.enabled=(scene.__audio?.settings||scene.getGame().__celestialAudioSettings)?.DamageNumbers!==false;
  hn.dispose=()=>{for(const n of hn.live)n.t.destroy();for(const t of hn.pool)t.destroy();hn.live=[];hn.pool=[];hn.stacks.clear();if(!box.destroyed)box.destroy();};
  if(!gdjs.__celestialHitNumberCallback){gdjs.__celestialHitNumberCallback=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>s.__hitNumbers?.dispose());}
 }

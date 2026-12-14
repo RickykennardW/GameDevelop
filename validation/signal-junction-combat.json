@@ -1,8 +1,8 @@
 {
   "result": {
     "checks": [
-      "Levels launches the 10-wave stage with the configured Gold",
-      "1-1 starts with controls released (the tutorial is the separate Prologue stage)",
+      "Levels launches the 12-wave stage with the configured Gold",
+      "1-2 starts with controls released (the tutorial is the separate Prologue stage)",
       "Earned Gold covers StarCannonTower before wave 1",
       "Native purchase charges 300 for StarCannonTower",
       "Unaffordable purchase keeps Gold and the placement ghost",
@@ -28,30 +28,30 @@
       "Entire authored wave 3 spawns and resolves",
       "Only Finish arrivals deduct Lives in wave 3",
       "Waiting cannot repeat the bonus from wave 3",
+      "Earned Gold covers StarCannonTower before wave 4",
+      "Native purchase charges 300 for StarCannonTower",
       "Native Play starts wave 4",
       "Native speed button selects 2x for wave 4",
       "Kill Gold and one clear bonus reconcile for wave 4",
       "Entire authored wave 4 spawns and resolves",
       "Only Finish arrivals deduct Lives in wave 4",
       "Waiting cannot repeat the bonus from wave 4",
-      "Earned Gold covers NebulaBloomTower before wave 5",
-      "Native purchase charges 450 for NebulaBloomTower",
+      "Earned Gold covers Astral Accelerator before wave 5",
+      "Native upgrade buys Astral Accelerator exactly once",
       "Native Play starts wave 5",
       "Native speed button selects 2x for wave 5",
       "Kill Gold and one clear bonus reconcile for wave 5",
       "Entire authored wave 5 spawns and resolves",
       "Only Finish arrivals deduct Lives in wave 5",
       "Waiting cannot repeat the bonus from wave 5",
-      "Earned Gold covers Astral Accelerator before wave 6",
-      "Native upgrade buys Astral Accelerator exactly once",
       "Native Play starts wave 6",
       "Native speed button selects 2x for wave 6",
       "Kill Gold and one clear bonus reconcile for wave 6",
       "Entire authored wave 6 spawns and resolves",
       "Only Finish arrivals deduct Lives in wave 6",
       "Waiting cannot repeat the bonus from wave 6",
-      "Earned Gold covers StarCannonTower before wave 7",
-      "Native purchase charges 300 for StarCannonTower",
+      "Earned Gold covers NebulaBloomTower before wave 7",
+      "Native purchase charges 450 for NebulaBloomTower",
       "Native Play starts wave 7",
       "Native speed button selects 2x for wave 7",
       "Kill Gold and one clear bonus reconcile for wave 7",
@@ -106,15 +106,15 @@
     "control": false,
     "planStepsBought": 9,
     "nebulaMetrics": {
-      "shots": 83,
-      "impacts": 83,
-      "directHits": 144,
-      "poisonTicks": 218,
-      "poisonsApplied": 83,
+      "shots": 66,
+      "impacts": 66,
+      "directHits": 125,
+      "poisonTicks": 211,
+      "poisonsApplied": 80,
       "zonesCreated": 0,
       "visualsDropped": 0
     },
-    "prioritizeArea": true,
+    "prioritizeArea": false,
     "startingGold": 560,
     "initialStar": [
       1220,
@@ -138,16 +138,16 @@
         "cost": 150
       },
       {
-        "wave": 5,
-        "tower": "NebulaBloomTower",
-        "cost": 450,
+        "wave": 4,
+        "tower": "StarCannonTower",
+        "cost": 300,
         "site": [
-          260,
-          294
+          1268,
+          486
         ]
       },
       {
-        "wave": 6,
+        "wave": 5,
         "tower": "StarCannonTower",
         "path": 2,
         "tier": 1,
@@ -155,11 +155,11 @@
       },
       {
         "wave": 7,
-        "tower": "StarCannonTower",
-        "cost": 300,
+        "tower": "NebulaBloomTower",
+        "cost": 450,
         "site": [
-          1268,
-          486
+          260,
+          310
         ]
       },
       {
@@ -222,7 +222,7 @@
         "spent": 450,
         "bank": 295,
         "lives": 20,
-        "elapsed": 24.70000000000008,
+        "elapsed": 24.800000000000082,
         "completed": true
       },
       {
@@ -245,8 +245,8 @@
         "leaks": 0,
         "killGold": 60,
         "clearGold": 55,
-        "spent": 450,
-        "bank": 540,
+        "spent": 750,
+        "bank": 240,
         "lives": 20,
         "elapsed": 25.30000000000009,
         "completed": true
@@ -258,10 +258,10 @@
         "leaks": 0,
         "killGold": 100,
         "clearGold": 60,
-        "spent": 900,
-        "bank": 250,
+        "spent": 880,
+        "bank": 270,
         "lives": 20,
-        "elapsed": 25.500000000000092,
+        "elapsed": 28.300000000000132,
         "completed": true
       },
       {
@@ -271,10 +271,10 @@
         "leaks": 0,
         "killGold": 150,
         "clearGold": 65,
-        "spent": 1030,
-        "bank": 335,
+        "spent": 880,
+        "bank": 485,
         "lives": 20,
-        "elapsed": 39.30000000000029,
+        "elapsed": 62.80000000000062,
         "completed": true
       },
       {
@@ -287,7 +287,7 @@
         "spent": 1330,
         "bank": 275,
         "lives": 20,
-        "elapsed": 27.700000000000124,
+        "elapsed": 28.400000000000134,
         "completed": true
       },
       {
@@ -313,7 +313,7 @@
         "spent": 1640,
         "bank": 420,
         "lives": 20,
-        "elapsed": 39.800000000000296,
+        "elapsed": 39.700000000000294,
         "completed": true
       },
       {
@@ -326,7 +326,7 @@
         "spent": 2040,
         "bank": 385,
         "lives": 20,
-        "elapsed": 62.70000000000062,
+        "elapsed": 63.40000000000063,
         "completed": true
       },
       {
@@ -339,7 +339,7 @@
         "spent": 2340,
         "bank": 485,
         "lives": 20,
-        "elapsed": 65.30000000000057,
+        "elapsed": 46.100000000000385,
         "completed": true
       },
       {
@@ -352,7 +352,7 @@
         "spent": 2610,
         "bank": 660,
         "lives": 20,
-        "elapsed": 64.40000000000062,
+        "elapsed": 64.50000000000061,
         "completed": true
       }
     ],
@@ -362,18 +362,18 @@
   },
   "progress": [
     "BALANCE PROGRESS {\"wave\":1,\"spawned\":4,\"kills\":4,\"leaks\":0,\"killGold\":40,\"clearGold\":40,\"spent\":450,\"bank\":190,\"lives\":20,\"elapsed\":21.400000000000034,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":2,\"spawned\":6,\"kills\":6,\"leaks\":0,\"killGold\":60,\"clearGold\":45,\"spent\":450,\"bank\":295,\"lives\":20,\"elapsed\":24.70000000000008,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":2,\"spawned\":6,\"kills\":6,\"leaks\":0,\"killGold\":60,\"clearGold\":45,\"spent\":450,\"bank\":295,\"lives\":20,\"elapsed\":24.800000000000082,\"completed\":true}",
     "BALANCE PROGRESS {\"wave\":3,\"spawned\":8,\"kills\":8,\"leaks\":0,\"killGold\":80,\"clearGold\":50,\"spent\":450,\"bank\":425,\"lives\":20,\"elapsed\":28.90000000000014,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":4,\"spawned\":6,\"kills\":6,\"leaks\":0,\"killGold\":60,\"clearGold\":55,\"spent\":450,\"bank\":540,\"lives\":20,\"elapsed\":25.30000000000009,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":5,\"spawned\":10,\"kills\":10,\"leaks\":0,\"killGold\":100,\"clearGold\":60,\"spent\":900,\"bank\":250,\"lives\":20,\"elapsed\":25.500000000000092,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":6,\"spawned\":15,\"kills\":15,\"leaks\":0,\"killGold\":150,\"clearGold\":65,\"spent\":1030,\"bank\":335,\"lives\":20,\"elapsed\":39.30000000000029,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":7,\"spawned\":17,\"kills\":17,\"leaks\":0,\"killGold\":170,\"clearGold\":70,\"spent\":1330,\"bank\":275,\"lives\":20,\"elapsed\":27.700000000000124,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":4,\"spawned\":6,\"kills\":6,\"leaks\":0,\"killGold\":60,\"clearGold\":55,\"spent\":750,\"bank\":240,\"lives\":20,\"elapsed\":25.30000000000009,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":5,\"spawned\":10,\"kills\":10,\"leaks\":0,\"killGold\":100,\"clearGold\":60,\"spent\":880,\"bank\":270,\"lives\":20,\"elapsed\":28.300000000000132,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":6,\"spawned\":15,\"kills\":15,\"leaks\":0,\"killGold\":150,\"clearGold\":65,\"spent\":880,\"bank\":485,\"lives\":20,\"elapsed\":62.80000000000062,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":7,\"spawned\":17,\"kills\":17,\"leaks\":0,\"killGold\":170,\"clearGold\":70,\"spent\":1330,\"bank\":275,\"lives\":20,\"elapsed\":28.400000000000134,\"completed\":true}",
     "BALANCE PROGRESS {\"wave\":8,\"spawned\":11,\"kills\":11,\"leaks\":0,\"killGold\":110,\"clearGold\":75,\"spent\":1510,\"bank\":280,\"lives\":20,\"elapsed\":28.300000000000132,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":9,\"spawned\":19,\"kills\":19,\"leaks\":0,\"killGold\":190,\"clearGold\":80,\"spent\":1640,\"bank\":420,\"lives\":20,\"elapsed\":39.800000000000296,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":10,\"spawned\":28,\"kills\":28,\"leaks\":0,\"killGold\":280,\"clearGold\":85,\"spent\":2040,\"bank\":385,\"lives\":20,\"elapsed\":62.70000000000062,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":11,\"spawned\":31,\"kills\":31,\"leaks\":0,\"killGold\":310,\"clearGold\":90,\"spent\":2340,\"bank\":485,\"lives\":20,\"elapsed\":65.30000000000057,\"completed\":true}",
-    "BALANCE PROGRESS {\"wave\":12,\"spawned\":35,\"kills\":35,\"leaks\":0,\"killGold\":350,\"clearGold\":95,\"spent\":2610,\"bank\":660,\"lives\":20,\"elapsed\":64.40000000000062,\"completed\":true}",
-    "BALANCE PROGRESS NEBULA {\"m\":{\"shots\":83,\"impacts\":83,\"directHits\":144,\"poisonTicks\":218,\"poisonsApplied\":83,\"zonesCreated\":0,\"visualsDropped\":0},\"purchases\":[{\"wave\":1,\"tower\":\"StarCannonTower\",\"cost\":300,\"site\":[1220,262]},{\"wave\":1,\"tower\":\"StarCannonTower\",\"path\":1,\"tier\":1,\"cost\":150},{\"wave\":5,\"tower\":\"NebulaBloomTower\",\"cost\":450,\"site\":[260,294]},{\"wave\":6,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":1,\"cost\":130},{\"wave\":7,\"tower\":\"StarCannonTower\",\"cost\":300,\"site\":[1268,486]},{\"wave\":8,\"tower\":\"NebulaBloomTower\",\"path\":1,\"tier\":1,\"cost\":180},{\"wave\":9,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":1,\"cost\":130},{\"wave\":10,\"tower\":\"NebulaBloomTower\",\"path\":1,\"tier\":2,\"cost\":400},{\"wave\":11,\"tower\":\"StarCannonTower\",\"path\":1,\"tier\":2,\"cost\":300},{\"wave\":12,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":2,\"cost\":270}]}"
+    "BALANCE PROGRESS {\"wave\":9,\"spawned\":19,\"kills\":19,\"leaks\":0,\"killGold\":190,\"clearGold\":80,\"spent\":1640,\"bank\":420,\"lives\":20,\"elapsed\":39.700000000000294,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":10,\"spawned\":28,\"kills\":28,\"leaks\":0,\"killGold\":280,\"clearGold\":85,\"spent\":2040,\"bank\":385,\"lives\":20,\"elapsed\":63.40000000000063,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":11,\"spawned\":31,\"kills\":31,\"leaks\":0,\"killGold\":310,\"clearGold\":90,\"spent\":2340,\"bank\":485,\"lives\":20,\"elapsed\":46.100000000000385,\"completed\":true}",
+    "BALANCE PROGRESS {\"wave\":12,\"spawned\":35,\"kills\":35,\"leaks\":0,\"killGold\":350,\"clearGold\":95,\"spent\":2610,\"bank\":660,\"lives\":20,\"elapsed\":64.50000000000061,\"completed\":true}",
+    "BALANCE PROGRESS NEBULA {\"m\":{\"shots\":66,\"impacts\":66,\"directHits\":125,\"poisonTicks\":211,\"poisonsApplied\":80,\"zonesCreated\":0,\"visualsDropped\":0},\"purchases\":[{\"wave\":1,\"tower\":\"StarCannonTower\",\"cost\":300,\"site\":[1220,262]},{\"wave\":1,\"tower\":\"StarCannonTower\",\"path\":1,\"tier\":1,\"cost\":150},{\"wave\":4,\"tower\":\"StarCannonTower\",\"cost\":300,\"site\":[1268,486]},{\"wave\":5,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":1,\"cost\":130},{\"wave\":7,\"tower\":\"NebulaBloomTower\",\"cost\":450,\"site\":[260,310]},{\"wave\":8,\"tower\":\"NebulaBloomTower\",\"path\":1,\"tier\":1,\"cost\":180},{\"wave\":9,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":1,\"cost\":130},{\"wave\":10,\"tower\":\"NebulaBloomTower\",\"path\":1,\"tier\":2,\"cost\":400},{\"wave\":11,\"tower\":\"StarCannonTower\",\"path\":1,\"tier\":2,\"cost\":300},{\"wave\":12,\"tower\":\"StarCannonTower\",\"path\":2,\"tier\":2,\"cost\":270}]}"
   ],
   "consoleErrors": []
 }

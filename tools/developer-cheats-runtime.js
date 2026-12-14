@@ -6,44 +6,11 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  const d=scene.__devCheats={config,root,open:false,disposed:false,scroll:0,down:game.getInputManager().isMouseButtonPressed(0),captured:false,pressed:'',pending:'',path:1,selectedId:0,notice:'Session tools / normal prices apply',noticeAge:0,buttons:[],lastDisplay:1};
  d.enabled=()=>!d.disposed&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPreview?.()===true;
 
- // The Developer panel requests a gameplay scale. Modal owners retain priority.
- scene.__resolveSimulationSpeed=()=>{
-  const story=scene.__missionStory;
-  if(d.speed!==null&&!d.enabled())d.speed=null;
-  if(story?.modal()||story?.d?.root.visible||scene.__prologue?.modal?.()||sv.get('GameOver').getAsBoolean())return 1;
-  if(scene.__fusion?.active)return scene.__fusion.config.FusionTimeScale;
-  if(d.speed!==null)return d.speed;
-  return ['ManualFast','AutoFast'].includes(sv.get('WaveMode').getAsString())?2:1;
- };
+ // The Developer panel requests a gameplay scale; tools/wave-control-runtime.js resolves and steps it.
  d.speed=null;
  d.selectSpeed=value=>{
   if(!d.enabled()||![1,2,5,10].includes(value))return false;
   d.speed=value;scene.__audio?.play('UIClick');return true;
- };
- const nativeStep=scene.renderAndStep;
- scene.renderAndStep=function(elapsed,options){
-  const time=this.getTimeManager(),pause=this.__pauseUI;
-  const blocked=()=>pause?.active||pause?.frameBlocked;
-  const speed=this.__resolveSimulationSpeed();
-  if(!blocked())time.setTimeScale(speed);
-  if(speed<5||blocked()||!Number.isFinite(elapsed)||elapsed<=0)return nativeStep.call(this,elapsed,options);
-  // Use regular GDevelop updates for timers, objects, behaviors and events.
-  // Like TimeManager, cap catch-up to the project minimum framerate.
-  let remaining=Math.min(elapsed,1000/game.getMinimalFramerate());
-  while(remaining>1e-7){
-   const nextSpeed=this.__resolveSimulationSpeed();
-   if(!blocked())time.setTimeScale(nextSpeed);
-   const limit=!blocked()&&nextSpeed>=5?1000/(60*nextSpeed):remaining;
-   const part=Math.min(remaining,limit);
-   remaining-=part;
-   const last=remaining<=1e-7;
-   if(nativeStep.call(this,part,last?options:{...options,skipDrawing:true})){
-    if(!last&&!options?.skipDrawing)this.render(options);
-    return true;
-   }
-   if(!last)game.getInputManager().onFrameEnded();
-  }
-  return false;
  };
  d.testRun=()=>game.__fusionArchive?.beginTest(scene);
  d.obscured=()=>sv.get('GameOver').getAsBoolean()||sv.get('DefeatActive').getAsBoolean()||sv.get('IndexOpen').getAsBoolean()||sv.get('AudioPanelOpen').getAsBoolean()||sv.get('FusionActive').getAsBoolean();
@@ -148,7 +115,7 @@ if(!scene.__devCheats&&sv.get('DEV_CHEATS_ENABLED').getAsBoolean()&&game.isPrevi
  d.toggle=()=>{if(!d.guard(true)||d.confirming)return false;if(d.open)d.close();else{d.open=true;d.scroll=0;d.ensureInput();}scene.__audio?.play('UIClick');return true;};
  d.geometry=()=>{
   const W=game.getGameResolutionWidth(),H=game.getGameResolutionHeight(),canvas=game.getRenderer().getCanvas().getBoundingClientRect(),display=canvas.width/W;if(Number.isFinite(display)&&display>0&&canvas.width>=64&&canvas.height>=64&&!document.hidden)d.lastDisplay=display;
-  const unit=Math.max(1,1/d.lastDisplay),area=scene.__towerShopUI?.gameArea,right=area?.right||W,audio=scene.__audio?.geometry().button||{x:8,y:16,w:32,h:32},size=36*unit;
+  const unit=Math.max(1,1/d.lastDisplay),area=scene.__towerShopUI?.gameArea,right=area?.right||W,audio=scene.__audio?.geometry().settings||{x:8,y:16,w:32,h:32},size=36*unit;
   const button={x:Math.max(8*unit,Math.min(right-size-8*unit,audio.x+audio.w+8)),y:Math.max(8*unit,audio.y),w:size,h:size};
   const w=Math.min(config.PanelWidth*unit,right-16*unit),x=Math.max(8*unit,Math.min(right-w-8*unit,button.x)),y=button.y+size+8*unit,h=Math.max(120*unit,Math.min(config.PanelHeight*unit,H-y-8*unit));return{W,H,unit,display:d.lastDisplay,button,panel:{x,y,w,h},body:{x,y:y+48*unit,w,h:h-96*unit}};
  };

@@ -17,24 +17,8 @@ const get = name => scene.getObjects(name);
 const first = name => get(name)[0];
 const number = name => variables.get(name).getAsNumber();
 const boolean = name => variables.get(name).getAsBoolean();
-const mode = () => variables.get("WaveMode").getAsString();
-// One authoritative state: Waiting(0), Manual(1), ManualFast(2), Auto(3), AutoFast(4).
-const autoMode = () => mode() === "Auto" || mode() === "AutoFast";
-const fastMode = () => mode() === "ManualFast" || mode() === "AutoFast";
-const syncWaveControl = () => {
-  if(scene.__pauseUI?.frameBlocked)return;
-  const valid = ["Waiting","Manual","ManualFast","Auto","AutoFast"];
-  if (!valid.includes(mode())) variables.get("WaveMode").setString(boolean("WaveActive") ? "Manual" : "Waiting");
-  const manager = scene.__waveManager;
-  const spawningDone = !manager || manager.index >= manager.queue.length;
-  const finished = !boolean("WaveActive") && number("EnemiesToSpawn") === 0 && get("Enemy").length === 0 && spawningDone;
-  if (boolean("GameOver") || number("Lives") <= 0) variables.get("WaveMode").setString("Waiting");
-  else if (!autoMode() && finished) variables.get("WaveMode").setString("Waiting");
-  else if (mode() === "Waiting" && boolean("WaveActive")) variables.get("WaveMode").setString("Manual");
-  const scale = scene.__resolveSimulationSpeed?.() ?? (scene.__fusion?.active ? scene.__fusion.config.FusionTimeScale : fastMode() ? 2 : 1);
-  const time = scene.getTimeManager();
-  if (time.getTimeScale() !== scale) time.setTimeScale(scale);
-};
+// Auto, speed and the Play state have one owner: tools/wave-control-runtime.js.
+const control = scene.__waveControl, syncWaveControl = () => control.sync();
 syncWaveControl();
 const modal = boolean("IndexOpen") || boolean("AudioUIConsumesClick") || boolean("FusionActive") || boolean('DefeatActive') || boolean('CampaignModal') || boolean('CampaignUIConsumesClick');
 let ui = scene.__towerShopUI;
@@ -209,8 +193,10 @@ ui.gameArea={left:0,top:0,right:gameAreaRight,bottom:height,sidebarX:sidebarScre
 ui.geometry = { rootX: 1152, rootY: sidebarMargin, panelHeight: uiHeight - sidebarMargin * 2, listX: 1168, listY: 72 + sidebarMargin, listWidth: 176 };
 const geometry = ui.geometry;
 geometry.bottom = geometry.rootY + geometry.panelHeight;
-geometry.listHeight = Math.max(1, geometry.bottom - geometry.listY - 88);
+geometry.listHeight = Math.max(1, geometry.bottom - geometry.listY - 88 - 42);
 geometry.playY = geometry.bottom - 72;
+// Second row above Archives / Play: game speed and Auto.
+geometry.optionY = geometry.playY - 42;
 geometry.trackX = 1350;
 const rect = (name, x, y, w, h) => { const o = first(name); o.setPosition(x, y); if (w !== undefined) o.setWidth(w); if (h !== undefined) o.setHeight(h); };
 // Text setters below always re-rasterise in GDevelop, so they are only called on an actual change.
@@ -234,11 +220,19 @@ const label = (o, value, size, maxWidth, cx, cy, align = "center") => {
 ui.label = label;
 rect("TowerShopBox", 1152, geometry.rootY, 224, geometry.panelHeight);
 rect("ShopHeaderPlaque", 1184, geometry.rootY + 58, 160, 6);
-rect("ShopFooterFrame", 1160, geometry.playY - 4, 208, 72);
+rect("ShopFooterFrame", 1160, geometry.optionY - 4, 208, 114);
 rect("ShopIndexButton", 1168, geometry.playY, 92, 60);
 if (!first("ShopIndexLabel")) { const label = scene.createObject("ShopIndexLabel"); label.setLayer("UI"); label.setZOrder(7); }
 
 rect("ShopPlayButton", 1268, geometry.playY, 92, 60);
+const autoShown = control.normal();
+if (!ui.options) ui.options = ["Speed", "Auto"].map(id => {
+  const button = scene.createObject("ShopIndexButton"), text = scene.createObject("ShopIndexLabel");
+  button.setLayer("UI"); button.setZOrder(first("ShopIndexButton").getZOrder()); text.setLayer("UI"); text.setZOrder(7);
+  return { id, button, text };
+});
+// Where Auto has no meaning (Prologue, the 1-4 evacuation) the speed button takes the whole row.
+ui.options.forEach((o, i) => { o.rect = i && !autoShown ? null : [i ? 1268 : 1168, geometry.optionY, i || autoShown ? 92 : 192, 36]; o.button.hide(!o.rect); if (o.rect) { o.button.setPosition(o.rect[0], o.rect[1]); o.button.setWidth(o.rect[2]); o.button.setHeight(o.rect[3]); } });
 rect("ShopScrollTrack", geometry.trackX, geometry.listY, 8, geometry.listHeight);
 
 // Resource HUD: three compartments (Gold / Lives / Wave) split by thin metal dividers (gameplay-ui-runtime.js).
@@ -301,30 +295,28 @@ const hoveredIndex = () => {
   const col = Math.floor(x / 92), row = Math.floor(y / 120), index = row * 2 + col;
   return col < 2 && x % 92 < 84 && y % 120 < 112 && index < catalog.length ? index : -1;
 };
-const ready = !boolean("WaveActive") && !boolean("GameOver") && number("Wave") < (number("MaximumWave")||45);
+const playState = control.state(), ready = playState.enabled;
 const overIndex = !modal && inside(1168, geometry.playY, 92, 60);
 const overPlay = !modal && inside(1268, geometry.playY, 92, 60);
 const down = input.isMouseButtonPressed(0);
+const overOption = modal ? null : ui.options.find(o => o.rect && inside(...o.rect))?.id || null;
 let hovered = hoveredIndex();
 if (down && !ui.wasDown) {
   ui.pressedCard = hovered;
-  ui.pressedControl = overIndex ? "Index" : overPlay ? "Play" : "";
+  ui.pressedControl = overIndex ? "Index" : overPlay ? "Play" : overOption || "";
   if (inTrack && maxScroll > 0 && shopVisible) { ui.dragging = true; ui.dragStartY = my; ui.dragStartScroll = scroll; ui.pressedCard = -1; }
 }
 const thumbHeight = maxScroll > 0 ? Math.max(22, geometry.listHeight * geometry.listHeight / contentHeight) : geometry.listHeight;
 if (ui.dragging && down) scroll = Math.max(0, Math.min(maxScroll, ui.dragStartScroll + (my - ui.dragStartY) * maxScroll / Math.max(1, geometry.listHeight - thumbHeight)));
 if (!down && ui.wasDown) {
   if (ui.pressedControl === "Index" && overIndex) ui.indexRequested = true;
-  if (ui.pressedControl === "Play" && overPlay && !boolean("GameOver")) {
-    if (mode() === "Waiting") {
-      if (ready) variables.get("PlayWaveRequested").setBoolean(true);
-    } else {
-      const cycle = ["Manual","ManualFast","Auto","AutoFast"];
-      variables.get("WaveMode").setString(cycle[(cycle.indexOf(mode()) + 1) % cycle.length]);
-      // Cancelling AUTO between waves returns to waiting; an active wave never pauses.
-      syncWaveControl();
-    }
+  // One deliberate click, one request. The wave manager decides whether it starts or calls a wave.
+  if (ui.pressedControl === "Play" && overPlay) {
+    if (ready) { variables.get("PlayWaveRequested").setBoolean(true); ui.playPulse = 1; }
+    else if (playState.id !== "ended") scene.__audio?.play("InvalidAction");
   }
+  if (ui.pressedControl === "Speed" && overOption === "Speed") control.cycleSpeed();
+  if (ui.pressedControl === "Auto" && overOption === "Auto") control.setAuto(!control.auto);
   if (!ui.dragging && ui.pressedCard >= 0 && ui.pressedCard === hovered) variables.get("TowerShopRequestedType").setString(catalog[hovered].Type);
   ui.pressedCard = -1; ui.pressedControl = ""; ui.dragging = false;
 }
@@ -351,7 +343,7 @@ ui.cards.forEach((card, i) => {
   card.price.setX(priceX + 19);
 });
 rect("ShopScrollThumb", geometry.trackX, geometry.listY + (maxScroll > 0 ? ui.view / maxScroll * (geometry.listHeight - thumbHeight) : 0), 8, thumbHeight);
-ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay; ui.overIndex = overIndex; ui.uiScale = uiScale;
+ui.scrollMax = maxScroll; ui.hovered = hovered; ui.ready = ready; ui.overPlay = overPlay; ui.overIndex = overIndex; ui.overOption = overOption; ui.playState = playState; ui.uiScale = uiScale;
 ui.refresh = () => {
   const selectedTower = number("SelectedTower") > 0;
   const fusion = boolean('FusionActive');
@@ -376,24 +368,31 @@ ui.refresh = () => {
     for (const part of [card.background,card.icon,card.name,card.price,card.coin]) part.hide(fusion);
   });
   syncWaveControl();
-  const ended = boolean("GameOver"), current = mode();
-  const isAuto = autoMode(), isFast = fastMode();
-  const isManual = current === "Manual" || current === "ManualFast";
-  // Play: gold primary button. Icon and label show the current wave control (Play / Manual / Auto, 2x badge).
-  const playPressed = ui.wasDown && ui.pressedControl === "Play" && ui.overPlay;
-  first("ShopPlayButton").setOpacity(ended ? 150 : 255);
-  first("ShopPlayButton").setColor(ended ? "170;160;150" : playPressed ? "214;196;160" : ui.overPlay ? "255;250;236" : "236;228;214");
+  // Play: gold primary button. It starts the next wave, and calls it early while a wave is being fought.
+  const play = ui.playState = control.state(), ended = play.id === "ended", usable = play.enabled || play.id === "next";
+  const playPressed = ui.wasDown && ui.pressedControl === "Play" && ui.overPlay && play.enabled;
+  const playText = { play: "PLAY", next: "NEXT WAVE", limit: "NEXT WAVE", boss: "NEXT WAVE", story: "NEXT WAVE", final: "FINAL WAVE", survival: "SURVIVE", ended: number("Lives") > 0 ? "COMPLETE" : "GAME OVER" }[play.id];
+  first("ShopPlayButton").setOpacity(usable ? 255 : 225);
+  first("ShopPlayButton").setColor(!usable ? "176;168;158" : playPressed ? "214;196;160" : ui.overPlay ? "255;250;236" : "236;228;214");
   if (first("ShopPlayButton").hasBehavior("Effect")) first("ShopPlayButton").getBehavior("Effect").enableEffect("Outline", false);
-  const playIcon = first("ShopPlayIcon"), playLabel = first("ShopPlayLabel"), playCY = geometry.playY + 30;
-  playIcon.hide(ended); playIcon.setColor(playPressed ? "36;22;6" : "52;34;10");
-  playIcon.setAnimationName(isAuto ? "Auto" : isFast ? "Fast" : "Play");
-  bold(playLabel, true); playLabel.setColor(ended ? "70;54;36" : playPressed ? "36;22;6" : "44;28;8");
-  playLabel.__tracking = 1; label(playLabel, ended ? (number("Lives") > 0 ? "COMPLETE" : "GAME OVER") : isAuto ? "AUTO" : isManual ? "MANUAL" : "PLAY", 13, ended ? 80 : 58, 0, playCY + (playPressed ? 1 : 0), "left");
-  const playIconSize = 16, playRow = ended ? playLabel.getWidth() : playIconSize + 6 + playLabel.getWidth(), playX = 1314 - playRow / 2;
-  playIcon.setWidth(playIconSize); playIcon.setHeight(playIconSize); playIcon.setPosition(playX, playCY - playIconSize / 2 + (playPressed ? 1 : 0));
-  playLabel.setX(ended ? playX : playX + playIconSize + 6);
-  const badge = first("ShopSpeedBadge"); badge.hide(!isFast || ended); badge.setColor("44;28;8"); bold(badge, true);
-  label(badge, "2\u00d7", 9, 20, 1348, geometry.playY + 11);
+  first("ShopPlayIcon").hide(true); first("ShopSpeedBadge").hide(true);   // icons of this row are drawn by gameplay-ui-runtime.js
+  const playLabel = first("ShopPlayLabel"), long = playText.length > 5, nudge = playPressed ? 1 : 0;
+  bold(playLabel, true); playLabel.setColor(!usable ? "40;30;20" : playPressed ? "36;22;6" : "44;28;8");
+  playLabel.__tracking = long ? .5 : 1;
+  ui.playIconX = long ? 1314 : 1294; ui.playIconY = geometry.playY + (long ? 21 : 30) + nudge;
+  if (long) label(playLabel, playText, 11, 82, 1314, geometry.playY + 43 + nudge); else {
+    label(playLabel, playText, 13, 50, 1307, geometry.playY + 30 + nudge, "left");
+    const row = 20 + playLabel.getWidth(); ui.playIconX = 1314 - row / 2 + 6; playLabel.setX(1314 - row / 2 + 20);   // icon and word centred together
+  }
+  const auto = control.auto;
+  for (const o of ui.options) {
+    const pressed = ui.wasDown && ui.pressedControl === o.id && ui.overOption === o.id, hot = ui.overOption === o.id, isAuto = o.id === "Auto";
+    o.text.hide(!o.rect || fusion); if (!o.rect) continue;
+    o.button.setColor(pressed ? "200;196;210" : hot ? "255;255;255" : isAuto && auto ? "236;222;255" : "226;224;236");
+    bold(o.text, true); o.text.setColor(isAuto ? auto ? "255;236;190" : "164;156;178" : "246;232;200"); o.text.__tracking = .4;
+    const value = isAuto ? auto ? "AUTO ON" : "AUTO OFF" : control.speed + "\u00d7", mid = o.rect[0] + o.rect[2] / 2;
+    label(o.text, value, isAuto ? 10 : 15, isAuto ? 58 : 40, isAuto ? o.rect[0] + 27 : mid + 2, o.rect[1] + 18 + (pressed ? 1 : 0), "left");
+  }
   // Galactic Archives: dark secondary button, archive emblem above its label (both centred on the button).
   const indexPressed = ui.wasDown && ui.pressedControl === "Index" && overIndex;
   first("ShopIndexButton").setColor(indexPressed ? "200;196;210" : overIndex ? "255;255;255" : "236;234;244");

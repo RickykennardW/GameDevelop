@@ -194,7 +194,7 @@ const show=O.started&&!(run.finished&&M?.released)&&!(M?.modal?.()&&run.finished
 if(O.mode==='Evacuation')for(const o of scene.getObjects('WaveText'))o.hide();
 if(O.ui.visible&&O.mode==='Evacuation'){
  const remaining=Math.ceil(Math.max(0,L.Duration-O.T)),clock=[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');
- const dev=scene.__devCheats?.enabled()?scene.__devCheats.geometry().button:scene.__audio.geometry().button;
+ const dev=scene.__devCheats?.enabled()?scene.__devCheats.geometry().button:scene.__audio.geometry().settings;
  const type=game.__typography,margin=12/display,scale=Math.max(us,.8),width=Math.min(mw-2*margin,Math.max(470*us,330/display));
  const x=(mw-width)/2,y=Math.max(hudBottom,dev.y+dev.h)+8/display,pad=10/display,cx=mw/2;
  const evacuated=O.plan.fleet.reduce((sum,ship)=>sum+(ship.departed?ship.passengers.length:0),0);

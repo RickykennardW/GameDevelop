@@ -733,6 +733,19 @@ STORY_ID.update({
     'story.emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari kecelakaan. Jack meninggal di Emberfall setelah membuka Rift yang menarik keduanya.',
     'story.story_emberfall_01_05.recordSummary': 'Kedua penjaga selamat dari kecelakaan. Jack meninggal di Emberfall setelah membuka Rift yang menarik keduanya.',
 })
+SECTIONS.append(('controls', [
+ ('GAME PAUSED', 'PERMAINAN DIJEDA'), ('GAMEPLAY SETTINGS', 'PENGATURAN PERMAINAN'), ('Damage Numbers', 'Angka Kerusakan'), ('ON', 'ON'), ('OFF', 'OFF'),
+ ('RESTART LEVEL', 'ULANGI LEVEL'), ('RETURN TO LEVEL MENU', 'KEMBALI KE MENU LEVEL'), ('RESTART LEVEL?', 'ULANGI LEVEL?'), ('LEAVE LEVEL?', 'TINGGALKAN LEVEL?'),
+ ('Your current mission progress will be lost.', 'Kemajuan misi saat ini akan hilang.'), ('LEAVE', 'TINGGALKAN'), ('ESC  /  CONTINUE', 'ESC  /  LANJUT'), ('ESC  /  CANCEL', 'ESC  /  BATAL'),
+ ('NEXT WAVE', 'BERIKUTNYA'), ('FINAL WAVE', 'TERAKHIR'), ('SURVIVE', 'BERTAHAN'), ('AUTO ON', 'AUTO ON'), ('AUTO OFF', 'AUTO OFF'), ('{n} ACTIVE WAVES', '{n} GELOMBANG AKTIF'),
+ ('Open the Archive.', 'Buka Arsip.'), ('Start the next wave.', 'Mulai gelombang berikutnya.'),
+ ('Call the next wave early. Remaining enemies will stay on the battlefield.', 'Panggil gelombang berikutnya lebih awal. Musuh yang tersisa tetap berada di medan perang.'),
+ ('Change game speed: 1x, 2x or 4x.', 'Ubah kecepatan permainan: 1x, 2x, atau 4x.'), ('Automatically start the next wave when combat ends.', 'Mulai gelombang berikutnya secara otomatis saat pertempuran selesai.'),
+ ('Pause and open gameplay settings.', 'Jeda dan buka pengaturan permainan.'), ('Music and sound volume.', 'Volume musik dan suara.'),
+ ('Too many waves at once. Clear one before calling another.', 'Terlalu banyak gelombang sekaligus. Habisi satu sebelum memanggil yang lain.'),
+ ('The boss arrives once the battlefield is clear.', 'Bos datang setelah medan perang bersih.'), ('Available when this scene ends.', 'Tersedia setelah adegan ini selesai.'),
+ ('The final wave has started.', 'Gelombang terakhir telah dimulai.'), ('Hold the line until the evacuation ends.', 'Bertahanlah sampai evakuasi selesai.'),
+]))
 SECTIONS.append(('jack_finale', [('CHAPTER 01 COMPLETE', 'BAB 01 SELESAI'), ('TO BE CONTINUED...', 'BERSAMBUNG...'), ('CHAPTER 2 — TIDELANDS', 'BAB 2 — TIDELANDS'), ('The Rift Commander', 'Komandan Rift'), ('FIREBALL CHARGING', 'BOLA API SEDANG DIISI'), ('{n} Void Hounds rise in two packs. Cooldown: {n}-{n} s after recovery. His fireball stuns one tower for {n} s.', '{n} Void Hound bangkit dalam dua kawanan. Jeda: {n}–{n} d setelah pemulihan. Bola apinya melumpuhkan satu menara selama {n} d.')]))
 SECTIONS.append(('story', [('COMMAND','KOMANDO','story.command'), ('COMMAND  -  COMMS','KOMANDO  -  KOMUNIKASI','story.command_comms'), ('WARDEN & ASTRA','WARDEN & ASTRA','story.wardens'), ('City Under Siege','Kota dalam Kepungan','story.city_siege')]))
 

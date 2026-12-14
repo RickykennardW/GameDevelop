@@ -69,6 +69,17 @@ if not any(entry[2]=='creature-runtime.js' for entry in mapping):
     group['events'].append({'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
     mapping.append([10,[0,0,len(group['events'])-1],'creature-runtime.js'])
     (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
+if not any(entry[2]=='wave-control-runtime.js' for entry in mapping):
+    # Auto, speed and Play state (scene.__waveControl): right before the shop that draws and clicks the buttons.
+    at=next(children[0] for root,children,name in mapping if root==0 and name=='responsive-map-runtime.js')
+    scene['events'][0]['events'].insert(at,{'type':'BuiltinCommonInstructions::JsCode','parameterObjects':'','useStrict':True,'inlineCode':[]})
+    for root,children,_ in mapping:
+        if root==0 and children[0]>=at:children[0]+=1
+    mapping.append([0,[at],'wave-control-runtime.js'])
+    (ROOT/'tools/source-mapping.json').write_text(json.dumps(mapping,indent=2)+chr(10),encoding='utf-8')
+# Waves are resolved right after combat, before the native reward and victory events read the result.
+settle=next(e for e in scene['events'][10]['events'][0]['events'] if 'WaveSpawningFinished' in ''.join(e.get('inlineCode',[])) and len(e['inlineCode'])<5)
+settle['inlineCode']=['const m=runtimeScene.__waveManager;','m?.settle();','runtimeScene.getVariables().get("WaveSpawningFinished").setBoolean(!!m&&m.pending()===0);']
 for filename in ['enemy-variant-runtime.js','outpost-runtime.js','rift-portal-runtime.js','jack-story-runtime.js','spawn-gate-runtime.js','map-ambience-runtime.js']:   # outpost: Ember Hollow, Stages 1-3 / 1-4
     # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
     if not any(entry[2]==filename for entry in mapping):

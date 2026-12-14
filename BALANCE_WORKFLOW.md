@@ -49,6 +49,8 @@ After environment or pause changes also run `tools/pause-menu-qa.js` through
 1280x720 and 640x360. This test uses finite Gold fixtures to isolate UI/Fusion;
 it is not evidence of a naturally funded campaign victory. For material scale
 comparisons run `tools/environment-scale-qa.js` with modes 12, 16 and 24.
+After changes to waves, speed, Auto or the pause menu run `tools/wave-controls-qa.js --levels`
+and its modes `special` and `stress` (see `IN_GAME_CONTROLS_REPORT.md`).
 
 ```powershell
 python -B tools/build-chapter-maps.py

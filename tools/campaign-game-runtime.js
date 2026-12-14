@@ -29,8 +29,8 @@ if(!r){
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
  // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
  r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready);
- r.spawned=(enemy,type,index)=>{
-  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.(index))||level.Waves[sv.get('Wave').getAsNumber()-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
+ r.spawned=(enemy,type,index,wave=sv.get('Wave').getAsNumber())=>{
+  const spec=(level.Survival&&scene.__outpost?.spawnSpec?.(index))||level.Waves[wave-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
   v.get('GoldReward').setNumber(r.rewardFor(type,isBoss));v.get('CampaignBoss').setBoolean(isBoss);
   health.SetMaxHealth(hp);health.SetHealth(hp);v.get('MoveSpeed').setNumber(stats.Speed*spec.SpeedScale);for(const key of ['__novaState','__houndState','__voidCommonState','__golemState','__creatureState'])if(enemy[key])enemy[key].lastHP=hp;
@@ -44,7 +44,7 @@ if(!r){
   if(!r.bossPortrait){r.bossPortrait=new PIXI.Sprite(enemy.__jackState?scene.__jack.portraitTexture():enemy.__queenState?scene.__queen.portraitTexture():enemy.__kingState?scene.__king.portraitTexture():enemy.__aceState?scene.__ace.portraitTexture():enemy.__jokerState?scene.__joker.portraitTexture():scene.__voidGolem.texture('Down','Idle',0));r.bossPortrait.anchor.set(.5);r.bossUI.addChild(r.bossPortrait);}
  };
  r.defeated=enemy=>{r.killCount++;if(enemy.getUniqueId()===r.boss?.id&&enemy.getVariables().get('CampaignBoss').getAsBoolean()){r.bossKilled=true;scene.__monsterDiscovery?.onDefeat?.(enemy,enemy.getVariables().get('EnemyType').getAsString());}};
- r.validVictory=()=>sv.get('GameOver').getAsBoolean()&&sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=level.Waves.length&&sv.get('LastRewardedWave').getAsNumber()>=level.Waves.length&&r.started.size===level.Waves.length&&!scene.getObjects('Enemy').length&&scene.__waveManager?.index>=scene.__waveManager?.queue.length&&(!level.Boss||r.bossKilled)&&!r.bossEscaped&&(!level.Survival||!!scene.__outpost?.departed);
+ r.validVictory=()=>sv.get('GameOver').getAsBoolean()&&sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=level.Waves.length&&sv.get('LastRewardedWave').getAsNumber()>=level.Waves.length&&r.started.size===level.Waves.length&&!scene.getObjects('Enemy').length&&scene.__waveManager?.pending()===0&&(!level.Boss||r.bossKilled)&&!r.bossEscaped&&(!level.Survival||!!scene.__outpost?.departed);
  r.leave=(target,id)=>{if(r.transition)return false;if(id&&!C.launch(id))return false;scene.__audio?.play('UIClick');r.transition={target,age:0};return true;};
  r.before=()=>{
   // The Prologue (scene.__prologue) reports its own modal/click state; missions only block input on the result screen.
@@ -66,7 +66,7 @@ if(!r){
  };
  r.drawJackPanel=(W,display)=>{
   const unit=1/Math.max(.01,display),cheats=scene.__devCheats;
-  const dev=cheats?.enabled()?cheats.geometry().button:scene.__audio.geometry().button;
+  const dev=cheats?.enabled()?cheats.geometry().button:scene.__audio.geometry().settings;
   const shop=scene.__towerShopUI?.gameArea.right??W,right=shop-20*unit;
   const next=dev.x+dev.w+12*unit,inline=right-next>=230*unit;
   const x=inline?next:12*unit,y=inline?dev.y:dev.y+dev.h+10*unit;
@@ -137,7 +137,7 @@ if(!r){
    r.bossHealth.text=Math.ceil(hp)+' / '+max+'   '+Math.ceil(ratio*100)+'%';r.bossHealth.style.fontSize=font(10,8);r.bossHealth.style.fontWeight='bold';r.bossHealth.position.set(bx+bw/2,by+bh/2);
    r.bossHint.text=e.__jackState?scene.__jack.hint(e):e.__queenState?scene.__queen.hint(e):e.__kingState?scene.__king.hint(e):e.__aceState?scene.__ace.hint(e):e.__jokerState?scene.__joker.hint(e):e.__golemState.casting?'VOID PULSE - CASTING':r.now<b.shieldUntil?'NEBULA SHIELD ACTIVE':r.now<b.surgeUntil&&b.config.SurgeMultiplier>1?'HORIZON SURGE':b.age<3?'BOSS INBOUND - HOLD THE FINISH':r.now<(b.reservesNoticeUntil||0)?'REINFORCEMENTS INBOUND':b.config.Reserves.length&&!b.reservesQueued?'REINFORCEMENTS AT 50% HP':'DESTROY BEFORE IT REACHES THE FINISH';
    const urgent=/IMMINENT|SUMMON|CASTING|SHIELD|INBOUND/.test(r.bossHint.text);r.bossHint.style.fontSize=font(10,8);r.bossHint.style.fill=urgent?0xffb08a:0xc0c4dc;r.bossHint.alpha=urgent?.75+.25*Math.sin(r.realAge*8):1;r.bossHint.anchor.set(0,.5);r.bossHint.position.set(bx,by+bh+12*s);
-   const ba=F.burstAge<1.2?1:Math.max(0,1-(F.burstAge-1.2)/.4);r.bossBurst.visible=F.burst>0&&ba>0;r.bossBurst.text='-'+Math.round(F.burst);r.bossBurst.style.fontSize=font(14,10);r.bossBurst.anchor.set(1,.5);r.bossBurst.style.fill=jack?0xffb4a0:0xe6d2ff;r.bossBurst.alpha=ba;r.bossBurst.scale.set(1+.35*Math.max(0,1-F.burstAge*6));r.bossBurst.position.set(bx+bw,y-15*s);
+   const ba=F.burstAge<1.2?1:Math.max(0,1-(F.burstAge-1.2)/.4);r.bossBurst.visible=F.burst>0&&ba>0&&scene.__hitNumbers?.enabled!==false;r.bossBurst.text='-'+Math.round(F.burst);r.bossBurst.style.fontSize=font(14,10);r.bossBurst.anchor.set(1,.5);r.bossBurst.style.fill=jack?0xffb4a0:0xe6d2ff;r.bossBurst.alpha=ba;r.bossBurst.scale.set(1+.35*Math.max(0,1-F.burstAge*6));r.bossBurst.position.set(bx+bw,y-15*s);
    // No text may overlap (user, 2026-12-10). Widths are measured after translation: the name shrinks to leave room for the
    // running damage counter (reserved at its largest pop scale); the subtitle takes what the hint leaves, shrinks, and hides
    // rather than touch it; the HP readout shrinks to the bar.

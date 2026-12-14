@@ -2,11 +2,11 @@
 const scene=runtimeScene,sv=scene.getVariables(),game=scene.getGame(),manager=scene.getSoundManager();
 let a=scene.__audio;
 if(!a){
- const config=sv.get('AudioConfig').toJSObject(),defaults={Master:config.Master,Music:config.MusicVolume,SFX:config.SFXVolume,UI:config.UIVolume,MuteMusic:false,MuteSFX:false};
+ const config=sv.get('AudioConfig').toJSObject(),defaults={Master:config.Master,Music:config.MusicVolume,SFX:config.SFXVolume,UI:config.UIVolume,MuteMusic:false,MuteSFX:false,DamageNumbers:true};
  let saved=game.__celestialAudioSettings;
  if(!saved)try{saved=JSON.parse(localStorage.getItem(config.StorageKey)||'null');}catch(e){}
  const settings={...defaults};for(const key of ['Master','Music','SFX','UI'])if(Number.isFinite(saved?.[key]))settings[key]=Math.max(0,Math.min(100,saved[key]));
- for(const key of ['MuteMusic','MuteSFX'])if(typeof saved?.[key]==='boolean')settings[key]=saved[key];
+ for(const key of ['MuteMusic','MuteSFX','DamageNumbers'])if(typeof saved?.[key]==='boolean')settings[key]=saved[key];
  game.__celestialAudioSettings=settings;
  a=scene.__audio={config,settings,now:0,unlocked:false,disposed:false,last:{wave:sv.get('Wave').getAsNumber(),reward:sv.get('LastRewardedWave').getAsNumber(),lives:sv.get('Lives').getAsNumber(),index:false,category:'Towers',selected:0,mode:'Waiting'},preparation:false,flow:'MENU',desired:'',fade:null,pending:null,duck:1,duckUntil:0,goldPending:0,goldStarted:0,lastGold:-10,voices:[],cooldowns:new Map(),hooks:[],objects:{},ui:{open:false,down:false,pressed:'',drag:''},stats:{requested:{},played:{},dropped:{},bgmStarts:{},maxMusic:0,maxVoices:0,baseEvents:0,casts:0,applies:0,goldBatches:0},history:[]};
  a.music=[1000,1001].map(channel=>({channel,file:'',id:'',gain:0,target:0,from:0,sound:null,prepared:null,started:false}));
@@ -14,6 +14,8 @@ if(!a){
  const bump=(where,key)=>where[key]=(where[key]||0)+1;
  a.log=(type,key)=>{a.history.push({type,key,time:a.now});if(a.history.length>256)a.history.shift();};
  a.persist=()=>{game.__celestialAudioSettings=a.settings;try{localStorage.setItem(config.StorageKey,JSON.stringify(a.settings));a.storageOK=true;}catch(e){a.storageOK=false;}a.dirty=false;};
+ // Gameplay preference, stored with the player's other settings. The damage itself never reads it.
+ a.setDamageNumbers=on=>{a.settings.DamageNumbers=!!on;scene.__hitNumbers?.enable(!!on);a.persist();return a.settings.DamageNumbers;};
  a.mixVolume=(group,gain=1)=>a.settings.Master/100*(group==='ui'?a.settings.UI:a.settings.SFX)/100*gain*(a.settings.MuteSFX?0:1);
  a.applyMix=()=>{
   for(const s of a.music)if(s.sound)s.sound.setVolume(s.gain*a.settings.Master/100*a.settings.Music/100*a.duck*(a.storyDuck??1)*(a.settings.MuteMusic?0:1));
@@ -114,7 +116,7 @@ if(!a){
  a.ensure=(key,name,z)=>{if(!a.objects[key]){const o=scene.createObject(name);o.setLayer('AudioUI');o.setZOrder(z);a.objects[key]=o;}return a.objects[key];};
  // Screen-space geometry. k follows the gameplay UI scale so the toggle and panel grow with the HUD; panel-local
  // layout below is authored at k=1 (308x276) and multiplied by k for both drawing and hit tests.
- a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0],k=game.__celestialViewport?.uiScale||1;const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6/k,0,[0,0]):[8,16];const bw=32*k,pw=308*k,ph=276*k,x=Math.max(8,Math.min(width-bw-8,point[0]+8*k)),y=point[1];return{scale:k,button:{x,y,w:bw,h:bw},panel:{x:Math.max(8,Math.min(width-pw-8,x)),y:Math.max(8,Math.min(height-ph-16,y+bw+8*k)),w:pw,h:ph}};};
+ a.geometry=()=>{const width=game.getGameResolutionWidth(),height=game.getGameResolutionHeight(),hud=scene.getObjects('HUDPanel')[0],k=game.__celestialViewport?.uiScale||1;const point=hud?scene.getLayer('UI').convertInverseCoords(hud.getX()+hud.getWidth(),hud.getY()+6/k,0,[0,0]):[8,16];const bw=32*k,pw=308*k,ph=276*k,x=Math.max(8,Math.min(width-bw*2-6*k-8,point[0]+8*k)),y=point[1];return{scale:k,button:{x,y,w:bw,h:bw},settings:{x:x+bw+6*k,y,w:bw,h:bw},panel:{x:Math.max(8,Math.min(width-pw-8,x)),y:Math.max(8,Math.min(height-ph-16,y+bw+8*k)),w:pw,h:ph}};};
  a.local=(p,k,x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k,w:w*k,h:h*k});
  a.pre=()=>{
   if(a.disposed||scene.__pauseUI?.frameBlocked)return;const dt=scene.getTimeManager().getElapsedTime()/Math.max(.001,scene.getTimeManager().getTimeScale())/1000;a.dt=Math.min(.2,Math.max(0,dt));a.now+=a.dt;
@@ -125,20 +127,20 @@ if(!a){
   const input=game.getInputManager(),down=input.isMouseButtonPressed(0),released=!down&&a.ui.down,pressed=down&&!a.ui.down;
   const geometry=a.geometry(),mx=gdjs.evtTools.input.getCursorX(scene,'AudioUI',0),my=gdjs.evtTools.input.getCursorY(scene,'AudioUI',0),inside=r=>mx>=r.x&&mx<r.x+r.w&&my>=r.y&&my<r.y+r.h;
   if(sv.get('IndexBlocksInput').getAsBoolean()||sv.get('FusionActive').getAsBoolean()){a.ui.open=false;a.ui.drag='';}
-  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='';const b=geometry.button,p=geometry.panel,k=geometry.scale,at=(x,y,w,h)=>a.local(p,k,x,y,w,h);a.ui.mx=mx;a.ui.my=my;
+  let consume=sv.get('DevUIConsumesClick').getAsBoolean(),key='',openSettings=false;const b=geometry.button,p=geometry.panel,k=geometry.scale,at=(x,y,w,h)=>a.local(p,k,x,y,w,h);a.ui.mx=mx;a.ui.my=my;
   if(!sv.get('IndexBlocksInput').getAsBoolean()&&!sv.get('FusionActive').getAsBoolean()){
-   if(inside(b))key='Speaker';
+   if(inside(b))key='Speaker';if(inside(geometry.settings))key='Settings';
    if(a.ui.open){consume=true;if(inside(at(308-36,8,28,28)))key='Close';
     for(const [i,label]of ['Master','Music','SFX','UI'].entries())if(inside(at(114,51+i*37,136,26)))key=label;
     if(inside(at(18,211,132,28)))key='MuteMusic';if(inside(at(160,211,132,28)))key='MuteSFX';
-    if(pressed&&!inside(p)&&key!=='Speaker'){a.ui.open=false;a.ui.pressed='';consume=true;}
+    if(pressed&&!inside(p)&&key!=='Speaker'&&key!=='Settings'){a.ui.open=false;a.ui.pressed='';consume=true;}
     if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='audio')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){a.ui.open=false;a.ui.pressed='';consume=true;}
    }
-   if(inside(b))consume=true;
+   if(inside(b)||inside(geometry.settings))consume=true;
    if(pressed&&key){a.ui.pressed=key;if(['Master','Music','SFX','UI'].includes(key))a.ui.drag=key;}
    if(a.ui.drag&&down){a.setSetting(a.ui.drag,(mx-p.x-114*k)/(136*k)*100);consume=true;}
    if(released&&a.ui.pressed){consume=true;const chosen=a.ui.pressed;
-    if(chosen===key){if(chosen==='Speaker')a.ui.open=!a.ui.open;else if(chosen==='Close')a.ui.open=false;else if(chosen==='MuteMusic'||chosen==='MuteSFX')a.setSetting(chosen,!a.settings[chosen]);a.play('UIClick');}
+    if(chosen===key){if(chosen==='Speaker')a.ui.open=!a.ui.open;else if(chosen==='Settings')openSettings=true;else if(chosen==='Close')a.ui.open=false;else if(chosen==='MuteMusic'||chosen==='MuteSFX')a.setSetting(chosen,!a.settings[chosen]);a.play('UIClick');}
     a.ui.pressed='';a.ui.drag='';if(a.dirty)a.persist();
    }
   }
@@ -153,7 +155,8 @@ if(!a){
    const p=scene.__freePlacement,[x,y]=p.cursor(),point=scene.getLayer('').convertInverseCoords(x,y,0,[0,0]),area=shop.gameArea;
    if(point[0]>=area.left&&point[0]<area.right&&point[1]>=area.top&&point[1]<area.bottom){const valid=p.validate(p.type,x,y,{ignoreGold:true});if(!valid.valid&&valid.reason!=='ui')a.play('InvalidAction');}
   }
-  a.ui.down=down;
+  a.ui.down=down;a.ui.hover=key;
+  if(openSettings)scene.__pauseUI?.open();
  };
  a.draw=()=>{
   const layer=scene.getLayer('AudioUI');layer.setCameraZoom(1);layer.setCameraX(game.getGameResolutionWidth()/2);layer.setCameraY(game.getGameResolutionHeight()/2);
@@ -169,6 +172,13 @@ if(!a){
   box('speakerFrame','UIOctagon',bx,by,b.w*bs,b.h*bs,4,hot?'255;250;236':'226;220;212');
   box('speaker','AudioSpeaker',bx+b.w*bs*.22,by+b.h*bs*.22,b.w*bs*.56,b.h*bs*.56,5,silent?'150;140;150':'255;255;255',silent?150:255);
   if(silent)box('speakerMute','AudioBlock',b.x+b.w*.18,b.y+b.h*.5-k,b.w*.64,2*k,6,'224;70;79').setAngle(-35);
+  // Settings gear: the same octagon, beside the speaker. It opens the pause menu.
+  const c=a.geometry().settings,cHot=over(c)||!!scene.__pauseUI?.active,cPress=a.ui.pressed==='Settings'&&a.ui.down&&over(c),cs=cPress?.92:cHot?1.06:1;
+  box('gearFrame','UIOctagon',c.x+c.w*(1-cs)/2,c.y+c.h*(1-cs)/2,c.w*cs,c.h*cs,4,cHot?'255;250;236':'226;220;212');
+  const gear=a.gear||(a.gear=layer.getRenderer().getRendererObject().addChild(new PIXI.Graphics()));gear.zIndex=5;gear.visible=true;
+  if(!gear.__drawn){gear.__drawn=true;const pts=[];for(let i=0;i<8;i++)for(const [d,r]of [[-.27,5.6],[-.17,8],[.17,8],[.27,5.6]]){const q=i*Math.PI/4+d;pts.push(Math.cos(q)*r,Math.sin(q)*r);}
+   gear.beginFill(0xe9d3a0).drawPolygon(pts).beginHole().drawCircle(0,0,2.7).endHole().endFill();}
+  gear.position.set(c.x+c.w/2,c.y+c.h/2);gear.scale.set(c.w/32*cs*1.02);gear.tint=cHot?0xffffff:0xe0d6c6;gear.rotation+=((cHot?Math.PI/4:0)-gear.rotation)*Math.min(1,(a.dt||.016)*10);
   if(e<=0)return;
   const o=Math.round(255*e),dy=(1-e)*-8*k,L=(x,y,w,h)=>({x:p.x+x*k,y:p.y+y*k+dy,w:w*k,h:h*k});
   const r=L(0,0,308,276);box('popup','AudioPanel',r.x,r.y,r.w,r.h,1,'255;255;255',o);

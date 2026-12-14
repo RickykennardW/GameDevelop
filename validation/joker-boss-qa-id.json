@@ -39,7 +39,7 @@
       "the Ace card can bring the Hailstorm",
       "Hailstorm pose and warning: FROST CATASTROPHE: HAILSTORM - CASTING",
       "Ace's own hailstorm slows 4 towers by 35%",
-      "slowed towers still fire, at 63% of their earlier rate",
+      "slowed towers still fire, at 70% of their earlier rate",
       "no negative attack cooldowns",
       "Hailstorm resolves",
       "the Ace card can bring Ice Rain",
@@ -66,7 +66,7 @@
       "a recast refreshes Royal Armor, never stacks it",
       "the benediction resolves",
       "left alone he keeps drawing cards (9 casts in 98 s)",
-      "never the same Archon twice in a row (Ace > Queen > King > Jack > Queen > Jack > King > Ace > King)",
+      "never the same Archon twice in a row (Ace > Queen > King > Jack > King > Jack > Ace > Queen > Jack)",
       "all four Archon cards appear within the first deals",
       "every sequence waits the global recovery (8 s in Phase I)",
       "each ability respects its own cooldown",
@@ -139,7 +139,7 @@
         ],
         "moved": 66.5000000000002,
         "img": "assets/enemies/joker/Joker_Right.png",
-        "bob": 18
+        "bob": 9
       },
       "orbit": 4,
       "hint": "NEXT CARD IN 5 S",
@@ -163,11 +163,11 @@
         6,
         6,
         6,
-        6,
+        5,
         5,
         6
       ],
-      "hailRatio": 0.63,
+      "hailRatio": 0.7,
       "touch": 3,
       "troops": [
         [
@@ -180,10 +180,10 @@
         ]
       ],
       "count": [
-        49,
-        51,
-        48,
         47,
+        49,
+        46,
+        46,
         47
       ],
       "cap": [
@@ -239,7 +239,7 @@
           6
         ],
         [
-          "Queen",
+          "King",
           true,
           4,
           true,
@@ -259,16 +259,6 @@
           6
         ],
         [
-          "King",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
           "Hail",
           true,
           4,
@@ -279,14 +269,24 @@
           6
         ],
         [
-          "King",
+          "Queen",
           false,
           4,
           true,
           2,
           6,
           0,
-          3
+          4
+        ],
+        [
+          "Jack",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          2
         ]
       ],
       "schedule": {
@@ -308,23 +308,23 @@
             121
           ],
           [
-            "Queen",
+            "King",
             133.4
           ],
           [
             "Jack",
-            144.9
-          ],
-          [
-            "King",
-            157.3
+            145.3
           ],
           [
             "Hail",
-            169.2
+            157.7
           ],
           [
-            "King",
+            "Queen",
+            170
+          ],
+          [
+            "Jack",
             181.5
           ]
         ],
@@ -336,7 +336,7 @@
       "p2": {
         "phase": "transition",
         "stage": 1,
-        "hp": 9929.999999999998,
+        "hp": 9779.999999999998,
         "hp2": 10559.999999999998,
         "snd": 1
       },
@@ -346,7 +346,7 @@
         "Jack+Queen",
         "King+Hail"
       ],
-      "link": "select,prep,cast,recover,link,walk,select,prep,cast,recover,link,select,prep,cast,recover,walk",
+      "link": "select,prep,cast,recover,link,select,prep,cast,recover,walk,select,prep,cast,recover,link,select,prep,cast,recover,walk",
       "fusion": {
         "begin": true,
         "choose": true,
@@ -361,32 +361,32 @@
       "unlockedName": "Joker, the Final Conductor",
       "sounds": {
         "JokerAppear": 1,
-        "JokerFloat": 45,
-        "JokerCardShuffle": 24,
-        "JokerCardSelect": 25,
-        "JokerCardReveal": 25,
-        "JokerCharge": 25,
-        "JokerCast": 25,
-        "JokerToJack": 8,
-        "JokerToQueen": 4,
-        "JokerToKing": 7,
+        "JokerFloat": 49,
+        "JokerCardShuffle": 25,
+        "JokerCardSelect": 26,
+        "JokerCardReveal": 26,
+        "JokerCharge": 26,
+        "JokerCast": 26,
+        "JokerToJack": 9,
+        "JokerToQueen": 5,
+        "JokerToKing": 6,
         "JokerToAce": 6,
         "JokerPhase": 1,
         "JokerFinalAct": 1,
-        "JokerHit": 870,
+        "JokerHit": 777,
         "JokerDeath": 1
       },
       "inherited": {
-        "JackCharge": 8,
-        "JackPortal": 8,
-        "JackEmerge": 14,
-        "QueenCharge": 4,
-        "QueenPulse": 4,
+        "JackCharge": 9,
+        "JackPortal": 9,
+        "JackEmerge": 17,
+        "QueenCharge": 5,
+        "QueenPulse": 5,
         "QueenArmor": 4,
-        "KingCharge": 7,
-        "KingSlam": 7,
-        "KingErupt": 7,
-        "KingStun": 22,
+        "KingCharge": 6,
+        "KingSlam": 6,
+        "KingErupt": 6,
+        "KingStun": 20,
         "AceHailCharge": 4,
         "AceHailStorm": 4,
         "AceRainCharge": 2,
@@ -399,13 +399,13 @@
       "result": "CAMPAIGN COMPLETE",
       "stats": {
         "casts": {
-          "Jack": 8,
-          "Queen": 4,
-          "King": 7,
+          "Jack": 9,
+          "Queen": 5,
+          "King": 6,
           "Hail": 4,
           "Rain": 2
         },
-        "sequence": 14,
+        "sequence": 15,
         "combos": 2,
         "comboPairs": [
           "Jack+Queen",
@@ -415,8 +415,8 @@
         "stageAt": [
           {
             "stage": 1,
-            "ratio": 0.622,
-            "hp": 9960
+            "ratio": 0.611,
+            "hp": 9780
           },
           {
             "stage": 2,
@@ -427,38 +427,38 @@
         "intros": 1,
         "sounds": {
           "JokerAppear": 1,
-          "JokerFloat": 45,
-          "JokerCardSelect": 25,
-          "JokerCardReveal": 25,
-          "JokerToJack": 8,
-          "JokerCharge": 25,
-          "JackCharge": 8,
-          "JokerCast": 25,
-          "JokerCardShuffle": 24,
-          "JokerHit": 870,
-          "JokerToKing": 7,
-          "KingCharge": 7,
-          "KingSwing": 7,
+          "JokerFloat": 49,
+          "JokerCardSelect": 26,
+          "JokerCardReveal": 26,
+          "JokerToQueen": 5,
+          "JokerCharge": 26,
+          "QueenScepter": 5,
+          "QueenCharge": 5,
+          "JokerCast": 26,
+          "JokerCardShuffle": 25,
+          "JokerHit": 777,
+          "JokerToKing": 6,
+          "KingCharge": 6,
+          "KingSwing": 6,
           "JokerToAce": 6,
           "AceHailCharge": 4,
           "AceSwing": 6,
           "AceRainCharge": 2,
-          "JokerToQueen": 4,
-          "QueenScepter": 4,
-          "QueenCharge": 4,
+          "JokerToJack": 9,
+          "JackCharge": 9,
           "JokerPhase": 1,
           "JokerFinalAct": 1,
           "JokerDeath": 1
         },
         "blocked": 0,
-        "summoned": 14,
+        "summoned": 17,
         "maxSummoned": 6,
         "repeats": 0,
         "hardOverlap": 0,
         "allDisabled": 0,
         "lastTargets": [],
-        "selects": 25,
-        "reveals": 25,
+        "selects": 26,
+        "reveals": 26,
         "cancelled": 1,
         "gapViolations": 4,
         "minGap": 0.05000000000001137

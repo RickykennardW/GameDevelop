@@ -9,7 +9,7 @@ const get=n=>scene.getObjects(n),num=n=>sv.get(n).getAsNumber();
 let R=scene.__refinery;
 if(!R){
  const game=scene.getGame(),images=game.getImageManager(),parent=scene.getLayer('').getRenderer().getRendererObject();
- R=scene.__refinery={cfg,mission:String(game.__campaign?.active||meta.Id),sites:new Map(),paid:new Set(),waveStart:null,
+ R=scene.__refinery={cfg,mission:String(game.__campaign?.active||meta.Id),sites:new Map(),paid:new Set(),waveStart:null,starts:new Map(),settled:0,
   lastWave:num('Wave'),lastReward:num('LastRewardedWave'),payouts:[],disposed:false,t:0,roots:[],tex:{},fx:[],texts:[],decals:[]};
  const root=z=>{const c=new PIXI.Container();c.zIndex=z;c.interactive=false;c.interactiveChildren=false;parent.addChild(c);R.roots.push(c);return c;};
  R.decalRoot=root(-0.42);R.top=root(19000);
@@ -77,7 +77,7 @@ if(!R){
  };
  // The single authoritative payout: called once per newly rewarded wave.
  R.payout=wave=>{
-  const start=R.waveStart;if(!start||start.wave!==wave)return 0;
+  const start=R.starts.get(wave)||(R.waveStart?.wave===wave?R.waveStart:null);if(!start)return 0;
   let total=0;
   for(const [id,tier] of start.tiers){
    const o=R.byId(id),s=R.sites.get(id),key=R.mission+':'+wave+':'+id;
@@ -97,10 +97,13 @@ for(const o of objects){const s=R.site(o),name=cfg.States[R.state(s)];if(!o.__re
 // ---------------------------------------------------------------- wave start snapshot / completed-wave payout
 const wave=num('Wave'),rewarded=num('LastRewardedWave');
 if(wave>R.lastWave)R.waveStart={wave,tiers:new Map([...R.sites.values()].filter(s=>s.tier>0&&R.byId(s.id)).map(s=>[s.id,s.tier]))};
-if(wave<R.lastWave)R.waveStart=null;   // sandbox / developer reset: never pay a stale snapshot
+if(wave>R.lastWave)R.starts.set(wave,R.waveStart);   // waves can overlap: each keeps its own snapshot
+if(wave<R.lastWave){R.waveStart=null;R.starts.clear();}   // sandbox / developer reset: never pay a stale snapshot
 R.lastWave=wave;
 if(rewarded>R.lastReward)for(let w=R.lastReward+1;w<=rewarded;w++)R.payout(w);
 R.lastReward=rewarded;
+// A wave resolved before an older one is paid at once; R.paid keeps every wave to one payout.
+const done=scene.__waveManager?.completed||[];while(R.settled<done.length)R.payout(done[R.settled++]);
 // ---------------------------------------------------------------- presentation (visual only)
 const time=scene.getTimeManager(),dt=Math.min(.1,time.getElapsedTime()/1000/Math.max(.001,time.getTimeScale())),t=R.t+=dt;
 const selected=sv.get('SelectedObstacleId').getAsNumber();

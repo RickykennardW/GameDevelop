@@ -89,7 +89,7 @@ if(!M){
  M.texFor=dir=>{const path='assets/nova_wisp/NovaWisp_'+dir+'.png';try{return images.getPIXITexture(path);}catch(e){return PIXI.Texture.EMPTY;}};
  M.keepFinalWisp=e=>{
   const wm=scene.__waveManager;
-  if(!wm||!run.started.has(level.Waves.length)||wm.index<wm.queue.length||e.__devDummy===e.getUniqueId()||
+  if(!wm||!run.started.has(level.Waves.length)||wm.pending()>0||e.__devDummy===e.getUniqueId()||
      scene.getObjects('Enemy').length!==1||sv.get('Lives').getAsNumber()<=0)return false;
   M.finalWisp={x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:48*scene.__worldStyle.enemy*(scene.__worldStyle.enemyVisualMultiplier||1),dir:e.getVariables().get('Facing').getAsString()};
   return true;
@@ -345,6 +345,8 @@ if(M.talk?.guide){
 const held=M.modal()||!!M.talk||!!scene.__monsterDiscovery?.active||sv.get('IndexOpen').getAsBoolean()||sv.get('FusionActive').getAsBoolean();
 if(!M.modal()&&!run.finished&&!defeat){
  const w=sv.get('Wave').getAsNumber();
+ // A wave called early still plays the line that belonged to the break before it.
+ if(w>1&&run.started.has(w)&&!M.wavesSeen.has('before'+w)&&(def.Comms||[]).some(c=>c.BeforeWave===w)){M.wavesSeen.add('before'+w);M.comms.push(...def.Comms.filter(c=>c.BeforeWave===w));}
  if(run.started.has(w)&&!M.wavesSeen.has(w)){M.wavesSeen.add(w);M.comms.push(...(def.Comms||[]).filter(c=>c.Wave===w));}
  // BeforeWave n: in the break after wave n-1 is cleared, before the player starts wave n.
  if(w>0&&!sv.get('WaveActive').getAsBoolean()&&!run.started.has(w+1)&&!M.wavesSeen.has('before'+(w+1))&&(def.Comms||[]).some(c=>c.BeforeWave===w+1)){M.wavesSeen.add('before'+(w+1));M.comms.push(...def.Comms.filter(c=>c.BeforeWave===w+1));}
@@ -354,7 +356,7 @@ if(!M.modal()&&!run.finished&&!defeat){
  }
  // The last enemy of the final wave: where the scripted wisp will linger.
  const wm=scene.__waveManager,enemies=scene.getObjects('Enemy');
- if(run.started.has(run.level.Waves.length)&&wm&&wm.index>=wm.queue.length){
+ if(run.started.has(run.level.Waves.length)&&wm&&wm.pending()===0){
   // Prefer the last Nova Wisp of the final wave (its last known spot), else the last enemy standing.
   const pos=e=>({x:e.getCenterXInScene(),y:e.getCenterYInScene(),w:e.getWidth(),dir:e.getVariables().get('Facing').getAsString()}),wisps=enemies.filter(e=>['Basic','NovaWisp'].includes(e.getVariables().get('EnemyType').getAsString()));
   if(wisps.length)M.lastWisp=pos(wisps[0]);}

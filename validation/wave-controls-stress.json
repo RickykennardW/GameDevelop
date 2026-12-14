@@ -1,0 +1,56 @@
+{
+  "result": {
+    "checks": [
+      "scene Game Scene",
+      "three overlapping waves at 4x",
+      "damage numbers on",
+      "every scheduled enemy appears exactly once (132 of 132)",
+      "all three waves end, each once",
+      "one refinery payout per wave",
+      "pause menu shows chapters",
+      "pause menu shows return",
+      "scene Levels",
+      "scene Game Scene",
+      "three overlapping waves at 4x",
+      "damage numbers off",
+      "every scheduled enemy appears exactly once (132 of 132)",
+      "all three waves end, each once",
+      "one refinery payout per wave",
+      "pause menu shows chapters",
+      "pause menu shows return",
+      "scene Levels"
+    ],
+    "mode": "stress",
+    "info": {
+      "numbers_on": {
+        "towers": 12,
+        "fusions": 3,
+        "refineries": 2,
+        "enemiesAtOnce": 62,
+        "scheduled": 132,
+        "seen": 132,
+        "frames": 215,
+        "medianMs": 8,
+        "p95Ms": 10.6,
+        "maxMs": 14.6,
+        "shown": 439
+      },
+      "numbers_off": {
+        "towers": 12,
+        "fusions": 3,
+        "refineries": 2,
+        "enemiesAtOnce": 62,
+        "scheduled": 132,
+        "seen": 132,
+        "frames": 215,
+        "medianMs": 9.2,
+        "p95Ms": 11.3,
+        "maxMs": 13.8,
+        "shown": 0
+      },
+      "shots": {}
+    }
+  },
+  "progress": [],
+  "consoleErrors": []
+}

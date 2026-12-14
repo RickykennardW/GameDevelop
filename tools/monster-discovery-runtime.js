@@ -24,7 +24,7 @@ if(!d){
   d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
  };
  d.onWaveSpawn=(enemy,id)=>{
-  const wave=scene.__waveManager;
+  const wave=scene.__waveManager?.spawning||scene.__waveManager;
   if(types[id]?.DiscoverOn==='Defeat'||types[id]?.DiscoverOn==='Summon')return false; // bosses (Jack) are recorded on their first defeat instead
   if(d.disposed||!ids.includes(id)||d.has(id)||!sv.get('WaveActive').getAsBoolean()||sv.get('GameOver').getAsBoolean()||!wave||wave.queue[wave.index-1]!==id||!scene.getObjects('Enemy').includes(enemy)||enemy.getVariables().get('EnemyType').getAsString()!==id||enemy.getBehavior('Health').IsDead())return false;
   d.found.add(id);session.revision++;d.stats.unlocks++;d.queue.push(id);scene.__discoveryToast?.enqueue('monster',id);return true;
