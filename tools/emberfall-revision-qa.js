@@ -348,7 +348,6 @@
  }
  next();next();
  ok(runUntil(()=>P.phase==='privateDialogue')&&P.personal.onboard&&!P.privateBoardRecovery,'Both defenders walk to and board the same separate ship');
-<<<<<<< HEAD
  next();next();
  ok(runUntil(()=>P.phase==='jackDialogue')&&P.jack?.body.visible&&P.portal&&!P.portal.done&&P.personal.y<P.personal.pad.y,'Personal ship lifts; Jack walks out of the animated central portal');
  ok(M.d.full()===(mode.includes('-id')?'Aku menemukanmu.':'I found you.')&&M.def.Cinematic.filter(l=>l.Speaker==='Jack').length===1,'Jack has one localized dialogue line');
@@ -384,12 +383,6 @@
   ok(S.__outpost?.T===0&&S.__outpost?.plan?.departures.length===0,'Replay resets evacuation clock and ship departures');
   ok(G.__i18n.lang==='id'&&C.save.Completed['1-4'],'Replay preserves Indonesian language and saved completion');
  }
-=======
- // From here Jack's new finale takes over (2026-12-14); tools/jack-story-qa.js --mode=4 covers it beat by beat. Here: it plays out and releases.
- if(mode.includes('late-skip')){step(60,33);for(let n=0;n<400&&!M.released;n++){if(M.skip?.visible)button(M.skip);else if(M.d.root.visible)button(M.d.skip);else step(1,33);}}
- else for(let n=0;n<9000&&!M.released;n++){if(M.d.root.visible)button(M.d.next);else step(1,33);}
- step(4);ok(M.released&&R.result.visible&&C.available('1-5')&&R.resultButtons[0].text.text.includes('THE RIFT COMMANDER'),'Jack\'s finale ends in Mission Complete and unlocks 1-5');
->>>>>>> f13e71e6c901d3436ef89ee69017f40fd29ee98a
  if(shared)await verifyReadAndReplay();
  return{checks,info,speeds,shots:P.shots,frames};
 })()
