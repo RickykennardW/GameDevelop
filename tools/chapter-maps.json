@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "Version": 2,
   "Scale": {
@@ -3073,3 +3074,3081 @@
     "BaseSize": 300
   }
 }
+=======
+{
+  "Version": 2,
+  "Scale": {
+    "PathWidth": 60,
+    "PavingCell": 16,
+    "EnemyVisualMultiplier": 0.9,
+    "TowerVisualMultiplier": 1,
+    "CollisionMultiplier": 1
+  },
+  "Surface": {
+    "left": 72,
+    "top": 64,
+    "right": 1776,
+    "bottom": 1072
+  },
+  "Economy": {
+    "GoldSmall": {
+      "Cost": 100,
+      "Reward": 180,
+      "Size": 104,
+      "Title": "GOLD VEIN",
+      "Badge": "gold",
+      "Removable": true
+    },
+    "GoldLarge": {
+      "Cost": 220,
+      "Reward": 420,
+      "Size": 132,
+      "Title": "RICH GOLD VEIN",
+      "Badge": "gold",
+      "Removable": true
+    },
+    "Aether": {
+      "Cost": 380,
+      "Reward": 760,
+      "Size": 124,
+      "Title": "AETHER GEODE",
+      "Badge": "aether",
+      "Removable": true
+    },
+    "Debris": {
+      "Cost": 150,
+      "Reward": 260,
+      "Size": 120,
+      "Title": "RUIN DEBRIS",
+      "Badge": "debris",
+      "Removable": true
+    },
+    "Boulder": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 140,
+      "Title": "ANCIENT BOULDER",
+      "Badge": "",
+      "Removable": false
+    },
+    "Landmark": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "LANDMARK",
+      "Badge": "",
+      "Removable": false
+    },
+    "PrologueHouse": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "CELESTIAL HOUSE",
+      "Badge": "",
+      "Removable": false
+    },
+    "PrologueGreenhouse": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "ASTRA'S GREENHOUSE",
+      "Badge": "",
+      "Removable": false
+    },
+    "PrologueMagma": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "MAGMA POOL",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardWatchtower": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "WESTERN WATCHTOWER",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBarracks": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "GUARD BARRACKS",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBarricade": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "GUARD POST BARRICADE",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBanner": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "CELESTIAL DEFENSE COMMAND BANNER",
+      "Badge": "",
+      "Removable": false
+    },
+    "GuardBannerTwin": {
+      "Cost": 0,
+      "Reward": 0,
+      "Size": 0,
+      "Title": "CELESTIAL DEFENSE COMMAND BANNERS",
+      "Badge": "",
+      "Removable": false
+    }
+  },
+  "Kits": [
+    {
+      "Id": "emberfall",
+      "Chapter": 1,
+      "Name": "The Emberfall Expanse",
+      "ShortName": "Emberfall",
+      "Description": "A scorched frontier of basalt and stellar magma. Molten seams glow beneath ancient roads.",
+      "Challenge": "Generous early lanes. Mine the gold veins beside the bends to fund your first upgrades.",
+      "Ambient": "embers",
+      "Palette": {
+        "Accent": "#ffb35c",
+        "Glow": "#ff6a1f",
+        "Cliff": 16758440
+      }
+    },
+    {
+      "Id": "tidelands",
+      "Chapter": 2,
+      "Name": "The Abyssal Tidelands",
+      "ShortName": "Tidelands",
+      "Description": "A luminous seabed of coral, shells and drowned causeways lit by bioluminescent tides.",
+      "Challenge": "Flowing roads double back on themselves. One crossing lets a single tower cover two passes.",
+      "Ambient": "bubbles",
+      "Palette": {
+        "Accent": "#ff7eb6",
+        "Glow": "#38f0ff",
+        "Cliff": 11197695
+      }
+    },
+    {
+      "Id": "verdant",
+      "Chapter": 3,
+      "Name": "The Verdant Aethergrove",
+      "ShortName": "Aethergrove",
+      "Description": "An overgrown sanctuary where starlight feeds ancient trees and mossy flagstone paths.",
+      "Challenge": "Winding garden paths create many small pockets. Spread defenses and clear debris for room.",
+      "Ambient": "fireflies",
+      "Palette": {
+        "Accent": "#ff8fd0",
+        "Glow": "#c8ff7a",
+        "Cliff": 13434828
+      }
+    },
+    {
+      "Id": "frostvoid",
+      "Chapter": 4,
+      "Name": "The Frostvoid Wastes",
+      "ShortName": "Frostvoid",
+      "Description": "Wind-carved snowfields and frozen reliquaries. Roads of cut ice cross the white waste.",
+      "Challenge": "Tight ladders and deep combs reward splash. Aether veins fund late Fusion upgrades.",
+      "Ambient": "snow",
+      "Palette": {
+        "Accent": "#c7a6ff",
+        "Glow": "#aff6ff",
+        "Cliff": 15790335
+      }
+    },
+    {
+      "Id": "nexus",
+      "Chapter": 5,
+      "Name": "The Celestial Nexus",
+      "ShortName": "Celestial Nexus",
+      "Description": "Floating marble causeways inlaid with gold converge on the core of the Starfall.",
+      "Challenge": "Orbiting roads and a final spiral to the Nexus. Hold every ring with Fusion and reserves.",
+      "Ambient": "stars",
+      "Palette": {
+        "Accent": "#f2c45a",
+        "Glow": "#b98cff",
+        "Cliff": 14079743
+      }
+    }
+  ],
+  "Maps": [
+    {
+      "Id": "1-1",
+      "Chapter": 1,
+      "Level": 1,
+      "Kit": "emberfall",
+      "Name": "Western Caldera Guard Post",
+      "Radius": 70,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          175
+        ],
+        [
+          1620,
+          175
+        ],
+        [
+          1620,
+          455
+        ],
+        [
+          320,
+          455
+        ],
+        [
+          320,
+          735
+        ],
+        [
+          1600,
+          735
+        ],
+        [
+          1600,
+          985
+        ],
+        [
+          560,
+          985
+        ]
+      ],
+      "Props": {
+        "Seed": 101
+      },
+      "Note": "2026-12-07 (user, THE LAST STARLIGHT Stage 1-1): redesigned from the 'Scorched Gate' serpentine (7687 px, 12 turns) to the Western Caldera Guard Post: about 75% of the old route length, 6 turns, ending at the Celestial Defense Relay where Warden and Astra stand inside the Celestial Defense Shield (drawn by campaign-story-runtime). Landmarks are authored; the Refinery site is authored near the post.",
+      "RouteBase": "none",
+      "RouteBaseSize": 330,
+      "SceneryCount": 2,
+      "RefinerySites": [
+        [
+          575,
+          595
+        ]
+      ],
+      "Landmarks": [
+        [
+          "GuardWatchtower",
+          "C01_ENV_GUARDPOST_TOWER_001",
+          175,
+          610,
+          250
+        ],
+        [
+          "GuardBarracks",
+          "C01_ENV_GUARDPOST_BARRACKS_001",
+          1330,
+          600,
+          270
+        ],
+        [
+          "GuardBarricade",
+          "C01_ENV_GUARDPOST_BARRICADE_001",
+          980,
+          318,
+          220
+        ],
+        [
+          "GuardBanner",
+          "C01_ENV_GUARDPOST_BANNER_001",
+          400,
+          870,
+          200
+        ],
+        [
+          "GuardBannerTwin",
+          "C01_ENV_GUARDPOST_BANNER_002",
+          760,
+          866,
+          210
+        ]
+      ]
+    },
+    {
+      "Id": "1-2",
+      "Chapter": 1,
+      "Level": 2,
+      "Kit": "emberfall",
+      "TerrainKit": "emberwood",
+      "Name": "Ashen Signal Junction",
+      "Radius": 64,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          180
+        ],
+        [
+          1300,
+          180
+        ],
+        [
+          1300,
+          410
+        ],
+        [
+          300,
+          410
+        ],
+        [
+          300,
+          680
+        ],
+        [
+          760,
+          680
+        ],
+        [
+          760,
+          960
+        ],
+        [
+          1120,
+          960
+        ],
+        [
+          1120,
+          640
+        ],
+        [
+          1420,
+          640
+        ],
+        [
+          1420,
+          960
+        ],
+        [
+          1640,
+          960
+        ],
+        [
+          1640,
+          560
+        ]
+      ],
+      "Props": {
+        "Seed": 102
+      },
+      "Note": "2026-12-08 (user, THE LAST STARLIGHT Stage 1-2): replaced the 'Magma Bend' spiral with The Whispering Ruins, an abandoned forest settlement on the caldera's edge. Zone A Forest Entrance (start, north-west), Zone B Forgotten Settlement (centre and south-west), Zone C Ancient Observatory (north-east, the finish). The road climbs north into the observatory, where Warden and Astra stand in the shield beside the communication device (campaign-story-runtime). Every landmark is its own model; Decor* kinds (the ceremonial platform, the undergrowth, the mushroom ring: ground-level pieces) do not block building.",
+      "RouteBase": "none",
+      "SceneryCount": 0,
+      "Landmarks": [
+        [
+          "RuinsAncientTree",
+          "C01_ENV_RUINS_ANCIENTTREE_001",
+          170,
+          600,
+          300
+        ],
+        [
+          "RuinsTreeLeaning",
+          "C01_ENV_RUINS_TREE_004",
+          470,
+          340,
+          230
+        ],
+        [
+          "RuinsArch",
+          "C01_ENV_RUINS_ARCH_001",
+          760,
+          328,
+          170
+        ],
+        [
+          "RuinsPillars",
+          "C01_ENV_RUINS_PILLARS_001",
+          1080,
+          345,
+          170
+        ],
+        [
+          "RuinsWall",
+          "C01_ENV_RUINS_WALL_001",
+          720,
+          110,
+          170
+        ],
+        [
+          "RuinsRootTree",
+          "C01_ENV_RUINS_ANCIENTTREE_002",
+          170,
+          950,
+          290
+        ],
+        [
+          "RuinsTwinTree",
+          "C01_ENV_RUINS_TREE_005",
+          680,
+          1010,
+          220
+        ],
+        [
+          "RuinsFallenTree",
+          "C01_ENV_RUINS_FALLENTREE_001",
+          1250,
+          1022,
+          220
+        ],
+        [
+          "RuinsTemple",
+          "C01_ENV_RUINS_TEMPLE_001",
+          470,
+          900,
+          320
+        ],
+        [
+          "RuinsHouse",
+          "C01_ENV_RUINS_HOUSE_001",
+          520,
+          575,
+          170
+        ],
+        [
+          "RuinsStatue",
+          "C01_ENV_RUINS_STATUE_001",
+          860,
+          575,
+          150
+        ],
+        [
+          "RuinsColumns",
+          "C01_ENV_RUINS_COLUMNS_001",
+          1200,
+          565,
+          160
+        ],
+        [
+          "DecorRuinsPlatform",
+          "C01_ENV_RUINS_PLATFORM_001",
+          940,
+          840,
+          170
+        ],
+        [
+          "RuinsCrystals",
+          "C01_ENV_RUINS_CRYSTALS_001",
+          395,
+          575,
+          140
+        ],
+        [
+          "RuinsObservatory",
+          "C01_ENV_RUINS_OBSERVATORY_001",
+          1545,
+          330,
+          400
+        ],
+        [
+          "RuinsSeedTree",
+          "C01_ENV_RUINS_ANCIENTTREE_003",
+          1405,
+          200,
+          290
+        ],
+        [
+          "RuinsMachinery",
+          "C01_ENV_RUINS_MACHINERY_001",
+          1520,
+          810,
+          150
+        ],
+        [
+          "RuinsConduits",
+          "C01_ENV_RUINS_CONDUIT_001",
+          1720,
+          830,
+          150
+        ],
+        [
+          "RuinsCommDevice",
+          "C01_ENV_RUINS_COMMDEVICE_001",
+          1712,
+          505,
+          170
+        ],
+        [
+          "DecorRuinsUndergrowth",
+          "C01_ENV_RUINS_UNDERGROWTH_001",
+          230,
+          300,
+          180
+        ],
+        [
+          "RuinsBoulders",
+          "C01_ENV_RUINS_BOULDERS_001",
+          175,
+          770,
+          180
+        ],
+        [
+          "RuinsStump",
+          "C01_ENV_RUINS_STUMP_001",
+          1040,
+          760,
+          150
+        ],
+        [
+          "DecorRuinsMushrooms",
+          "C01_ENV_RUINS_MUSHROOMS_001",
+          650,
+          560,
+          150
+        ]
+      ]
+    },
+    {
+      "Id": "1-3",
+      "Chapter": 1,
+      "Level": 3,
+      "Kit": "emberfall",
+      "TerrainKit": "ashen",
+      "Name": "The Fallen Outpost",
+      "MissionName": "City Under Siege",
+      "Radius": 64,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          200
+        ],
+        [
+          480,
+          200
+        ],
+        [
+          480,
+          470
+        ],
+        [
+          250,
+          470
+        ],
+        [
+          250,
+          960
+        ],
+        [
+          640,
+          960
+        ],
+        [
+          640,
+          600
+        ],
+        [
+          860,
+          600
+        ],
+        [
+          860,
+          170
+        ],
+        [
+          1060,
+          170
+        ],
+        [
+          1060,
+          960
+        ],
+        [
+          1260,
+          960
+        ],
+        [
+          1260,
+          640
+        ],
+        [
+          1400,
+          640
+        ],
+        [
+          1400,
+          960
+        ],
+        [
+          1700,
+          960
+        ],
+        [
+          1700,
+          660
+        ],
+        [
+          1560,
+          660
+        ],
+        [
+          1560,
+          500
+        ]
+      ],
+      "Props": {
+        "Seed": 103
+      },
+      "Note": "2026-12-12 (user, STAGE 1-3 THE FALLEN OUTPOST): Ember Hollow, the outpost settlement Warden and Astra return to after the tremor in the Stage 1-2 cave, found burning. Same balanced route as The Broken Frequency (2026-12-09); the canyon set was replaced piece for piece by the settlement (fallen_outpost_structures.py): breached gate (until 2026-12-14; now the Ember Stair gateway), homes at three levels of damage, the hall, wrecked vehicles, generator, comms array, shrine, burning and felled trees. The finish is the evacuation vessel on its pad, behind Warden and Astra. Decor* kinds never block building.",
+      "RouteBase": "none",
+      "SceneryCount": 0,
+      "Landmarks": [
+        [
+          "OutpostWall",
+          "C01_ENV_OUTPOST_WALL_001",
+          125,
+          760,
+          170
+        ],
+        [
+          "OutpostTank",
+          "C01_ENV_OUTPOST_TANK_001",
+          120,
+          1000,
+          140
+        ],
+        [
+          "OutpostHouseBurning",
+          "C01_ENV_OUTPOST_HOUSE_003",
+          330,
+          340,
+          170
+        ],
+        [
+          "DecorOutpostDebris",
+          "C01_ENV_OUTPOST_DEBRIS_001",
+          360,
+          600,
+          140
+        ],
+        [
+          "OutpostRover",
+          "C01_ENV_OUTPOST_ROVER_001",
+          330,
+          860,
+          130
+        ],
+        [
+          "DecorOutpostWalkway",
+          "C01_ENV_OUTPOST_WALKWAY_001",
+          480,
+          800,
+          160
+        ],
+        [
+          "OutpostGenerator",
+          "C01_ENV_OUTPOST_GENERATOR_001",
+          530,
+          620,
+          140
+        ],
+        [
+          "OutpostTreeBurning",
+          "C01_ENV_OUTPOST_TREE_001",
+          125,
+          560,
+          150
+        ],
+        [
+          "OutpostShrine",
+          "C01_ENV_OUTPOST_SHRINE_001",
+          690,
+          120,
+          160
+        ],
+        [
+          "OutpostHouseHalf",
+          "C01_ENV_OUTPOST_HOUSE_002",
+          620,
+          390,
+          180
+        ],
+        [
+          "OutpostMarket",
+          "C01_ENV_OUTPOST_MARKET_001",
+          760,
+          500,
+          130
+        ],
+        [
+          "DecorOutpostCrater",
+          "C01_ENV_OUTPOST_CRATER_001",
+          720,
+          280,
+          140
+        ],
+        [
+          "DecorOutpostSupplies",
+          "C01_ENV_OUTPOST_SUPPLIES_001",
+          1180,
+          110,
+          110
+        ],
+        [
+          "OutpostTower",
+          "C01_ENV_OUTPOST_TOWER_001",
+          1190,
+          380,
+          200
+        ],
+        [
+          "OutpostHall",
+          "C01_ENV_OUTPOST_HALL_001",
+          850,
+          820,
+          280
+        ],
+        [
+          "OutpostHouseRubble",
+          "C01_ENV_OUTPOST_HOUSE_001",
+          1160,
+          780,
+          140
+        ],
+        [
+          "DecorOutpostCables",
+          "C01_ENV_OUTPOST_CABLES_001",
+          960,
+          390,
+          130
+        ],
+        [
+          "OutpostHauler",
+          "C01_ENV_OUTPOST_HAULER_001",
+          860,
+          1030,
+          170
+        ],
+        [
+          "OutpostComms",
+          "C01_ENV_OUTPOST_COMMS_001",
+          1300,
+          540,
+          110
+        ],
+        [
+          "DecorOutpostCracks",
+          "C01_ENV_OUTPOST_CRACKS_001",
+          1520,
+          810,
+          150
+        ],
+        [
+          "DecorOutpostWreck",
+          "C01_ENV_OUTPOST_WRECK_001",
+          1330,
+          1030,
+          100
+        ],
+        [
+          "OutpostTreeFelled",
+          "C01_ENV_OUTPOST_TREE_002",
+          300,
+          100,
+          130
+        ],
+        [
+          "DecorOutpostPad",
+          "C01_ENV_OUTPOST_PAD_001",
+          1525,
+          282,
+          420
+        ],
+        [
+          "OutpostShip",
+          "C01_ENV_OUTPOST_SHIP_001",
+          1525,
+          280,
+          420
+        ],
+        [
+          "DecorOutpostBeacon",
+          "C01_ENV_OUTPOST_BEACON_001",
+          1660,
+          470,
+          110
+        ],
+        [
+          "DecorOutpostCraterSmall",
+          "C01_ENV_OUTPOST_CRATER_002",
+          1440,
+          545,
+          120
+        ]
+      ]
+    },
+    {
+      "Id": "1-4",
+      "Chapter": 1,
+      "Level": 4,
+      "Kit": "emberfall",
+      "Name": "Last Departure",
+      "Radius": 60,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          880
+        ],
+        [
+          420,
+          880
+        ],
+        [
+          420,
+          300
+        ],
+        [
+          760,
+          300
+        ],
+        [
+          760,
+          860
+        ],
+        [
+          1100,
+          860
+        ],
+        [
+          1100,
+          420
+        ],
+        [
+          1380,
+          420
+        ],
+        [
+          1380,
+          760
+        ],
+        [
+          1600,
+          760
+        ],
+        [
+          1600,
+          560
+        ]
+      ],
+      "Props": {
+        "Seed": 104
+      },
+      "TerrainKit": "ashen",
+      "RouteBase": "none",
+      "SceneryCount": 0,
+      "Landmarks": [
+        [
+          "OutpostHangar",
+          "C01_ENV_OUTPOST_HANGAR_001",
+          220,
+          520,
+          300
+        ],
+        [
+          "OutpostFuel",
+          "C01_ENV_OUTPOST_FUEL_001",
+          590,
+          560,
+          170
+        ],
+        [
+          "DecorOutpostCraterFuel",
+          "C01_ENV_OUTPOST_CRATER_003",
+          590,
+          800,
+          130
+        ],
+        [
+          "OutpostRadar",
+          "C01_ENV_OUTPOST_RADAR_001",
+          590,
+          150,
+          140
+        ],
+        [
+          "OutpostCrane",
+          "C01_ENV_OUTPOST_CRANE_001",
+          930,
+          170,
+          170
+        ],
+        [
+          "OutpostControl",
+          "C01_ENV_OUTPOST_CONTROL_001",
+          930,
+          520,
+          190
+        ],
+        [
+          "DecorOutpostCargo",
+          "C01_ENV_OUTPOST_DEBRIS_002",
+          930,
+          760,
+          130
+        ],
+        [
+          "DecorOutpostFence",
+          "C01_ENV_OUTPOST_FENCE_001",
+          1240,
+          640,
+          140
+        ],
+        [
+          "OutpostContainers",
+          "C01_ENV_OUTPOST_CONTAINERS_001",
+          1240,
+          250,
+          150
+        ],
+        [
+          "DecorOutpostLights",
+          "C01_ENV_OUTPOST_LIGHTS_001",
+          1560,
+          920,
+          150
+        ],
+        [
+          "DecorOutpostGather",
+          "C01_ENV_OUTPOST_GATHER_001",
+          1700,
+          640,
+          110
+        ],
+        [
+          "DecorOutpostPad",
+          "C01_ENV_OUTPOST_PAD_001",
+          1600,
+          332,
+          420
+        ],
+        [
+          "OutpostShip",
+          "C01_ENV_OUTPOST_SHIP_001",
+          1600,
+          330,
+          420
+        ]
+      ],
+      "Note": "2026-12-12 (user, STAGE 1-4 LAST DEPARTURE): replaced 'Furnace Trail' with the Ember Hollow spaceport. No waves: a five-minute timed evacuation (outpost-runtime.js). The road runs out of the breached perimeter bunker and ends at Warden and Astra below the evacuation vessel; survivors wait at the gathering area beside them and board up the ramp. Decor* kinds never block building."
+    },
+    {
+      "Id": "1-5",
+      "Chapter": 1,
+      "Level": 5,
+      "Kit": "emberfall",
+      "Name": "Core Approach",
+      "Radius": 50,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          1460,
+          980
+        ],
+        [
+          1460,
+          420
+        ],
+        [
+          1260,
+          420
+        ],
+        [
+          1260,
+          980
+        ],
+        [
+          1060,
+          980
+        ],
+        [
+          1060,
+          420
+        ],
+        [
+          860,
+          420
+        ],
+        [
+          860,
+          980
+        ],
+        [
+          660,
+          980
+        ],
+        [
+          660,
+          420
+        ],
+        [
+          460,
+          420
+        ],
+        [
+          460,
+          980
+        ],
+        [
+          132,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 105
+      }
+    },
+    {
+      "Id": "2-1",
+      "Chapter": 2,
+      "Level": 1,
+      "Kit": "tidelands",
+      "Name": "Reef Outpost",
+      "Radius": 140,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          215
+        ],
+        [
+          300,
+          145
+        ],
+        [
+          500,
+          285
+        ],
+        [
+          700,
+          145
+        ],
+        [
+          900,
+          285
+        ],
+        [
+          1100,
+          145
+        ],
+        [
+          1300,
+          285
+        ],
+        [
+          1500,
+          145
+        ],
+        [
+          1660,
+          240
+        ],
+        [
+          1660,
+          520
+        ],
+        [
+          1500,
+          498
+        ],
+        [
+          1300,
+          638
+        ],
+        [
+          1100,
+          498
+        ],
+        [
+          900,
+          638
+        ],
+        [
+          700,
+          498
+        ],
+        [
+          500,
+          638
+        ],
+        [
+          300,
+          498
+        ],
+        [
+          190,
+          560
+        ],
+        [
+          190,
+          900
+        ],
+        [
+          300,
+          851
+        ],
+        [
+          500,
+          991
+        ],
+        [
+          700,
+          851
+        ],
+        [
+          900,
+          991
+        ],
+        [
+          1100,
+          851
+        ],
+        [
+          1300,
+          991
+        ],
+        [
+          1500,
+          851
+        ],
+        [
+          1716,
+          921
+        ]
+      ],
+      "Props": {
+        "Seed": 201
+      }
+    },
+    {
+      "Id": "2-2",
+      "Chapter": 2,
+      "Level": 2,
+      "Kit": "tidelands",
+      "Name": "Coral Loop",
+      "Radius": 130,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          200,
+          980
+        ],
+        [
+          200,
+          330
+        ],
+        [
+          400,
+          330
+        ],
+        [
+          400,
+          780
+        ],
+        [
+          1450,
+          780
+        ],
+        [
+          1450,
+          380
+        ],
+        [
+          650,
+          380
+        ],
+        [
+          650,
+          580
+        ],
+        [
+          1150,
+          580
+        ]
+      ],
+      "Props": {
+        "Seed": 202
+      }
+    },
+    {
+      "Id": "2-3",
+      "Chapter": 2,
+      "Level": 3,
+      "Kit": "tidelands",
+      "Name": "Deep Trench",
+      "Radius": 150,
+      "Crossings": 0,
+      "Corners": [
+        [
+          924,
+          568
+        ],
+        [
+          1240,
+          568
+        ],
+        [
+          1240,
+          370
+        ],
+        [
+          600,
+          370
+        ],
+        [
+          600,
+          770
+        ],
+        [
+          1450,
+          770
+        ],
+        [
+          1450,
+          170
+        ],
+        [
+          200,
+          170
+        ],
+        [
+          200,
+          980
+        ],
+        [
+          1716,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 203
+      }
+    },
+    {
+      "Id": "2-4",
+      "Chapter": 2,
+      "Level": 4,
+      "Kit": "tidelands",
+      "Name": "Tide Terrace",
+      "Radius": 70,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          370
+        ],
+        [
+          1420,
+          370
+        ],
+        [
+          1420,
+          520
+        ],
+        [
+          1180,
+          520
+        ],
+        [
+          1180,
+          680
+        ],
+        [
+          940,
+          680
+        ],
+        [
+          940,
+          830
+        ],
+        [
+          760,
+          830
+        ],
+        [
+          760,
+          680
+        ],
+        [
+          520,
+          680
+        ],
+        [
+          520,
+          370
+        ],
+        [
+          190,
+          370
+        ],
+        [
+          190,
+          990
+        ],
+        [
+          1716,
+          990
+        ]
+      ],
+      "Props": {
+        "Seed": 204
+      }
+    },
+    {
+      "Id": "2-5",
+      "Chapter": 2,
+      "Level": 5,
+      "Kit": "tidelands",
+      "Name": "Leviathan Approach",
+      "Radius": 90,
+      "Crossings": 1,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          360
+        ],
+        [
+          1300,
+          360
+        ],
+        [
+          550,
+          800
+        ],
+        [
+          220,
+          800
+        ],
+        [
+          220,
+          360
+        ],
+        [
+          550,
+          360
+        ],
+        [
+          1300,
+          800
+        ],
+        [
+          1660,
+          800
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          132,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 205
+      }
+    },
+    {
+      "Id": "3-1",
+      "Chapter": 3,
+      "Level": 1,
+      "Kit": "verdant",
+      "Name": "Grove Entrance",
+      "Radius": 130,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          240
+        ],
+        [
+          560,
+          170
+        ],
+        [
+          1000,
+          250
+        ],
+        [
+          1600,
+          170
+        ],
+        [
+          1650,
+          420
+        ],
+        [
+          1160,
+          470
+        ],
+        [
+          700,
+          390
+        ],
+        [
+          220,
+          470
+        ],
+        [
+          220,
+          700
+        ],
+        [
+          700,
+          620
+        ],
+        [
+          1160,
+          700
+        ],
+        [
+          1650,
+          640
+        ],
+        [
+          1660,
+          920
+        ],
+        [
+          1160,
+          990
+        ],
+        [
+          600,
+          920
+        ],
+        [
+          132,
+          990
+        ]
+      ],
+      "Props": {
+        "Seed": 301
+      }
+    },
+    {
+      "Id": "3-2",
+      "RouteSpawn": "C03_ENV_SPAWN_002",
+      "Chapter": 3,
+      "Level": 2,
+      "Kit": "verdant",
+      "Name": "Blooming Pass",
+      "Radius": 100,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          568
+        ],
+        [
+          250,
+          568
+        ],
+        [
+          250,
+          170
+        ],
+        [
+          530,
+          170
+        ],
+        [
+          530,
+          420
+        ],
+        [
+          810,
+          420
+        ],
+        [
+          810,
+          170
+        ],
+        [
+          1090,
+          170
+        ],
+        [
+          1090,
+          420
+        ],
+        [
+          1370,
+          420
+        ],
+        [
+          1370,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          1370,
+          980
+        ],
+        [
+          1370,
+          720
+        ],
+        [
+          1090,
+          720
+        ],
+        [
+          1090,
+          980
+        ],
+        [
+          810,
+          980
+        ],
+        [
+          810,
+          720
+        ],
+        [
+          530,
+          720
+        ],
+        [
+          530,
+          980
+        ],
+        [
+          132,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 302
+      }
+    },
+    {
+      "Id": "3-3",
+      "Chapter": 3,
+      "Level": 3,
+      "Kit": "verdant",
+      "Name": "Rooted Bend",
+      "Radius": 110,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          200,
+          980
+        ],
+        [
+          200,
+          380
+        ],
+        [
+          640,
+          380
+        ],
+        [
+          640,
+          780
+        ],
+        [
+          1180,
+          780
+        ],
+        [
+          1180,
+          380
+        ],
+        [
+          1450,
+          380
+        ],
+        [
+          1450,
+          700
+        ]
+      ],
+      "Props": {
+        "Seed": 303
+      }
+    },
+    {
+      "Id": "3-4",
+      "Chapter": 3,
+      "Level": 4,
+      "Kit": "verdant",
+      "Name": "Ancient Gardens",
+      "Radius": 46,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          180
+        ],
+        [
+          400,
+          180
+        ],
+        [
+          400,
+          400
+        ],
+        [
+          230,
+          400
+        ],
+        [
+          230,
+          640
+        ],
+        [
+          560,
+          640
+        ],
+        [
+          560,
+          180
+        ],
+        [
+          880,
+          180
+        ],
+        [
+          880,
+          500
+        ],
+        [
+          720,
+          500
+        ],
+        [
+          720,
+          970
+        ],
+        [
+          1040,
+          970
+        ],
+        [
+          1040,
+          640
+        ],
+        [
+          1200,
+          640
+        ],
+        [
+          1200,
+          180
+        ],
+        [
+          1520,
+          180
+        ],
+        [
+          1520,
+          500
+        ],
+        [
+          1360,
+          500
+        ],
+        [
+          1360,
+          820
+        ],
+        [
+          1680,
+          820
+        ],
+        [
+          1680,
+          1000
+        ]
+      ],
+      "Props": {
+        "Seed": 304
+      }
+    },
+    {
+      "Id": "3-5",
+      "Chapter": 3,
+      "Level": 5,
+      "Kit": "verdant",
+      "Name": "Arboreal Heart",
+      "Radius": 180,
+      "Crossings": 3,
+      "Corners": [
+        [
+          132,
+          980
+        ],
+        [
+          700,
+          980
+        ],
+        [
+          700,
+          170
+        ],
+        [
+          1650,
+          170
+        ],
+        [
+          1650,
+          800
+        ],
+        [
+          260,
+          800
+        ],
+        [
+          260,
+          380
+        ],
+        [
+          1430,
+          380
+        ],
+        [
+          1430,
+          980
+        ],
+        [
+          1716,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 305
+      }
+    },
+    {
+      "Id": "4-1",
+      "Chapter": 4,
+      "Level": 1,
+      "Kit": "frostvoid",
+      "Name": "Frostgate Descent",
+      "Radius": 44,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          980
+        ],
+        [
+          240,
+          980
+        ],
+        [
+          440,
+          170
+        ],
+        [
+          660,
+          170
+        ],
+        [
+          460,
+          980
+        ],
+        [
+          680,
+          980
+        ],
+        [
+          880,
+          170
+        ],
+        [
+          1100,
+          170
+        ],
+        [
+          900,
+          980
+        ],
+        [
+          1120,
+          980
+        ],
+        [
+          1320,
+          170
+        ],
+        [
+          1540,
+          170
+        ],
+        [
+          1340,
+          980
+        ],
+        [
+          1716,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 401
+      }
+    },
+    {
+      "Id": "4-2",
+      "Chapter": 4,
+      "Level": 2,
+      "Kit": "frostvoid",
+      "Name": "Glacier Rim",
+      "Radius": 44,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          640,
+          170
+        ],
+        [
+          640,
+          335
+        ],
+        [
+          200,
+          335
+        ],
+        [
+          200,
+          500
+        ],
+        [
+          640,
+          500
+        ],
+        [
+          640,
+          665
+        ],
+        [
+          200,
+          665
+        ],
+        [
+          200,
+          830
+        ],
+        [
+          640,
+          830
+        ],
+        [
+          640,
+          990
+        ],
+        [
+          1660,
+          990
+        ],
+        [
+          1660,
+          830
+        ],
+        [
+          1240,
+          830
+        ],
+        [
+          1240,
+          665
+        ],
+        [
+          1660,
+          665
+        ],
+        [
+          1660,
+          500
+        ],
+        [
+          1240,
+          500
+        ],
+        [
+          1240,
+          335
+        ],
+        [
+          1660,
+          335
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1716,
+          170
+        ]
+      ],
+      "Props": {
+        "Seed": 402
+      }
+    },
+    {
+      "Id": "4-3",
+      "Chapter": 4,
+      "Level": 3,
+      "Kit": "frostvoid",
+      "Name": "Shattered Floe",
+      "Radius": 44,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          200
+        ],
+        [
+          330,
+          200
+        ],
+        [
+          530,
+          400
+        ],
+        [
+          330,
+          600
+        ],
+        [
+          530,
+          800
+        ],
+        [
+          730,
+          980
+        ],
+        [
+          930,
+          800
+        ],
+        [
+          730,
+          600
+        ],
+        [
+          930,
+          400
+        ],
+        [
+          730,
+          200
+        ],
+        [
+          1130,
+          200
+        ],
+        [
+          1330,
+          400
+        ],
+        [
+          1130,
+          600
+        ],
+        [
+          1330,
+          800
+        ],
+        [
+          1530,
+          980
+        ],
+        [
+          1680,
+          830
+        ],
+        [
+          1530,
+          600
+        ],
+        [
+          1680,
+          400
+        ],
+        [
+          1530,
+          170
+        ],
+        [
+          1716,
+          170
+        ]
+      ],
+      "Props": {
+        "Seed": 403
+      }
+    },
+    {
+      "Id": "4-4",
+      "Chapter": 4,
+      "Level": 4,
+      "Kit": "frostvoid",
+      "Name": "Frozen Reliquary",
+      "Radius": 44,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          300,
+          170
+        ],
+        [
+          300,
+          880
+        ],
+        [
+          480,
+          880
+        ],
+        [
+          480,
+          170
+        ],
+        [
+          660,
+          170
+        ],
+        [
+          660,
+          880
+        ],
+        [
+          840,
+          880
+        ],
+        [
+          840,
+          170
+        ],
+        [
+          1020,
+          170
+        ],
+        [
+          1020,
+          880
+        ],
+        [
+          1200,
+          880
+        ],
+        [
+          1200,
+          170
+        ],
+        [
+          1380,
+          170
+        ],
+        [
+          1380,
+          880
+        ],
+        [
+          1560,
+          880
+        ],
+        [
+          1560,
+          170
+        ],
+        [
+          1690,
+          170
+        ],
+        [
+          1690,
+          1000
+        ]
+      ],
+      "Props": {
+        "Seed": 432
+      }
+    },
+    {
+      "Id": "4-5",
+      "Chapter": 4,
+      "Level": 5,
+      "Kit": "frostvoid",
+      "Name": "Heart of Winter",
+      "Radius": 44,
+      "Crossings": 1,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          980
+        ],
+        [
+          300,
+          980
+        ],
+        [
+          1050,
+          330
+        ],
+        [
+          1450,
+          575
+        ],
+        [
+          1050,
+          820
+        ],
+        [
+          550,
+          430
+        ],
+        [
+          300,
+          430
+        ],
+        [
+          132,
+          430
+        ]
+      ],
+      "Props": {
+        "Seed": 405
+      }
+    },
+    {
+      "Id": "5-1",
+      "Chapter": 5,
+      "Level": 1,
+      "Kit": "nexus",
+      "Name": "Nexus Approach",
+      "Radius": 120,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          423
+        ],
+        [
+          190,
+          423
+        ],
+        [
+          190,
+          676
+        ],
+        [
+          1660,
+          676
+        ],
+        [
+          1660,
+          930
+        ],
+        [
+          132,
+          930
+        ]
+      ],
+      "Props": {
+        "Seed": 501
+      }
+    },
+    {
+      "Id": "5-2",
+      "Chapter": 5,
+      "Level": 2,
+      "Kit": "nexus",
+      "Name": "Rift Bend",
+      "Radius": 70,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          170
+        ],
+        [
+          1660,
+          170
+        ],
+        [
+          1660,
+          320
+        ],
+        [
+          1150,
+          320
+        ],
+        [
+          1150,
+          470
+        ],
+        [
+          1660,
+          470
+        ],
+        [
+          1660,
+          620
+        ],
+        [
+          260,
+          620
+        ],
+        [
+          260,
+          980
+        ],
+        [
+          1716,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 502
+      }
+    },
+    {
+      "Id": "5-3",
+      "Chapter": 5,
+      "Level": 3,
+      "Kit": "nexus",
+      "Name": "Convergence Path",
+      "Radius": 60,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          160
+        ],
+        [
+          700,
+          160
+        ],
+        [
+          790,
+          245
+        ],
+        [
+          700,
+          330
+        ],
+        [
+          300,
+          330
+        ],
+        [
+          210,
+          415
+        ],
+        [
+          300,
+          500
+        ],
+        [
+          700,
+          500
+        ],
+        [
+          790,
+          585
+        ],
+        [
+          700,
+          670
+        ],
+        [
+          400,
+          670
+        ],
+        [
+          924,
+          990
+        ],
+        [
+          1448,
+          670
+        ],
+        [
+          1148,
+          670
+        ],
+        [
+          1058,
+          585
+        ],
+        [
+          1148,
+          500
+        ],
+        [
+          1548,
+          500
+        ],
+        [
+          1638,
+          415
+        ],
+        [
+          1548,
+          330
+        ],
+        [
+          1148,
+          330
+        ],
+        [
+          1058,
+          245
+        ],
+        [
+          1148,
+          160
+        ],
+        [
+          1716,
+          160
+        ]
+      ],
+      "Props": {
+        "Seed": 503
+      }
+    },
+    {
+      "Id": "5-4",
+      "Chapter": 5,
+      "Level": 4,
+      "Kit": "nexus",
+      "Name": "Orbital Crossing",
+      "Radius": 230,
+      "Crossings": 3,
+      "Corners": [
+        [
+          132,
+          980
+        ],
+        [
+          560,
+          980
+        ],
+        [
+          560,
+          170
+        ],
+        [
+          1650,
+          170
+        ],
+        [
+          1650,
+          780
+        ],
+        [
+          230,
+          780
+        ],
+        [
+          230,
+          380
+        ],
+        [
+          1400,
+          380
+        ],
+        [
+          1400,
+          980
+        ],
+        [
+          1716,
+          980
+        ]
+      ],
+      "Props": {
+        "Seed": 504
+      }
+    },
+    {
+      "Id": "5-5",
+      "RouteSpawn": "C05_ENV_SPAWN_002",
+      "Chapter": 5,
+      "Level": 5,
+      "Kit": "nexus",
+      "Name": "The Final Nexus",
+      "Radius": 150,
+      "Crossings": 0,
+      "Corners": [
+        [
+          132,
+          568
+        ],
+        [
+          240,
+          568
+        ],
+        [
+          240,
+          170
+        ],
+        [
+          1650,
+          170
+        ],
+        [
+          1650,
+          980
+        ],
+        [
+          240,
+          980
+        ],
+        [
+          240,
+          770
+        ],
+        [
+          1450,
+          770
+        ],
+        [
+          1450,
+          370
+        ],
+        [
+          440,
+          370
+        ],
+        [
+          440,
+          568
+        ],
+        [
+          1000,
+          568
+        ]
+      ],
+      "Props": {
+        "Seed": 505
+      }
+    },
+    {
+      "Id": "P-1",
+      "Chapter": 1,
+      "Level": 0,
+      "Kit": "emberfall",
+      "Name": "Training Courtyard",
+      "Prologue": true,
+      "PathWidth": 32,
+      "Radius": 70,
+      "Crossings": 0,
+      "Corners": [
+        [
+          275,
+          640
+        ],
+        [
+          1700,
+          640
+        ]
+      ],
+      "Props": {
+        "Seed": 11
+      },
+      "Structures": [
+        [
+          "PrologueCave",
+          "C01_ENV_PROLOGUE_CAVE_001",
+          235,
+          640,
+          420,
+          {
+            "Route": true
+          }
+        ],
+        [
+          "PrologueFlag",
+          "C01_ENV_PROLOGUE_FLAG_001",
+          1732,
+          640,
+          190,
+          {
+            "Route": true
+          }
+        ],
+        [
+          "PrologueHouse",
+          "C01_ENV_PROLOGUE_HOUSE_001",
+          540,
+          420,
+          416
+        ],
+        [
+          "PrologueGreenhouse",
+          "C01_ENV_PROLOGUE_GREENHOUSE_001",
+          1190,
+          450,
+          230
+        ],
+        [
+          "PrologueMagma",
+          "C01_ENV_PROLOGUE_MAGMA_001",
+          330,
+          900,
+          250
+        ],
+        [
+          "PrologueMagmaChannel",
+          "C01_ENV_PROLOGUE_MAGMA_002",
+          1500,
+          880,
+          250
+        ],
+        [
+          "PrologueMagmaTwin",
+          "C01_ENV_PROLOGUE_MAGMA_003",
+          1560,
+          250,
+          210
+        ],
+        [
+          "PrologueDeadTree",
+          "C01_ENV_PROLOGUE_DEADTREE_001",
+          215,
+          330,
+          330
+        ],
+        [
+          "PrologueBasalt",
+          "C01_ENV_PROLOGUE_BASALT_001",
+          150,
+          170,
+          250
+        ],
+        [
+          "PrologueArch",
+          "C01_ENV_PROLOGUE_ARCH_001",
+          905,
+          300,
+          300
+        ],
+        [
+          "ProloguePillars",
+          "C01_ENV_PROLOGUE_PILLARS_001",
+          1060,
+          190,
+          230
+        ],
+        [
+          "PrologueDeadTreeB",
+          "C01_ENV_PROLOGUE_DEADTREE_003",
+          1380,
+          200,
+          320
+        ],
+        [
+          "PrologueMonument",
+          "C01_ENV_PROLOGUE_MONUMENT_001",
+          1420,
+          500,
+          240
+        ],
+        [
+          "PrologueBoulder",
+          "C01_ENV_PROLOGUE_BOULDER_001",
+          1690,
+          430,
+          230
+        ],
+        [
+          "PrologueSpikes",
+          "C01_ENV_PROLOGUE_SPIKES_001",
+          1030,
+          440,
+          170
+        ],
+        [
+          "PrologueBasaltRidge",
+          "C01_ENV_PROLOGUE_BASALT_002",
+          150,
+          960,
+          250
+        ],
+        [
+          "PrologueDeadTreeSmall",
+          "C01_ENV_PROLOGUE_DEADTREE_002",
+          580,
+          950,
+          330
+        ],
+        [
+          "PrologueRocks",
+          "C01_ENV_PROLOGUE_BOULDER_002",
+          440,
+          790,
+          240
+        ],
+        [
+          "PrologueObsidian",
+          "C01_ENV_PROLOGUE_OBSIDIAN_001",
+          980,
+          880,
+          290
+        ],
+        [
+          "PrologueWall",
+          "C01_ENV_PROLOGUE_WALL_001",
+          1200,
+          790,
+          280
+        ],
+        [
+          "PrologueDeadTreeSmallB",
+          "C01_ENV_PROLOGUE_DEADTREE_004",
+          1300,
+          1000,
+          320
+        ],
+        [
+          "PrologueBoulderSplit",
+          "C01_ENV_PROLOGUE_BOULDER_003",
+          1700,
+          975,
+          250
+        ],
+        [
+          "PrologueSpikesFan",
+          "C01_ENV_PROLOGUE_SPIKES_002",
+          1650,
+          770,
+          250
+        ],
+        [
+          "PrologueStump",
+          "C01_ENV_PROLOGUE_STUMP_001",
+          870,
+          1000,
+          220
+        ],
+        [
+          "PrologueStumpLog",
+          "C01_ENV_PROLOGUE_STUMP_002",
+          1090,
+          760,
+          240
+        ],
+        [
+          "PrologueSpikesCrag",
+          "C01_ENV_PROLOGUE_SPIKES_003",
+          700,
+          1000,
+          240
+        ]
+      ]
+    }
+  ],
+  "FutureChapters": [
+    {
+      "Id": 6,
+      "Name": "The Void Dominion",
+      "Status": "PLANNED",
+      "Theme": "Dark matter, corrupted celestial structures, unstable portals",
+      "MapId": "void-dominion"
+    },
+    {
+      "Id": 7,
+      "Name": "The Astral Deep",
+      "Status": "PLANNED",
+      "Theme": "Cosmic oceans, bioluminescence, submerged alien technology",
+      "MapId": "astral-deep"
+    },
+    {
+      "Id": 8,
+      "Name": "The Celestial Core",
+      "Status": "PLANNED",
+      "Theme": "Stellar energy and monumental celestial architecture",
+      "MapId": "celestial-core"
+    }
+  ],
+  "BlenderProps": {
+    "emberfall": {
+      "GoldSmall": "C01_ENV_DESTRUCTIBLE_ORE_001",
+      "GoldLarge": "C01_ENV_DESTRUCTIBLE_ORE_001"
+    }
+  },
+  "Refinery": {
+    "Note": "Astral Refineries: restorable non-combat ruins that pay Gold after each completed wave. Values per chapter; Income/Upgrade per tier (T1..T3). Balance V2 payback: T1 Restore/Income = 5 waves, T2 Upgrade/(Income2-Income1) = 6.5, T3 = 8.",
+    "Assets": {
+      "emberfall": "C01_ENV_ASTRAL_REFINERY_001",
+      "tidelands": "C02_ENV_ASTRAL_REFINERY_001",
+      "verdant": "C03_ENV_ASTRAL_REFINERY_001",
+      "frostvoid": "C04_ENV_ASTRAL_REFINERY_001",
+      "nexus": "C05_ENV_ASTRAL_REFINERY_001"
+    },
+    "Families": {
+      "emberfall": "Emberfall Thermal Astral Refinery",
+      "tidelands": "Abyssal Extraction Chamber",
+      "verdant": "Aether Harvesting Shrine",
+      "frostvoid": "Glacial Mineral Extractor",
+      "nexus": "Celestial Energy Collector"
+    },
+    "TierNames": [
+      "Astral Refinery",
+      "Stellar Extractor",
+      "Celestial Foundry"
+    ],
+    "Economy": {
+      "1": {
+        "Restore": 300,
+        "Upgrade": [
+          260,
+          400
+        ],
+        "Income": [
+          60,
+          100,
+          150
+        ],
+        "Clear": 120
+      },
+      "2": {
+        "Restore": 450,
+        "Upgrade": [
+          390,
+          600
+        ],
+        "Income": [
+          90,
+          150,
+          225
+        ],
+        "Clear": 180
+      },
+      "3": {
+        "Restore": 650,
+        "Upgrade": [
+          550,
+          840
+        ],
+        "Income": [
+          130,
+          215,
+          320
+        ],
+        "Clear": 240
+      },
+      "4": {
+        "Restore": 850,
+        "Upgrade": [
+          715,
+          1120
+        ],
+        "Income": [
+          170,
+          280,
+          420
+        ],
+        "Clear": 320
+      },
+      "5": {
+        "Restore": 1100,
+        "Upgrade": [
+          940,
+          1440
+        ],
+        "Income": [
+          220,
+          365,
+          545
+        ],
+        "Clear": 640
+      }
+    },
+    "Sites": {
+      "1": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "2": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "3": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "4": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "5": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "Display": 208,
+    "Pivot": 0.64,
+    "PlazaRadius": 62,
+    "Clearance": 76
+  },
+  "Scenery": {
+    "Note": "2026-12-07 (user): campaign maps carry a few permanent props from their own chapter's world, one model each per map, on the island rim far from the road so towers keep their room. Count per level 1-5; RoadGap = px between a prop's outline and the road edge; Rim = max px from the surface edge to a prop's footprint centre; Spacing = px between props/plazas.",
+    "Count": [
+      4,
+      4,
+      4,
+      5,
+      5
+    ],
+    "RoadGap": 100,
+    "Rim": 210,
+    "Spacing": 70,
+    "Sets": {
+      "emberfall": [
+        [
+          "C01_ENV_PROLOGUE_DEADTREE_003",
+          190
+        ],
+        [
+          "C01_ENV_PROLOGUE_BOULDER_001",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_OBSIDIAN_001",
+          160
+        ],
+        [
+          "C01_ENV_PROLOGUE_BASALT_002",
+          180
+        ],
+        [
+          "C01_ENV_PROLOGUE_SPIKES_003",
+          160
+        ],
+        [
+          "C01_ENV_PROLOGUE_MAGMA_002",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_MONUMENT_001",
+          170
+        ],
+        [
+          "C01_ENV_PROLOGUE_STUMP_002",
+          160
+        ]
+      ],
+      "tidelands": [
+        [
+          "C02_ENV_PROP_CORAL_001",
+          175
+        ],
+        [
+          "C02_ENV_PROP_TIDEPOOL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_CRYSTAL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_STACK_001",
+          175
+        ],
+        [
+          "C02_ENV_PROP_SHELL_001",
+          170
+        ],
+        [
+          "C02_ENV_PROP_RIBS_001",
+          180
+        ]
+      ],
+      "verdant": [
+        [
+          "C03_ENV_PROP_TREE_001",
+          190
+        ],
+        [
+          "C03_ENV_PROP_MENHIR_001",
+          175
+        ],
+        [
+          "C03_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C03_ENV_PROP_FLORA_001",
+          170
+        ],
+        [
+          "C03_ENV_PROP_BOULDER_001",
+          170
+        ],
+        [
+          "C03_ENV_PROP_STUMP_001",
+          170
+        ]
+      ],
+      "frostvoid": [
+        [
+          "C04_ENV_PROP_ICE_001",
+          175
+        ],
+        [
+          "C04_ENV_PROP_GLACIER_001",
+          175
+        ],
+        [
+          "C04_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C04_ENV_PROP_CRYSTAL_001",
+          170
+        ],
+        [
+          "C04_ENV_PROP_TREE_001",
+          185
+        ],
+        [
+          "C04_ENV_PROP_SLAB_001",
+          170
+        ]
+      ],
+      "nexus": [
+        [
+          "C05_ENV_PROP_OBELISK_001",
+          180
+        ],
+        [
+          "C05_ENV_PROP_GEAR_001",
+          175
+        ],
+        [
+          "C05_ENV_PROP_ORB_001",
+          170
+        ],
+        [
+          "C05_ENV_PROP_RUIN_001",
+          180
+        ],
+        [
+          "C05_ENV_PROP_ORRERY_001",
+          175
+        ],
+        [
+          "C05_ENV_PROP_SPIRE_001",
+          175
+        ]
+      ]
+    }
+  },
+  "RouteEnds": {
+    "Note": "2026-12-07 (user): each campaign level's road runs out of a chapter spawn structure and ends in the chapter bastion (the Prologue uses its own cave and flag). Display sizes in px for the 12.8 m renders.",
+    "SpawnSize": 360,
+    "SpawnShift": 28,
+    "BaseSize": 300
+  }
+}
+>>>>>>> f13e71e6c901d3436ef89ee69017f40fd29ee98a

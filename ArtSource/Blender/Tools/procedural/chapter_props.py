@@ -531,65 +531,94 @@ def mat_magma_safe(name):
     return R['mat_magma'](name, (1.0, .38, .05), strength=3.2)
 
 
-SPAWN_NAME = {1: 'Ember Maw', 2: 'Tide Grotto', 3: 'Root Hollow', 4: 'Rime Cave', 5: 'Eclipse Rift'}
+SPAWN_NAME = {1: 'Ember Stair', 2: 'Tide Vault', 3: 'Root Vault', 4: 'Rime Vault', 5: 'Eclipse Vault'}
 BASE_NAME = {1: 'Emberfall Bastion', 2: 'Tidelands Bastion', 3: 'Grove Bastion', 4: 'Frostvoid Bastion', 5: 'Eclipse Bastion'}
 
 
-def spawn(ch, M):
-    """Enemy spawn the road runs out of: a hill with a dark throat whose mouth faces +X (the route heads east from it).
-    Mouth front edge about x = +1.2 m, like the Prologue cave; the body sits behind it, into the island's west cliff."""
-    c = marked(f'C0{ch}_ENV_SPAWN_001', 'structure1024', f'Campaign spawn ({SPAWN_NAME[ch]}): the road runs out of its mouth (faces +X)', shadow=False)
-    rng = random.Random(600 + ch)
-    rock('Hill', c, M['rock'], (-2.2, .2, 0), (1.9, 2.4, 1.8), 61 + ch, .22, 4, .05)
-    rock('HillN', c, M['rock3'], (-.7, 2.05, 0), (1.5, 1.0, 1.2), 62 + ch, .26, 3, .08)
-    rock('HillS', c, M['rock2'], (-1.5, -2.1, 0), (1.3, .85, .75), 63 + ch, .26, 3, .08)
-    rock('ShoulderN', c, M['rock'], (.15, 1.25, 0), (.95, .7, 1.25), 64 + ch, .24, 3, .05)
-    rock('ShoulderS', c, M['rock2'], (.4, -1.45, 0), (.9, .5, .4), 65 + ch, .24, 3, .1)
-    rock('Lintel', c, M['rock'], (-1.3, .1, 1.2), (.7, 1.55, .55), 66 + ch, .22, 3, 0)
-    o = lathe('Throat', c, [(0, 0), (1.0, 0), (1.0, .7), (.92, .78), (0, .82)], M['dark'], seg=28); o.location = (-.35, -.05, 0); o.scale = (1.1, .9, 1)
-    sphere('Glow', c, .45, M['glow'], (-.7, .05, .8), seg=20, ring=10, squash=.12)
-    for k, (x, y, sz) in enumerate(((1.0, .85, .3), (1.05, -.9, .32), (.85, 1.65, .28), (.8, -1.75, .3))):
-        rock(f'Lip_{k}', c, M['rock2'], (x, y, 0), (sz, sz * .85, sz * .8), 70 + k + ch, .3)
-    if ch == 1:      # lava seeps down the lintel, braziers flank the mouth, obsidian crowns the hill
-        for sy in (-1, 1):
-            lathe(f'Brazier{sy}', c, [(0, 0), (.22, 0), (.15, .1), (.12, .6), (.28, .75), (.3, .85), (0, .85)], M['iron'], seg=10).location = (1.4, sy * 1.15, 0)
-            sphere(f'Fire{sy}', c, .2, M['glow'], (1.4, sy * 1.15, .92), 12, 8, .8)
-        o = lathe('LavaPool', c, [(0, 0), (1.0, 0), (1.0, .04), (0, .05)], M['magma'], seg=24); o.location = (-1.9, -1.1, .05); o.scale = (.6, .4, 1)
-        cluster('Shard', c, (-2.0, .6, 1.5), M['shard'], rng, 6, 1.4, .45)
-        cluster('Amber', c, (-.6, 1.8, 1.2), M['crystal'], rng, 3, .5, .4)
-    elif ch == 2:    # tide water inside the grotto, coral crust, cyan crystals on the crest
-        o = lathe('Tide', c, [(0, .06), (1.0, .06)], M['water'], seg=28, cap=False); o.location = (-.4, -.05, 0); o.scale = (1.05, .85, 1)
-        for k in range(14):
-            a = rng.uniform(0, TAU); d = rng.uniform(1.4, 2.6)
-            sphere(f'Coral_{k}', c, rng.uniform(.12, .22), M['rock3'], (-1.4 + math.cos(a) * d, math.sin(a) * d, rng.uniform(.3, 1.2)), 12, 8, .7)
-        cluster('Crest', c, (-2.0, .3, 1.6), M['crystal'], rng, 6, 1.3, .4)
-        cluster('CrystalN', c, (.2, 1.5, .9), M['crystal'], rng, 3, .6, .45)
-    elif ch == 3:    # giant roots arch over the mouth, moss canopy on the hill, glowing pods
-        for k in range(4):
-            y0 = -1.3 + k * .85
-            pts = [Vector((-2.6, y0 * .8, 1.6)), Vector((-1.0, y0, 2.0)), Vector((.4, y0 * 1.1, 1.3)), Vector((1.1, y0 * 1.2, .1))]
-            taper_tube(f'Root_{k}', c, pts, [.32, .26, .18, .1], M['bark'], 8, k)
-        for k in range(6):
-            sphere(f'Canopy_{k}', c, rng.uniform(.5, .75), M['rock3'], (-2.4 + rng.uniform(-.8, .8), rng.uniform(-1.6, 1.6), 1.9), 16, 10, .55)
-        for k in range(8):
-            sphere(f'Pod_{k}', c, .08, M['shard'], (rng.uniform(-.2, .9), rng.uniform(-1.3, 1.3), rng.uniform(.9, 1.5)), 10, 6, 1.3)
-        cluster('Aether', c, (.9, -1.6, .1), M['crystal'], rng, 4, .7, .45)
-    elif ch == 4:    # icicles off the lintel, ice crystals, snow caps
-        for k in range(9):
-            crystal(f'Icicle_{k}', c, Vector((-.75 + rng.uniform(-.2, .2), -1.0 + k * .25, 1.55)), (0, 0, -1), rng.uniform(.3, .7), .06, M['shard'], 4, rng)
-        cluster('IceN', c, (.2, 1.45, 1.0), M['shard'], rng, 5, 1.0, .45)
-        cluster('Blue', c, (-2.1, .5, 1.7), M['crystal'], rng, 5, 1.1, .4)
-        rock('Cap', c, M['rock'], (-2.2, .2, 1.75), (1.2, 1.5, .3), 90, .2, 3, .5)
-    else:            # an astral gate frames the rift: two obelisks, a gold arch, a void core
-        for sy in (-1, 1):
-            lathe(f'Obelisk{sy}', c, [(0, 0), (.32, 0), (.2, 2.0), (0, 2.3)], M['rock'], seg=4, smooth=False).location = (1.0, sy * 1.15, 0)
-            torus(f'Band{sy}', c, .26, .03, M['gold'], loc=(1.0, sy * 1.15, .9), seg=4, rseg=4, rot=(0, 0, math.pi / 4))
-        tube('Arch', c, [Vector((1.0, -1.15, 2.0)), Vector((1.0, -.6, 2.5)), Vector((1.0, .6, 2.5)), Vector((1.0, 1.15, 2.0))], .07, M['gold'])
-        sphere('Void', c, .55, M['orb'], (-.4, 0, .75), 24, 12, .6)
-        cluster('Violet', c, (-2.0, .4, 1.6), M['crystal'], rng, 6, 1.4, .4)
-        cluster('VioletS', c, (-1.4, -2.0, .6), M['crystal'], rng, 3, .7, .45)
-    scatter_rubble('Rubble', c, M['rock2'], rng, 12, 2.6, 3.6, (.06, .15), avoid=((2.5, 0, 1.6),))
+def glow_lamp(name, c, color, at, watts, size=.4):
+    la = bpy.data.lights.new(name, 'POINT'); la.color = color; la.energy = watts; la.shadow_soft_size = size
+    o = bpy.data.objects.new(name, la); o.location = at; c.objects.link(o); return o
 
+
+def spawn(ch, M, short=False):
+    """Enemy spawn (2026-12-14, user: no longer half floating off the map): a gateway sunk into the island. A stone vault covers the
+    west end of a stair that climbs out of the dark (+X) and meets the road. Everything stands on or below z = 0 inside
+    x -2.75..3.5 m, so it fits on the land west of the route start. A holdout ground sheet with the stairwell cut out hides what is
+    underground. The vault's front edge is x = 0: tools/spawn-gate-runtime.js draws that part again above the enemies."""
+    c = marked(f'C0{ch}_ENV_SPAWN_00{2 if short else 1}', 'structure1024', f'Campaign spawn ({SPAWN_NAME[ch]}): {"short " if short else ""}vaulted stair rising out of the ground to the road (+X)', shadow=False)
+    rng = random.Random(600 + ch); W, D, L = (1.3, 1.1, 1.5) if short else (1.3, 1.45, 3.2)   # short: for roads that turn a corner at once (3-2, 5-5); half width of the stair, depth, length
+    tint = {1: (1.0, .36, .08), 2: (.12, .85, 1.0), 3: (.45, 1.0, .2), 4: (.3, .62, 1.0), 5: (.65, .25, 1.0)}[ch]
+    # ground sheet: everything below z = 0 is only visible through the stairwell
+    me = bpy.data.meshes.new('GroundHoldout'); X, Y = 6.2, 5.0; h = W + .02
+    me.from_pydata([(-X, -Y, 0), (X, -Y, 0), (X, Y, 0), (-X, Y, 0), (-2.4, -h, 0), (L, -h, 0), (L, h, 0), (-2.4, h, 0)], [], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    g = bpy.data.objects.new('GroundHoldout', me); g.is_holdout = True; c.objects.link(g)
+    # stair and tunnel floor
+    n = 4 if short else 8
+    for k in range(n):
+        z = -D + D * (k + .75) / n
+        block(f'Step_{k}', c, (L / n + .05, W * 2, .5), M['wall'] if k else M['dark'], (L * (k + .5) / n, 0, z - .25), (0, 0, rng.uniform(-.008, .008)), bevel=.035, rough=.018, seed=k, sub=3)
+    block('Tunnel', c, (2.6, W * 2, .3), M['dark'], (-1.25, 0, -D - .15))
+    # side walls: two courses of cut stone under a kerb that stands proud of the road
+    for sy in (-1, 1):
+        for row in range(2):
+            x = -.1
+            while x < L - .1:
+                w = min(rng.uniform(.55, .85), L - x); block(f'Wall_{sy}_{row}_{x:.1f}', c, (w - .03, .4, .7), M['wall'], (x + w / 2, sy * (W + .2), -.35 - row * .68), bevel=.03, rough=.02, seed=int(x * 9) + row, sub=3); x += w
+        x = -.15
+        while x < L + .15:
+            w = rng.uniform(.6, .8); block(f'Kerb_{sy}_{x:.1f}', c, (w - .04, .5, .34), M['rock2'], (x + w / 2, sy * (W + .27), .12), (0, 0, rng.uniform(-.03, .03)), bevel=.05, rough=.04, seed=int(x * 7) + 3, sub=3); x += w
+        for q in range(5): block(f'Rune_{sy}_{q}', c, (.2 - .02 * (q % 2), .05, .07 + .05 * (q % 2)), M['glow'], (.35 + q * .52 * L / 3.2, sy * (W - .01), -.78 + q * .13), (0, math.radians(12), 0), bevel=.015)
+        tube(f'Inlay_{sy}', c, [Vector((-.1, sy * (W + .27), .31)), Vector((L, sy * (W + .27), .31))], .03, M['gold'])
+    # the vault: five rings of voussoirs, the front one taller and trimmed in metal, closed and buried at the back
+    for r in range(5):
+        front = r == 0; R0 = 1.92 if front else 1.74; x = -.28 - r * .52
+        for k in range(9):
+            a = math.pi * (k + .5) / 9; tz = .95 if ch != 4 else 1.05
+            block(f'Vault_{r}_{k}', c, (.58 if front else .48, R0 * math.pi / 9 * 1.04, .42), M['wall'] if front or (r + k) % 3 else M['rock2'], (x, math.cos(a) * R0, math.sin(a) * R0 * tz - .12), (a - math.pi / 2, 0, 0), bevel=.04, rough=.03, seed=r * 9 + k, sub=3)
+    torus('VaultTrim', c, 2.14, .05, M['gold'], a0=0, arc=math.pi, loc=(-.05, 0, -.1), rot=(math.pi / 2, 0, math.pi / 2), seg=40, rseg=8)
+    block('Keystone', c, (.7, .5, .62), M['iron'], (-.24, 0, 1.92), bevel=.07)
+    crystal('KeyGem', c, Vector((-.2, 0, 2.15)), (0, 0, 1), .55, .17, M['crystal'], 6, rng)
+    o = lathe('Back', c, [(0, 0), (1.75, 0), (1.5, .3), (0, .4)], M['rock'], seg=20); o.rotation_euler = (0, -math.pi / 2, 0); o.location = (-2.5, 0, -.1)
+    for k, (x, y, sx, sy, sz) in enumerate(((-2.25, 1.2, .55, .8, .85), (-2.3, -1.0, .5, .8, .7), (-1.3, 2.0, .8, .42, .55), (-1.35, -2.0, .8, .4, .42), (-.2, 2.25, .45, .35, .4), (-.15, -2.25, .42, .3, .3))):
+        rock(f'Bank_{k}', c, M['rock'] if k % 2 else M['rock3'], (x, y, 0), (sx, sy, sz), 61 + ch * 7 + k, .24, 4, .08)
+    # pylons where the stair meets the road
+    for sy in (-1, 1):
+        px, py = L + .05, sy * (W + .32)
+        block(f'PylonBase_{sy}', c, (.62, .62, .3), M['rock2'], (px, py, .12), bevel=.05, rough=.03, seed=5, sub=3)
+        lathe(f'Pylon_{sy}', c, [(0, .2), (.26, .2), (.2, .9), (.27, 1.0), (.27, 1.1), (0, 1.1)], M['wall'], seg=4 if ch in (1, 5) else 8, smooth=False).location = (px, py, 0)
+        torus(f'PylonBand_{sy}', c, .23, .035, M['gold'], loc=(px, py, 1.02), seg=20, rseg=6)
+        if ch == 1:
+            lathe(f'Bowl_{sy}', c, [(0, 1.08), (.2, 1.08), (.33, 1.3), (0, 1.26)], M['iron'], seg=10).location = (px, py, 0); cluster(f'Flame_{sy}', c, (px, py, 1.2), M['crystal'], rng, 5, .5, .35); sphere(f'Ember_{sy}', c, .2, M['magma'], (px, py, 1.24), 12, 8, .5)
+        elif ch == 5: sphere(f'Orb_{sy}', c, .2, M['orb'], (px, py, 1.42), 20, 10); torus(f'OrbRing_{sy}', c, .31, .025, M['gold'], loc=(px, py, 1.42), rot=(.5, .4, 0), seg=28, rseg=6)
+        else: cluster(f'Gem_{sy}', c, (px, py, 1.05), M['crystal'], rng, 3, .55, .3)
+        glow_lamp(f'PylonLight_{sy}', c, tint, (px - .1, py * .8, 1.6), 22)
+    glow_lamp('Throat', c, tint, (-.5, 0, -.2), 45, .3); glow_lamp('Throat2', c, tint, (.5, 0, .35), 26, .3)
+    if ch == 1:      # obsidian horns on the vault, lava running in the kerb
+        for k, (x, y, a) in enumerate(((-.4, 1.35, .5), (-.4, -1.35, -.5), (-1.2, .75, .25), (-1.2, -.75, -.25))): crystal(f'Horn_{k}', c, Vector((x, y, 1.25 + (k > 1) * .35)), (-.1, a, 1), 1.0 - (k > 1) * .25, .17, M['shard'], 5, rng)
+        for sy in (-1, 1): o = lathe(f'Lava_{sy}', c, [(0, 0), (1, 0), (1, .03), (0, .05)], M['magma'], seg=20); o.location = (-1.0, sy * 2.35, .04); o.scale = (.75, .28, 1)
+    elif ch == 2:    # verdigris ribs over the vault, coral crust, a film of tide water on the lower steps
+        for k in range(3):
+            x = -.75 - k * .6; tube(f'Rib_{k}', c, [Vector((x, math.cos(a) * 2.12, math.sin(a) * 2.05 - .05)) for a in (math.pi * q / 6 for q in range(7))], .08, M['roof'])
+        for k in range(16):
+            a = rng.uniform(.25, math.pi - .25); sphere(f'Coral_{k}', c, rng.uniform(.1, .2), M['rock3'], (rng.uniform(-2.3, -.5), math.cos(a) * 1.95, math.sin(a) * 1.85), 12, 8, .75)
+        cluster('Crest', c, (-1.5, .9, 1.5), M['crystal'], rng, 5, .9, .4); cluster('CrestS', c, (-1.9, -1.7, .4), M['crystal'], rng, 3, .6, .4)
+    elif ch == 3:    # roots grip the vault, moss pads, hanging pods
+        for k in range(5):
+            x = -.45 - k * .42; s = 1 if k % 2 else -1
+            taper_tube(f'Root_{k}', c, [Vector((x - .5, -s * 1.5, 1.35)), Vector((x - .15, -s * .4, 2.12)), Vector((x + .1, s * 1.1, 1.75)), Vector((x + .25, s * 2.0, .75)), Vector((x + .45, s * 2.35, .02))], [.1, .2, .19, .15, .08], M['bark'], 8, k)
+        for k in range(6): a = rng.uniform(.5, math.pi - .5); sphere(f'Moss_{k}', c, rng.uniform(.3, .46), M['rock3'], (rng.uniform(-2.2, -.9), math.cos(a) * 1.75, math.sin(a) * 1.75), 16, 10, .45)
+        for k in range(9): a = rng.uniform(.2, math.pi - .2); sphere(f'Pod_{k}', c, .085, M['shard'], (.1, math.cos(a) * 2.0, math.sin(a) * 1.95), 10, 6, 1.3)
+    elif ch == 4:    # snow on the crown, icicles along the front, ice spires
+        [rock(f'Cap_{k}', c, M['rock'], (x, y, z), (sx, sy, .2), 90 + k, .28, 4, .3) for k, (x, y, z, sx, sy) in enumerate(((-.9, .35, 1.78, .5, .7), (-1.75, -.1, 1.68, .55, .8), (-2.2, .75, 1.4, .35, .5), (-1.2, -.95, 1.42, .45, .4)))]
+        for k in range(11): a = math.pi * (k + 1) / 12; crystal(f'Icicle_{k}', c, Vector((.06, math.cos(a) * 1.9, math.sin(a) * 1.95)), (.12, 0, -1), rng.uniform(.3, .65), .07, M['shard'], 4, rng)
+        for k, (x, y, a) in enumerate(((-.5, 1.75, .35), (-.5, -1.75, -.35), (-2.0, 1.2, .2), (-2.0, -1.2, -.2))): cluster(f'Spire_{k}', c, (x, y, .85), M['shard'] if k < 2 else M['crystal'], rng, 4, 1.15, .35)
+    else:            # gold astral ring standing on the vault, void orb in its eye, violet shards
+        torus('Halo', c, .72, .06, M['gold'], loc=(-1.1, 0, 2.45), rot=(math.radians(58), 0, 0), seg=48, rseg=8); sphere('Void', c, .36, M['orb'], (-1.1, 0, 2.45), 24, 12)
+        for k in range(8): a = TAU * k / 8; q = Vector((-1.1 + math.cos(a) * .86, -math.sin(a) * .86 * math.sin(math.radians(32)) * -1, 2.45 + math.sin(a) * .86 * math.sin(math.radians(58)))); sphere(f'HaloStud_{k}', c, .07, M['gold'], q, 10, 6)
+        for k in range(3): x = -.75 - k * .7; torus(f'Band_{k}', c, 1.98, .035, M['gold'], a0=0, arc=math.pi, loc=(x, 0, -.1), rot=(math.pi / 2, 0, math.pi / 2), seg=40, rseg=6)
+        cluster('Violet', c, (-2.1, 1.5, .5), M['crystal'], rng, 5, 1.0, .4); cluster('VioletS', c, (-1.9, -1.8, .3), M['crystal'], rng, 4, .8, .4)
+    for k in range(10):
+        x = rng.uniform(-2.2, L - .2); s = rng.uniform(.06, .13); rock(f'Rubble_{k}', c, M['rock2'], (x, rng.choice((-1, 1)) * rng.uniform(2.05, 2.5), 0), (s, s * .85, s * .7), 120 + k, .3)
 
 def base(ch, M):
     """The defenders' bastion at the route end: a round walled keep (reads the same from every side, since the road
@@ -646,6 +675,7 @@ def route_ends(ch):
     new_file()
     M = route_materials(ch)
     spawn(ch, M); base(ch, M)
+    if ch in (3, 5): spawn(ch, M, True)
     out = BLENDER_ROOT / 'Environment' / f'Chapter{ch:02d}' / f'C{ch:02d}_ENV_ROUTE_001.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     print('SAVED', out)

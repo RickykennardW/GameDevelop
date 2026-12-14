@@ -1,5 +1,55 @@
 {
-  "failure": "{'exceptionId': 1, 'text': 'Uncaught (in promise) Error: name card JACK / THE UNDEAD COMMANDER with the soundtrack | {\"phases\":[\"wake\",\"wakeTalk\",\"lookAround\",\"ruinTalk\",\"rift\",\"jackTalk\",\"reveal\"]}', 'lineNumber': 7, 'columnNumber': 31, 'scriptId': '98', 'stackTrace': {'callFrames': [{'functionName': 'ok', 'scriptId': '98', 'url': '', 'lineNumber': 6, 'columnNumber': 30}, {'functionName': '', 'scriptId': '98', 'url': '', 'lineNumber': 49, 'columnNumber': 44}]}, 'exception': {'type': 'object', 'subtype': 'error', 'className': 'Error', 'description': 'Error: name card JACK / THE UNDEAD COMMANDER with the soundtrack | {\"phases\":[\"wake\",\"wakeTalk\",\"lookAround\",\"ruinTalk\",\"rift\",\"jackTalk\",\"reveal\"]}\\n    at ok (<anonymous>:7:31)\\n    at <anonymous>:50:45', 'objectId': '-8129031817734505988.2.1'}}",
+  "result": {
+    "checks": [
+      "Stage 1-5 opens from Levels with its story",
+      "portal, fireball and hound sheets are loaded",
+      "waves and the soundtrack wait for the opening",
+      "Warden helps Astra back on her feet beside the wreck",
+      "Jack comes out of the upright portal (57 masked frames)",
+      "name card JACK / THE UNDEAD COMMANDER with the soundtrack",
+      "The Fallen Commander is the requested music",
+      "he goes back through the portal and it closes",
+      "voice and portal cues were played",
+      "the stage can start",
+      "both heroes stand at their posts",
+      "the crash site and the heroes block no tower placement"
+    ],
+    "mode": "5-id",
+    "info": {
+      "phases": [
+        "wake",
+        "wakeTalk",
+        "lookAround",
+        "ruinTalk",
+        "rift",
+        "jackTalk",
+        "reveal",
+        "jackLeave",
+        "withdraw",
+        "vow",
+        "posts",
+        "play"
+      ],
+      "title": [
+        "JACK",
+        "THE UNDEAD COMMANDER",
+        "SANG KOMANDAN MAYAT HIDUP",
+        true
+      ],
+      "seen": {
+        "crossOut": 57,
+        "crossIn": 57,
+        "cut": true,
+        "feet": 0
+      },
+      "stats": {
+        "opened": 1,
+        "closed": 1,
+        "passes": 2,
+        "crossed": 2
+      }
+    }
+  },
   "progress": [],
   "consoleErrors": []
 }

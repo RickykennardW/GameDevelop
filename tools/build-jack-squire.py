@@ -26,7 +26,7 @@ ENEMY_TYPE = {
     'Hint': 'A card-marked soldier steps out of a crimson portal. Only a master of the cards commands them.',
     'Classification': 'Summoned',
     'SpecialAbility': 'None',
-    'FirstAppearance': 'SUMMONED TROOP (ORIGIN UNKNOWN)',
+    'FirstAppearance': 'STAGE 5-5 (SUMMONED BY JOKER)',
     'DiscoverOn': 'Summon',
     'MinimumWave': 9999,
     'HP': 130, 'Armor': 6, 'Speed': 76, 'Reward': 3,

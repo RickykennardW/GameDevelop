@@ -42,6 +42,7 @@
   advance(()=>P.phase==='fade');ok(P.closed&&!P.portal&&!P.jack&&X.portals.size===0,'portal and Jack are cleaned up');
  }else if(!mode.includes('end')){
   const D=M.director;ok(!D.ready&&!R.canStart(1)&&!D.music,'waves and the soundtrack wait for the opening');
+<<<<<<< HEAD
   advance(()=>P.phase==='wakeTalk');
   ok(M.actors.Astra.down===0&&M.actors.Astra.sprite.rotation===0,'Warden helps Astra stand beside the wreck');
   advance(()=>P.phase==='ruinTalk'&&M.i>=4);
@@ -49,6 +50,17 @@
   if(mode.includes('skip')){button(M.d.skip);step(4);}
   else advance(()=>D.ready,4000);
   ok(D.ready&&!D.music&&!P.portal&&!P.jack&&X.portals.size===0&&!J.title&&M.shieldOn,'shield comes up and preparation starts before Jack');
+=======
+  if(mode.includes('skip')){
+   advance(()=>P.phase==='rift'&&P.age>3);ok(P.portal&&P.jack,'skipping in the middle of the portal scene');button(M.skip);step(4);ok(D.ready&&D.music&&!P.portal&&!P.jack&&X.portals.size===0&&!J.title,'SKIP clears Jack, portal and name card and opens the stage');
+  }else{
+   advance(()=>P.phase==='wakeTalk');ok(M.actors.Astra.down===0&&M.actors.Astra.sprite.rotation===0,'Warden helps Astra back on her feet beside the wreck');
+   advance(()=>P.phase==='jackTalk');ok(seen.cut&&seen.crossOut>20&&art(P.jack),'Jack comes out of the upright portal ('+seen.crossOut+' masked frames)');
+   advance(()=>P.phase==='reveal'&&P.age>1);info.title=[J.title?.name_.text,J.title?.sub.text,T('THE UNDEAD COMMANDER'),!!D.music];ok(J.title?.name_.text==='JACK'&&J.title.sub._text===T('THE UNDEAD COMMANDER')&&D.music,'name card JACK / '+J.title.sub.text+' with the soundtrack');step(4,33);ok(S.__audio.desired==='FallenCommander','The Fallen Commander is the requested music');
+   advance(()=>D.ready,4000);ok(seen.crossIn>20&&X.portals.size===0&&!P.jack,'he goes back through the portal and it closes');
+   ok(['JackLowGrowl','JackThreatGrowl','JackLaughShort','JackAngryRoar','RiftOpen','RiftClose','RiftPass'].every(k=>sounds()[k]>0),'voice and portal cues were played');
+  }
+>>>>>>> f13e71e6c901d3436ef89ee69017f40fd29ee98a
   step(20,33);ok(!M.modal()&&R.canStart(1),'the stage can start');const a=Object.values(M.actors);ok(a.every(q=>q.sprite.visible&&Math.hypot(q.x-q.hx,q.y-q.hy)<2&&q.sprite.rotation===0),'both heroes stand at their posts');
   const base=S.getObjects('BaseMarker')[0],point=S.__chapterMap.config.Points.at(-1);
   ok(base.isHidden()&&base.getCenterXInScene()===point.X&&base.getCenterYInScene()===point.Y&&!S.__freePlacement.blockers.some(o=>o.owner===base)&&!S.getObjects('Ground_Decoration').some(o=>o.getVariables().get('Kind').getAsString()==='RouteBase'),'Finish keeps its endpoint and removes the building and its collider');
