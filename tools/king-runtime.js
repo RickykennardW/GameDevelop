@@ -19,7 +19,7 @@ if(!k&&sv.has('KingConfig')){
  const hex=s=>parseInt(String(s).replace('#',''),16),COL={violet:hex(C.Colors.Violet),green:hex(C.Colors.Green),moss:hex(C.Colors.Moss),gold:hex(C.Colors.Gold),deep:hex(C.Colors.Deep)};
  k=scene.__king={config:C,now:0,actors:new Map(),textures:new Map(),stuns:new Map(),roots:[],fx:[],parts:[],intro:null,lastTargets:new Set(),
   stats:{casts:0,eruptions:0,stunned:0,refreshed:0,released:0,cancelled:0,sold:0,empty:0,empowered:0,intros:0,sounds:{},lastTargets:[],maxStun:0}};
- const TOWERS=['StarCannonTower','NebulaBloomTower','SolarPrismTower'];
+ const TOWERS=['StarCannonTower','NebulaBloomTower','SolarPrismTower','GravitySpireTower'];
  const alive=e=>scene.getObjects('Enemy').includes(e)&&!e.getBehavior('Health').IsDead()&&!e.getVariables().get('PathFinished').getAsBoolean();
  const play=key=>{k.stats.sounds[key]=(k.stats.sounds[key]||0)+1;scene.__audio?.play(key);};
  const center=t=>scene.__freePlacement?.center?scene.__freePlacement.center(t):[t.getCenterXInScene(),t.getCenterYInScene()];

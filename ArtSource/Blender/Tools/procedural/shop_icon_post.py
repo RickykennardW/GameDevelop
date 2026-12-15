@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter, ImageEnhance, ImageChops
 
 HERE = Path(__file__).resolve().parent
 finish = runpy.run_path(str(HERE / 'solar_prism_post.py'))['finish']
-ACCENT = {'SC': (255, 190, 90), 'NB': (190, 120, 255), 'SP': (140, 205, 255)}
+ACCENT = {'SC': (255, 190, 90), 'NB': (190, 120, 255), 'SP': (140, 205, 255), 'GS': (176, 96, 255)}
 
 
 def icon(src, dst, prefix, size=512):
@@ -35,6 +35,6 @@ def icon(src, dst, prefix, size=512):
 if __name__ == '__main__':
     src, out = Path(sys.argv[1]), Path(sys.argv[2]); size = int(sys.argv[3]) if len(sys.argv) > 3 else 512
     out.mkdir(parents=True, exist_ok=True)
-    for prefix in ('SC', 'NB', 'SP'):
+    for prefix in ('SC', 'NB', 'SP', 'GS'):
         f = src / f'{prefix}_0_0_hero.png'
         if f.exists(): print(icon(f, out / f'{prefix}_ShopIcon.png', prefix, size))

@@ -115,7 +115,7 @@ if(!cr&&sv.has('CreatureConfig')){
    if(st.dying&&now-st.deathStart+1e-8>=D.Death){e.deleteFromScene();continue;}
    if(!st.dying)cr.setAnimation(e,e.getVariables().get('IsMoving').getAsBoolean()?'Move':'Idle');
    const mode=st.mode,n=cfg.Frames[mode];let frame;
-   if(mode==='Idle'||mode==='Move'){const rate=mode==='Move'?e.getVariables().get('MoveSpeed').getAsNumber()/types[st.type].Speed:1;st.phase=(st.phase+dt*rate/D[mode])%1;frame=Math.floor(st.phase*n);}
+   if(mode==='Idle'||mode==='Move'){const rate=mode==='Move'?e.getVariables().get('MoveSpeed').getAsNumber()*(scene.__gravity?.speed(e)??1)/types[st.type].Speed:1;st.phase=(st.phase+dt*rate/D[mode])%1;frame=Math.floor(st.phase*n);}
    else{const start=mode==='Death'?st.deathStart:mode==='Skill'?st.castStart:st.hitStart||now,span=mode==='Death'?D.Death*.7:mode==='Skill'?skill.CastDuration:D.Hit;frame=Math.floor((now-start)/span*n);}
    frame=Math.max(0,Math.min(n-1,frame));st.frame=frame;e.setOpacity(0);
    const rig=cr.rig(e),view=cfg.Views[st.direction]||cfg.Views.Right,tex=cr.texture(st.type,st.direction,mode,frame),q=Math.min(1,(now-st.born)/C.AppearDuration),ease=1-(1-q)*(1-q),fade=st.dying?Math.max(0,1-Math.max(0,now-st.deathStart-D.Death*.55)/(D.Death*.45)):1;

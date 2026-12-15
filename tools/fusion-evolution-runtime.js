@@ -31,7 +31,10 @@ ev.type = tower => {
  if (name === 'StarCannonTower') return scene.__starCannon?.isFusion(tower) ? starburst : '';
  return balance.Towers[name] ? name : '';
 };
-ev.tier = tower => clamp(Math.trunc(tower.getVariables().get('EvolutionTier').getAsNumber()) || 1, 1, 3);
+// Most Fusions have 3 tiers (E1-E3). Gravity Spire Fusions (DisplayBase) have 4, shown to the player as BASE, E1, E2, E3.
+ev.maxTier = id => balance.Towers[id]?.Tiers.length || 3;
+ev.tierLabel = (id, tier) => !balance.Towers[id]?.DisplayBase ? 'E'+tier : tier > 1 ? 'E'+(tier-1) : 'BASE';
+ev.tier = tower => clamp(Math.trunc(tower.getVariables().get('EvolutionTier').getAsNumber()) || 1, 1, ev.maxTier(ev.type(tower)));
 ev.stats = (id, tier = 1) => {
  if (id === starburst) {
   const base = scene.__starCannon?.fusionConfig;
@@ -176,7 +179,7 @@ ev.upgrade = tower => {
  const id = ev.type(tower);
  if (!id || scene.__fusion?.active || sv.get('IndexBlocksInput').getAsBoolean() ||
      sv.get('GameOver').getAsBoolean() || !scene.getObjects(tower.getName()).includes(tower)) return false;
- const next = ev.tier(tower)+1, stats = next <= 3 && ev.stats(id, next);
+ const next = ev.tier(tower)+1, stats = next <= ev.maxTier(id) && ev.stats(id, next);
  if (!stats || sv.get('Money').getAsNumber() < stats.Cost) {
   scene.__audio?.play('InvalidAction');
   return false;

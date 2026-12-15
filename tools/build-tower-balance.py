@@ -44,7 +44,8 @@ for name, value in configs.items():
     art_owned = {k: v for k, v in unpack(scene['variables'][index[name]]).items() if k not in value}
     configs[name] = value = {**value, **art_owned}
     scene['variables'][index[name]] = pack(name, value)
-cost = {'StarCannonTower': star['Cost'], 'NebulaBloomTower': configs['NebulaBloomConfig']['Cost'], 'SolarPrismTower': configs['SolarPrismConfig']['Cost']}
+cost = {'StarCannonTower': star['Cost'], 'NebulaBloomTower': configs['NebulaBloomConfig']['Cost'], 'SolarPrismTower': configs['SolarPrismConfig']['Cost'],
+        'GravitySpireTower': read('tools/gravity-spire-config.json')['Cost']}
 catalog = live['TowerShopCatalog']
 for item in catalog:
     item['Cost'] = cost[item['Type']]

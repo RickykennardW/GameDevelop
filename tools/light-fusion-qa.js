@@ -56,7 +56,7 @@
   aurora:{id:'AuroraBloom',other:T.Nebula,ba:[5,2],bb:[5,2],kit:'aurora'},blight:{id:'PrismBlight',other:T.Nebula,ba:[5,2],bb:[2,5],kit:'blight'},
   flare:{id:'SolarflareBloom',other:T.Nebula,ba:[2,5],bb:[5,2],kit:'flare'},halo:{id:'HaloCataclysm',other:T.Nebula,ba:[2,5],bb:[2,5],kit:'halo'}};
  if(mode==='recipes'){
-  ok(A.catalog.length===15&&new Set(A.catalog.map(d=>d.Id)).size===15,'FusionCatalog holds 15 Fusions');
+  ok(A.catalog.length===28&&new Set(A.catalog.map(d=>d.Id)).size===28,'FusionCatalog holds 28 Fusions');
   const builds=[[5,2],[2,5]],types=Object.values(T),expect={};
   const pure={StarCannonTower:'StarburstCannon',NebulaBloomTower:'VenomCataclysm',SolarPrismTower:'PrismaticSovereign'};
   const hybrid={'StarCannonTower|NebulaBloomTower':{'52|52':'PlaguebreakerCannon','52|25':'SupernovaObliterator','25|52':'ToxicConstellation','25|25':'MeteorStormArray'},

@@ -373,6 +373,7 @@ function tickTower(state, dt, enemies) {
  const rate = scene.__ace ? scene.__ace.rate(tower) : 1;  // Hailstorm: the Fusion's attack clock runs slower
  if (s.Kit==='prism') return scene.__prismFusion?.tick(state,dt*rate,enemies);  // continuous beam kit (prism-fusion-runtime.js)
  if (scene.__lightFusion?.owns(state)) return scene.__lightFusion?.tick(state,dt*rate,enemies);  // Solar Prism hybrids (light-fusion-runtime.js)
+ if (scene.__gravityFusion?.owns(state)) return scene.__gravityFusion.tick(state,dt*rate,enemies);  // Gravity Spire Fusions (gravity-fusion-runtime.js)
  const target = targetFor(state,enemies);
  state.cooldown = Math.max(0,state.cooldown-dt*rate);
  let aligned = false;
@@ -424,6 +425,7 @@ ev.tick = (dt, enemies) => {
  ev.time += dt;
  for (const state of ev.rigs.values()) tickTower(state,dt,enemies);
  scene.__lightFusion?.step(dt,enemies);
+ scene.__gravityFusion?.step(dt,enemies);
  for (let i=0;i<ev.scheduled.length;) {
   const task = ev.scheduled[i];
   if (ev.time+1e-8<task.at) { i++; continue; }
@@ -473,6 +475,7 @@ ev.renderCombat = () => {
  }
  scene.__prismFusion?.render();
  scene.__lightFusion?.render();
+ scene.__gravityFusion?.render();
 };
 ev.resetCombat = () => {
  for (const shot of ev.projectiles) ev.release(shot.sprite);
@@ -481,4 +484,5 @@ ev.resetCombat = () => {
  ev.scheduled.length = 0;
  scene.__prismFusion?.reset();
  scene.__lightFusion?.reset();
+ scene.__gravityFusion?.reset();
 };

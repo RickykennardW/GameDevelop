@@ -265,7 +265,7 @@ for (let i = 0; i < catalog.length; i++) {
     if (card.icon.hasBehavior("Effect")) card.icon.getBehavior("Effect").enableEffect("Outline", false);
     card.icon.setAnimationName(item.IconAnimation || item.Type);
     const ratio = card.icon.getWidth() / Math.max(1, card.icon.getHeight());
-    const iconSize = ["StarCannonTower","NebulaBloomTower","SolarPrismTower"].includes(item.Type) ? 74 : 56; // base towers: square 512 px shop renders
+    const iconSize = ["StarCannonTower","NebulaBloomTower","SolarPrismTower","GravitySpireTower"].includes(item.Type) ? 74 : 56; // base towers: square 512 px shop renders
     card.iconWidth = ratio > 1 ? iconSize : iconSize * ratio;
     card.iconHeight = ratio > 1 ? iconSize / ratio : iconSize;
   }
@@ -335,7 +335,7 @@ ui.cards.forEach((card, i) => {
   const pressed = down && ui.pressedCard === i && hovered === i;
   const scale = pressed ? 0.94 : hovered === i ? 1.04 : 1;
   card.icon.setWidth(card.iconWidth * scale); card.icon.setHeight(card.iconHeight * scale);
-  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + (["StarCannonTower","NebulaBloomTower","SolarPrismTower"].includes(card.item.Type) ? 57 : 51) - card.icon.getHeight()/2);
+  card.icon.setPosition(x + 42 - card.icon.getWidth()/2, y + (["StarCannonTower","NebulaBloomTower","SolarPrismTower","GravitySpireTower"].includes(card.item.Type) ? 57 : 51) - card.icon.getHeight()/2);
   card.name.__tracking = .6; label(card.name, card.item.Name.toUpperCase(), 9, 76, x + 42, y + 15);
   label(card.price, String(card.item.Cost), 12, 50, 0, y + 99, "left");
   const priceRow = 15 + 4 + card.price.getWidth(), priceX = x + 42 - priceRow / 2;

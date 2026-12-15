@@ -40,7 +40,7 @@ def glass(t, f0, partials=(1, 2.76, 5.4, 8.93), decay=3.0):
 def write(name, x, gain=.85):
     x = np.asarray(x, float); x = x / (np.abs(x).max() + 1e-9) * gain
     fade = min(len(x) // 50, 220)
-    if name != 'sp_beam_loop': x[-fade:] *= np.linspace(1, 0, fade)
+    if not name.endswith('_loop'): x[-fade:] *= np.linspace(1, 0, fade)
     OUT.mkdir(parents=True, exist_ok=True)
     with wave.open(str(OUT / f'{name}.wav'), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes())

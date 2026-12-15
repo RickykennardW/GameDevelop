@@ -43,6 +43,7 @@ if(!scene.__solarPrism){
  // erase small beam ticks. ArmorPerSecond=1 removes `armor` DPS, close to what armor costs Star Cannon per second.
  sp.deal=(tower,enemy,raw,sear)=>{
   const h=enemy.getBehavior('Health');if(h.IsDead()||!(raw>0))return 0;
+  raw*=scene.__gravity?.damage(enemy)??1;   // Gravity vulnerability: once per beam tick
   const armor=Math.max(0,h.FlatDamageReduction())*(1-sear),royal=scene.__queen?.reduction(enemy)||0,amount=Math.max(config.MinimumDPS*config.TickSeconds,raw*(1-royal)-armor*config.ArmorPerSecond*config.TickSeconds);if(royal&&scene.__queen)scene.__queen.stats.reduced++;
   const before=Math.max(0,h.Health());h.Hit(amount,false,false);const actual=Math.max(0,before-Math.max(0,h.Health()));
   if(get('SolarPrismTower').includes(tower))tower.getVariables().get('DamageDealt').add(actual);sp.metrics.damage+=actual;scene.__hitNumbers?.add(enemy,actual,tower,'stack');return actual;
@@ -182,8 +183,8 @@ if(!scene.__solarPrism){
  // ends, the game pauses (scene time stops advancing) or the scene unloads. Never retriggered per tick.
  sp.updateLoop=()=>{
   const a=scene.__audio,def=config.Audio?.SolarPrismBeamLoop,manager=scene.getSoundManager();if(!def)return;
-  const want=!sp.disposed&&a&&a.unlocked&&!a.disposed&&sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0)>0&&performance.now()-sp.lastAdvance<250&&!sv.get('GameOver').getAsBoolean();
-  if(want){const volume=a.mixVolume('low',def.Gain*Math.min(1.6,.8+.2*(sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0))));
+  const want=!sp.disposed&&a&&a.unlocked&&!a.disposed&&sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0)+(scene.__gravityFusion?.firing||0)>0&&performance.now()-sp.lastAdvance<250&&!sv.get('GameOver').getAsBoolean();
+  if(want){const volume=a.mixVolume('low',def.Gain*Math.min(1.6,.8+.2*(sp.firing+(scene.__prismFusion?.firing||0)+(scene.__lightFusion?.firing||0)+(scene.__gravityFusion?.firing||0))));
    if(!sp.loop||sp.loop.stopped()){manager.playSoundOnChannel(def.File,config.LoopChannel,true,volume*100,1);sp.loop=manager.getSoundOnChannel(config.LoopChannel);sp.metrics.loopStarts++;}else sp.loop.setVolume(volume);}
   else if(sp.loop){sp.loop.stop();sp.loop=null;sp.metrics.loopStops++;}
  };

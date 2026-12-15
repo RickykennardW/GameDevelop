@@ -11,7 +11,7 @@ if(!sonar){
  const mark=sonar.mark=new PIXI.Text('!',{fontFamily:'Arial',fontSize:12,fontWeight:'bold',fill:0xf4bd75});mark.interactive=false;mark.zIndex=30010;scene.getLayer('UI').getRenderer().getRendererObject().addChild(mark);mark.visible=false;
  sonar.estimate=(enemy,points,tail,scale)=>{
   const v=enemy.getVariables();if(enemy.getBehavior('Health').IsDead()||v.get('PathFinished').getAsBoolean()||v.get('EnemyState').getAsString()==='Dying')return null;
-  const waypoint=Math.max(0,Math.floor(v.get('Waypoint').getAsNumber())),speed=v.get('MoveSpeed').getAsNumber();
+  const waypoint=Math.max(0,Math.floor(v.get('Waypoint').getAsNumber())),speed=v.get('MoveSpeed').getAsNumber()*(1-(scene.__gravity?.slowOf(enemy)||0));
   if(waypoint>=points.length||!Number.isFinite(speed)||speed<=.000001)return null;
   const point=points[waypoint],distance=Math.hypot(enemy.getCenterXInScene()-point.X,enemy.getCenterYInScene()-point.Y)+tail[waypoint];
   const g=enemy.__golemState,cast=g?.casting?Math.max(0,scene.__voidGolem.config.Skill.CastDuration-(scene.__voidGolem.frameTime-g.castStart)):0;

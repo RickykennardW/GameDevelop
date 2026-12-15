@@ -10,7 +10,8 @@ const sceneVars = runtimeScene.getVariables();
 const route = sceneVars.get("MonsterPathPoints");
 const count = sceneVars.get("MonsterPathPointCount").getAsNumber();
 let waypoint = vars.get("Waypoint").getAsNumber();
-const speed = Math.max(0, vars.get("MoveSpeed").getAsNumber());
+// Gravity Spire slow / hold: a live multiplier, MoveSpeed itself is never changed.
+const speed = Math.max(0, vars.get("MoveSpeed").getAsNumber()) * (runtimeScene.__gravity?.speed(enemy) ?? 1);
 let budget = speed * gdjs.evtTools.runtimeScene.getElapsedTimeInSeconds(runtimeScene);
 let moved = false;
 let facing = vars.get('Facing').getAsString()||'Right';

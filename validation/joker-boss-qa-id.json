@@ -66,7 +66,7 @@
       "a recast refreshes Royal Armor, never stacks it",
       "the benediction resolves",
       "left alone he keeps drawing cards (9 casts in 98 s)",
-      "never the same Archon twice in a row (Ace > Queen > King > Jack > King > Jack > Ace > Queen > Jack)",
+      "never the same Archon twice in a row (Jack > King > Ace > Queen > Ace > King > Jack > Queen > King)",
       "all four Archon cards appear within the first deals",
       "every sequence waits the global recovery (8 s in Phase I)",
       "each ability respects its own cooldown",
@@ -139,7 +139,7 @@
         ],
         "moved": 66.5000000000002,
         "img": "assets/enemies/joker/Joker_Right.png",
-        "bob": 9
+        "bob": 20
       },
       "orbit": 4,
       "hint": "NEXT CARD IN 5 S",
@@ -195,9 +195,29 @@
         0.62,
         0.62,
         0.62,
-        0.62
+        0.53
       ],
       "probe": [
+        [
+          "Jack",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "King",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          6
+        ],
         [
           "Rain",
           true,
@@ -219,49 +239,19 @@
           6
         ],
         [
-          "King",
-          true,
-          4,
-          false,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "Jack",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "King",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
-          "Jack",
-          true,
-          4,
-          true,
-          2,
-          6,
-          0,
-          6
-        ],
-        [
           "Hail",
           true,
           4,
+          false,
+          2,
+          6,
+          0,
+          6
+        ],
+        [
+          "King",
+          false,
+          4,
           true,
           2,
           6,
@@ -269,17 +259,17 @@
           6
         ],
         [
-          "Queen",
-          false,
+          "Jack",
+          true,
           4,
           true,
           2,
           6,
           0,
-          4
+          3
         ],
         [
-          "Jack",
+          "Queen",
           true,
           4,
           true,
@@ -287,45 +277,55 @@
           6,
           0,
           2
+        ],
+        [
+          "King",
+          true,
+          4,
+          true,
+          2,
+          6,
+          0,
+          -1
         ]
       ],
       "schedule": {
         "castLog": [
           [
+            "Jack",
+            84.9
+          ],
+          [
+            "King",
+            97.3
+          ],
+          [
             "Rain",
-            85.3
+            109.2
           ],
           [
             "Queen",
-            97.6
-          ],
-          [
-            "King",
-            109.1
-          ],
-          [
-            "Jack",
-            121
-          ],
-          [
-            "King",
-            133.4
-          ],
-          [
-            "Jack",
-            145.3
+            121.5
           ],
           [
             "Hail",
-            157.7
+            133
           ],
           [
-            "Queen",
-            170
+            "King",
+            145.3
           ],
           [
             "Jack",
-            181.5
+            157.2
+          ],
+          [
+            "Queen",
+            169.6
+          ],
+          [
+            "King",
+            181.1
           ]
         ],
         "repeats": 0,
@@ -336,7 +336,7 @@
       "p2": {
         "phase": "transition",
         "stage": 1,
-        "hp": 9779.999999999998,
+        "hp": 9809.999999999998,
         "hp2": 10559.999999999998,
         "snd": 1
       },
@@ -361,27 +361,27 @@
       "unlockedName": "Joker, the Final Conductor",
       "sounds": {
         "JokerAppear": 1,
-        "JokerFloat": 49,
+        "JokerFloat": 45,
         "JokerCardShuffle": 25,
         "JokerCardSelect": 26,
         "JokerCardReveal": 26,
         "JokerCharge": 26,
         "JokerCast": 26,
-        "JokerToJack": 9,
-        "JokerToQueen": 5,
+        "JokerToJack": 8,
+        "JokerToQueen": 6,
         "JokerToKing": 6,
         "JokerToAce": 6,
         "JokerPhase": 1,
         "JokerFinalAct": 1,
-        "JokerHit": 777,
+        "JokerHit": 760,
         "JokerDeath": 1
       },
       "inherited": {
-        "JackCharge": 9,
-        "JackPortal": 9,
-        "JackEmerge": 17,
-        "QueenCharge": 5,
-        "QueenPulse": 5,
+        "JackCharge": 8,
+        "JackPortal": 8,
+        "JackEmerge": 15,
+        "QueenCharge": 6,
+        "QueenPulse": 6,
         "QueenArmor": 4,
         "KingCharge": 6,
         "KingSlam": 6,
@@ -399,8 +399,8 @@
       "result": "CAMPAIGN COMPLETE",
       "stats": {
         "casts": {
-          "Jack": 9,
-          "Queen": 5,
+          "Jack": 8,
+          "Queen": 6,
           "King": 6,
           "Hail": 4,
           "Rain": 2
@@ -415,8 +415,8 @@
         "stageAt": [
           {
             "stage": 1,
-            "ratio": 0.611,
-            "hp": 9780
+            "ratio": 0.617,
+            "hp": 9877
           },
           {
             "stage": 2,
@@ -427,16 +427,16 @@
         "intros": 1,
         "sounds": {
           "JokerAppear": 1,
-          "JokerFloat": 49,
+          "JokerFloat": 45,
           "JokerCardSelect": 26,
           "JokerCardReveal": 26,
-          "JokerToQueen": 5,
+          "JokerToQueen": 6,
           "JokerCharge": 26,
-          "QueenScepter": 5,
-          "QueenCharge": 5,
+          "QueenScepter": 6,
+          "QueenCharge": 6,
           "JokerCast": 26,
           "JokerCardShuffle": 25,
-          "JokerHit": 777,
+          "JokerHit": 760,
           "JokerToKing": 6,
           "KingCharge": 6,
           "KingSwing": 6,
@@ -444,14 +444,14 @@
           "AceHailCharge": 4,
           "AceSwing": 6,
           "AceRainCharge": 2,
-          "JokerToJack": 9,
-          "JackCharge": 9,
+          "JokerToJack": 8,
+          "JackCharge": 8,
           "JokerPhase": 1,
           "JokerFinalAct": 1,
           "JokerDeath": 1
         },
         "blocked": 0,
-        "summoned": 17,
+        "summoned": 15,
         "maxSummoned": 6,
         "repeats": 0,
         "hardOverlap": 0,

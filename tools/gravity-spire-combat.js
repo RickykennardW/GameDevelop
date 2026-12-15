@@ -1,0 +1,1 @@
+runtimeScene.__gravitySpire?.tick();

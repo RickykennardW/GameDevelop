@@ -51,7 +51,7 @@ if(!scene.__nebulaBloom){
   if(s.ZoneDuration){const patch=scene.createObject('NebulaBloomVFX'),cloud=scene.createObject('NebulaBloomVFX'),cloudVariant=config.CloudVariants[nb.metrics.zonesCreated%config.CloudVariants.length],cloudAngle=nb.metrics.zonesCreated*config.CloudRotationStep%360;patch.setAnimationName('ToxicPatch');cloud.setAnimationName(cloudVariant);cloud.setAngle(cloudAngle);for(const o of [patch,cloud]){o.setLayer('');o.setZOrder(91);o.hide(false);}nb.zones.push({x,y,radius:s.ZoneRadius,stats:s,owner:r.owner,ownerId:r.ownerId,patch,patchId:patch.getUniqueId(),cloud,cloudId:cloud.getUniqueId(),cloudVariant,cloudAngle,born:nb.time,expires:nb.time+s.ZoneDuration,nextPulse:nb.time});nb.metrics.zonesCreated++;}
  };
  nb.predict=(enemy,flight)=>{
-  let x=enemy.getCenterXInScene(),y=enemy.getCenterYInScene(),left=enemy.__golemState?.casting?0:Math.max(0,enemy.getVariables().get('MoveSpeed').getAsNumber())*flight;const path=sv.get('MonsterPathPoints').toJSObject();
+  let x=enemy.getCenterXInScene(),y=enemy.getCenterYInScene(),left=enemy.__golemState?.casting?0:Math.max(0,enemy.getVariables().get('MoveSpeed').getAsNumber())*(scene.__gravity?.speed(enemy)??1)*flight;const path=sv.get('MonsterPathPoints').toJSObject();
   for(let i=Math.max(0,enemy.getVariables().get('Waypoint').getAsNumber());i<path.length&&left>0;i++){const p=path[i],dx=p.X-x,dy=p.Y-y,d=Math.hypot(dx,dy);if(d>left)return[x+dx*left/d,y+dy*left/d];left-=d;x=p.X;y=p.Y;}return[x,y];
  };
  nb.fire=(tower,enemy)=>{

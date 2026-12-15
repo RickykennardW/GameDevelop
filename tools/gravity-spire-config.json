@@ -1,0 +1,388 @@
+{
+  "Name": "Gravity Spire",
+  "Role": "CROWD CONTROL",
+  "Description": "An ancient celestial machine that manipulates gravity, slowing enemies and weakening their defenses to amplify the effectiveness of surrounding towers.",
+  "Cost": 650,
+  "MaxLevel": 5,
+  "BaseRange": 170,
+  "ChargeSeconds": 0.45,
+  "RenderScale": 2.35,
+  "FootprintRadius": 56,
+  "FootprintSafetyGap": 6,
+  "LoopChannel": 1031,
+  "RingSpeeds": [
+    0.55,
+    -0.85,
+    0.35
+  ],
+  "Damage1": [
+    4,
+    5,
+    6,
+    10,
+    18,
+    34
+  ],
+  "Damage2": [
+    0,
+    0,
+    0,
+    4,
+    10,
+    22
+  ],
+  "Range1": [
+    1,
+    1,
+    1.18,
+    1.18,
+    1.24,
+    1.35
+  ],
+  "Range2": [
+    1,
+    1,
+    1,
+    1.05,
+    1.15,
+    1.22
+  ],
+  "Interval1": [
+    2.5,
+    2.5,
+    2.5,
+    2.4,
+    2.2,
+    2.0
+  ],
+  "IntervalFactor2": [
+    1,
+    1,
+    0.96,
+    0.92,
+    0.86,
+    0.78
+  ],
+  "Slow1": [
+    0.2,
+    0.27,
+    0.3,
+    0.36,
+    0.45,
+    0.55
+  ],
+  "SlowSeconds1": [
+    1.75,
+    1.75,
+    1.9,
+    2,
+    2.2,
+    2.4
+  ],
+  "Targets1": [
+    8,
+    8,
+    11,
+    13,
+    16,
+    20
+  ],
+  "Targets2": [
+    0,
+    0,
+    0,
+    1,
+    5,
+    9
+  ],
+  "FieldSeconds1": [
+    0,
+    0,
+    0,
+    3,
+    4,
+    6
+  ],
+  "FieldCooldown1": [
+    0,
+    0,
+    0,
+    6,
+    6,
+    4
+  ],
+  "FieldSlow1": [
+    0,
+    0,
+    0,
+    0.36,
+    0.48,
+    0.6
+  ],
+  "Root1": [
+    0,
+    0,
+    0,
+    0,
+    0.7,
+    1.1
+  ],
+  "RootEvery1": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    3
+  ],
+  "RootTargets1": [
+    0,
+    0,
+    0,
+    0,
+    8,
+    12
+  ],
+  "Vulnerability2": [
+    0,
+    0.05,
+    0.07,
+    0.12,
+    0.17,
+    0.22
+  ],
+  "VulnerabilitySeconds2": [
+    0,
+    2,
+    3,
+    3,
+    3.4,
+    3.8
+  ],
+  "WeakenSeconds2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6
+  ],
+  "WeakenCooldown2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+  ],
+  "MajorEvery2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+  ],
+  "MajorDamage2": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    4
+  ],
+  "MajorVulnerability2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.28
+  ],
+  "MajorExtraTargets": 8,
+  "Status": {
+    "SlowCap": 0.65,
+    "FusionSlowCap": 0.75,
+    "EliteSlowCap": 0.45,
+    "BossSlowCap": 0.18,
+    "VulnerabilityCap": 0.3,
+    "BossVulnerabilityCap": 0.15,
+    "BossVulnerabilityFactor": 0.6,
+    "RootMax": 1.5,
+    "RootMin": 0.2,
+    "EliteRootFactor": 0.5,
+    "RootDiminish": 0.65,
+    "RootRecovery": 4,
+    "WaveSeconds": 0.32,
+    "FieldTick": 0.25,
+    "FieldLinger": 0.35,
+    "MaxFlashes": 60,
+    "IconSize": 18
+  },
+  "Paths": [
+    {
+      "Name": "SINGULARITY CONTROL",
+      "Icon": "GS_ControlPath",
+      "Upgrades": [
+        {
+          "Name": "Gravity Amplifier",
+          "Cost": 250,
+          "Icon": "GS_Control1",
+          "PanelDescription": "Slow 27%.",
+          "Description": "Reinforced rings tighten the pull: the pulse slows enemies by 27% instead of 20%."
+        },
+        {
+          "Name": "Expanded Field",
+          "Cost": 420,
+          "Icon": "GS_Control2",
+          "PanelDescription": "+18% radius.\n11 targets.\nSlow 30%.",
+          "Description": "An outer ring widens the pulse: 18% more radius, up to 11 enemies and a 30% slow."
+        },
+        {
+          "Name": "Gravity Well",
+          "Cost": 950,
+          "Icon": "GS_Control3",
+          "PanelDescription": "Opens a slowing\nfield for 3 s.\nSlow 36%.",
+          "Description": "Opens a gravity well for 3 seconds at a time. Enemies inside stay slowed by 36%."
+        },
+        {
+          "Name": "Event Horizon",
+          "Cost": 1900,
+          "Icon": "GS_Control4",
+          "PanelDescription": "Every 4th pulse\nholds enemies 0.7 s.\nSlow 45%.",
+          "Description": "Stronger slow. Every 4th pulse collapses and holds up to 8 regular enemies in place for 0.7 s. Held enemies recover and resist the next hold. Bosses cannot be held."
+        },
+        {
+          "Name": "Eternal Singularity",
+          "Cost": 3800,
+          "Icon": "GS_Control5",
+          "PanelDescription": "Field slows 60%.\nEvery 3rd pulse\nholds 1.1 s.",
+          "Description": "A permanent black hole. Its containment field slows by 60%, and every 3rd pulse locks down up to 12 regular enemies for 1.1 s."
+        }
+      ]
+    },
+    {
+      "Name": "ORBITAL DISRUPTION",
+      "Icon": "GS_DisruptPath",
+      "Upgrades": [
+        {
+          "Name": "Resonance Pulse",
+          "Cost": 260,
+          "Icon": "GS_Disrupt1",
+          "PanelDescription": "Enemies hit take\n+5% damage for 2 s.",
+          "Description": "The pulse resonates: enemies it hits take 5% more damage from every tower for 2 s."
+        },
+        {
+          "Name": "Unstable Orbit",
+          "Cost": 420,
+          "Icon": "GS_Disrupt2",
+          "PanelDescription": "+7% damage taken\nfor 3 s.\nFaster pulse.",
+          "Description": "Orbiting nodes keep the effect going: 7% more damage taken for 3 s, and a slightly faster pulse."
+        },
+        {
+          "Name": "Molecular Fracture",
+          "Cost": 950,
+          "Icon": "GS_Disrupt3",
+          "PanelDescription": "+12% damage taken\nfor 3 s.",
+          "Description": "Crystal emitters fracture armor and matter: enemies hit take 12% more damage from every tower."
+        },
+        {
+          "Name": "Dimensional Collapse",
+          "Cost": 1850,
+          "Icon": "GS_Disrupt4",
+          "PanelDescription": "+17% damage taken.\n5 more targets.\nMore radius.",
+          "Description": "Extra suspended cores: 17% more damage taken, larger groups, more radius and faster pulses."
+        },
+        {
+          "Name": "Cosmic Anomaly",
+          "Cost": 3700,
+          "Icon": "GS_Disrupt5",
+          "PanelDescription": "Weakening field +22%.\nEvery 4th pulse\n+28%, 4x damage.",
+          "Description": "Space itself breaks. A weakening field makes enemies take 22% more damage, and every 4th pulse is a major disruption: 28% more damage taken and four times the pulse damage."
+        }
+      ]
+    }
+  ],
+  "Audio": {
+    "GravitySpirePlace": {
+      "File": "assets/towers/gravity_spire/audio/gs_place.wav",
+      "Duration": 0.6,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    },
+    "GravitySpireIdle": {
+      "File": "assets/towers/gravity_spire/audio/gs_idle_loop.wav",
+      "Duration": 4,
+      "Gain": 0.07,
+      "Group": "low",
+      "Cooldown": 0,
+      "VaryPitch": false
+    },
+    "GravitySpireCharge": {
+      "File": "assets/towers/gravity_spire/audio/gs_charge.wav",
+      "Duration": 0.45,
+      "Gain": 0.2,
+      "Group": "low",
+      "Cooldown": 0.35,
+      "VaryPitch": true
+    },
+    "GravitySpirePulse": {
+      "File": "assets/towers/gravity_spire/audio/gs_pulse.wav",
+      "Duration": 0.7,
+      "Gain": 0.36,
+      "Group": "low",
+      "Cooldown": 0.2,
+      "VaryPitch": true
+    },
+    "GravitySpireResonance": {
+      "File": "assets/towers/gravity_spire/audio/gs_resonance.wav",
+      "Duration": 0.7,
+      "Gain": 0.34,
+      "Group": "low",
+      "Cooldown": 0.2,
+      "VaryPitch": true
+    },
+    "GravitySpireWell": {
+      "File": "assets/towers/gravity_spire/audio/gs_well.wav",
+      "Duration": 0.9,
+      "Gain": 0.28,
+      "Group": "low",
+      "Cooldown": 0.6,
+      "VaryPitch": false
+    },
+    "GravitySpireCollapse": {
+      "File": "assets/towers/gravity_spire/audio/gs_collapse.wav",
+      "Duration": 1.0,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.4,
+      "VaryPitch": false
+    },
+    "GravitySpireDisrupt": {
+      "File": "assets/towers/gravity_spire/audio/gs_disrupt.wav",
+      "Duration": 0.9,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.4,
+      "VaryPitch": false
+    },
+    "GravitySpireUpgrade": {
+      "File": "assets/towers/gravity_spire/audio/gs_upgrade.wav",
+      "Duration": 0.9,
+      "Gain": 0.5,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    },
+    "GravitySpireDestroy": {
+      "File": "assets/towers/gravity_spire/audio/gs_destroy.wav",
+      "Duration": 0.75,
+      "Gain": 0.55,
+      "Group": "medium",
+      "Cooldown": 0.1,
+      "VaryPitch": false
+    }
+  }
+}

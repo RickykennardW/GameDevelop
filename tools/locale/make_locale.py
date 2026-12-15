@@ -814,6 +814,56 @@ SECTIONS.append(('campaign_card', [
     ('SURVIVAL', 'BERTAHAN', 'campaign.stat.survival'),
 ]))
 
+# Gravity Spire and its 13 Fusions. The English comes from the tower configs, so it cannot drift; numbers become {n} in the same order.
+GRAVITY_ID = {
+ 'tower': 'Mesin langit purba yang memanipulasi gravitasi, memperlambat musuh dan melemahkan pertahanannya agar menara di sekitarnya makin efektif.',
+ 'upgrades': [
+  ('Cincin yang diperkuat mengencangkan tarikan: denyut memperlambat musuh 27%, bukan 20%.', 'Lambat 27%.'),
+  ('Cincin luar memperlebar denyut: radius 18% lebih luas, hingga 11 musuh, dan lambat 30%.', 'Radius +18%.\n11 target.\nLambat 30%.'),
+  ('Membuka sumur gravitasi selama 3 detik. Musuh di dalamnya tetap diperlambat 36%.', 'Membuka medan\npelambat 3 dtk.\nLambat 36%.'),
+  ('Perlambatan lebih kuat. Setiap denyut ke-4 runtuh dan menahan hingga 8 musuh biasa selama 0.7 dtk. Musuh yang ditahan pulih dan lebih kebal terhadap tahanan berikutnya. Bos tidak bisa ditahan.', 'Denyut ke-4 menahan\nmusuh 0.7 dtk.\nLambat 45%.'),
+  ('Lubang hitam permanen. Medannya memperlambat 60%, dan setiap denyut ke-3 mengunci hingga 12 musuh biasa selama 1.1 dtk.', 'Medan lambat 60%.\nDenyut ke-3 menahan\n1.1 dtk.'),
+  ('Denyut beresonansi: musuh yang terkena menerima 5% kerusakan lebih dari semua menara selama 2 dtk.', 'Musuh yang kena\n+5% kerusakan 2 dtk.'),
+  ('Simpul yang mengorbit menjaga efeknya: 7% kerusakan lebih selama 3 dtk, dan denyut sedikit lebih cepat.', '+7% kerusakan\nselama 3 dtk.\nDenyut lebih cepat.'),
+  ('Pemancar kristal meretakkan zirah dan materi: musuh yang terkena menerima 12% kerusakan lebih dari semua menara.', '+12% kerusakan\nselama 3 dtk.'),
+  ('Inti tambahan: 17% kerusakan lebih, kelompok lebih besar, radius lebih luas, dan denyut lebih cepat.', '+17% kerusakan.\n5 target tambahan.\nRadius lebih luas.'),
+  ('Ruang itu sendiri pecah. Medan pelemah membuat musuh menerima 22% kerusakan lebih, dan setiap denyut ke-4 adalah gangguan besar: 28% kerusakan lebih dan empat kali kerusakan denyut.', 'Medan pelemah +22%.\nDenyut ke-4:\n+28%, kerusakan 4x.')],
+ 'InfiniteSingularity': ('Saat dua kehampaan menjadi satu, waktu pun seakan ragu.', 'Medan luas memperlambat semua musuh di sekitarnya, dan tiap denyut melukai serta melemahkan mereka.', 'Nexus: tiap denyut membuka denyut kedua di tempat musuh paling padat.', 'Event Horizon: cincin dalam memperlambat musuh 75%.', 'Dominion: setiap denyut ke-4 jauh lebih keras dan menahan musuh di tempat.'),
+ 'GravitonArtillery': ('Amarah sebuah bintang menjadi lebih berat dari langit.', 'Menembakkan peluru gravitasi berat ke musuh terkuat. Hantamannya melukai dan memperlambat semua yang dekat.', 'Peluru lebih padat mengabaikan 35% zirah dan meledak lebih luas.', 'Tiap hantaman runtuh sesaat kemudian menjadi ledakan kedua.', 'Setiap tembakan ke-4 adalah peluru mass driver: kerusakan ganda, menembus seluruh barisan.'),
+ 'EventHorizonArray': ('Senjata mengitari kegelapan, menunggu mereka yang tak bisa lari.', 'Medan luas memperlambat semua musuh di dalamnya sementara tiga senjata orbit menembaki mereka.', 'Senjata keempat ikut mengorbit dan cengkeraman medan makin kuat.', 'Crossfire: musuh yang terkena dua senjata berturut-turut menerima 30% lebih.', 'Lockdown: setiap 9 dtk medan menahan hingga 8 musuh sementara keenam senjata menembak.'),
+ 'GravitonDestroyer': ('Peras sebuah bintang sampai ia tak punya pilihan selain pergi.', 'Mengisi satu peluru amat padat untuk musuh terkuat. Musuh di garisnya ikut terkena, dan semuanya menerima kerusakan lebih.', 'Pressure: tembakan ke target yang sama makin keras 12% tiap kali.', 'Peluru merobek celah yang terus menyayat di sepanjang jalurnya.', 'Worldbreaker: setiap peluru ke-3 berakhir dengan gelombang kejut raksasa.'),
+ 'OrbitalBarrage': ('Mahkota senjata kecil mengingat setiap retakan di zirah.', 'Cincin senjata berputar menyemburkan peluru cepat. Ia memburu musuh yang lemah lebih dulu dan menghantamnya 20% lebih keras.', 'Setiap tembakan ke-4 adalah peluru kembar, dan peluru makin melemahkan.', 'Peluru memantul ke musuh lain di dekatnya.', 'Bombardment: setiap 10 dtk senjata menembak 70% lebih cepat selama 3 dtk.'),
+ 'AbyssalPlague': ('Racun terkecil pun menghancurkan bila tak ada jalan lari.', 'Melontarkan peluru racun yang meninggalkan zona lengket. Musuh di dalamnya diperlambat dan diracuni.', 'Racun padat bertahan di tubuh selama 6 dtk dan menggigit lebih keras.', 'Tanah tercemar juga membuat musuh menerima 12% kerusakan lebih.', 'Extinction Bloom: setiap zona meletus saat berakhir.'),
+ 'EntropyVortex': ('Pelapukan dan gravitasi berbagi orbit tanpa akhir.', 'Pusaran beracun berputar di sekitar menara: setiap musuh di dalamnya diperlambat, terkikis, dan diracuni.', 'Polong beracun meninggalkan orbit untuk menghantam musuh terdepan.', 'Musuh di dalam juga menerima 12% kerusakan lebih dari semua menara.', 'Entropic Tide: setiap 8 dtk pusaran menutup, melukai dan menahan semua di dalamnya.'),
+ 'ToxicSupernova': ('Mula-mula ia menarik napas. Lalu taman terbakar hijau.', 'Mortir raksasa. Pelurunya menarik ruang dan memperlambat musuh, lalu meledak, meracuni, dan melemahkan mereka.', 'Inti yang labil terus membakar di tempat peluru meledak.', 'Ledakannya melempar 3 inti yang lebih kecil.', 'Hypernova: setiap peluru ke-3 jauh lebih besar dan lebih kuat.'),
+ 'DecayHorizon': ('Yang disentuhnya tidak patah. Ia hanya diingatkan bahwa saat itu akan tiba.', 'Dua inti beracun masing-masing menempel pada satu musuh. Makin lama menempel, makin sakit dan makin besar kerusakan yang diterimanya.', 'Inti ketiga bergabung dan pelapukan makin parah.', 'Saat korban mati, pelapukan meledak ke musuh di sekitarnya.', 'Ruin: setiap 7 dtk kelima inti menghantam semua yang ada di sekitar korbannya.'),
+ 'GravitationalEclipse': ('Cahaya pun membungkuk di hadapan berat kehampaan.', 'Sinar terus-menerus yang difokuskan lewat kehampaan ke musuh terdepan. Ia menguat selama bertahan dan memperlambat targetnya.', 'Fokus terbentuk lebih cepat dan mencapai 70%.', 'Sinar membelok di sekitar targetnya untuk membakar musuh lain.', 'Total Eclipse: setiap 9 dtk sinar raksasa membakar semua di jalurnya selama 2.5 dtk.'),
+ 'SingularityLance': ('Jarum cahaya, dijahitkan melalui ketiadaan, menemukan jantung terkuat.', 'Sinar setipis jarum yang menempel pada musuh terkuat. Kekuatannya berlipat dua dalam 5 dtk dan melemahkan targetnya.', 'Sinar menggerogoti 60% zirah.', 'Setelah fokus penuh, target runtuh ke dalam setiap 3 dtk dengan kerusakan besar.', 'Jarum terus menembus semua musuh di belakang targetnya.'),
+ 'AstralLens': ('Melalui ruang yang retak, bintang-bintang jauh bertemu.', 'Musuh di dalam medan lensanya menerima 16% kerusakan lebih dari semua menara. Tiga lensa melayang menambahkan sinar tipis.', 'Lensa keempat bergabung dan medan makin melemahkan.', 'Lensa yang berbagi target saling menguatkan.', 'Convergence: setiap 8 dtk keenam lensa berfokus pada musuh terkuat selama 2.5 dtk.'),
+ 'PrismaticVortex': ('Pecahkan cahaya, putar kepingannya, dan tak ada yang pergi dengan langkah lurus.', 'Prisma berputar mengarahkan sinar ke beberapa musuh sekaligus sementara gravitasi menyeret semua di dekatnya.', 'Prisma ketiga, dan tiap sinar membias ke satu musuh lagi.', 'Prisma keempat, dan sinar membias dua kali.', 'Maelstrom: setiap 9 dtk keenam sinar menyapu sekeliling menara seperti roda selama 3 dtk.'),
+}
+
+
+def _gravity():
+    num = lambda t: re.sub(r'\d+(?:\.\d+)?', '{n}', t)
+    def pair(e, i):
+        assert re.findall(r'\d+(?:\.\d+)?', e) == re.findall(r'\d+(?:\.\d+)?', i), (e, i)   # same numbers, same order
+        return num(e), num(i)
+    spire = json.loads((HERE.parent / 'gravity-spire-config.json').read_text(encoding='utf-8')); fusions = json.loads((HERE.parent / 'gravity-fusion-config.json').read_text(encoding='utf-8'))
+    out = [(spire['Description'], GRAVITY_ID['tower'])]
+    for u, (full, panel) in zip([u for path in spire['Paths'] for u in path['Upgrades']], GRAVITY_ID['upgrades'], strict=True): out += [pair(u['Description'], full), pair(u['PanelDescription'], panel)]
+    for f in fusions['Towers']:
+        for e, i in zip((f['Hint'], *f['Text']), GRAVITY_ID[f['Id']], strict=True): out.append(pair(e, i))
+    return [(e, i, f'gravity.t{k:03}') for k, (e, i) in enumerate(out)]
+
+
+SECTIONS.append(('gravity', _gravity()))
+SECTIONS.append(('gravity_ui', [
+ ('SLOW', 'LAMBAT'), ('PULSE INTERVAL', 'JEDA DENYUT'), ('DAMAGE / DEALT', 'KERUSAKAN / TOTAL'), ('BASE', 'BASE'), ('PURE FUSION  /  E{n}', 'FUSION MURNI  /  E{n}'), ('HYBRID FUSION  /  E{n}', 'FUSION HIBRIDA  /  E{n}'), ('Pure Fusion Archive Updated', 'Arsip Fusion Murni Diperbarui'), ('PURE FUSION  /  BASE', 'FUSION MURNI  /  BASE'), ('HYBRID FUSION  /  BASE', 'FUSION HIBRIDA  /  BASE'),
+ ('CROWD CONTROL  /  SLOW {n}% FOR {n} s  /  UP TO {n} TARGETS', 'PENGENDALI MASSA  /  LAMBAT {n}% SELAMA {n} dtk  /  HINGGA {n} TARGET'),
+]))
+
+
 def slug(s):
     return re.sub(r'_+', '_', re.sub(r'[^a-z0-9]+', '_', s.lower())).strip('_')[:56] or 'x'
 

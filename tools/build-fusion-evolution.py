@@ -225,6 +225,10 @@ def build():
     light = ROOT / 'tools/build-light-fusions.py'
     if light.is_file():
         runpy.run_path(str(light))['register']()
+    # And for the 13 Gravity Spire Fusions.
+    gravity = ROOT / 'tools/build-gravity-fusions.py'
+    if gravity.is_file():
+        runpy.run_path(str(gravity))['register']()
 
 
 if __name__ == '__main__':

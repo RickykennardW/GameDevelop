@@ -9,6 +9,8 @@
 //   mixedref mixed + restores refineries early and upgrades them while they can still pay back
 //   star | bloom | prism   one tower type only
 //   upgrade  few towers (3), pushed hard into upgrades
+//   gravity  Gravity Spires only;  mixedgravity  Star + Gravity + Prism;  gravityfusion  like fusion, Star 5-2 + Gravity 2-5 = Graviton Destroyer
+//   mixedsupport / beginnersupport   the same policy with exactly one Gravity Spire (as tower 4 / tower 3)
 //   fusion   mixed defense that grooms a Fusion pair (Star 5-2 + Prism 2-5 = Sunshard Cannon), fuses, then evolves (E2/E3);
 //            from 30% of the mission it saves for the pair instead of pushing other towers past tier 2
 // Records per mission: win, waves, lives, active seconds, Gold by source, spending by category, towers, upgrade
@@ -23,14 +25,14 @@
  step(4);const C=G.__campaign;C.save.PrologueDone=true;C.revealSecret?.();C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
  const [strategy,list]=(globalThis.BALANCE_MODE||'mixed').split('@');
  const ids=list?list.split(','):C.config.Levels.map(l=>l.Id);
- const T={star:'StarCannonTower',bloom:'NebulaBloomTower',prism:'SolarPrismTower'};
+ const T={star:'StarCannonTower',bloom:'NebulaBloomTower',prism:'SolarPrismTower',gravity:'GravitySpireTower'};
  // Main path per tower for the generic policies (Star P1 heavy, Bloom P2 area, Prism P1 focus); "alt" flips them.
- const MAIN={StarCannonTower:1,NebulaBloomTower:2,SolarPrismTower:1};
+ const MAIN={StarCannonTower:1,NebulaBloomTower:2,SolarPrismTower:1,GravitySpireTower:1};
  for(const id of ids){
   const U=S.__levelsUI,level=C.config.Levels.find(l=>l.Id===id);U.chooseChapter(level.Chapter);U.chooseLevel(id);step(3);
   click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2);await enter('Game Scene');await wait(60);
   const R=S.__campaignRun,V=S.getVariables(),P=S.__freePlacement,shop=S.__towerShopUI,F=S.__fusion,ev=S.__fusionEvolution,RF=S.__refinery;
-  const sys={StarCannonTower:S.__starCannon,NebulaBloomTower:S.__nebulaBloom,SolarPrismTower:S.__solarPrism};
+  const sys={StarCannonTower:S.__starCannon,NebulaBloomTower:S.__nebulaBloom,SolarPrismTower:S.__solarPrism,GravitySpireTower:S.__gravitySpire};
   const get=n=>S.getObjects(n),num=k=>V.get(k).getAsNumber(),waves=R.level.Waves.length,chapter=R.level.Chapter;
   const gold={start:num('Money'),kill:0,clear:0,refinery:0,sold:0},spend={tower:0,upgrade:0,refinery:0,fusion:0,evolution:0};
   const log=[],bossLog={spawned:-1,died:-1};let leaks=0,active=0,observed=0;
@@ -51,7 +53,7 @@
   const fusions=()=>[...ev.rigs.values()].map(s=>s.tower);
   const price=t=>shop.cards.find(c=>c.item.Type===t).item.Cost;
   const buy=t=>{close();const cost=price(t);if(num('Money')<cost)return false;const all=[...towers(),...fusions()];
-   const spot=sites[t].filter(s=>P.validate(t,s.x,s.y).valid).sort((a,b)=>{const sc=s=>s.score/(1+all.reduce((n,o)=>n+(Math.hypot(P.center(o)[0]-s.x,P.center(o)[1]-s.y)<240?.5:0),0));return sc(b)-sc(a);})[0];
+   const spot=sites[t].filter(s=>P.validate(t,s.x,s.y).valid).sort((a,b)=>{const sc=s=>t===T.gravity?s.score*(1+all.reduce((n,o)=>n+(Math.hypot(P.center(o)[0]-s.x,P.center(o)[1]-s.y)<200?.6:0),0)):s.score/(1+all.reduce((n,o)=>n+(Math.hypot(P.center(o)[0]-s.x,P.center(o)[1]-s.y)<240?.5:0),0));return sc(b)-sc(a);})[0];
    if(!spot)return false;const before=num('Money'),card=shop.cards.find(c=>c.item.Type===t).background;click(card.getCenterXInScene(),card.getCenterYInScene(),card.getLayer());click(spot.x,spot.y,'');close();
    if(num('Money')!==before-cost)return false;spend.tower+=cost;log.push({w:num('Wave')+1,a:'buy',t});return true;};
   const nextCost=(tw,path)=>{const s=sys[tw.getName()],lv=tw.getVariables().get('Path'+path+'Level').getAsNumber();return s.config.Paths[path-1].Upgrades[lv]?.Cost;};
@@ -61,7 +63,9 @@
   // Strategy parameters.
   const cfg={beginner:{types:[T.star,T.prism,T.bloom],cap:2+chapter,maxTier:2},low2:{types:[T.star],cap:2,upgrades:false},low2u:{types:[T.star],cap:2},mixed:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2},
    mixedref:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2,refinery:true},star:{types:[T.star],cap:4+chapter*2},bloom:{types:[T.bloom],cap:4+chapter*2},
-   prism:{types:[T.prism],cap:4+chapter*2},upgrade:{types:[T.star,T.prism,T.bloom],cap:3},fusion:{types:[T.star,T.bloom,T.prism],cap:3+chapter,fusion:true,refinery:true}}[strategy];
+   prism:{types:[T.prism],cap:4+chapter*2},upgrade:{types:[T.star,T.prism,T.bloom],cap:3},fusion:{types:[T.star,T.bloom,T.prism],cap:3+chapter,fusion:true,refinery:true},
+   gravity:{types:[T.gravity],cap:4+chapter*2},mixedgravity:{types:[T.star,T.gravity,T.prism],cap:4+chapter*2},gravityfusion:{types:[T.star,T.gravity,T.bloom],cap:3+chapter,fusion:true,refinery:true},
+   mixedsupport:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2,support:3},beginnersupport:{types:[T.star,T.prism,T.bloom],cap:2+chapter,maxTier:2,support:2}}[strategy];
   if(!cfg)throw Error('unknown strategy '+strategy);
   const pair={want:null,a:null,b:null,done:false};
   const refineries=()=>RF?RF.objects().map(o=>({o,s:RF.site(o)})):[];
@@ -71,7 +75,7 @@
    const ts=towers();
    if(!pair.a||!ts.includes(pair.a)){pair.a=ts.find(t=>t.getName()===T.star)||ts[0];pair.b=null;}
    if(!pair.a)return false;
-   if(!pair.b||!ts.includes(pair.b)){pair.b=ts.find(t=>t!==pair.a&&t.getName()===T.prism)||ts.find(t=>t!==pair.a);}
+   if(!pair.b||!ts.includes(pair.b)){pair.b=ts.find(t=>t!==pair.a&&t.getName()===(strategy==='gravityfusion'?T.gravity:T.prism))||ts.find(t=>t!==pair.a);}
    if(!pair.b)return false;
    for(const [tw,main] of [[pair.a,true],[pair.b,false]]){
     // 5-2 for A (Path 1 maxed), 2-5 for B (Path 2 maxed): cheapest next step first.
@@ -89,7 +93,7 @@
    }
    return false;
   };
-  const evolve=()=>{for(const tw of fusions()){const id=ev.type(tw),next=ev.tier(tw)+1,st=next<=3&&ev.stats(id,next);if(st&&num('Money')>=st.Cost){const b=num('Money');if(ev.upgrade(tw)){spend.evolution+=b-num('Money');log.push({w:num('Wave')+1,a:'evolve',tier:next});return true;}}}return false;};
+  const evolve=()=>{for(const tw of fusions()){const id=ev.type(tw),next=ev.tier(tw)+1,st=next<=ev.maxTier(id)&&ev.stats(id,next);if(st&&num('Money')>=st.Cost){const b=num('Money');if(ev.upgrade(tw)){spend.evolution+=b-num('Money');log.push({w:num('Wave')+1,a:'evolve',tier:next});return true;}}}return false;};
   let refWave=-1;const wantTowers=()=>Math.min(cfg.cap,Math.max(1,Math.ceil(cfg.cap*(.3+.75*num('Wave')/waves))));
   const refine=()=>{
    if(!cfg.refinery||!RF)return false;const w=num('Wave'),left=waves-w;
@@ -108,7 +112,7 @@
     const ts=towers(),w=num('Wave'),progress=w/waves;
     if(cfg.fusion&&pair.done&&evolve())continue;
     const want=wantTowers();
-    if(ts.length+fusions().length<want){const t=cfg.types[ts.length%cfg.types.length];if(buy(t))continue;if(cfg.types.some(x=>x!==t&&buy(x)))continue;if(num('Money')<300)break;}
+    if(ts.length+fusions().length<want){const needSpire=cfg.support&&ts.length>=cfg.support&&!get(T.gravity).length,t=needSpire?T.gravity:cfg.types[ts.length%cfg.types.length];if(buy(t))continue;if(cfg.types.some(x=>x!==t&&buy(x)))continue;if(num('Money')<300)break;}
     if(refine())continue;
     if(cfg.upgrades===false)break;
     if(cfg.fusion&&ts.length>=2&&groomFusion())continue;
