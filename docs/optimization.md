@@ -12,9 +12,6 @@ Machine: desktop PC, Intel Core i7-14700F, NVIDIA GeForce RTX 4060, 32 GB RAM, W
 
 Tried, with no real gain: remembering which system controls each enemy type. It measured 10.43 ms before and 10.86 ms after, so it was removed.
 
-Before clip: to be added  
-After clip: to be added
-
 ## How it was measured
 
 - GDevelop's own profiler, run by a script in Microsoft Edge instead of by hand in the GDevelop window: `python -B tools/perf-bench.py OUT.json --runs=7`.
