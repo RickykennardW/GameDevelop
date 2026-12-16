@@ -47,8 +47,11 @@ async def run(preview, cpu=None):
                 try: await call('Browser.close')
                 except Exception: pass
         finally:
+            # Also after an error: end the browser started here and its helpers, found by their own profile folder, never another Edge.
             try: proc.wait(10)
-            except subprocess.TimeoutExpired: proc.kill(); proc.wait()
+            except subprocess.TimeoutExpired: pass
+            subprocess.run(['powershell', '-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | Where-Object { $_.CommandLine -like '*"
+                + Path(profile).name + "*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"], capture_output=True)
         time.sleep(.3)
     result['state'] = hashlib.md5(result['state'].encode()).hexdigest()[:10]
     return dict(info, **result)
