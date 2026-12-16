@@ -2,6 +2,9 @@
 // This block runs before spawn/movement. Buff expiration precedes all combat.
 const scene=runtimeScene,sv=scene.getVariables();
 let g=scene.__voidGolem;
+// "Is it dead?" is asked over a thousand times a frame by the towers. The Health extension answers through a full generated
+// event function (several new objects per call); this is the same test, current health <= 0, as a direct read.
+{const H=gdjs.evtsExt__Health__Health?.Health?.prototype;if(H&&!H.__directIsDead&&H._getCurrentHealth){H.__directIsDead=true;H.IsDead=function(){return this._getCurrentHealth()<=0;};}}
 if(!g){
  const config=sv.get('VoidGolemConfig').toJSObject(),types=sv.get('EnemyTypes').toJSObject();
  g=scene.__voidGolem={config,types,time:0,frameTime:0,actors:new Map(),textures:new Map()};

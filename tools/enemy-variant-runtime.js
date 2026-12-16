@@ -33,7 +33,7 @@ V.ready=img=>!!V.texture(img);
  const hex=s=>parseInt(String(s).replace('#',''),16);
  V.ensureGfx=()=>{
   if(V.g&&!V.g.destroyed)return;const root=scene.getLayer('').getRenderer().getRendererObject();
-  V.g=new PIXI.Graphics();V.add=new PIXI.Graphics();V.add.blendMode=PIXI.BLEND_MODES.ADD;V.g.zIndex=28000;V.add.zIndex=28001;root.sortableChildren=true;root.addChild(V.g,V.add);
+  V.g=new PIXI.Graphics();V.add=new PIXI.Graphics();V.add.blendMode=PIXI.BLEND_MODES.ADD;V.g.zIndex=28000;V.add.zIndex=28001;root.sortableChildren=true;root.addChild(V.g,V.add);V.dots=gdjs.__particleSprites(root,PIXI.BLEND_MODES.ADD);V.dots.root.zIndex=28001;
  };
  V.spawn=(kind,x,y,color,accent,opts={})=>{
   if(V.parts.length>420)return;const r=Math.random,a=r()*Math.PI*2;
@@ -65,18 +65,19 @@ V.ready=img=>!!V.texture(img);
    }
    for(const id of V.seen.keys())if(!live.has(id))V.seen.delete(id);
   }
-  const g=V.g,ad=V.add;g.clear();ad.clear();
+  const g=V.g,ad=V.add,dots=V.dots;g.clear();ad.clear();dots.clear();
   V.parts=V.parts.filter(p=>{p.age+=dt;if(p.age>=p.life)return false;
    const q=p.age/p.life,fade=Math.min(1,p.age/.12)*(1-q);
    if(p.kind==='astral'){p.ang+=dt*2.2;p.x=p.cx+Math.cos(p.ang)*p.orbit;p.y=p.cy+Math.sin(p.ang)*p.orbit*.45-p.age*6;}
    else{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.kind==='burst'||p.kind==='spark'){p.vx*=.9;p.vy*=.9;}if(p.kind==='bubble')p.x+=Math.sin(p.age*6+p.seed)*.3;if(p.kind==='spore')p.x+=Math.sin(p.age*3+p.seed)*.25;}
-   if(p.kind==='bubble'){g.lineStyle(.8,p.color,.75*fade).drawCircle(p.x,p.y,p.size).lineStyle(0);ad.beginFill(p.color,.35*fade).drawCircle(p.x-p.size*.35,p.y-p.size*.35,p.size*.3).endFill();}
+   if(p.kind==='bubble'){g.lineStyle(.8,p.color,.75*fade).drawCircle(p.x,p.y,p.size).lineStyle(0);dots.dot(p.x-p.size*.35,p.y-p.size*.35,p.size*.3,p.color,.35*fade);}
    else if(p.kind==='mist'){g.beginFill(p.color,.12*fade).drawCircle(p.x,p.y,p.size*(1+q)).endFill();}
    else if(p.kind==='ring'){ad.lineStyle(1.6,p.color,.8*(1-q)).drawEllipse(p.x,p.y,6+q*26,3+q*12).lineStyle(0);}
-   else if(p.kind==='astral'){const s=p.size*1.3;ad.beginFill(p.color,.85*fade).drawPolygon([p.x,p.y-s,p.x+s*.6,p.y,p.x,p.y+s,p.x-s*.6,p.y]).endFill();}
-   else{const flick=p.kind==='ember'?.7+.3*Math.sin(p.age*30+p.seed*7):1;ad.beginFill(p.color,.85*fade*flick).drawCircle(p.x,p.y,p.size*(p.kind==='burst'?1-q*.5:1)).endFill();}
+   else if(p.kind==='astral'){const s=p.size*1.3;dots.diamond(p.x,p.y,s*.6,s,p.color,.85*fade);}
+   else{const flick=p.kind==='ember'?.7+.3*Math.sin(p.age*30+p.seed*7):1;dots.dot(p.x,p.y,p.size*(p.kind==='burst'?1-q*.5:1),p.color,.85*fade*flick);}
    return true;});
+  dots.end();
  };
- V.dispose=()=>{for(const k of ['g','add'])if(V[k]&&!V[k].destroyed)V[k].destroy();V.parts.length=0;};
+ V.dispose=()=>{if(V.dots&&!V.dots.root.destroyed)V.dots.root.destroy({children:true});for(const k of ['g','add'])if(V[k]&&!V[k].destroyed)V[k].destroy();V.parts.length=0;};
 }
 V?.tick();
