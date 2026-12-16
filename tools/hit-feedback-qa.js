@@ -43,8 +43,9 @@
  };
  const s0={...HN.stats};let barHit=null,shotTaken=false;
  for(let n=0;n<600&&!(HN.stats.single-s0.single>6&&seen.stackKinds.has('beam')&&(seen.stackKinds.has('bloom')||seen.stackKinds.has('poison'))&&seen.stackGrowth>4&&barHit);n++){
-  const hp=h.Health();step(1,33);sample();
-  const F=R.bossFx;if(!barHit&&h.Health()<hp&&F.trail>h.Health()/h.MaxHealth()+1e-4&&F.flash>.5)barHit={trail:F.trail,ratio:h.Health()/h.MaxHealth(),flash:F.flash,burst:R.bossBurst.text};
+  const hp=h.Health(),readout=R.bossHealth.text;step(1,33);sample();
+  // Jack has his own compact panel (r.drawJackPanel): its HP readout must follow the hits
+  if(!barHit&&h.Health()<hp){const before=readout;step(1,1);barHit={before,after:R.bossHealth.text,health:h.Health()};if(before===barHit.after&&n<500)barHit=null;}
   if(mode==='shot'&&n>120&&HN.live.length>=4){const cam=S.getLayer('');cam.setCameraX(e.getCenterXInScene());cam.setCameraY(e.getCenterYInScene());cam.setCameraZoom(2.2);step(1,1);shotTaken=true;break;}
  }
  if(mode==='shot')return{checks,mode,info:{...info,live:HN.live.length,shot:shotTaken}};
@@ -60,10 +61,9 @@
  ok(seen.onMob>0&&seen.onMob>=seen.offMob*4,'numbers appear on the mob being hit ('+seen.onMob+' on / '+seen.offMob+' off)');
  // boss bar
  ok(R.bossUI.visible&&R.bossBar&&R.bossName.text.includes('JACK'),'boss bar shows Jack');
- ok(!!barHit&&barHit.trail>barHit.ratio&&barHit.flash>.5,'a hit on Jack flashes the bar and leaves a lagging damage trail');
- ok(!!barHit&&/^-\d+$/.test(barHit.burst),'a running damage counter ('+barHit?.burst+') sits beside the bar');
+ ok(!!barHit&&barHit.before!==barHit.after,'a hit on Jack moves the HP readout ('+barHit?.before+' -> '+barHit?.after+')');
  info.overlaps=[...overlaps];ok(barFrames>50&&!overlaps.size,'no boss bar text overlaps another over '+barFrames+' frames (name, subtitle, HP, hint, damage counter)');
- ok(/\d+ \/ \d+ +\d+%/.test(R.bossHealth.text),'HP readout shows current / max and percent ('+R.bossHealth.text+')');
+ ok(/[\d,.]+ \/ [\d,.]+\D+\d+%/.test(R.bossHealth.text),'HP readout shows current / max and percent ('+R.bossHealth.text+')');
  if(mode==='shot-bar'){step(2);return{checks,mode,info};}
  // pool and cleanup: the system never leaks text objects
  const box=HN.box.children.length;for(let n=0;n<60;n++)step(1,50);ok(HN.live.length<=HN.max&&HN.box.children.length<=HN.max,'live hit numbers stay under the cap ('+HN.live.length+' live, '+box+' drawn at peak)');

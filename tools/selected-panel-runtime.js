@@ -40,7 +40,7 @@ sv.get("TowerUIConsumesClick").setBoolean(pointer);
 ui.screenRect=selected?{x:sx,y:sy,w:w*scale,h:h*scale}:null;
 const canFuse=scene.__fusion?.eligible(selected)||false;
 const evolved=!!evolution?.type(selected);
-const hover=!selected||modal?"":canFuse&&inside(16,584,288,26)?'Fusion':inside(16,h-66,w-32,48)?"Sell":inside(278,12,26,26)?"Close":
+const hover=!selected||modal?"":canFuse&&inside(16,577,288,38)?'Fusion':inside(16,h-66,w-32,48)?"Sell":inside(278,12,26,26)?"Close":
  evolved&&evolution.tier(selected)<3&&inside(16,470,288,110)?'Evolve':!evolved&&inside(16,314,140,270)?"Path1":!evolved&&inside(164,314,140,270)?"Path2":pointer?"Panel":"";
 if(down&&!ui.wasDown){ui.pressed=hover;ui.pressedTower=selected?selected.getVariables().get("TowerId").getAsNumber():0;}
 if(!down&&ui.wasDown&&selected&&!modal&&ui.pressed===hover&&ui.pressedTower===selected.getVariables().get("TowerId").getAsNumber()) {
@@ -106,6 +106,8 @@ ui.render=()=>{
       const title=upgrade.Name;
       const name=text("upgradeName"+i,title,x+10,y+138,120,12,"237;224;255",true);name.setTextAlignment("center");
       const desc=text("description"+i,upgrade.PanelDescription||upgrade.Description,x+10,y+174,120,11,"184;174;208");desc.setTextAlignment("center");
+      // long descriptions (three lines and more) move up under the name instead of running behind the button
+      desc.setY(Math.max(name.getY()+name.getHeight()+2,Math.min(y+174,y+220-desc.getHeight())));
       panel("purchase"+i,x+10,y+222,120,34,locked?"130;105;157":"255;255;255","SelectedPanelPlaque",3);
       const status=max?"MAX LEVEL":locked?"LOCKED":upgrade.Cost+" GOLD";
       const label=text("cost"+i,status,x+14,y+232,112,12,locked?"201;181;224":!max&&!affordable?"255;130;164":"229;226;255",true);label.setTextAlignment("center");
@@ -119,8 +121,8 @@ ui.render=()=>{
       ui.cards.push({path:i+1,level,locked,max,affordable,background,icon,name,cost:label});
     });
     if(scene.__fusion?.eligible(tower)){
-      ui.fusionButton=panel('fusion',16,584,288,26,hover==='Fusion'?'207;222;255':'255;255;255','SelectedPanelPlaque',3);
-      text('fusionLabel','FUSION  /  CELESTIAL ASCENSION',35,592,260,11,'207;224;255',true);
+      ui.fusionButton=panel('fusion',16,577,288,38,hover==='Fusion'?'207;222;255':'255;255;255','SelectedPanelPlaque',3);
+      text('fusionLabel','FUSION  /  CELESTIAL ASCENSION',35,589,260,11,'207;224;255',true);
     }else{ui.fusionButton=null;text("lockHint","Specialization caps the other path at Lv2.",24,593,272,11,"167;151;195");}
   } else{
     const current=evolution.stats(evolutionId,tier),maxTier=evolution.maxTier(evolutionId),tierName=t=>evolution.tierLabel(evolutionId,t),next=tier<maxTier?evolution.stats(evolutionId,tier+1):null;
@@ -150,5 +152,5 @@ ui.render=()=>{
   panel("sell",16,h-66,w-32,48,hover==="Sell"?"187;222;255":"255;255;255","SelectedPanelPlaque",3);
   text("sellText","SELL",30,h-49,90,14,"230;222;255",true);
   const sell=text("sellValue",sellValue+" GOLD",154,h-49,132,14,"230;222;255",true);sell.setTextAlignment("right");
-  text("hint","Empty map / ESC to close",83,h-14,220,10,"161;146;185");
+  const hint=text("hint","Empty map / ESC to close",50,h-22,220,9,"161;146;185");hint.setTextAlignment("center");
 };

@@ -1,6 +1,6 @@
 // Astral Refinery QA on real Chapter 1 missions (run with --levels). Modes:
 //   restore  (1-3): blocking, selection, panel, denial feedback, single deduction, real wave payouts, upgrade timing, no duplicates
-//   midwave  (1-4): a ruin restored after a wave started is not paid for that wave, only for the next one
+//   midwave  (1-3): a ruin restored after a wave started is not paid for that wave, only for the next one
 //   clear    (1-2): clearing a ruin charges once, removes the blocker, leaves the foundation buildable, no income
 //   visual-ruin / visual-t1 / visual-t3 (1-3): leave the scene in that state with the panel open for a screenshot
 (async()=>{
@@ -13,7 +13,7 @@
  const enter=async name=>{const old=S;for(let n=0;n<400;n++){step();if(stack.getCurrentScene()!==old&&stack.getCurrentScene()?.getName()===name)break;await wait(4);}S=stack.getCurrentScene();step(6);ok(S!==old&&S.getName()===name,'Native scene transition '+name);};
  step(5);const C=G.__campaign;
  C.save.PrologueDone=true;C.save.Completed=Object.fromEntries(C.config.Levels.map(l=>[l.Id,true]));
- const level=mode==='midwave'?'1-4':mode==='clear'?'1-2':'1-3';
+ const level=mode==='midwave'?'1-3':mode==='clear'?'1-2':'1-3';
  const U=S.__levelsUI;U.chooseChapter(1);U.chooseLevel(level);step(3);click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2,'CampaignUI');
  await enter('Game Scene');await wait(200);step(4);
  {const ms=S.__missionStory,run=S.__campaignRun,ui=b=>click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2,'CampaignUI');   // 1-2 opens with its arrival scene on every launch: pass it as a player does

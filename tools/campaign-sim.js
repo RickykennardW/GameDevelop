@@ -8,6 +8,7 @@
 //   mixed    standard mixed defense without refineries: all three towers, crosspath 2 then main path
 //   mixedref mixed + restores refineries early and upgrades them while they can still pay back
 //   star | bloom | prism   one tower type only
+//   spam     un-upgraded Star Cannons only, as many as Gold and space allow (are upgrades worth their price?)
 //   upgrade  few towers (3), pushed hard into upgrades
 //   gravity  Gravity Spires only;  mixedgravity  Star + Gravity + Prism;  gravityfusion  like fusion, Star 5-2 + Gravity 2-5 = Graviton Destroyer
 //   mixedsupport / beginnersupport   the same policy with exactly one Gravity Spire (as tower 4 / tower 3)
@@ -31,6 +32,8 @@
  for(const id of ids){
   const U=S.__levelsUI,level=C.config.Levels.find(l=>l.Id===id);U.chooseChapter(level.Chapter);U.chooseLevel(id);step(3);
   click(U.launch.rect.x+U.launch.rect.w/2,U.launch.rect.y+U.launch.rect.h/2);await enter('Game Scene');await wait(60);
+  // Story stages hold the waves until their scene is over: pass it as a player does (SKIP / NEXT).
+  const pass=()=>{const ms=S.__missionStory;for(let n=0;n<4000&&ms&&!ms.none&&!S.__campaignRun.canStart(1)&&!S.__campaignRun.finished;n++){const b=ms.skip?.visible&&ms.skip.rect?ms.skip:ms.d?.root.visible&&ms.d.next?.rect?ms.d.next:null;if(b)click(b.rect.x+b.rect.w/2,b.rect.y+b.rect.h/2);else step();}};pass();
   const R=S.__campaignRun,V=S.getVariables(),P=S.__freePlacement,shop=S.__towerShopUI,F=S.__fusion,ev=S.__fusionEvolution,RF=S.__refinery;
   const sys={StarCannonTower:S.__starCannon,NebulaBloomTower:S.__nebulaBloom,SolarPrismTower:S.__solarPrism,GravitySpireTower:S.__gravitySpire};
   const get=n=>S.getObjects(n),num=k=>V.get(k).getAsNumber(),waves=R.level.Waves.length,chapter=R.level.Chapter;
@@ -61,7 +64,7 @@
    if(num('Money')!==before-c)return false;spend.upgrade+=c;log.push({w:num('Wave')+1,a:'up',t:tw.getName(),path});return true;};
   const lv=(tw,p)=>tw.getVariables().get('Path'+p+'Level').getAsNumber();
   // Strategy parameters.
-  const cfg={beginner:{types:[T.star,T.prism,T.bloom],cap:2+chapter,maxTier:2},low2:{types:[T.star],cap:2,upgrades:false},low2u:{types:[T.star],cap:2},mixed:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2},
+  const cfg={spam:{types:[T.star],cap:60,upgrades:false},beginner:{types:[T.star,T.prism,T.bloom],cap:2+chapter,maxTier:2},low2:{types:[T.star],cap:2,upgrades:false},low2u:{types:[T.star],cap:2},mixed:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2},
    mixedref:{types:[T.star,T.bloom,T.prism],cap:4+chapter*2,refinery:true},star:{types:[T.star],cap:4+chapter*2},bloom:{types:[T.bloom],cap:4+chapter*2},
    prism:{types:[T.prism],cap:4+chapter*2},upgrade:{types:[T.star,T.prism,T.bloom],cap:3},fusion:{types:[T.star,T.bloom,T.prism],cap:3+chapter,fusion:true,refinery:true},
    gravity:{types:[T.gravity],cap:4+chapter*2},mixedgravity:{types:[T.star,T.gravity,T.prism],cap:4+chapter*2},gravityfusion:{types:[T.star,T.gravity,T.bloom],cap:3+chapter,fusion:true,refinery:true},
@@ -94,7 +97,7 @@
    return false;
   };
   const evolve=()=>{for(const tw of fusions()){const id=ev.type(tw),next=ev.tier(tw)+1,st=next<=ev.maxTier(id)&&ev.stats(id,next);if(st&&num('Money')>=st.Cost){const b=num('Money');if(ev.upgrade(tw)){spend.evolution+=b-num('Money');log.push({w:num('Wave')+1,a:'evolve',tier:next});return true;}}}return false;};
-  let refWave=-1;const wantTowers=()=>Math.min(cfg.cap,Math.max(1,Math.ceil(cfg.cap*(.3+.75*num('Wave')/waves))));
+  let refWave=-1;const wantTowers=()=>strategy==='spam'?60:Math.min(cfg.cap,Math.max(1,Math.ceil(cfg.cap*(.3+.75*num('Wave')/waves))));
   const refine=()=>{
    if(!cfg.refinery||!RF)return false;const w=num('Wave'),left=waves-w;
    for(const {o,s} of refineries()){
@@ -129,7 +132,7 @@
   };
   const rows=[];let won=false;
   for(const spec of R.level.Waves){
-   invest();const lives0=num('Lives'),money0=num('Money'),kill0=gold.kill;R.pendingWave=true;step(2);
+   invest();for(let n=0;n<3000&&!R.canStart(spec.Number);n++){const ms=S.__missionStory,k=ms?.skip?.visible&&ms.skip.rect?ms.skip:ms?.d?.root.visible&&ms.d.next?.rect?ms.d.next:null;if(k)click(k.rect.x+k.rect.w/2,k.rect.y+k.rect.h/2);else step();}const lives0=num('Lives'),money0=num('Money'),kill0=gold.kill;R.pendingWave=true;step(2);
    let t=0;for(let k=0;k<40000&&num('LastRewardedWave')<spec.Number&&!V.get('GameOver').getAsBoolean();k++){step(1,STEP,false);const d=S.getTimeManager().getElapsedTime()/1000;t+=d;active+=d;if(k%400===0)await wait(0);}
    step(4,STEP,false); // let same-wave payouts (refinery income lands one frame after the clear reward) settle before investing
    const paid=num('LastRewardedWave')>=spec.Number;

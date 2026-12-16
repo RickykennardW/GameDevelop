@@ -20,7 +20,7 @@
   for(const level of C.config.Levels){
    await launch(level.Id);const R=S.__campaignRun,V=S.getVariables(),K=S.__creatures,allowed=NOVA.includes(level.Id),names=new Set();
    for(let w=1;w<=level.Waves.length;w++){const plan=R.wavePlan(w),spec=level.Waves[w-1],boss=spec.Boss?1:0;plan.queue.slice(boss).forEach(t=>names.add(t));
-    if(plan.queue.length!==boss+Object.values(spec.Enemies).reduce((a,b)=>a+b,0))throw Error('wave size '+level.Id+' '+w);}
+    if(!level.Survival&&plan.queue.length!==boss+Object.values(spec.Enemies).reduce((a,b)=>a+b,0))throw Error('wave size '+level.Id+' '+w);}
    R.started.clear();info[level.Id]=[...names];
    const legal=[...names].every(t=>level.Chapter===1?ORDER.includes(t):K.config.Types[t]?.Chapter===level.Chapter);
    ok(legal&&names.has('Basic')===allowed,level.Id+': waves hold only this chapter\'s enemies, Nova Wisp '+(allowed?'present':'absent')+' ('+[...names].join(', ')+')');
@@ -28,6 +28,7 @@
    // developer test targets
    {const d=S.__developerCheats||S.__devCheats;if(!level.Survival&&d?.spawn('dummy')){step(2);const t=enemies().filter(e=>e.__devDummy);if(!t.length)throw Error(level.Id+': no test target appeared; enemies '+enemies().map(typeOf)+' finished '+R.finished+' phase '+S.__missionStory?.phase);ok(t.length===1&&(typeOf(t[0])==='Basic')===allowed,level.Id+': a developer test target is a '+typeOf(t[0]));const hp=t[0].getBehavior('Health');if(hp.FlatDamageReduction()!==0||hp.Health()!==hp.MaxHealth())throw Error('dummy stats');t[0].deleteFromScene();step(2);}else info.noDummy=(info.noDummy||0)+1;}
    // a queue filled with Nova Wisps by anything else (timed spawn, boss reserves, scripts)
+   if(level.Survival){await back();continue;}   // the 1-4 evacuation owns its spawns (tools/outpost-runtime.js)
    const made=await spawn(['Basic','Basic'],50);ok(made.length===2&&made.every(e=>(typeOf(e)==='Basic')===allowed&&!!e.__novaState===allowed),level.Id+': a forced Nova Wisp queue spawns '+made.map(typeOf).join(', '));
    // enemies created directly, without a type, by a script (the native default is a Nova Wisp)
    const raw=S.createObject('Enemy');raw.setPosition(900,500);S.__novaWisp.ensure(raw);ok((typeOf(raw)==='Basic')===allowed,level.Id+': an untyped enemy becomes '+typeOf(raw));raw.deleteFromScene();

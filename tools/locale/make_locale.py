@@ -872,6 +872,19 @@ SECTIONS.append(('chapter_end', [
     ('CHAPTER 3 — AETHERGROVE', 'BAB 3 — AETHERGROVE'), ('CHAPTER 4 — FROSTVOID', 'BAB 4 — FROSTVOID'), ('CHAPTER 5 — CELESTIAL NEXUS', 'BAB 5 — CELESTIAL NEXUS'),
 ]))
 
+# Texts found untranslated on screen by the 2026-12-16 audit (Fusion sidebar, tower status line, audio panel, Archive footer).
+SECTIONS.append(('audit', [
+    ('DEFEAT', 'KALAH'), ('Select', 'Pilih'), ('Cancel / ESC', 'Batal / ESC'), ('TACTICAL  /  {n}\u00d7', 'TAKTIS  /  {n}\u00d7'),
+    ('Outside Fusion Zone', 'Di luar Zona Fusion'), ('Path blocked', 'Jalur terhalang'), ('Occupied', 'Sudah terisi'), ('Blocked by obstacle', 'Terhalang rintangan'),
+    ('Blocked by Ruins', 'Terhalang Reruntuhan'), ('Insufficient Gold', 'Gold tidak cukup'), ('Move onto the map', 'Arahkan ke peta'), ('Choose a compatible tower', 'Pilih menara yang cocok'),
+    ('Place near either source tower', 'Letakkan dekat salah satu menara sumber'), ('Hybrid Fusion Archive Updated', 'Arsip Fusion Hibrida Diperbarui'), ('NEW VARIANT', 'VARIAN BARU'),
+    ('SCROLL EACH PANEL / ESC TO CLOSE', 'GULIR TIAP PANEL / ESC UNTUK MENUTUP'),
+    ('CONTINUOUS BEAM / FIRST', 'SINAR TERUS / TERDEPAN'), ('EVERY {a}TH: LANCE / {n} IMPACTS', 'TIAP KE-{a}: TOMBAK / {n} HANTAMAN'), ('EVERY {a}TH: NOVA / {n}% DAMAGE', 'TIAP KE-{a}: NOVA / {n}% DAMAGE'),
+    ('AOE {n}px / SPORES {n} PER {n}s', 'AREA {n}px / SPORA {n} PER {n} dtk'), ('AOE {n}px / LOCKED IMPACT POINT', 'AREA {n}px / TITIK HANTAM TERKUNCI'), ('{n} TARGETS', '{n} TARGET'),
+    ('MASTER', 'UTAMA'), ('MUSIC', 'MUSIK'), ('INTERFACE', 'ANTARMUKA'), ('MUTE MUSIC', 'BISUKAN MUSIK'), ('UNMUTE MUSIC', 'BUNYIKAN MUSIK'), ('MUTE SFX', 'BISUKAN SFX'), ('UNMUTE SFX', 'BUNYIKAN SFX'),
+    ('Saved on this device', 'Tersimpan di perangkat ini'), ('Settings for this session', 'Pengaturan untuk sesi ini'), ('AUTO ON', 'OTO NYALA'), ('AUTO OFF', 'OTO MATI'),
+]))
+
 
 def slug(s):
     return re.sub(r'_+', '_', re.sub(r'[^a-z0-9]+', '_', s.lower())).strip('_')[:56] or 'x'

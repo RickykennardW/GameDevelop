@@ -81,7 +81,6 @@ if(!f){
   const cy=y+bodyHeight+10,button=f.ensure('cancel','SelectedPanelPlaque',4);button.setPosition(x,cy);button.setWidth(w);button.setHeight(40);button.setColor('210;190;248');button.hide(false);
   const label=f.ensure('cancelText','IndexText',5);label.setString('Cancel / ESC');label.setCharacterSize(14);label.setBold(true);label.setTextAlignment('center');label.setWrapping(true);label.setWrappingWidth(w);label.setColor('246;235;255');label.setPosition(x,cy+11);label.hide(false);
   f.cancelRect={x,y:cy,w,h:40};f.bannerRect={x,y,w,h:bodyHeight+50};f.hudGraphics.clear();
-  f.hudGraphics.lineStyle(1,0xd8ba7d,.95).moveTo(header.x+13,header.y+21).lineTo(header.x+18,header.y+15).lineTo(header.x+23,header.y+21).lineTo(header.x+18,header.y+27).closePath();
   if(sidebar.maxScroll)f.hudGraphics.lineStyle(2,0xb9a0d6,.6).moveTo(x+w+5,y+3).lineTo(x+w+5,y+bodyHeight-3);
  };
  f.alive=(t,id)=>!!t&&t.getUniqueId()===id&&get(t.getName()).includes(t);

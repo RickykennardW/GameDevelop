@@ -4843,7 +4843,7 @@
         {
           "name": "BaseDamage",
           "type": "number",
-          "value": 50
+          "value": 40
         },
         {
           "name": "BaseInterval",
@@ -4887,27 +4887,27 @@
             {
               "name": "1",
               "type": "number",
-              "value": 0.15
+              "value": 0.45
             },
             {
               "name": "2",
               "type": "number",
-              "value": 0.3
+              "value": 0.65
             },
             {
               "name": "3",
               "type": "number",
-              "value": 0.4
+              "value": 0.8
             },
             {
               "name": "4",
               "type": "number",
-              "value": 0.55
+              "value": 0.95
             },
             {
               "name": "5",
               "type": "number",
-              "value": 0.75
+              "value": 1.2
             }
           ]
         },
@@ -5163,7 +5163,7 @@
                         {
                           "name": "Description",
                           "type": "string",
-                          "value": "+15% base damage."
+                          "value": "+45% base damage."
                         },
                         {
                           "name": "Icon",
@@ -5189,7 +5189,7 @@
                         {
                           "name": "Description",
                           "type": "string",
-                          "value": "+30% total base damage."
+                          "value": "+65% total base damage."
                         },
                         {
                           "name": "Icon",
@@ -5215,7 +5215,7 @@
                         {
                           "name": "Description",
                           "type": "string",
-                          "value": "Every 4th shot: 175% damage + nova splash. +40% total damage."
+                          "value": "Every 4th shot: 175% damage + nova splash. +80% total damage."
                         },
                         {
                           "name": "Icon",
@@ -5241,7 +5241,7 @@
                         {
                           "name": "Description",
                           "type": "string",
-                          "value": "Nova fractures 20% base armor for 3s. +55% total damage."
+                          "value": "Nova fractures 20% base armor for 3s. +95% total damage."
                         },
                         {
                           "name": "Icon",
@@ -5267,7 +5267,7 @@
                         {
                           "name": "Description",
                           "type": "string",
-                          "value": "Every 4th shot: lance pierces 3; each hit explodes. +75% total damage."
+                          "value": "Every 4th shot: lance pierces 3; each hit explodes. +120% total damage."
                         },
                         {
                           "name": "Icon",
@@ -520768,7 +520768,7 @@
             "// One reference world, independent of monitor resolution. Fullscreen changes the",
             "// world camera, not route density. World units, footprints and combat ranges stay intact.",
             "const map = scene.getLayer(\"\");",
-            "const hudFullWidth = 356;",
+            "const survivalHUD = !!scene.__campaignRun?.level.Survival, hudFullWidth = survivalHUD ? 236 : 356;   // 1-4 has a countdown instead of waves: no empty third cell",
             "const compactHUD = gameAreaRight < (hudFullWidth + 32) * uiScale;",
             "const hudHeight = (compactHUD ? 104 : 44) * uiScale;",
             "const safeTop = 16 * uiScale + hudHeight + 20;",
@@ -520932,7 +520932,7 @@
             "// On narrow windows the compartments stack. All values stay dynamic (native Money / Lives / Wave text).",
             "const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight / uiScale - 32)) : hudFullWidth;",
             "rect(\"HUDPanel\", offsetX + 16, 16, hudWidth, hudHeight / uiScale);",
-            "ui.hudColumns = compactHUD ? null : [[16, 152], [152, 244], [244, hudFullWidth]];",
+            "ui.hudColumns = compactHUD ? null : survivalHUD ? [[16, 152], [152, hudFullWidth + 16], [hudFullWidth + 16, hudFullWidth + 16]] : [[16, 152], [152, 244], [244, hudFullWidth]];",
             "const hudRowY = i => compactHUD ? 16 + 6 + 15 + i * 30 : 16 + 22;",
             "get(\"HUDIcon\").forEach((o, i) => { o.setWidth(26); o.setHeight(26); o.setPosition(offsetX + 16 + (compactHUD ? 12 : [14,150,242][i]), hudRowY(i) - 13); });",
             "for (const [i,name] of [\"MoneyText\",\"LivesText\",\"WaveText\"].entries()) {",
@@ -521064,7 +521064,7 @@
             "  // Play: gold primary button. It starts the next wave, and calls it early while a wave is being fought.",
             "  const play = ui.playState = control.state(), ended = play.id === \"ended\", usable = play.enabled || play.id === \"next\";",
             "  const playPressed = ui.wasDown && ui.pressedControl === \"Play\" && ui.overPlay && play.enabled;",
-            "  const playText = { play: \"PLAY\", next: \"NEXT WAVE\", limit: \"NEXT WAVE\", boss: \"NEXT WAVE\", story: \"NEXT WAVE\", final: \"FINAL WAVE\", survival: \"SURVIVE\", ended: number(\"Lives\") > 0 ? \"COMPLETE\" : \"GAME OVER\" }[play.id];",
+            "  const playText = { play: \"PLAY\", next: \"NEXT WAVE\", limit: \"NEXT WAVE\", boss: \"NEXT WAVE\", story: \"NEXT WAVE\", final: \"FINAL WAVE\", survival: \"SURVIVE\", ended: number(\"Lives\") > 0 ? \"COMPLETE\" : \"DEFEAT\" }[play.id];",
             "  first(\"ShopPlayButton\").setOpacity(usable ? 255 : 225);",
             "  first(\"ShopPlayButton\").setColor(!usable ? \"176;168;158\" : playPressed ? \"214;196;160\" : ui.overPlay ? \"255;250;236\" : \"236;228;214\");",
             "  if (first(\"ShopPlayButton\").hasBehavior(\"Effect\")) first(\"ShopPlayButton\").getBehavior(\"Effect\").enableEffect(\"Outline\", false);",
@@ -521080,7 +521080,7 @@
             "  const auto = control.auto;",
             "  for (const o of ui.options) {",
             "    const pressed = ui.wasDown && ui.pressedControl === o.id && ui.overOption === o.id, hot = ui.overOption === o.id, isAuto = o.id === \"Auto\";",
-            "    o.text.hide(!o.rect || fusion); if (!o.rect) continue;",
+            "    o.text.hide(!o.rect); o.text.setOpacity(fusion ? 100 : 255); if (!o.rect) continue;",
             "    o.button.setColor(pressed ? \"200;196;210\" : hot ? \"255;255;255\" : isAuto && auto ? \"236;222;255\" : \"226;224;236\");",
             "    bold(o.text, true); o.text.setColor(isAuto ? auto ? \"255;236;190\" : \"164;156;178\" : \"246;232;200\"); o.text.__tracking = .4;",
             "    const value = isAuto ? auto ? \"AUTO ON\" : \"AUTO OFF\" : control.speed + \"\\u00d7\", mid = o.rect[0] + o.rect[2] / 2;",
@@ -521094,7 +521094,8 @@
             "  indexIcon.setWidth(iconSize); indexIcon.setHeight(iconSize);",
             "  indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + 23 - iconSize / 2);",
             "  const indexLabel = first(\"ShopIndexLabel\");",
-            "  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? \"255;236;190\" : \"222;206;168\"); indexLabel.__tracking = .8; label(indexLabel, \"ARCHIVES\", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(fusion); }",
+            "  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? \"255;236;190\" : \"222;206;168\"); indexLabel.__tracking = .8; label(indexLabel, \"ARCHIVES\", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(false); indexLabel.setOpacity(fusion ? 100 : 255); }",
+            "  if (fusion) { first(\"ShopPlayButton\").setOpacity(120); first(\"ShopPlayLabel\").setOpacity(140); indexIcon.setOpacity(110); } else { first(\"ShopPlayLabel\").setOpacity(255); indexIcon.setOpacity(255); }",
             "  first(\"ShopScrollThumb\").setOpacity(maxScroll > 0 ? 255 : 0);   // a list that fits shows only the slim track",
             "};"
           ],
@@ -521460,7 +521461,6 @@
             "  const cy=y+bodyHeight+10,button=f.ensure('cancel','SelectedPanelPlaque',4);button.setPosition(x,cy);button.setWidth(w);button.setHeight(40);button.setColor('210;190;248');button.hide(false);",
             "  const label=f.ensure('cancelText','IndexText',5);label.setString('Cancel / ESC');label.setCharacterSize(14);label.setBold(true);label.setTextAlignment('center');label.setWrapping(true);label.setWrappingWidth(w);label.setColor('246;235;255');label.setPosition(x,cy+11);label.hide(false);",
             "  f.cancelRect={x,y:cy,w,h:40};f.bannerRect={x,y,w,h:bodyHeight+50};f.hudGraphics.clear();",
-            "  f.hudGraphics.lineStyle(1,0xd8ba7d,.95).moveTo(header.x+13,header.y+21).lineTo(header.x+18,header.y+15).lineTo(header.x+23,header.y+21).lineTo(header.x+18,header.y+27).closePath();",
             "  if(sidebar.maxScroll)f.hudGraphics.lineStyle(2,0xb9a0d6,.6).moveTo(x+w+5,y+3).lineTo(x+w+5,y+bodyHeight-3);",
             " };",
             " f.alive=(t,id)=>!!t&&t.getUniqueId()===id&&get(t.getName()).includes(t);",
@@ -521840,7 +521840,7 @@
             "   B.lineStyle(1.2*s,gold,.85).drawRoundedRect(bx-2*s,by-2*s,bw+4*s,bh+4*s,4*s).lineStyle(0);",
             "   r.bossName.text=(scene.__missionStory?.bossTitle||b.config.Name).toUpperCase();r.bossName.style.fontSize=font(16,11);r.bossName.anchor.set(0,.5);r.bossName.position.set(bx,y-16*s);",
             "   r.bossSub.text=joker?scene.__joker.phaseName(e):ace?'THE FROST EXECUTIONER':king?'THE CONQUEROR':queen?'THE DROWNED SOVEREIGN':jack?'THE RIFT COMMANDER':'CHAPTER '+level.Chapter+' BOSS';r.bossSub.style.fontSize=font(9,7);r.bossSub.style.fill=joker?0xd8a8ff:jack?0xff8f86:0xb6a3e6;r.bossSub.anchor.set(1,.5);r.bossSub.position.set(bx+bw,by+bh+12*s);",
-            "   r.bossHealth.text=Math.ceil(hp)+' / '+max+'   '+Math.ceil(ratio*100)+'%';r.bossHealth.style.fontSize=font(10,8);r.bossHealth.style.fontWeight='bold';r.bossHealth.position.set(bx+bw/2,by+bh/2);",
+            "   r.bossHealth.text=Math.ceil(hp)+' / '+max+'   '+Math.ceil(ratio*100)+'%';r.bossHealth.style.fontSize=font(10,8);r.bossHealth.style.fontWeight='bold';r.bossHealth.style.fill=0xffffff;r.bossHealth.style.stroke=0x05060f;r.bossHealth.style.strokeThickness=3*s;r.bossHealth.position.set(bx+bw/2,by+bh/2);",
             "   r.bossHint.text=e.__jackState?scene.__jack.hint(e):e.__queenState?scene.__queen.hint(e):e.__kingState?scene.__king.hint(e):e.__aceState?scene.__ace.hint(e):e.__jokerState?scene.__joker.hint(e):e.__golemState.casting?'VOID PULSE - CASTING':r.now<b.shieldUntil?'NEBULA SHIELD ACTIVE':r.now<b.surgeUntil&&b.config.SurgeMultiplier>1?'HORIZON SURGE':b.age<3?'BOSS INBOUND - HOLD THE FINISH':r.now<(b.reservesNoticeUntil||0)?'REINFORCEMENTS INBOUND':b.config.Reserves.length&&!b.reservesQueued?'REINFORCEMENTS AT 50% HP':'DESTROY BEFORE IT REACHES THE FINISH';",
             "   const urgent=/IMMINENT|SUMMON|CASTING|SHIELD|INBOUND/.test(r.bossHint.text);r.bossHint.style.fontSize=font(10,8);r.bossHint.style.fill=urgent?0xffb08a:0xc0c4dc;r.bossHint.alpha=urgent?.75+.25*Math.sin(r.realAge*8):1;r.bossHint.anchor.set(0,.5);r.bossHint.position.set(bx,by+bh+12*s);",
             "   const ba=F.burstAge<1.2?1:Math.max(0,1-(F.burstAge-1.2)/.4);r.bossBurst.visible=F.burst>0&&ba>0&&scene.__hitNumbers?.enabled!==false;r.bossBurst.text='-'+Math.round(F.burst);r.bossBurst.style.fontSize=font(14,10);r.bossBurst.anchor.set(1,.5);r.bossBurst.style.fill=jack?0xffb4a0:0xe6d2ff;r.bossBurst.alpha=ba;r.bossBurst.scale.set(1+.35*Math.max(0,1-F.burstAge*6));r.bossBurst.position.set(bx+bw,y-15*s);",
@@ -528246,7 +528246,7 @@
             " const toPlay=()=>{clearStage();D.veil.v=D.veil.to=0;D.song=undefined;M.audioDuck(1);atPosts();D.ready=true;D.phase='play';M.phase='';M.lines=null;M.d.root.visible=false;D.cam=null;M.cameraReach=0;M.caveCamera=null;scene.__cameraFocus=null;};",
             " const enable=()=>{if(D.ready)return;quiet();M.shieldOn=true;M.shieldFade=0;sound('ShieldActivate');toPlay();M.afterIntro();};",
             " const seen=C.save.StoryCutscenes==='first'&&!!C.save.Story['Mission'+run.level.Id];   // tools/balance-browser.py: test runs go straight to the battle",
-            " const event=script.Event;D.eventDone=!event||!!(event.Flag&&C.save[event.Flag]);",
+            " const event=script.Event;D.eventDone=!event||seen||!!(event.Flag&&C.save[event.Flag]);",
             " D.holds=wave=>!D.ready||D.phase!=='play'||!D.eventDone&&wave===event.Before;",
             " const endEvent=()=>{quiet();applyFlags([event.Flag]);D.eventDone=true;toPlay();D.recall=null;};",
             " const finish=()=>{",
@@ -528530,7 +528530,7 @@
                 "for(const r of index.chapterRects){",
                 " const s=roster.find(v=>v.chapter===r.chapter),shut=s&&!seen(s.chapter),active=r.chapter===index.chapter,ids=s?s.ids.filter(id=>discovery.ids.includes(id)):[];",
                 " box('IndexUI',r,active?0x302446:hover===r.name&&!shut?0x221c3d:0x14112a,active?C.gold:C.border,6);if(s&&!shut)g.lineStyle(0).beginFill(s.glow,active?1:.6).drawRect(r.x+8,r.y+r.h-4,r.w-16,1.5).endFill();",
-                " text('chapterText'+r.chapter,!s?'ALL':shut?(narrow?'?':'SEALED'):narrow?String(s.chapter):s.name,r.x+(narrow?r.w/2-(s?4:10):12),r.y+8,narrow?r.w:r.w-58,11,active?'234;216;170':shut?'105;100;128':C.muted,true);",
+                " const tab=text('chapterText'+r.chapter,!s?'ALL':shut?(narrow?'?':'SEALED'):narrow?String(s.chapter):s.name,r.x+(narrow?r.w/2-(s?4:10):12),r.y+8,narrow?r.w:r.w-58,11,active?'234;216;170':shut?'105;100;128':C.muted,true);if(tab.getHeight()>20){game.__typography.native(tab,8,{width:r.w-50,wrap:false});tab.setY(r.y+10);}   // one line in a small window",
                 " if(s&&!shut&&!narrow)text('chapterCount'+r.chapter,ids.filter(id=>discovery.has(id)).length+' / '+ids.length,r.x+r.w-42,r.y+9,40,10,'139;150;180');",
                 "}",
                 "const found=entries.filter(e=>!e.locked).length;",
@@ -528723,7 +528723,7 @@
                 "ui.screenRect=selected?{x:sx,y:sy,w:w*scale,h:h*scale}:null;",
                 "const canFuse=scene.__fusion?.eligible(selected)||false;",
                 "const evolved=!!evolution?.type(selected);",
-                "const hover=!selected||modal?\"\":canFuse&&inside(16,584,288,26)?'Fusion':inside(16,h-66,w-32,48)?\"Sell\":inside(278,12,26,26)?\"Close\":",
+                "const hover=!selected||modal?\"\":canFuse&&inside(16,577,288,38)?'Fusion':inside(16,h-66,w-32,48)?\"Sell\":inside(278,12,26,26)?\"Close\":",
                 " evolved&&evolution.tier(selected)<3&&inside(16,470,288,110)?'Evolve':!evolved&&inside(16,314,140,270)?\"Path1\":!evolved&&inside(164,314,140,270)?\"Path2\":pointer?\"Panel\":\"\";",
                 "if(down&&!ui.wasDown){ui.pressed=hover;ui.pressedTower=selected?selected.getVariables().get(\"TowerId\").getAsNumber():0;}",
                 "if(!down&&ui.wasDown&&selected&&!modal&&ui.pressed===hover&&ui.pressedTower===selected.getVariables().get(\"TowerId\").getAsNumber()) {",
@@ -528789,6 +528789,8 @@
                 "      const title=upgrade.Name;",
                 "      const name=text(\"upgradeName\"+i,title,x+10,y+138,120,12,\"237;224;255\",true);name.setTextAlignment(\"center\");",
                 "      const desc=text(\"description\"+i,upgrade.PanelDescription||upgrade.Description,x+10,y+174,120,11,\"184;174;208\");desc.setTextAlignment(\"center\");",
+                "      // long descriptions (three lines and more) move up under the name instead of running behind the button",
+                "      desc.setY(Math.max(name.getY()+name.getHeight()+2,Math.min(y+174,y+220-desc.getHeight())));",
                 "      panel(\"purchase\"+i,x+10,y+222,120,34,locked?\"130;105;157\":\"255;255;255\",\"SelectedPanelPlaque\",3);",
                 "      const status=max?\"MAX LEVEL\":locked?\"LOCKED\":upgrade.Cost+\" GOLD\";",
                 "      const label=text(\"cost\"+i,status,x+14,y+232,112,12,locked?\"201;181;224\":!max&&!affordable?\"255;130;164\":\"229;226;255\",true);label.setTextAlignment(\"center\");",
@@ -528802,8 +528804,8 @@
                 "      ui.cards.push({path:i+1,level,locked,max,affordable,background,icon,name,cost:label});",
                 "    });",
                 "    if(scene.__fusion?.eligible(tower)){",
-                "      ui.fusionButton=panel('fusion',16,584,288,26,hover==='Fusion'?'207;222;255':'255;255;255','SelectedPanelPlaque',3);",
-                "      text('fusionLabel','FUSION  /  CELESTIAL ASCENSION',35,592,260,11,'207;224;255',true);",
+                "      ui.fusionButton=panel('fusion',16,577,288,38,hover==='Fusion'?'207;222;255':'255;255;255','SelectedPanelPlaque',3);",
+                "      text('fusionLabel','FUSION  /  CELESTIAL ASCENSION',35,589,260,11,'207;224;255',true);",
                 "    }else{ui.fusionButton=null;text(\"lockHint\",\"Specialization caps the other path at Lv2.\",24,593,272,11,\"167;151;195\");}",
                 "  } else{",
                 "    const current=evolution.stats(evolutionId,tier),maxTier=evolution.maxTier(evolutionId),tierName=t=>evolution.tierLabel(evolutionId,t),next=tier<maxTier?evolution.stats(evolutionId,tier+1):null;",
@@ -528833,7 +528835,7 @@
                 "  panel(\"sell\",16,h-66,w-32,48,hover===\"Sell\"?\"187;222;255\":\"255;255;255\",\"SelectedPanelPlaque\",3);",
                 "  text(\"sellText\",\"SELL\",30,h-49,90,14,\"230;222;255\",true);",
                 "  const sell=text(\"sellValue\",sellValue+\" GOLD\",154,h-49,132,14,\"230;222;255\",true);sell.setTextAlignment(\"right\");",
-                "  text(\"hint\",\"Empty map / ESC to close\",83,h-14,220,10,\"161;146;185\");",
+                "  const hint=text(\"hint\",\"Empty map / ESC to close\",50,h-22,220,9,\"161;146;185\");hint.setTextAlignment(\"center\");",
                 "};"
               ],
               "parameterObjects": "",
@@ -532556,8 +532558,8 @@
                   },
                   "parameters": [
                     "Lives",
-                    "-",
-                    "1"
+                    "=",
+                    "max(0, Lives - 1)"
                   ]
                 }
               ]
@@ -533394,7 +533396,7 @@
             "  const hx = hud.getX(), hy = hud.getY(), hw = hud.getWidth(), hh = hud.getHeight(), base = hx - 16;",
             "  const cells = shop.hudColumns ? shop.hudColumns.map(([a, b]) => [base + a, hy, b - a, hh]) : [0, 1, 2].map(i => [hx, hy + 6 + i * 30, hw, 30]);",
             "  const glow = (cell, color, strength) => {",
-            "    if (strength <= 0) return;",
+            "    if (strength <= 0 || cell[2] <= 10) return;",
             "    const [x, y, w, ch] = cell;",
             "    for (let k = 0; k < 4; k++) h.beginFill(color, .07 * strength).drawRoundedRect(x + 5 + k * 2, y + 5 + k * 2, w - 10 - k * 4, ch - 10 - k * 4, 4).endFill();",
             "    h.lineStyle(1, color, .55 * strength).drawRoundedRect(x + 4, y + 4, w - 8, ch - 8, 4).lineStyle(0);",
@@ -533403,7 +533405,8 @@
             "  glow(cells[1], RED, g.pulse.lives);",
             "  glow(cells[2], VIOLET, g.pulse.wave);",
             "  if (shop.hudColumns) {",
-            "    for (const [a] of shop.hudColumns.slice(1)) {",
+            "    for (const [a, b] of shop.hudColumns.slice(1)) {",
+            "      if (b <= a) continue;",
             "      const x = base + a;",
             "      h.lineStyle(1, GOLD_DARK, .9).moveTo(x, hy + 9).lineTo(x, hy + hh - 9);",
             "      h.lineStyle(1, GOLD, .35).moveTo(x + 1, hy + 9).lineTo(x + 1, hy + hh - 9).lineStyle(0);",
@@ -533439,7 +533442,7 @@
             "  if (shop.overIndex && !fusion) h.lineStyle(1.5, GOLD_LIGHT, .3).drawRoundedRect(archive.getX() - 2, archive.getY() - 2, archive.getWidth() + 4, archive.getHeight() + 4, 9.5).lineStyle(0);",
             "",
             "  // ---------------------------------------------------------------- Wave, speed and Auto controls",
-            "  const c = g.controls; c.clear(); c.visible = !fusion;",
+            "  const c = g.controls; c.clear(); c.alpha = fusion ? .4 : 1;   // Fusion mode pauses these buttons: dimmed, never empty",
             "  const tri = (x, y, r, color) => c.beginFill(color).drawPolygon([x - r * .75, y - r, x + r * .85, y, x - r * .75, y + r]).endFill();",
             "  const ink = state.enabled ? 0x34220a : state.id === \"next\" ? 0x5a4526 : 0x281e14, ix = shop.playIconX, iy = shop.playIconY;",
             "  if (state.id === \"play\") tri(ix, iy, 7.5, ink);",

@@ -51,7 +51,7 @@ if (shop && first("HUDPanel")) {
   const hx = hud.getX(), hy = hud.getY(), hw = hud.getWidth(), hh = hud.getHeight(), base = hx - 16;
   const cells = shop.hudColumns ? shop.hudColumns.map(([a, b]) => [base + a, hy, b - a, hh]) : [0, 1, 2].map(i => [hx, hy + 6 + i * 30, hw, 30]);
   const glow = (cell, color, strength) => {
-    if (strength <= 0) return;
+    if (strength <= 0 || cell[2] <= 10) return;
     const [x, y, w, ch] = cell;
     for (let k = 0; k < 4; k++) h.beginFill(color, .07 * strength).drawRoundedRect(x + 5 + k * 2, y + 5 + k * 2, w - 10 - k * 4, ch - 10 - k * 4, 4).endFill();
     h.lineStyle(1, color, .55 * strength).drawRoundedRect(x + 4, y + 4, w - 8, ch - 8, 4).lineStyle(0);
@@ -60,7 +60,8 @@ if (shop && first("HUDPanel")) {
   glow(cells[1], RED, g.pulse.lives);
   glow(cells[2], VIOLET, g.pulse.wave);
   if (shop.hudColumns) {
-    for (const [a] of shop.hudColumns.slice(1)) {
+    for (const [a, b] of shop.hudColumns.slice(1)) {
+      if (b <= a) continue;
       const x = base + a;
       h.lineStyle(1, GOLD_DARK, .9).moveTo(x, hy + 9).lineTo(x, hy + hh - 9);
       h.lineStyle(1, GOLD, .35).moveTo(x + 1, hy + 9).lineTo(x + 1, hy + hh - 9).lineStyle(0);
@@ -96,7 +97,7 @@ if (shop && first("HUDPanel")) {
   if (shop.overIndex && !fusion) h.lineStyle(1.5, GOLD_LIGHT, .3).drawRoundedRect(archive.getX() - 2, archive.getY() - 2, archive.getWidth() + 4, archive.getHeight() + 4, 9.5).lineStyle(0);
 
   // ---------------------------------------------------------------- Wave, speed and Auto controls
-  const c = g.controls; c.clear(); c.visible = !fusion;
+  const c = g.controls; c.clear(); c.alpha = fusion ? .4 : 1;   // Fusion mode pauses these buttons: dimmed, never empty
   const tri = (x, y, r, color) => c.beginFill(color).drawPolygon([x - r * .75, y - r, x + r * .85, y, x - r * .75, y + r]).endFill();
   const ink = state.enabled ? 0x34220a : state.id === "next" ? 0x5a4526 : 0x281e14, ix = shop.playIconX, iy = shop.playIconY;
   if (state.id === "play") tri(ix, iy, 7.5, ink);

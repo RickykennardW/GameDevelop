@@ -782,7 +782,8 @@ def ground_tile_svg(kit, seed=3):
 
 
 def backdrop_svg(kit, seed=5):
-    """Chapter backdrop (1280x720): deep space with the chapter's nebula and floating isles."""
+    """Chapter backdrop (1280x720): deep space with the chapter's nebula. Only Emberfall keeps the old flat floating isles
+    (Chapter 1 art is locked); behind the rendered islands they read as unfinished shapes."""
     K = KITS[kit]; rng = random.Random(seed + len(kit)); a = K['accent']; g = K['glow']
     stars = ''.join(f'<circle cx="{rng.uniform(0,1280):.0f}" cy="{rng.uniform(0,720):.0f}" r="{rng.choice([.6,.9,1.3,1.8])}" fill="#fff" opacity="{rng.uniform(.3,.95):.2f}"/>' for _ in range(260))
     isles = ''
@@ -795,4 +796,4 @@ def backdrop_svg(kit, seed=5):
             f'<radialGradient id="n2" cx=".75" cy=".6" r=".55"><stop offset="0" stop-color="{a}" stop-opacity=".4"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>'
             f'<filter id="cl"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="4" seed="{seed}"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.55"/></filter></defs>'
             f'<rect width="1280" height="720" fill="#05040f"/><rect width="1280" height="720" fill="url(#n1)"/><rect width="1280" height="720" fill="url(#n2)"/>'
-            f'<rect width="1280" height="720" filter="url(#cl)" opacity=".25" style="mix-blend-mode:screen"/>{stars}{isles}</svg>')
+            f'<rect width="1280" height="720" filter="url(#cl)" opacity=".25" style="mix-blend-mode:screen"/>{stars}{isles if kit == 'emberfall' else ''}</svg>')

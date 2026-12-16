@@ -104,7 +104,7 @@ for(const r of index.tabRects){const active=r.name===index.category;box('IndexUI
 for(const r of index.chapterRects){
  const s=roster.find(v=>v.chapter===r.chapter),shut=s&&!seen(s.chapter),active=r.chapter===index.chapter,ids=s?s.ids.filter(id=>discovery.ids.includes(id)):[];
  box('IndexUI',r,active?0x302446:hover===r.name&&!shut?0x221c3d:0x14112a,active?C.gold:C.border,6);if(s&&!shut)g.lineStyle(0).beginFill(s.glow,active?1:.6).drawRect(r.x+8,r.y+r.h-4,r.w-16,1.5).endFill();
- text('chapterText'+r.chapter,!s?'ALL':shut?(narrow?'?':'SEALED'):narrow?String(s.chapter):s.name,r.x+(narrow?r.w/2-(s?4:10):12),r.y+8,narrow?r.w:r.w-58,11,active?'234;216;170':shut?'105;100;128':C.muted,true);
+ const tab=text('chapterText'+r.chapter,!s?'ALL':shut?(narrow?'?':'SEALED'):narrow?String(s.chapter):s.name,r.x+(narrow?r.w/2-(s?4:10):12),r.y+8,narrow?r.w:r.w-58,11,active?'234;216;170':shut?'105;100;128':C.muted,true);if(tab.getHeight()>20){game.__typography.native(tab,8,{width:r.w-50,wrap:false});tab.setY(r.y+10);}   // one line in a small window
  if(s&&!shut&&!narrow)text('chapterCount'+r.chapter,ids.filter(id=>discovery.has(id)).length+' / '+ids.length,r.x+r.w-42,r.y+9,40,10,'139;150;180');
 }
 const found=entries.filter(e=>!e.locked).length;

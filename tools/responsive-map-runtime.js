@@ -75,7 +75,7 @@ for (const layerName of ["UI", "TowerShopList"]) {
 // One reference world, independent of monitor resolution. Fullscreen changes the
 // world camera, not route density. World units, footprints and combat ranges stay intact.
 const map = scene.getLayer("");
-const hudFullWidth = 356;
+const survivalHUD = !!scene.__campaignRun?.level.Survival, hudFullWidth = survivalHUD ? 236 : 356;   // 1-4 has a countdown instead of waves: no empty third cell
 const compactHUD = gameAreaRight < (hudFullWidth + 32) * uiScale;
 const hudHeight = (compactHUD ? 104 : 44) * uiScale;
 const safeTop = 16 * uiScale + hudHeight + 20;
@@ -239,7 +239,7 @@ rect("ShopScrollTrack", geometry.trackX, geometry.listY, 8, geometry.listHeight)
 // On narrow windows the compartments stack. All values stay dynamic (native Money / Lives / Wave text).
 const hudWidth = compactHUD ? Math.max(1, Math.min(196, gameAreaRight / uiScale - 32)) : hudFullWidth;
 rect("HUDPanel", offsetX + 16, 16, hudWidth, hudHeight / uiScale);
-ui.hudColumns = compactHUD ? null : [[16, 152], [152, 244], [244, hudFullWidth]];
+ui.hudColumns = compactHUD ? null : survivalHUD ? [[16, 152], [152, hudFullWidth + 16], [hudFullWidth + 16, hudFullWidth + 16]] : [[16, 152], [152, 244], [244, hudFullWidth]];
 const hudRowY = i => compactHUD ? 16 + 6 + 15 + i * 30 : 16 + 22;
 get("HUDIcon").forEach((o, i) => { o.setWidth(26); o.setHeight(26); o.setPosition(offsetX + 16 + (compactHUD ? 12 : [14,150,242][i]), hudRowY(i) - 13); });
 for (const [i,name] of ["MoneyText","LivesText","WaveText"].entries()) {
@@ -371,7 +371,7 @@ ui.refresh = () => {
   // Play: gold primary button. It starts the next wave, and calls it early while a wave is being fought.
   const play = ui.playState = control.state(), ended = play.id === "ended", usable = play.enabled || play.id === "next";
   const playPressed = ui.wasDown && ui.pressedControl === "Play" && ui.overPlay && play.enabled;
-  const playText = { play: "PLAY", next: "NEXT WAVE", limit: "NEXT WAVE", boss: "NEXT WAVE", story: "NEXT WAVE", final: "FINAL WAVE", survival: "SURVIVE", ended: number("Lives") > 0 ? "COMPLETE" : "GAME OVER" }[play.id];
+  const playText = { play: "PLAY", next: "NEXT WAVE", limit: "NEXT WAVE", boss: "NEXT WAVE", story: "NEXT WAVE", final: "FINAL WAVE", survival: "SURVIVE", ended: number("Lives") > 0 ? "COMPLETE" : "DEFEAT" }[play.id];
   first("ShopPlayButton").setOpacity(usable ? 255 : 225);
   first("ShopPlayButton").setColor(!usable ? "176;168;158" : playPressed ? "214;196;160" : ui.overPlay ? "255;250;236" : "236;228;214");
   if (first("ShopPlayButton").hasBehavior("Effect")) first("ShopPlayButton").getBehavior("Effect").enableEffect("Outline", false);
@@ -387,7 +387,7 @@ ui.refresh = () => {
   const auto = control.auto;
   for (const o of ui.options) {
     const pressed = ui.wasDown && ui.pressedControl === o.id && ui.overOption === o.id, hot = ui.overOption === o.id, isAuto = o.id === "Auto";
-    o.text.hide(!o.rect || fusion); if (!o.rect) continue;
+    o.text.hide(!o.rect); o.text.setOpacity(fusion ? 100 : 255); if (!o.rect) continue;
     o.button.setColor(pressed ? "200;196;210" : hot ? "255;255;255" : isAuto && auto ? "236;222;255" : "226;224;236");
     bold(o.text, true); o.text.setColor(isAuto ? auto ? "255;236;190" : "164;156;178" : "246;232;200"); o.text.__tracking = .4;
     const value = isAuto ? auto ? "AUTO ON" : "AUTO OFF" : control.speed + "\u00d7", mid = o.rect[0] + o.rect[2] / 2;
@@ -401,6 +401,7 @@ ui.refresh = () => {
   indexIcon.setWidth(iconSize); indexIcon.setHeight(iconSize);
   indexIcon.setPosition(indexButton.getX() + (indexButton.getWidth() - iconSize) / 2, indexButton.getY() + 23 - iconSize / 2);
   const indexLabel = first("ShopIndexLabel");
-  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? "255;236;190" : "222;206;168"); indexLabel.__tracking = .8; label(indexLabel, "ARCHIVES", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(fusion); }
+  if (indexLabel) { bold(indexLabel, true); indexLabel.setColor(overIndex ? "255;236;190" : "222;206;168"); indexLabel.__tracking = .8; label(indexLabel, "ARCHIVES", 9, 80, 1214, geometry.playY + 46); indexLabel.hide(false); indexLabel.setOpacity(fusion ? 100 : 255); }
+  if (fusion) { first("ShopPlayButton").setOpacity(120); first("ShopPlayLabel").setOpacity(140); indexIcon.setOpacity(110); } else { first("ShopPlayLabel").setOpacity(255); indexIcon.setOpacity(255); }
   first("ShopScrollThumb").setOpacity(maxScroll > 0 ? 255 : 0);   // a list that fits shows only the slim track
 };

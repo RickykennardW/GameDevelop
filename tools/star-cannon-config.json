@@ -1,7 +1,7 @@
 {
   "Name": "Star Cannon",
   "Cost": 300,
-  "BaseDamage": 50,
+  "BaseDamage": 40,
   "BaseInterval": 0.9,
   "BaseRange": 210,
   "ProjectileSpeed": 520,
@@ -10,11 +10,11 @@
   "MaxLevel": 5,
   "DamageBonuses": [
     0,
-    0.15,
-    0.3,
-    0.4,
-    0.55,
-    0.75
+    0.45,
+    0.65,
+    0.8,
+    0.95,
+    1.2
   ],
   "SpeedBonuses": [
     0,
@@ -73,31 +73,31 @@
         {
           "Name": "Star Compression",
           "Cost": 150,
-          "Description": "+15% base damage.",
+          "Description": "+45% base damage.",
           "Icon": "SC_Nova_P1_1"
         },
         {
           "Name": "Dense Stellar Core",
           "Cost": 300,
-          "Description": "+30% total base damage.",
+          "Description": "+65% total base damage.",
           "Icon": "SC_Nova_P1_2"
         },
         {
           "Name": "Nova Impact",
           "Cost": 700,
-          "Description": "Every 4th shot: 175% damage + nova splash. +40% total damage.",
+          "Description": "Every 4th shot: 175% damage + nova splash. +80% total damage.",
           "Icon": "SC_Nova_P1_3"
         },
         {
           "Name": "Starbreaker",
           "Cost": 1500,
-          "Description": "Nova fractures 20% base armor for 3s. +55% total damage.",
+          "Description": "Nova fractures 20% base armor for 3s. +95% total damage.",
           "Icon": "SC_Nova_P1_4"
         },
         {
           "Name": "Supernova Cannon",
           "Cost": 3000,
-          "Description": "Every 4th shot: lance pierces 3; each hit explodes. +75% total damage.",
+          "Description": "Every 4th shot: lance pierces 3; each hit explodes. +120% total damage.",
           "Icon": "SC_Nova_P1_5"
         }
       ]

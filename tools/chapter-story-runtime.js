@@ -274,7 +274,7 @@ function install(){
  const toPlay=()=>{clearStage();D.veil.v=D.veil.to=0;D.song=undefined;M.audioDuck(1);atPosts();D.ready=true;D.phase='play';M.phase='';M.lines=null;M.d.root.visible=false;D.cam=null;M.cameraReach=0;M.caveCamera=null;scene.__cameraFocus=null;};
  const enable=()=>{if(D.ready)return;quiet();M.shieldOn=true;M.shieldFade=0;sound('ShieldActivate');toPlay();M.afterIntro();};
  const seen=C.save.StoryCutscenes==='first'&&!!C.save.Story['Mission'+run.level.Id];   // tools/balance-browser.py: test runs go straight to the battle
- const event=script.Event;D.eventDone=!event||!!(event.Flag&&C.save[event.Flag]);
+ const event=script.Event;D.eventDone=!event||seen||!!(event.Flag&&C.save[event.Flag]);
  D.holds=wave=>!D.ready||D.phase!=='play'||!D.eventDone&&wave===event.Before;
  const endEvent=()=>{quiet();applyFlags([event.Flag]);D.eventDone=true;toPlay();D.recall=null;};
  const finish=()=>{
