@@ -4,10 +4,12 @@
       "Stage 1-5 opens from Levels with its story",
       "portal, fireball and hound sheets are loaded",
       "waves and the soundtrack wait for the opening",
-      "skipping in the middle of the portal scene",
-      "SKIP clears Jack, portal and name card and opens the stage",
+      "Warden helps Astra stand beside the wreck",
+      "the defenders discuss preparations with no Jack, portal or enemies",
+      "shield comes up and preparation starts before Jack",
       "the stage can start",
       "both heroes stand at their posts",
+      "Finish keeps its endpoint and removes the building and its collider",
       "the crash site and the heroes block no tower placement"
     ],
     "mode": "5skip",
@@ -16,19 +18,18 @@
         "wake",
         "wakeTalk",
         "lookAround",
-        "ruinTalk",
-        "rift"
+        "ruinTalk"
       ],
       "seen": {
-        "crossOut": 28,
+        "crossOut": 0,
         "crossIn": 0,
-        "cut": true,
+        "cut": false,
         "feet": 0
       },
       "stats": {
-        "opened": 1,
+        "opened": 0,
         "closed": 0,
-        "passes": 1,
+        "passes": 0,
         "crossed": 0
       }
     }

@@ -176,7 +176,7 @@ def register():
         if old: new['persistentUuid'] = old.get('persistentUuid', new['persistentUuid']); group[name]['children'][group[name]['children'].index(old)] = new
         else: group[name]['children'].append(new)
     for key, (f, d, gain, g, cool) in table.items(): put('SFX', key, {'File': f'{FOLDER}/{f}.ogg', 'Duration': d, 'Gain': gain, 'Group': g, 'Cooldown': cool, 'VaryPitch': key in ('JackAttackGrunt', 'JackDamageGrunt', 'HoundGrowl', 'SwordSwing')})
-    put('Music', 'FallenCommander', {'Duration': 140, 'File': 'assets/audio/music/the_fallen_commander.ogg'}); put('LevelMusic', '1-5', 'FallenCommander')
+    put('Music', 'FallenCommander', {'Duration': 140, 'File': 'assets/audio/music/the_fallen_commander.ogg'})   # played by the fight: AudioConfig.BossMusic (compose-saga-audio.py)
     sp.write_text(json.dumps(scene, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     pp = ROOT / 'Tower Defense.json'; project = json.loads(pp.read_text(encoding='utf-8')); res = project['resources']['resources']; have = {r['name'] for r in res}
     for f, sound_ in [(f'{FOLDER}/{v[0]}.ogg', True) for v in table.values()] + [('assets/audio/music/the_fallen_commander.ogg', False)]:

@@ -225,7 +225,7 @@ def build_sheets():
 
 
 # ---------------------------------------------------------------- portraits (64 x 64 native)
-def portrait(who, expr):
+def portrait(who, expr, older=False):
     cv = Canvas(64, 64)
     hair, hair_s, hair_h = (C['w_hair'], C['w_hair'], C['w_hair_h']) if who == 'warden' else (C['a_hair'], C['a_hair_s'], C['a_hair_h'])
     # shoulders / outfit
@@ -289,6 +289,29 @@ def portrait(who, expr):
         cv.rect(29, 42, 35, 42, C['mouth']); cv.set(35, 41, C['mouth']); cv.rect(33, 43, 34, 44, (240, 120, 140))
         cv.rect(lx - 2, 37, lx + 1, 38, C['blush']); cv.rect(rx + 4, 37, rx + 7, 38, C['blush'])
         cv.rect(lx, ey - 5, lx + 4, ey - 5, brow)
+    # Chapter 2 to the epilogue (tools/build-saga-art.py); the prologue and Chapter 1 use only the five above.
+    elif expr in ('sad', 'tears', 'tearsmile', 'tender', 'angry'):
+        tear, wet = (170, 220, 255), (226, 244, 255)
+        if expr == 'tearsmile': eye_arc(lx); eye_arc(rx)
+        else: eye_open(lx); eye_open(rx)
+        if expr in ('sad', 'tears'):      # lowered lids
+            for x in (lx, rx): cv.rect(x, ey - 2, x + 4, ey - 1, C['skin_s']); cv.rect(x, ey, x + 4, ey, C['line'])
+        if expr in ('sad', 'tears', 'tearsmile'):
+            for k in range(5): cv.set(lx + k, ey - 5 - k // 2, brow); cv.set(rx + 4 - k, ey - 5 - k // 2, brow)
+        if expr == 'angry':
+            for k in range(6): cv.rect(lx - 1 + k, ey - 6 + k // 2, lx - 1 + k, ey - 5 + k // 2, brow); cv.rect(rx + 5 - k, ey - 6 + k // 2, rx + 5 - k, ey - 5 + k // 2, brow)
+            cv.rect(29, 42, 35, 43, C['mouth']); cv.rect(30, 42, 34, 42, C['white'])
+        if expr == 'tender':
+            cv.rect(lx, ey - 5, lx + 4, ey - 5, brow); cv.rect(rx, ey - 5, rx + 4, ey - 5, brow); cv.rect(lx - 2, 37, lx + 1, 38, C['blush']); cv.rect(rx + 4, 37, rx + 7, 38, C['blush'])
+        if expr == 'tearsmile': cv.rect(lx - 2, 37, lx - 1, 38, C['blush']); cv.rect(rx + 6, 37, rx + 7, 38, C['blush'])
+        if expr != 'angry': cv.rect(30, 43, 34, 43, C['mouth']); my = 44 if expr in ('sad', 'tears') else 42; cv.set(29, my, C['mouth']); cv.set(35, my, C['mouth'])
+        if expr in ('tears', 'tearsmile'):
+            for x, n in ((lx + 1, 9), (rx + 3, 7)): cv.rect(x, ey + 2, x, ey + 2 + n, tear); cv.rect(x, ey + n, x + 1, ey + n + 2, wet)
+    if older:      # the epilogue: a few years on, stubble along the jaw and the first grey
+        for x in range(19, 46):
+            for y in range(40, 48):
+                if cv.px[y][x] in (C['skin'], C['skin_s']) and (x + y) % 2: cv.px[y][x] = tuple(int(a * .74 + b * .26) for a, b in zip(cv.px[y][x], hair))
+        for x, y in ((20, 15), (21, 14), (22, 13), (42, 13), (43, 14), (44, 16), (14, 26), (14, 28), (50, 27), (50, 29)): cv.set(x, y, (150, 150, 172))
     cv.outline()
     return cv.image(4)
 

@@ -220,7 +220,8 @@
  const inherited=['JackCharge','JackPortal','JackEmerge','QueenCharge','QueenPulse','QueenArmor','KingCharge','KingSlam','KingErupt','KingStun','AceHailCharge','AceHailStorm','AceRainCharge','AceRainImpact','AceFreeze','AceTap','AceShatter','AceThaw'];
  info.inherited=Object.fromEntries(inherited.map(x=>[x,req[x]||0]));ok(Object.values(info.inherited).every(n=>n>0),'every inherited ability plays its own Archon sounds');
  for(let n=0;n<1600&&!R.finished;n++){step(1,50);for(const x of S.getObjects('Enemy'))if(!x.getBehavior('Health').IsDead())star.deal(null,x,1e9);}
+ {const ms=S.__missionStory;for(let k=0;k<12&&ms?.director&&!R.result?.visible;k++){step(60,33.3);if(ms.skip.visible&&ms.skip.rect)button(ms.skip);}step(90,33.3);}   // the story ending holds the result screen: SKIP it like a player
  info.result=R.resultTitle?.text;ok(R.finished&&R.validVictory()&&C.save.Completed['5-5'],'the final wave completes and Stage 5-5 is won');
- ok(R.resultTitle?.text==='CAMPAIGN COMPLETE','the result screen reads CAMPAIGN COMPLETE');
+ ok(R.resultTitle?.text==='THE LAST STARLIGHT','the result screen reads THE LAST STARLIGHT');
  info.stats={...JK.stats,sequence:JK.stats.sequence.length};return{checks,mode,info};
 })()

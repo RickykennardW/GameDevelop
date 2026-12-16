@@ -185,7 +185,7 @@ SECTIONS = [
   ('ARMOR', 'ARMOR'), ('SPEED', 'KECEPATAN'), ('REWARD', 'HADIAH'), ('ENEMY PROFILE', 'PROFIL MUSUH'), ('SPECIAL ABILITY  /  Void Fortification', 'KEMAMPUAN KHUSUS  /  Void Fortification'),
   ('Stops to cast Void Fortification. Grants +{armor} armor within {radius} px for {seconds} s. Cooldown: {cooldown} s.', 'Berhenti untuk merapal Void Fortification. Memberi +{armor} armor dalam {radius} px selama {seconds} dtk. Jeda: {cooldown} dtk.'),
   ('The Rift Devourer  /  {n} Gold per boss defeat', 'The Rift Devourer  /  {n} Gold tiap bos dikalahkan'),
-  ('The Nebula Warden  /  {n} Gold per boss defeat', 'The Nebula Warden  /  {n} Gold tiap bos dikalahkan'),
+  ('{name}  /  {n} Gold per boss defeat', '{name}  /  {n} Gold tiap bos dikalahkan'),
   ('The Astral Colossus  /  {n} Gold per boss defeat', 'The Astral Colossus  /  {n} Gold tiap bos dikalahkan'),
   ('The Void Sovereign  /  {n} Gold per boss defeat', 'The Void Sovereign  /  {n} Gold tiap bos dikalahkan'),
  ('FIRST APPEARANCE  /  WAVE {n}+', 'KEMUNCULAN PERTAMA  /  GELOMBANG {n}+'),
@@ -864,6 +864,15 @@ SECTIONS.append(('gravity_ui', [
 ]))
 
 
+import importlib.util as _util
+_spec = _util.spec_from_file_location('saga_story', HERE.parent / 'build-saga-story.py'); SAGA = _util.module_from_spec(_spec); _spec.loader.exec_module(SAGA)
+SECTIONS.append(('stage_name', [(SAGA.stage_name(a), SAGA.stage_name(b), f'stage_name.{k}') for k, (a, b) in SAGA.LEVEL_NAMES.items()]))
+SECTIONS.append(('chapter_end', [
+    ('CHAPTER 02 COMPLETE', 'BAB 02 SELESAI'), ('CHAPTER 03 COMPLETE', 'BAB 03 SELESAI'), ('CHAPTER 04 COMPLETE', 'BAB 04 SELESAI'),
+    ('CHAPTER 3 — AETHERGROVE', 'BAB 3 — AETHERGROVE'), ('CHAPTER 4 — FROSTVOID', 'BAB 4 — FROSTVOID'), ('CHAPTER 5 — CELESTIAL NEXUS', 'BAB 5 — CELESTIAL NEXUS'),
+]))
+
+
 def slug(s):
     return re.sub(r'_+', '_', re.sub(r'[^a-z0-9]+', '_', s.lower())).strip('_')[:56] or 'x'
 
@@ -877,6 +886,7 @@ def main():
             if key in en and en[key] != e: key = f'{key}_{len([k for k in en if k.startswith(key)])}'
             if e in en.values() and key not in en: continue   # same English already keyed in another section
             en[key] = e; idn[key] = i
+    STORY_ID.update(SAGA.saga_indonesian())   # Chapters 2 to 5 and the epilogue: both languages live in tools/build-saga-story.py
     idn.update(STORY_ID)   # story keys have their English in story-config.json
     (HERE / 'en.json').write_text(json.dumps(en, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (HERE / 'id.json').write_text(json.dumps(idn, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

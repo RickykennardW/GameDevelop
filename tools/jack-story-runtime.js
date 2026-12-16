@@ -9,7 +9,7 @@ M.director.tick(real);
 function install(){
  const C=scene.getGame().__campaign,J=scene.__jack,R=scene.__rift,images=scene.getGame().getImageManager(),surface=scene.__chapterMap.config.Surface,world=scene.getLayer('').getRenderer().getRendererObject();
  const {Warden,Astra}=M.actors,crew=[Warden,Astra],PX=J.config.PixelScale*2,L=M.def.Layout,A=J.config.Animations;
- const D=M.director={plan:{phase:'',age:0,shots:[]},ready:false,music:false,clock:0},P=D.plan;
+ const D=M.director={plan:{phase:'',age:0,shots:[]},ready:false,clock:0},P=D.plan;
  const sound=key=>scene.__audio?.play(key),clamp=v=>Math.max(0,Math.min(1,v)),span=(t,a,b)=>clamp((t-a)/(b-a)),smooth=q=>q*q*(3-2*q),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const face=(a,b)=>Math.abs(b.x-a.x)>Math.abs(b.y-a.y)?b.x<a.x?'Left':'Right':b.y<a.y?'Up':'Down';
  const snap=(a,p)=>{a.x=a.tx=p.x;a.y=a.ty=p.y;a.path=[];a.delay=0;};
@@ -56,7 +56,7 @@ function install(){
   if(M.released)return;
   quiet();expireJack();clearRift();P.closed=true;P.flash=0;
   for(const a of crew){snap(a,P.gate||{x:P.jack.x,y:P.jack.y});a.gone=true;a.caveAlpha=0;a.sprite.visible=false;a.shadow.clear();}
-  D.music=false;M.comms.length=0;M.comm=null;camera();
+  M.comms.length=0;M.comm=null;camera();
   if(C.complete(run)){
    M.unlock();
    if(!C.save.JackDiedInEmberfall||!C.save.EmberfallDefendersInRift){
@@ -126,7 +126,6 @@ function install(){
  // ---------------------------------------------------------------- one frame
  D.tick=dt=>{
   if(M.released)return;D.clock+=dt;P.age+=dt;const t=P.age;graphic.clear();glow.clear();drawSmoke(dt);
-  if(run.bossKilled)D.music=false;   // "The Fallen Commander" fades out with him
   const j=P.jack,look=q=>{for(const a of crew)a.face=face(a,q);};
   switch(P.phase){
    case 'wake':   // Warden reaches Astra and helps her up
@@ -150,7 +149,7 @@ function install(){
     const moving=crew.map(a=>walk(a,dt,165));camera(dt,crew);
     if(!moving.some(Boolean))enable(crew.some((a,i)=>dist(a,posts[i])>1));break;}
    case 'play':
-    if(J.intro){D.music=true;P.entrance=true;camera(dt,[J.intro.e.__jackState.pup]);}
+    if(J.intro){P.entrance=true;camera(dt,[J.intro.e.__jackState.pup]);}
     else if(P.entrance){P.entrance=false;camera();}
     break;
    case 'fallenLook':look(j);camera(dt,[j,...crew]);break;

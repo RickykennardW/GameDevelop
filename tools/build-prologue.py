@@ -43,7 +43,7 @@ STORY_SFX = {   # key: (file, group, gain, duration, cooldown), Stage 1-1 field 
     'ElectricalInterference': ('electrical_interference', 'medium', .35, 2.2, 1.0), 'EnergyPulse': ('energy_pulse', 'medium', .55, 2.4, .8),
     'StationShutdown': ('station_shutdown', 'medium', .5, 3.0, 1.0), 'ScannerDetection': ('scanner_detection', 'ui', .45, 1.2, .5)}
 MUSIC = {'WarmBeginning': 'a_warm_beginning', 'CalderaSignal': 'the_caldera_signal'}
-LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal', '1-5': 'FallenCommander'}   # FallenCommander is registered by compose-undead-audio.py
+LEVEL_MUSIC = {'P-1': 'WarmBeginning', '1-1': 'CalderaSignal'}   # 1-5 and every other boss stage: the boss theme starts with the fight (AudioConfig.BossMusic, compose-saga-audio.py)
 
 # ---------------------------------------------------------------- campaign config (Levels scene and source json)
 campaign = load('tools/campaign-config.json')
@@ -67,6 +67,8 @@ for sp in story['Speakers'].values():
     if sp.get('Sheet'): register(sp['Sheet'], smoothed=False)  # voice-only speakers (Silence, Archive) have no art
     for p in sp['Portraits'].values(): register(p, smoothed=False)
 register(story['Art']['Sketch'], smoothed=False)
+# Chapters 2 to 5 and the epilogue (tools/build-saga-art.py)
+for f in [*story['Art']['StoryFiles'], *(v['Image'] for b in story['Art']['BossStory'].values() for v in b['Views'].values())]: register(f, smoothed=False)
 for mode, n in MODES.items():
     for d in DIRS:
         for i in range(n): register(f'assets/prologue/cinder/{mode}_{d}_{i}.png', smoothed=False)

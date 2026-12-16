@@ -300,7 +300,7 @@ if(M.field){
     if(mv<=step){a.x=q.x;a.y=q.y;a.path.shift();}else{a.x+=dx*step/mv;a.y+=dy*step/mv;}
    }
   }
-  if(!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
+  if(!M.director&&!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)){const mv=Math.hypot(a.tx-a.x,a.ty-a.y);if(mv>.5){const st=Math.min(mv,60*real);a.x+=(a.tx-a.x)/mv*st;a.y+=(a.ty-a.y)/mv*st;}}
   a.hop=Math.max(0,a.hop-real*2.2);M.frame(a,real);a.sprite.position.set(a.x,a.y-Math.sin(Math.min(1,a.hop)*Math.PI)*10);a.sprite.zIndex=100+Math.round(a.y);
   a.sprite.alpha=a.caveAlpha??1;a.sprite.visible=a.sprite.alpha>0;
   a.shadow.clear().beginFill(0x000000,.28*(a.caveAlpha??1)).drawEllipse(a.x,a.y-1,19,6.5).endFill();a.shadow.zIndex=99+Math.round(a.y);}
@@ -387,7 +387,7 @@ if(run.finished&&!M.released&&!M.victoryStarted&&!defeat&&(run.validVictory?.()?
  M.victoryStarted=true;M.state='FINAL_WAVE_RESOLVED';
  if(M.talk)M.endTalk();M.comms.length=0;M.comm=null;M.c.visible=false;
  if(!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id))M.unlock();   // C.storySeen writes each record once; replays write nothing
- if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:def.Finale==='jack'?M.startJack:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
+ if(def.Cinematic?.length)(def.Finale==='device'?M.startDevice:def.Finale==='station'?M.startStation:def.Finale==='junction'?M.startJunction:def.Finale==='outpost'?M.startOutpost:def.Finale==='jack'?M.startJack:def.Finale==='chapter'?M.startChapter:M.startCinematic)();else if(def.Ending?.length)M.say('ending',def.Ending);else M.toClear();
  M.root.visible=true;
 }
 M.state=M.released?'STAGE_CLEAR_DISPLAYED':M.phase==='approach'?'CHARACTER_APPROACH':M.phase==='cinematic'?'STORY_CINEMATIC':M.phase==='transition'?'ENDING_TRANSITION':M.phase==='ending'?'POST_STAGE_DIALOGUE':M.phase==='clear'?'STAGE_CLEAR_READY':run.finished?'FINAL_WAVE_RESOLVED':'PLAYING';
@@ -621,7 +621,7 @@ else if(run.level.Id==='1-1'&&M.victoryStarted&&(act==='story_skip'||act==='stor
 else if(M.phase==='clear'&&(act==='story_scene_skip'||key||act==='story_clear'))M.release();
 else if(act==='story_scene_skip'){M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}
 else if(story){
- const auto=!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
+ const auto=!M.director&&!['1-1','1-2','1-3','1-4','1-5'].includes(run.level.Id)&&M.phase==='cinematic'&&!d.typing()&&M.lineAge-d.full().length/46>3;
  if(act==='story_skip'){if(M.phase==='intro'||M.phase==='shield'){M.shieldOn=true;M.afterIntro();M.d.root.visible=false;M.startRefinery();}else{M.stats.skipped=true;if(run.level.Id==='1-1')M.release();else M.toClear();}}
  else if(act==='story_next'||act==='story_panel'||key||auto){
  if(['1-1','1-2'].includes(run.level.Id)&&Object.values(M.actors).some(a=>a.path?.length))return;

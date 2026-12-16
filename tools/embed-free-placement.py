@@ -80,7 +80,7 @@ if not any(entry[2]=='wave-control-runtime.js' for entry in mapping):
 # Waves are resolved right after combat, before the native reward and victory events read the result.
 settle=next(e for e in scene['events'][10]['events'][0]['events'] if 'WaveSpawningFinished' in ''.join(e.get('inlineCode',[])) and len(e['inlineCode'])<5)
 settle['inlineCode']=['const m=runtimeScene.__waveManager;','m?.settle();','runtimeScene.getVariables().get("WaveSpawningFinished").setBoolean(!!m&&m.pending()===0);']
-for filename in ['enemy-variant-runtime.js','outpost-runtime.js','rift-portal-runtime.js','jack-story-runtime.js','spawn-gate-runtime.js','map-ambience-runtime.js']:   # outpost: Ember Hollow, Stages 1-3 / 1-4
+for filename in ['enemy-variant-runtime.js','outpost-runtime.js','rift-portal-runtime.js','jack-story-runtime.js','chapter-story-runtime.js','spawn-gate-runtime.js','map-ambience-runtime.js','boss-voice-runtime.js']:   # outpost: Ember Hollow, Stages 1-3 / 1-4
     # Chapter enemy variants: per-frame visual layer at the end of the top group (after campaign-game-runtime).
     if not any(entry[2]==filename for entry in mapping):
         index=len(scene['events'][0]['events'])

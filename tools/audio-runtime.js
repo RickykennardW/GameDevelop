@@ -78,12 +78,25 @@ if(!a){
    manager.playSoundOnChannel(target.file,target.channel,true,0,1);target.sound=manager.getSoundOnChannel(target.channel);target.started=true;target.prepared=null;bump(a.stats.bgmStarts,target.id);
    if(a.fade){a.fade.wait=false;a.fade.elapsed=0;}
   }
+  // A track that was already fading out keeps fading while the next one loads.
+  if(a.fade?.wait)for(const s of a.music)if(s.target===0&&s.from<1)s.from=s.gain=Math.max(0,s.gain-dt/config.CrossfadeSeconds);
   if(a.fade&&!a.fade.wait){a.fade.elapsed+=dt;const p=Math.min(1,a.fade.elapsed/config.CrossfadeSeconds),smooth=p*p*(3-2*p);
    for(const s of a.music)s.gain=s.from+(s.target-s.from)*smooth;
    if(p>=1){for(const s of a.music)if(s.file&&s.target===0)a.release(s);a.fade=null;if(a.pending!==null){const pending=a.pending;a.pending=null;a.requestMusic(pending);}}
   }
   const duckTarget=a.now<a.duckUntil?.68:1;a.duck+=(duckTarget-a.duck)*Math.min(1,dt/(duckTarget<1?.08:.65));
   a.applyMix();a.stats.maxMusic=Math.max(a.stats.maxMusic,a.music.filter(s=>s.started).length);
+ };
+ // The boss theme belongs to the fight itself: the boss stands on the battlefield, its entrance is over (played or skipped),
+ // no story scene holds the game, towers can target it and it acts. '' at any other time.
+ a.bossOwners={__jackState:'__jack',__queenState:'__queen',__kingState:'__king',__aceState:'__ace',__jokerState:'__joker'};
+ a.bossFight=(run,flow)=>{
+  const b=run?.boss,e=b?.enemy;if(!b||run.bossKilled||run.bossEscaped||run.finished||flow==='GAME_OVER'||flow==='VICTORY'||sv.get('DefeatActive').getAsBoolean()||e.getUniqueId()!==b.id||e.getBehavior('Health').IsDead()||!scene.getObjects('Enemy').includes(e))return '';
+  const id=config.BossMusic?.[e.getVariables().get('EnemyType').getAsString()];if(!id||!config.Music[id])return '';
+  if(b.fighting)return id;   // once the fight is on, skills, damage, pauses and game speed never restart or change it
+  const key=Object.keys(a.bossOwners).find(k=>e[k]),owner=key&&scene[a.bossOwners[key]],st=key&&e[key];
+  if(scene.__missionStory?.modal?.()||!owner||owner.intro||owner.now<(st.introUntil||0)||st.dying)return '';
+  b.fighting=true;a.log('boss',id);return id;
  };
  a.flowState=()=>{
   if(sv.get('GameOver').getAsBoolean())return sv.get('Lives').getAsNumber()>0&&sv.get('Wave').getAsNumber()>=sv.get('MaximumWave').getAsNumber()?'VICTORY':'GAME_OVER';
@@ -216,12 +229,15 @@ if(!a){
   const index=sv.get('IndexOpen').getAsBoolean(),category=scene.__unitIndex?.category||'Towers',selected=sv.get('SelectedTower').getAsNumber(),mode=sv.get('WaveMode').getAsString();
   if(!sv.get('DefeatActive').getAsBoolean()&&(index!==last.index||(index&&category!==last.category)||(mode!==last.mode&&wave===last.wave)))a.play('UIClick');
   if(selected>0&&selected!==last.selected)a.play('TowerSelect');
-  if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}
+  if(flow!==a.flow){if(flow==='GAME_OVER'||flow==='VICTORY'){for(const v of a.voices)if(v.group==='low'){v.sound?.stop();v.end=0;}if(flow!=='VICTORY'||!scene.__missionStory?.def?.Solemn)a.play(flow==='VICTORY'?'Victory':'GameOver');}a.flow=flow;}
   const mapping={MENU:'SacredVoidTemple',PREPARATION:'AncientGalaxyAmbience',NORMAL_COMBAT:'CosmicDefense',MILESTONE_COMBAT:'VoidAwakening',GAME_OVER:'',VICTORY:''};
   // A stage may own its soundtrack (AudioConfig.LevelMusic[level id]); result screens keep the existing silence/stingers.
-  // Stage 1-5 keeps the preparation track until Jack enters on the boss wave.
-  const run=scene.__campaignRun,own=config.LevelMusic?.[run?.level?.Id];
-  const song=run?.level?.Id==='1-5'&&run.bossKilled?'':own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'&&scene.__missionStory?.director?.music!==false?own:mapping[flow];
+  // A boss theme (AudioConfig.BossMusic[boss type]) never starts with the stage: see a.bossFight. Between the start of the
+  // boss wave and the fight the current stage track simply goes on; the theme fades out the moment the boss falls.
+  // A story scene may name its own piece (director.song: an id, or '' for silence) while it holds the screen.
+  const run=scene.__campaignRun,own=config.LevelMusic?.[run?.level?.Id],story=scene.__missionStory?.director,fight=a.bossFight(run,flow);
+  const stage=own&&config.Music[own]&&flow!=='GAME_OVER'&&flow!=='VICTORY'?own:mapping[flow];
+  const song=typeof story?.song==='string'&&!sv.get('DefeatActive').getAsBoolean()?story.song:fight?fight:run?.bossKilled||run?.boss?.fighting?'':run?.boss&&flow!=='GAME_OVER'&&flow!=='VICTORY'?a.desired:run?.level?.Boss&&flow==='MILESTONE_COMBAT'&&run.started.has(run.level.Waves.length)?a.desired:stage;
   if(song!==a.desired||a.unlocked&&!a.music.some(s=>s.file)&&song)a.requestMusic(song);
   a.updateMusic(a.dt||0);
   if(a.goldPending&&a.now-a.goldStarted>=.35&&a.now-a.lastGold>=.8){a.play('GoldReward');a.stats.goldBatches++;a.lastGold=a.now;a.goldPending=0;}

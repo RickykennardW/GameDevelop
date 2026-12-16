@@ -11,7 +11,11 @@
         "happy": "assets/prologue/portraits/warden_happy.png",
         "neutral": "assets/prologue/portraits/warden_neutral.png",
         "worried": "assets/prologue/portraits/warden_worried.png",
-        "surprised": "assets/prologue/portraits/warden_surprised.png"
+        "surprised": "assets/prologue/portraits/warden_surprised.png",
+        "angry": "assets/prologue/portraits/warden_angry.png",
+        "sad": "assets/prologue/portraits/warden_sad.png",
+        "tears": "assets/prologue/portraits/warden_tears.png",
+        "tender": "assets/prologue/portraits/warden_tender.png"
       }
     },
     "Astra": {
@@ -24,7 +28,12 @@
         "teasing": "assets/prologue/portraits/astra_teasing.png",
         "neutral": "assets/prologue/portraits/astra_neutral.png",
         "worried": "assets/prologue/portraits/astra_worried.png",
-        "surprised": "assets/prologue/portraits/astra_surprised.png"
+        "surprised": "assets/prologue/portraits/astra_surprised.png",
+        "sad": "assets/prologue/portraits/astra_sad.png",
+        "tears": "assets/prologue/portraits/astra_tears.png",
+        "tearsmile": "assets/prologue/portraits/astra_tearsmile.png",
+        "tender": "assets/prologue/portraits/astra_tender.png",
+        "angry": "assets/prologue/portraits/astra_angry.png"
       }
     },
     "Unknown": {
@@ -81,6 +90,50 @@
       "Color": "#ddc9ff",
       "Portraits": {
         "surprised": "assets/prologue/portraits/astra_surprised.png"
+      }
+    },
+    "WardenOlder": {
+      "Name": "WARDEN",
+      "Title": "Keeper of the garden",
+      "Color": "#a9c2ff",
+      "Sheet": "assets/story/warden_older_sheet.png",
+      "Portraits": {
+        "neutral": "assets/prologue/portraits/warden_older_neutral.png",
+        "sad": "assets/prologue/portraits/warden_older_sad.png",
+        "tears": "assets/prologue/portraits/warden_older_tears.png",
+        "tender": "assets/prologue/portraits/warden_older_tender.png"
+      }
+    },
+    "Queen": {
+      "Name": "QUEEN",
+      "Title": "The Drowned Sovereign",
+      "Color": "#7fe6ff",
+      "Portraits": {
+        "neutral": "assets/enemies/queen/Queen_Portrait.png"
+      }
+    },
+    "King": {
+      "Name": "KING",
+      "Title": "The Conqueror",
+      "Color": "#a6e88a",
+      "Portraits": {
+        "neutral": "assets/enemies/king/King_Portrait.png"
+      }
+    },
+    "Ace": {
+      "Name": "ACE",
+      "Title": "The Frost Executioner",
+      "Color": "#b9d6ff",
+      "Portraits": {
+        "neutral": "assets/enemies/ace/Ace_Portrait.png"
+      }
+    },
+    "Joker": {
+      "Name": "JOKER",
+      "Title": "The Final Conductor",
+      "Color": "#e79cff",
+      "Portraits": {
+        "neutral": "assets/enemies/joker/Joker_Portrait.png"
       }
     }
   },
@@ -1508,6 +1561,2985 @@
           "Key": "story.story_emberfall_01_05.lines_03"
         }
       ]
+    },
+    "Mission2-1": {
+      "Kind": "Mission",
+      "Level": "2-1",
+      "Chapter": 2,
+      "Title": "STRANDED BEYOND THE RIFT",
+      "Subtitle": "Tidelands",
+      "RecordTitle": "2-1  -  Stranded Beyond the Rift",
+      "RecordSummary": "The last Rift drops Warden and Astra on a strange shore. It was no accident.",
+      "Category": "Tidelands Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE SHORE IS SAFE",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Ow... where are we?",
+          "Key": "story.tidelands_02_01.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "I don’t know either. Are you hurt?",
+          "Key": "story.tidelands_02_01.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "A little dizzy... but I’m all right.",
+          "Key": "story.tidelands_02_01.lines_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "This definitely isn’t Emberfall...",
+          "Key": "story.tidelands_02_01.lines_04"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then we’ll find a way home.",
+          "Key": "story.tidelands_02_01.lines_05"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 1,
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Something is crawling out of the water. They move like the tide itself!",
+          "Key": "story.tidelands_02_01.comms_01"
+        },
+        {
+          "Wave": 5,
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "The bigger ones take longer to fall. Keep the cannons close to the road.",
+          "Key": "story.tidelands_02_01.comms_02"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Warden... I think that portal sent us here on purpose.",
+          "Key": "story.tidelands_02_01.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then let’s find out who was waiting for us.",
+          "Key": "story.tidelands_02_01.cinematic_02"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "hide W",
+          "hide A",
+          "cam TideBoat+90,-40 TideBoat+30,40 reach=2",
+          "motes sea n=30",
+          "snd RiftSuction",
+          "flash .7 c=8a3bd0 rate=.5",
+          "wait .9",
+          "vortex sky TideBoat+90,-190 r=92 flat=.55",
+          "snd SignalCorruption",
+          "fade 0 t=1.5",
+          "&fall A TideBoat+150,30 dx=-70 air=330 t=1.25",
+          "wait .45",
+          "fall W TideBoat+20,50 dx=60 air=340 t=1.25",
+          "join",
+          "snd WaveWash",
+          "wait .9",
+          "pose A Lie f=0",
+          "rise W",
+          "face W A",
+          "wait .35",
+          "walk W A+-46,4 v=110",
+          "pose W KneelReach A t=.8",
+          "say 3",
+          "&rise A",
+          "wait .6",
+          "pose W Reach A",
+          "join",
+          "pose W",
+          "unvortex sky",
+          "cam W A reach=1.9",
+          "wait .7",
+          "look TideBoat+0,-400",
+          "cam W A TideCoral#1 TideLamp#1 reach=1.2",
+          "snd WaveWash",
+          "wait 1.9",
+          "cam W A reach=1.9",
+          "say 1",
+          "face W A",
+          "face A W",
+          "say 1",
+          "&walk W post0 v=215",
+          "walk A post1 v=205",
+          "join"
+        ],
+        "Closing": [
+          "cam W A reach=1.9",
+          "motes sea",
+          "walk A W+-58,6 v=80",
+          "wait .3",
+          "face A TideHouseB",
+          "pose A HoldUp",
+          "light trace TideHouseB c=8a5cff r=110 a=.9",
+          "snd ScannerDetection",
+          "burst A c=b98cff n=24",
+          "wait 1",
+          "cam W A TideHouseB reach=1.5",
+          "burst TideHouseB c=8a5cff n=40 s=RiftHum",
+          "wait 1.3",
+          "pose A",
+          "face A W",
+          "face W A",
+          "cam W A",
+          "say 2",
+          "cam W A TideHouseB reach=1.6",
+          "&walk W TideHouseB+40,110 v=130",
+          "&walk A TideHouseB+85,120 v=126",
+          "wait 2.2",
+          "fade 1 t=1.4"
+        ]
+      }
+    },
+    "Mission2-2": {
+      "Kind": "Mission",
+      "Level": "2-2",
+      "Chapter": 2,
+      "Title": "THE DROWNED PASSAGE",
+      "Subtitle": "Tidelands",
+      "RecordTitle": "2-2  -  The Drowned Passage",
+      "RecordSummary": "Old symbols in a half-drowned ruin answer to the same energy as Jack’s armor.",
+      "Category": "Tidelands Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE PASSAGE IS OPEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "This symbol... it feels like the energy in Jack’s armor.",
+          "Key": "story.tidelands_02_02.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "So that thing had ties to this place.",
+          "Key": "story.tidelands_02_02.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 2,
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Hold the passage. Astra needs time with those symbols.",
+          "Key": "story.tidelands_02_02.comms_01"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "It looks like someone rules these waters.",
+          "Key": "story.tidelands_02_02.cinematic_01"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W LabConsole#2+-110,120",
+          "put A LabConsole#2+-155,130",
+          "prop door Door0 LabConsole#2+95,-40 scale=1.15 now=1",
+          "cam W A door reach=1.7",
+          "motes sea",
+          "snd WaveWash",
+          "fade 0 t=1.1",
+          "&walk W door+-70,34 v=95",
+          "walk A door+-28,40 v=92",
+          "join",
+          "face A door",
+          "face W LabChamber#1",
+          "light sign door c=5fc9e8 r=60 up=60",
+          "pose A ReachUp",
+          "snd StoryChime",
+          "wait 1",
+          "say 1",
+          "face W A",
+          "say 1",
+          "pose A",
+          "light sign door c=8fe6ff r=120 up=50",
+          "face W door",
+          "open door",
+          "burst door c=8fe6ff n=34",
+          "wait .7",
+          "&walk W post0 v=215",
+          "walk A post1 v=205",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "put W LabChamber#1+-70,160",
+          "put A LabChamber#1+-20,170",
+          "cam W A LabChamber#1 reach=1.7",
+          "motes sea",
+          "fade 0 t=0.9",
+          "walk A LabChamber#1+20,150 v=80",
+          "face W LabChamber#1",
+          "face A LabChamber#1",
+          "snd WaterSurge",
+          "prop crown EmblemCrown LabChamber#1+10,10 hang=1 scale=1.5 glow=5fc9e8 bob=1",
+          "light c1 LabChamber#1+10,40 c=5fc9e8 r=150",
+          "wait 1",
+          "cam crown reach=2.4",
+          "snd CelestialSwell",
+          "shake .25 .8",
+          "wait 1.8",
+          "say 1",
+          "cam crown reach=2.6",
+          "wait .7",
+          "flash .5 c=8fe6ff",
+          "fade 1 t=1"
+        ]
+      }
+    },
+    "Mission2-3": {
+      "Kind": "Mission",
+      "Level": "2-3",
+      "Chapter": 2,
+      "Title": "ECHOES BENEATH THE WAVES",
+      "Subtitle": "Tidelands",
+      "RecordTitle": "2-3  -  Echoes Beneath the Waves",
+      "RecordSummary": "A Celestial terminal wakes at Astra’s touch, and an old recording speaks of an heir.",
+      "Category": "Tidelands Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE TEMPLE HELD",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Warden",
+          "Expression": "surprised",
+          "Text": "You know how to use it?",
+          "Key": "story.tidelands_02_03.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "No... I’ve never even seen anything like this.",
+          "Key": "story.tidelands_02_03.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 1,
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "The navigation device is waking up. Keep them off me, please!",
+          "Key": "story.tidelands_02_03.comms_01"
+        },
+        {
+          "Wave": 12,
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Halfway there! These charts are older than the Academy.",
+          "Key": "story.tidelands_02_03.comms_02"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Recording",
+          "Expression": "",
+          "Text": "...the search goes on. Somewhere, an heir still carries the Celestial light...",
+          "Key": "story.tidelands_02_03.cinematic_01"
+        },
+        {
+          "Speaker": "Recording",
+          "Expression": "",
+          "Text": "...the gates will know the heir by touch...",
+          "Key": "story.tidelands_02_03.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "A Celestial heir...? What does that mean?",
+          "Key": "story.tidelands_02_03.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "We’ll find the answer together.",
+          "Key": "story.tidelands_02_03.cinematic_04"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W end+-150,-70",
+          "put A end+-195,-60",
+          "prop machine TerminalOff post1+-40,-34 keep=1 now=1",
+          "cam W A machine CityRotunda reach=1.4",
+          "motes sea",
+          "snd WaveWash",
+          "fade 0 t=1.3",
+          "&walk A machine+-36,10 v=85",
+          "walk W machine+-110,-4 v=90",
+          "face W Up",
+          "pose W ReachUp",
+          "wait 1",
+          "join",
+          "pose W",
+          "face A machine",
+          "cam A machine W reach=2.1",
+          "pose A Reach machine",
+          "wait .7",
+          "prop machine TerminalOn",
+          "light term machine c=6fc8ff r=110",
+          "snd HologramOn",
+          "burst machine c=8fe6ff n=30",
+          "wait .5",
+          "pose A Hurt t=.5",
+          "pose A",
+          "face W A",
+          "walk W machine+-74,6 v=95",
+          "face W A",
+          "say 1",
+          "face A W",
+          "say 1",
+          "&walk W post0 v=120",
+          "walk A post1 v=100",
+          "join"
+        ],
+        "Closing": [
+          "cam W A machine reach=2",
+          "motes sea",
+          "face W machine",
+          "face A machine",
+          "pose A Reach machine",
+          "wait .6",
+          "holo rec record machine+0,-20",
+          "cam machine W A reach=2.1",
+          "wait 1.8",
+          "say 2",
+          "snd SignalCorruption",
+          "unholo rec",
+          "pose A",
+          "wait .7",
+          "face A W",
+          "face W A",
+          "say 1",
+          "walk W A+-44,0 v=80",
+          "face W A",
+          "say 1",
+          "wait .6",
+          "fade 1 t=1.2"
+        ]
+      },
+      "Objective": "NAVIGATION DEVICE"
+    },
+    "Mission2-4": {
+      "Kind": "Mission",
+      "Level": "2-4",
+      "Chapter": 2,
+      "Title": "THE QUEEN’S PURSUIT",
+      "Subtitle": "Tidelands",
+      "RecordTitle": "2-4  -  The Queen’s Pursuit",
+      "RecordSummary": "The Tidelands army stops looking for a way past Astra. It is looking for Astra.",
+      "Category": "Tidelands Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE PURSUERS ARE GONE",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "They... it’s as if they’re looking for me.",
+          "Key": "story.tidelands_02_04.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "Then they’ll have to get past me first.",
+          "Key": "story.tidelands_02_04.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 2,
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "They’re pushing harder than before. Stay behind the shield, Astra.",
+          "Key": "story.tidelands_02_04.comms_01"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "I’m sorry... you keep ending up in danger because of me.",
+          "Key": "story.tidelands_02_04.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "If the whole world came after you, I’d still be standing at your side.",
+          "Key": "story.tidelands_02_04.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tearsmile",
+          "Text": "You really are stubborn.",
+          "Key": "story.tidelands_02_04.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "And you still like me.",
+          "Key": "story.tidelands_02_04.cinematic_04"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "teasing",
+          "Text": "Hehe... unfortunately, yes.",
+          "Key": "story.tidelands_02_04.cinematic_05"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W TempleShrine#1+190,110",
+          "put A TempleShrine#1+240,120",
+          "vortex sea TempleShrine#1+-60,40 r=70 flat=1.15 s=WaterSurge",
+          "cam W A sea reach=1.6",
+          "motes sea",
+          "fade 0 t=1.1",
+          "wait .5",
+          "snd WaterSurge",
+          "mob m1 BrineSkitter sea sea+96,14",
+          "wait .5",
+          "mob m2 BrineSkitter sea sea+62,96",
+          "wait .5",
+          "mob m3 RiptideStalker sea sea+128,72",
+          "snd WaveWash",
+          "wait .9",
+          "hop A",
+          "walk W A+-62,-4 v=150",
+          "pose W Guard sea",
+          "&walk A A+60,10 v=70",
+          "join",
+          "face A sea",
+          "pose A Hurt",
+          "say 2",
+          "mobs W+-60,0 t=.8",
+          "pose W",
+          "pose A",
+          "mobs off",
+          "unvortex sea",
+          "&walk W post0 v=230",
+          "walk A post1 v=222",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "put W TempleShrine#2+-40,125",
+          "put A TempleShrine#2+30,125",
+          "song StarlightPromise",
+          "cam W A reach=2.3",
+          "motes sea n=34",
+          "light warm mid c=ffd9a0 r=120",
+          "fade 0 t=1.4",
+          "face W Down",
+          "pose A Sad W",
+          "wait .9",
+          "say 1",
+          "face W A",
+          "wait .4",
+          "say 1",
+          "pose A",
+          "meet",
+          "duo BothHands t=1.1",
+          "snd AstraSigh",
+          "say 2",
+          "snd AstraChuckle",
+          "say 1",
+          "wait 1.4",
+          "fade 1 t=1.6"
+        ]
+      }
+    },
+    "Mission2-5": {
+      "Kind": "Mission",
+      "Level": "2-5",
+      "Chapter": 2,
+      "Title": "THRONE OF THE TIDES",
+      "Subtitle": "Tidelands",
+      "RecordTitle": "2-5  -  Throne of the Tides",
+      "RecordSummary": "The Queen knows Astra’s name, and she names the place where the answers are.",
+      "Category": "Tidelands Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "QUEEN HAS FALLEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Queen",
+          "Expression": "neutral",
+          "Text": "So, you have come at last... Astra.",
+          "Voice": "QueenLaughCold",
+          "Key": "story.tidelands_02_05.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "How do you know my name?!",
+          "Key": "story.tidelands_02_05.lines_02"
+        },
+        {
+          "Speaker": "Queen",
+          "Expression": "neutral",
+          "Text": "You need not understand everything. Come with me.",
+          "Voice": "QueenHum",
+          "Key": "story.tidelands_02_05.lines_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "She’s not going anywhere with you.",
+          "Key": "story.tidelands_02_05.lines_04"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Queen",
+          "Expression": "neutral",
+          "Text": "You do not yet know what your blood is worth...",
+          "Still": true,
+          "Key": "story.tidelands_02_05.cinematic_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "What do you know about my family?",
+          "Key": "story.tidelands_02_05.cinematic_02"
+        },
+        {
+          "Speaker": "Queen",
+          "Expression": "neutral",
+          "Text": "Look for your answers... in Aethergrove.",
+          "Still": true,
+          "Key": "story.tidelands_02_05.cinematic_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "A route. It leads straight to Aethergrove.",
+          "Key": "story.tidelands_02_05.cinematic_04"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W PalaceThrone+-30,230",
+          "put A PalaceThrone+26,240",
+          "boss Queen PalaceThrone+0,64 mode=Throne now=1",
+          "light hall PalaceThrone+0,40 c=3fb8d8 r=190",
+          "motes sea",
+          "cam PalaceThrone PalaceStatue#1 PalaceStatue#2 reach=1.3",
+          "snd WaveWash",
+          "fade 0 t=1.5",
+          "wait 1.3",
+          "cam Queen reach=2.2",
+          "snd QueenHum",
+          "wait 1.4",
+          "act Queen Rise t=1.8",
+          "snd WaterSurge",
+          "burst Queen c=8fe6ff n=40",
+          "go Queen PalaceThrone+0,104 v=34 dir=Down",
+          "cam Queen W A reach=1.8",
+          "look Queen",
+          "wait .3",
+          "say 1",
+          "pose A Hurt",
+          "say 2",
+          "pose A",
+          "walk W PalaceThrone+-6,190 v=150",
+          "pose W Guard Queen",
+          "say 1",
+          "act Queen Command t=1.1 s=QueenResonance",
+          "vortex sea Queen+0,-40 r=80 flat=1.1 s=WaterSurge",
+          "shake .4 .9",
+          "wait .7",
+          "unboss Queen",
+          "wait .6",
+          "unvortex sea",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "boss Queen fallen mode=Wounded now=1",
+          "put W Queen+-96,36",
+          "put A Queen+-140,50",
+          "look Queen",
+          "cam Queen W A reach=2",
+          "motes sea",
+          "wait .4",
+          "fade 0 t=1.2",
+          "snd QueenDefeatGasp",
+          "burst Queen c=3fb8d8 n=30 v=70",
+          "wait .8",
+          "say 1",
+          "walk A Queen+-92,30 v=60",
+          "face A Queen",
+          "say 2",
+          "act Queen Collapse t=2.4 s=QueenHurt",
+          "burst Queen c=8fe6ff n=60 v=60 s=WaterSurge",
+          "wait .8",
+          "fade 1 t=.5",
+          "unboss Queen now=1",
+          "put W PalaceThrone+-50,170",
+          "put A PalaceThrone+20,160",
+          "look PalaceThrone",
+          "cam PalaceThrone W A reach=1.8",
+          "fade 0 t=0.8",
+          "prop map StarMap PalaceThrone+0,30 hang=1 scale=1.5 glow=6fc8ff bob=1 rise=40",
+          "snd HologramOn",
+          "wait 1.3",
+          "walk A PalaceThrone+0,128 v=80",
+          "pose A ReachUp",
+          "wait .7",
+          "burst map c=8fe6ff n=30 s=StoryChime",
+          "prop map Tablet on:A dx=20 dy=-26",
+          "pose A Hold",
+          "wait .9",
+          "cam W A reach=2.2",
+          "say 1",
+          "unprop map",
+          "pose A",
+          "fade 1 t=.5",
+          "prop ship SkiffTide PalaceFountain+40,120 scale=1.5 now=1",
+          "put W ship+-110,16",
+          "put A ship+-150,24",
+          "cam ship W A reach=1.7",
+          "fade 0 t=0.8",
+          "&walk W ship+-38,10 v=90",
+          "wait .5",
+          "walk A ship+-60,16 v=90",
+          "join",
+          "light sail ship c=8fe6ff r=150",
+          "snd CelestialSwell",
+          "wait .5",
+          "hide W",
+          "hide A",
+          "burst ship c=8fe6ff n=60",
+          "unprop ship",
+          "snd CelestialRelease",
+          "flash .6 c=bff2ff",
+          "fade 1 t=1.3",
+          "card Card1 - t=3.4"
+        ]
+      },
+      "BossTitle": "QUEEN",
+      "Card1": "CHAPTER 02 COMPLETE — TIDELANDS"
+    },
+    "Mission3-1": {
+      "Kind": "Mission",
+      "Level": "3-1",
+      "Chapter": 3,
+      "Title": "THE FORGOTTEN GROVE",
+      "Subtitle": "Aethergrove",
+      "RecordTitle": "3-1  -  The Forgotten Grove",
+      "RecordSummary": "Astra has never been to Aethergrove, yet she remembers it.",
+      "Category": "Aethergrove Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE GROVE IS QUIET",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "I feel like... I’ve seen this place before.",
+          "Key": "story.aethergrove_03_01.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "surprised",
+          "Text": "But this is the first time we’ve been here, right?",
+          "Key": "story.aethergrove_03_01.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "It is... how strange.",
+          "Key": "story.aethergrove_03_01.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 2,
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "There is a building behind the gate. A laboratory, maybe?",
+          "Key": "story.aethergrove_03_01.comms_01"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Wait... that’s my family’s crest!",
+          "Key": "story.aethergrove_03_01.cinematic_01"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W GroveTreeB#1+-60,150",
+          "put A GroveTreeB#1+-100,160",
+          "cam W A GroveTreeB#1 reach=1.7",
+          "motes leaf",
+          "fade 0 t=1.5",
+          "&walk W GroveWaystone#1+-80,70 v=90",
+          "walk A GroveWaystone#1+-30,64 v=88",
+          "join",
+          "cam W A GroveWaystone#1 reach=2",
+          "face A GroveWaystone#1",
+          "face W A",
+          "light sign GroveWaystone#1 c=f0c86a r=80",
+          "snd StoryChime",
+          "pose A ReachUp",
+          "wait 1.2",
+          "pose A",
+          "say 2",
+          "face A W",
+          "say 1",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "prop door Door0 GroveGate+0,70 scale=1.4 now=1",
+          "put W door+-90,40",
+          "put A door+-130,48",
+          "cam W A door reach=1.9",
+          "motes leaf",
+          "fade 0 t=0.9",
+          "&walk W door+-60,36 v=70",
+          "walk A door+6,34 v=76",
+          "join",
+          "prop sign EmblemFamily door+0,-128 hang=1 scale=.9 glow=f0c86a",
+          "snd SeedChime",
+          "pose A ReachUp",
+          "wait 1.2",
+          "pose A",
+          "hop A",
+          "face A W",
+          "face W A",
+          "say 1",
+          "face A door",
+          "face W door",
+          "cam door reach=2.4",
+          "light glow door c=f0c86a r=130",
+          "open door",
+          "burst door c=f0c86a n=40 s=RootsGrow",
+          "wait 1.2",
+          "fade 1 t=1.3"
+        ]
+      }
+    },
+    "Mission3-2": {
+      "Kind": "Mission",
+      "Level": "3-2",
+      "Chapter": 3,
+      "Title": "THE LOST RESEARCH",
+      "Subtitle": "Aethergrove",
+      "RecordTitle": "3-2  -  The Lost Research",
+      "RecordSummary": "In her parents’ laboratory Astra finds their notes, and a way for two towers to become one.",
+      "Category": "Aethergrove Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE LABORATORY HELD",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "This is Father and Mother’s handwriting...",
+          "Key": "story.aethergrove_03_02.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "surprised",
+          "Text": "They used to work here?",
+          "Key": "story.aethergrove_03_02.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "It looks that way...",
+          "Key": "story.aethergrove_03_02.lines_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Warden! Look at this! Two towers can join their power!",
+          "Key": "story.aethergrove_03_02.lines_04"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "If it works, our defenses will be far stronger.",
+          "Key": "story.aethergrove_03_02.lines_05"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Their notes stop halfway... but there’s a map of a lower level.",
+          "Key": "story.aethergrove_03_02.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "The deepest part of the laboratory.",
+          "Key": "story.aethergrove_03_02.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "And a garden. My family’s garden.",
+          "Key": "story.aethergrove_03_02.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop desk Desk TownHouseA#1+-10,150 scale=1.3 now=1 keep=1",
+          "prop book Book desk+0,-46 hang=1 scale=.8 now=1",
+          "put W desk+-130,40",
+          "put A desk+-90,30",
+          "cam W A desk reach=1.9",
+          "motes gold n=30",
+          "fade 0 t=1.2",
+          "&walk W desk+110,-6 v=95",
+          "walk A desk+-6,28 v=80",
+          "join",
+          "face A desk",
+          "pose A Reach desk",
+          "wait .7",
+          "prop book Book on:A dx=18 dy=-28 scale=.8",
+          "pose A Hold",
+          "snd StoryChime",
+          "face W Right",
+          "pose W ReachUp",
+          "wait 1.1",
+          "pose W",
+          "say 1",
+          "face W A",
+          "walk W desk+58,20 v=90",
+          "face W A",
+          "say 2",
+          "pose A",
+          "unprop book",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Event": {
+          "Before": 7,
+          "Flag": "fusionDiscovered",
+          "From": 3,
+          "Steps": [
+            "fade 1 t=.4",
+            "prop machine TerminalOn TownHouseA#1+60,150 now=1",
+            "put A machine+-44,12",
+            "put W machine+-150,20",
+            "cam machine W A reach=2.1",
+            "motes gold n=30",
+            "fade 0 t=.6",
+            "pose A Reach machine",
+            "snd HologramOn",
+            "wait .7",
+            "holo fuse fusion machine+0,-26 a=StarCannonTower b=NebulaBloomTower c=supernova_obliterator",
+            "cam machine A reach=2.4",
+            "wait 4.6",
+            "pose A",
+            "hop A",
+            "face A W",
+            "cam machine W A reach=2",
+            "say 1",
+            "walk W machine+-96,16 v=120",
+            "face W machine",
+            "say 1",
+            "pose A Reach machine",
+            "light on machine c=f0c86a r=150",
+            "snd CelestialSwell",
+            "burst machine c=f0c86a n=50 v=200",
+            "card Card1 Card2 t=2.8",
+            "unholo fuse",
+            "pose A",
+            "fade 1 t=.4"
+          ]
+        },
+        "Closing": [
+          "fade 1 t=.5",
+          "put W desk+60,30",
+          "put A desk+-20,28",
+          "prop page Tablet on:A dx=18 dy=-26",
+          "pose A Hold",
+          "cam W A desk reach=2.1",
+          "motes gold n=30",
+          "fade 0 t=0.9",
+          "wait .6",
+          "say 1",
+          "face W A",
+          "say 2",
+          "unprop page",
+          "pose A",
+          "&walk W desk+160,90 v=95",
+          "&walk A desk+115,96 v=92",
+          "wait 1.6",
+          "fade 1 t=1.2"
+        ]
+      },
+      "Card1": "TOWER FUSION DISCOVERED",
+      "Card2": "Two towers. One starlight."
+    },
+    "Mission3-3": {
+      "Kind": "Mission",
+      "Level": "3-3",
+      "Chapter": 3,
+      "Title": "THE NEBULA BLOOM PROMISE",
+      "Subtitle": "Aethergrove",
+      "RecordTitle": "3-3  -  The Nebula Bloom Promise",
+      "RecordSummary": "A single seed survived in the old family garden. Warden and Astra promise to plant it at home.",
+      "Category": "Aethergrove Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE GARDEN IS SAFE",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Warden, look! A Nebula Bloom seed!",
+          "Key": "story.aethergrove_03_03.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "Your favorite flower?",
+          "Key": "story.aethergrove_03_03.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Hehe, you still remember.",
+          "Key": "story.aethergrove_03_03.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "tender",
+          "Text": "When all of this is over, let’s plant it at home, okay?",
+          "Key": "story.aethergrove_03_03.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "In the garden behind our house?",
+          "Key": "story.aethergrove_03_03.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Yes. I want to watch it grow big.",
+          "Key": "story.aethergrove_03_03.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "Then it’s a promise. We’ll plant it together.",
+          "Key": "story.aethergrove_03_03.cinematic_04"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "teasing",
+          "Text": "Hehe... don’t you forget, okay?",
+          "Key": "story.aethergrove_03_03.cinematic_05"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop dry Withered GardenBloom#1+-120,60 scale=1.2 now=1",
+          "prop dry2 Withered GardenBloom#1+-70,84 now=1",
+          "put W dry+-130,40",
+          "put A dry+-90,36",
+          "cam W A dry reach=2",
+          "motes leaf",
+          "fade 0 t=1.3",
+          "&walk W dry+-84,30 v=70",
+          "walk A dry+-30,24 v=70",
+          "join",
+          "face A dry",
+          "pose A Kneel dry t=.9",
+          "pose A KneelReach dry",
+          "prop box SeedBoxClosed dry+8,10 scale=.9",
+          "snd RootsGrow",
+          "wait 1.1",
+          "prop box SeedBoxOpen",
+          "snd SeedChime",
+          "light seed box c=e9b8ff r=70 up=40",
+          "cam box A W reach=2.4",
+          "burst box c=e9b8ff n=20 v=60",
+          "wait 1.3",
+          "face W dry",
+          "say 2",
+          "snd AstraChuckle",
+          "say 1",
+          "prop box SeedBoxClosed",
+          "unlight seed",
+          "unprop box",
+          "pose A",
+          "&walk W post0 v=215",
+          "walk A post1 v=205",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "song StarlightPromise",
+          "put W GardenBloom#1+-150,60",
+          "put A GardenBloom#1+-40,66",
+          "cam W A reach=2.2",
+          "motes bloom n=60",
+          "light moon mid c=e9b8ff r=170",
+          "fade 0 t=1.8",
+          "face W Up",
+          "wait 1.1",
+          "face W A",
+          "walk A W+64,2 v=58",
+          "face A W",
+          "prop box SeedBoxOpen on:A dx=20 dy=-30 scale=.85 glow=e9b8ff",
+          "pose A Hold",
+          "snd SeedChime",
+          "wait .8",
+          "cam box reach=2.7",
+          "wait 1.6",
+          "cam W A reach=2.4",
+          "say 4",
+          "snd AstraChuckle",
+          "say 1",
+          "pose A Reach W",
+          "pose W Reach A",
+          "wait .7",
+          "prop box SeedBoxOpen on:W dx=20 dy=-30 scale=.85 glow=e9b8ff",
+          "pose A",
+          "pose W Hold",
+          "snd SeedChime",
+          "wait 1.1",
+          "prop box SeedBoxClosed",
+          "wait .4",
+          "pose W Stow",
+          "wait .5",
+          "unprop box",
+          "flag nebulaBloomSeedObtained",
+          "flag nebulaBloomPromiseMade",
+          "wait .5",
+          "pose W",
+          "meet",
+          "duo BothHands t=2",
+          "duo Beside t=2.2",
+          "duo off",
+          "cam W A GardenBloom#1 reach=1.6",
+          "&walk W GardenBloom#1+-260,90 v=62",
+          "&walk A GardenBloom#1+-214,96 v=62",
+          "wait 3",
+          "fade 1 t=1.8"
+        ]
+      },
+      "Flags": [
+        "nebulaBloomSeedObtained",
+        "nebulaBloomPromiseMade"
+      ]
+    },
+    "Mission3-4": {
+      "Kind": "Mission",
+      "Level": "3-4",
+      "Chapter": 3,
+      "Title": "THE CELESTIAL BLOODLINE",
+      "Subtitle": "Aethergrove",
+      "RecordTitle": "3-4  -  The Celestial Bloodline",
+      "RecordSummary": "Astra’s family guarded the gates between worlds. Their last research was never finished.",
+      "Category": "Aethergrove Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE RESEARCH IS SAFE",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "So... my family were guardians of the Celestial?",
+          "Key": "story.aethergrove_03_04.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "And they hid all of this from you?",
+          "Key": "story.aethergrove_03_04.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 2,
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "The King’s troops! They want the research!",
+          "Key": "story.aethergrove_03_04.comms_01"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Those born of the Celestial can move the dimensional gates.",
+          "Key": "story.aethergrove_03_04.cinematic_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "My parents were studying something that threatened them. Then the records just... stop.",
+          "Key": "story.aethergrove_03_04.cinematic_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "No reason? No last entry?",
+          "Key": "story.aethergrove_03_04.cinematic_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Nothing. Only the trail of the soldiers who came after. It leads to the King’s fortress.",
+          "Key": "story.aethergrove_03_04.cinematic_04"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then that’s where we’re going.",
+          "Key": "story.aethergrove_03_04.cinematic_05"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop machine TerminalOff post0+-70,-30 now=1 keep=1",
+          "put A machine+-50,50",
+          "put W machine+-96,56",
+          "cam W A machine reach=2",
+          "motes gold n=30",
+          "fade 0 t=1.1",
+          "&walk W machine+78,24 v=90",
+          "walk A machine+-30,16 v=70",
+          "join",
+          "face W machine",
+          "pose A Reach machine",
+          "wait .6",
+          "prop machine TerminalOn",
+          "light term machine c=6fd8a0 r=120",
+          "holo family tree machine+0,-22",
+          "cam machine W A reach=1.9",
+          "wait 3.9",
+          "hop A",
+          "say 2",
+          "pose A Sad",
+          "wait .9",
+          "unholo family",
+          "pose A",
+          "&walk W post0 v=130",
+          "walk A post1 v=130",
+          "join"
+        ],
+        "Closing": [
+          "cam W A machine reach=2",
+          "motes gold n=30",
+          "walk A machine+-30,16 v=100",
+          "face W machine",
+          "pose A Reach machine",
+          "holo gates gates machine+0,-22",
+          "wait 2",
+          "say 2",
+          "snd SignalCorruption",
+          "unholo gates",
+          "pose A Sad W",
+          "walk W machine+-84,20 v=90",
+          "face W A",
+          "say 3",
+          "pose A",
+          "look start",
+          "wait .5",
+          "fade 1 t=1.2"
+        ]
+      }
+    },
+    "Mission3-5": {
+      "Kind": "Mission",
+      "Level": "3-5",
+      "Chapter": 3,
+      "Title": "THE VERDANT CROWN",
+      "Subtitle": "Aethergrove",
+      "RecordTitle": "3-5  -  The Verdant Crown",
+      "RecordSummary": "The King keeps his silence about Astra’s parents, but gives up one name: Ace.",
+      "Category": "Aethergrove Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "KING HAS FALLEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "King",
+          "Expression": "neutral",
+          "Text": "That knowledge should have stayed buried.",
+          "Voice": "KingGrowl",
+          "Key": "story.aethergrove_03_05.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "You know what happened to my parents?!",
+          "Key": "story.aethergrove_03_05.lines_02"
+        },
+        {
+          "Speaker": "King",
+          "Expression": "neutral",
+          "Text": "Some questions are safer left without answers.",
+          "Voice": "KingGrowl",
+          "Key": "story.aethergrove_03_05.lines_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "Then we’ll find the answers ourselves.",
+          "Key": "story.aethergrove_03_05.lines_04"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "King",
+          "Expression": "neutral",
+          "Text": "The hunt for her was never mine to command...",
+          "Still": true,
+          "Key": "story.aethergrove_03_05.cinematic_01"
+        },
+        {
+          "Speaker": "King",
+          "Expression": "neutral",
+          "Text": "If you want to know the truth... find Ace, in Frostvoid.",
+          "Still": true,
+          "Key": "story.aethergrove_03_05.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Warden, do you still have the seed?",
+          "Key": "story.aethergrove_03_05.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "Of course. I haven’t forgotten our promise.",
+          "Key": "story.aethergrove_03_05.cinematic_04"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "happy",
+          "Text": "Good!",
+          "Key": "story.aethergrove_03_05.cinematic_05"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W KingThrone+-170,150",
+          "put A KingThrone+-215,160",
+          "boss King KingThrone+0,60 mode=Throne now=1",
+          "light hall KingThrone+0,40 c=6fd870 r=190",
+          "motes leaf",
+          "cam KingThrone KingStatue#1 reach=1.5",
+          "snd KingGrowl",
+          "fade 0 t=1.5",
+          "wait .9",
+          "snd RootsGrow",
+          "shake .4 1.2",
+          "burst KingThrone c=9fe08a n=40 add=1",
+          "cam King reach=2.1",
+          "act King Rise t=1.8",
+          "go King KingThrone+-60,104 v=36 dir=Left",
+          "shake .3 .3",
+          "cam King W A reach=1.7",
+          "look King",
+          "say 3",
+          "walk W KingThrone+-158,120 v=110",
+          "pose W Guard King",
+          "say 1",
+          "act King Command t=1.1 s=KingCommand",
+          "snd RootsGrow",
+          "shake .5 1",
+          "burst King c=9fe08a n=50 v=180",
+          "wait .6",
+          "unboss King",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "boss King fallen mode=Wounded now=1",
+          "put W King+-110,36",
+          "put A King+-154,48",
+          "look King",
+          "cam King W A reach=2",
+          "motes leaf",
+          "wait .4",
+          "fade 0 t=1.2",
+          "snd KingDefeatGroan",
+          "wait .9",
+          "say 2",
+          "act King Collapse t=2.4 s=KingHurt",
+          "burst King c=9fe08a n=60 v=60 s=RootsGrow",
+          "wait .8",
+          "fade 1 t=.5",
+          "unboss King now=1",
+          "song StarlightPromise",
+          "prop ship SkiffGrove end+-160,-70 scale=1.5 now=1",
+          "put W ship+-190,40",
+          "put A ship+-130,46",
+          "cam W A reach=2.2",
+          "fade 0 t=1",
+          "wait .4",
+          "face A W",
+          "face W A",
+          "say 1",
+          "pose W Stow",
+          "wait .5",
+          "pose W Hold",
+          "prop box SeedBoxOpen on:W dx=20 dy=-30 scale=.85 glow=e9b8ff",
+          "snd SeedChime",
+          "wait 1",
+          "say 1",
+          "hop A",
+          "say 1",
+          "prop box SeedBoxClosed",
+          "wait .3",
+          "pose W Stow",
+          "unprop box",
+          "wait .5",
+          "pose W",
+          "cam ship W A reach=1.8",
+          "&walk W ship+-52,10 v=80",
+          "walk A ship+-20,16 v=86",
+          "join",
+          "light sail ship c=9fe08a r=150",
+          "snd CelestialSwell",
+          "wait .5",
+          "hide W",
+          "hide A",
+          "burst ship c=9fe08a n=60",
+          "unprop ship",
+          "snd CelestialRelease",
+          "flash .6 c=dfffd0",
+          "fade 1 t=1.3",
+          "card Card1 - t=3.4"
+        ]
+      },
+      "BossTitle": "KING",
+      "Card1": "CHAPTER 03 COMPLETE — AETHERGROVE"
+    },
+    "Mission4-1": {
+      "Kind": "Mission",
+      "Level": "4-1",
+      "Chapter": 4,
+      "Title": "INTO THE FROZEN SILENCE",
+      "Subtitle": "Frostvoid",
+      "RecordTitle": "4-1  -  Into the Frozen Silence",
+      "RecordSummary": "Frostvoid is colder than anything Emberfall ever knew. Someone’s army passed this way.",
+      "Category": "Frostvoid Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE PASS IS OURS",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "I’m starting to miss the heat of Emberfall...",
+          "Key": "story.frostvoid_04_01.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "teasing",
+          "Text": "I never thought I’d hear you say that.",
+          "Key": "story.frostvoid_04_01.lines_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "angry",
+          "Text": "Don’t laugh!",
+          "Key": "story.frostvoid_04_01.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "This banner. The same troops that hunted you in the Tidelands.",
+          "Key": "story.frostvoid_04_01.cinematic_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Then their command post must be deeper in the ice.",
+          "Key": "story.frostvoid_04_01.cinematic_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "We follow the tracks. Stay close to me.",
+          "Key": "story.frostvoid_04_01.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W FrostCamp#1+-60,100",
+          "put A FrostCamp#1+30,104",
+          "cam W A FrostCamp#1 reach=1.9",
+          "motes snow n=70",
+          "snd BlizzardGust",
+          "fade 0 t=1.4",
+          "face W Right",
+          "pose A Shiver",
+          "cam FrostCamp#2 W reach=1.3",
+          "wait 1.8",
+          "cam W A reach=2.2",
+          "face W A",
+          "snd AstraSigh",
+          "wait .6",
+          "walk W A+44,0 v=90",
+          "face W A",
+          "pose W Guard Right",
+          "snd BlizzardGust",
+          "wait 1.2",
+          "say 1",
+          "pose W",
+          "face W A",
+          "say 1",
+          "pose W Laugh t=1 s=WardenChuckle",
+          "pose A",
+          "hop A",
+          "face A W",
+          "say 1",
+          "pose W",
+          "wait .4",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "prop r1 Remains FrostCamp#3+-60,110 scale=1.2 now=1",
+          "prop r2 Remains FrostCamp#3+70,130 now=1",
+          "put W r1+-120,10",
+          "put A r1+-160,16",
+          "cam W A r1 r2 reach=1.8",
+          "motes snow n=60",
+          "snd BlizzardGust",
+          "fade 0 t=0.9",
+          "&walk W r1+-40,14 v=80",
+          "walk A r1+-84,20 v=76",
+          "join",
+          "face W r1",
+          "pose W KneelReach r1",
+          "wait 1.2",
+          "say 2",
+          "pose W",
+          "face W A",
+          "say 1",
+          "cam W A FrostCamp#3 reach=1.5",
+          "&walk W r2+60,0 v=80",
+          "&walk A r2+14,10 v=80",
+          "wait 2",
+          "fade 1 t=1.3"
+        ]
+      }
+    },
+    "Mission4-2": {
+      "Kind": "Mission",
+      "Level": "4-2",
+      "Chapter": 4,
+      "Title": "THE FROZEN ARCHIVES",
+      "Subtitle": "Frostvoid",
+      "RecordTitle": "4-2  -  The Frozen Archives",
+      "RecordSummary": "Jack, the Queen and the King all sent their reports to one desk: Ace’s.",
+      "Category": "Frostvoid Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "DATA RECOVERED",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Recording",
+          "Expression": "",
+          "Text": "...patrol lost. Command, please respond...",
+          "Key": "story.frostvoid_04_02.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "It still works. Give me time to copy everything.",
+          "Key": "story.frostvoid_04_02.lines_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "The door won’t hold forever. Make it quick.",
+          "Key": "story.frostvoid_04_02.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 1,
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Download started. Please don’t let them freeze my fingers.",
+          "Key": "story.frostvoid_04_02.comms_01"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Recording",
+          "Expression": "",
+          "Text": "Emberfall reports. Tidelands reports. Aethergrove reports. All to Commander Ace.",
+          "Key": "story.frostvoid_04_02.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "So Ace is the one behind everything?",
+          "Key": "story.frostvoid_04_02.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "At least... that’s what this data says.",
+          "Key": "story.frostvoid_04_02.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop machine TerminalOff post0+-60,24 now=1 keep=1",
+          "prop gate Door0 machine+-170,-10 scale=1.1 now=1",
+          "put A machine+-60,50",
+          "put W machine+-100,54",
+          "cam W A machine gate reach=1.8",
+          "motes snow n=24",
+          "fade 0 t=1.2",
+          "&walk A machine+-32,14 v=70",
+          "walk W gate+30,30 v=80",
+          "face W gate",
+          "pose W ReachUp",
+          "join",
+          "snd IceBreak",
+          "pose A Reach machine",
+          "wait .7",
+          "prop machine TerminalOn",
+          "light term machine c=8fc8ff r=110",
+          "holo rec record machine+-104,150",
+          "wait 1.3",
+          "pose W",
+          "face W machine",
+          "say 1",
+          "unholo rec",
+          "say 2",
+          "pose A",
+          "&walk W post0 v=130",
+          "walk A post1 v=130",
+          "join"
+        ],
+        "Closing": [
+          "cam W A machine reach=2",
+          "motes snow n=24",
+          "walk A machine+-32,14 v=100",
+          "face W machine",
+          "pose A Reach machine",
+          "holo net web machine+-170,170 ring=Jack,Queen,King mid=Ace tint=bfd8ff",
+          "cam machine W A reach=1.8",
+          "wait 3",
+          "say 2",
+          "pose A",
+          "face A W",
+          "say 1",
+          "unholo net",
+          "wait .6",
+          "fade 1 t=1.2"
+        ]
+      },
+      "Objective": "ARCHIVE DOWNLOAD"
+    },
+    "Mission4-3": {
+      "Kind": "Mission",
+      "Level": "4-3",
+      "Chapter": 4,
+      "Title": "THE BROKEN SANCTUARY",
+      "Subtitle": "Frostvoid",
+      "RecordTitle": "4-3  -  The Broken Sanctuary",
+      "RecordSummary": "In a ruined sanctuary Astra asks the question she has been afraid of.",
+      "Category": "Frostvoid Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE SANCTUARY STANDS",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "This place... was once used to guard the dimensional gates.",
+          "Key": "story.frostvoid_04_03.lines_01"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "What if all of this is happening because of me?",
+          "Key": "story.frostvoid_04_03.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "We don’t choose our past.",
+          "Key": "story.frostvoid_04_03.cinematic_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "But we can still choose our future.",
+          "Key": "story.frostvoid_04_03.cinematic_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tearsmile",
+          "Text": "Even our garden?",
+          "Key": "story.frostvoid_04_03.cinematic_04"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "Especially our garden.",
+          "Key": "story.frostvoid_04_03.cinematic_05"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W CityIceStatue#1+-130,120",
+          "put A CityIceStatue#1+-90,116",
+          "cam W A CityIceStatue#1 reach=1.8",
+          "motes snow n=40",
+          "snd BlizzardGust",
+          "fade 0 t=1.4",
+          "walk A CityIceStatue#1+-10,96 v=68",
+          "face A CityIceStatue#1",
+          "pose A ReachUp",
+          "prop sign EmblemGuardian CityIceStatue#1+0,-70 hang=1 scale=1.1 glow=8fe6ff",
+          "snd StoryChime",
+          "wait 1.3",
+          "face W A",
+          "walk W CityIceStatue#1+-60,110 v=80",
+          "pose A",
+          "say 1",
+          "wait .4",
+          "unprop sign",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "song StarlightPromise",
+          "put W CityIceStatue#1+-90,130",
+          "put A CityIceStatue#1+10,130",
+          "cam W A reach=2.3",
+          "motes snow n=36",
+          "light cold mid c=bfe0ff r=150",
+          "fade 0 t=1.6",
+          "face W A",
+          "pose A Sad Right",
+          "snd AstraSigh",
+          "wait 1.2",
+          "say 1",
+          "wait .8",
+          "walk W A+-66,0 v=56",
+          "face W A",
+          "say 1",
+          "face A W",
+          "pose A",
+          "say 3",
+          "meet",
+          "duo BothHands t=2.4",
+          "snd AstraChuckle",
+          "wait .8",
+          "fade 1 t=1.8"
+        ]
+      }
+    },
+    "Mission4-4": {
+      "Kind": "Mission",
+      "Level": "4-4",
+      "Chapter": 4,
+      "Title": "THE ACE’S GAMBIT",
+      "Subtitle": "Frostvoid",
+      "RecordTitle": "4-4  -  The Ace’s Gambit",
+      "RecordSummary": "Ace throws a whole army at the fortress gate. Behind it, the Rift hums.",
+      "Category": "Frostvoid Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE GATE HAS FALLEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "He’s sending everything he has.",
+          "Key": "story.frostvoid_04_04.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Then this is his last wall.",
+          "Key": "story.frostvoid_04_04.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Warden... this energy is the same as the portal that took us to the Tidelands.",
+          "Key": "story.frostvoid_04_04.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Then we’re close to the answer.",
+          "Key": "story.frostvoid_04_04.cinematic_02"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop gate Door0 start+90,170 scale=1.5 now=1",
+          "put W gate+230,110",
+          "put A gate+276,118",
+          "cam gate W A reach=1.5",
+          "motes snow n=60",
+          "snd BlizzardGust",
+          "fade 0 t=1.1",
+          "&walk W gate+190,96 v=80",
+          "walk A gate+236,104 v=80",
+          "join",
+          "look gate",
+          "wait .5",
+          "open gate",
+          "light dark gate c=8a5cff r=130",
+          "mob a1 Rimeling gate gate+64,66",
+          "wait .35",
+          "mob a2 GlacierFang gate gate+20,100",
+          "wait .35",
+          "mob a3 Rimeling gate gate+100,40",
+          "wait .35",
+          "mob a4 IceboundWarden gate gate+110,96",
+          "snd AceRoar",
+          "shake .4 .8",
+          "wait 1",
+          "pose W Guard gate",
+          "say 2",
+          "cam ObsTelescope#2 ObsArmillary#2 ObsArmillary#3 reach=1.2",
+          "wait 1.9",
+          "mobs off",
+          "pose W",
+          "fade 1 t=.5",
+          "put W post0",
+          "put A post1",
+          "cam W A reach=1.9",
+          "fade 0 t=0.6",
+          "wait .3"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "prop gate Door4 start+90,170 scale=1.5 now=1",
+          "put W gate+120,90",
+          "put A gate+74,84",
+          "cam gate W A reach=1.9",
+          "motes snow n=50",
+          "fade 0 t=0.9",
+          "face A gate",
+          "pose A HoldUp",
+          "light rift gate c=8a3bd0 r=150",
+          "snd RiftHum",
+          "burst gate c=c79bff n=40",
+          "wait 1.5",
+          "pose A",
+          "face A W",
+          "face W A",
+          "say 2",
+          "look gate",
+          "cam gate reach=2.2",
+          "&walk A gate+16,44 v=60",
+          "&walk W gate+56,50 v=60",
+          "wait 1.6",
+          "fade 1 t=1.3"
+        ]
+      }
+    },
+    "Mission4-5": {
+      "Kind": "Mission",
+      "Level": "4-5",
+      "Chapter": 4,
+      "Title": "THE FALSE SOVEREIGN",
+      "Subtitle": "Frostvoid",
+      "RecordTitle": "4-5  -  The False Sovereign",
+      "RecordSummary": "Ace falls, and somebody applauds.",
+      "Category": "Frostvoid Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "ACE HAS FALLEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Ace",
+          "Expression": "neutral",
+          "Text": "You have come too far.",
+          "Voice": "AceBreath",
+          "Key": "story.frostvoid_04_05.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "You’re the one who ordered every one of those attacks?!",
+          "Key": "story.frostvoid_04_05.lines_02"
+        },
+        {
+          "Speaker": "Ace",
+          "Expression": "neutral",
+          "Text": "You do not understand what you are disturbing.",
+          "Voice": "AceHum",
+          "Key": "story.frostvoid_04_05.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Is it... really over?",
+          "Key": "story.frostvoid_04_05.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tender",
+          "Text": "Yes. It’s over, Astra.",
+          "Key": "story.frostvoid_04_05.cinematic_02"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Magnificent! You even managed to defeat Ace.",
+          "Voice": "JokerClapLaugh",
+          "Key": "story.frostvoid_04_05.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "Who are you?!",
+          "Key": "story.frostvoid_04_05.cinematic_04"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Me? Hahaha... just someone who has been waiting for you a very long time.",
+          "Voice": "JokerLaughShort",
+          "Key": "story.frostvoid_04_05.cinematic_05"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Jack pushed you out. The Queen pointed the way. The King, poor fool, sent you on.",
+          "Voice": "JokerGiggle",
+          "Key": "story.frostvoid_04_05.cinematic_06"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "And every step since Emberfall brought her closer to the Celestial Nexus.",
+          "Voice": "JokerChuckle",
+          "Key": "story.frostvoid_04_05.cinematic_07"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "angry",
+          "Text": "So... all this time, we were only following your plan?",
+          "Key": "story.frostvoid_04_05.cinematic_08"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Exactly! And you played your parts beautifully!",
+          "Voice": "JokerLaughMedium",
+          "Key": "story.frostvoid_04_05.cinematic_09"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "boss Ace KeepStatue#1+165,60 mode=Throne now=1",
+          "put W Ace+-150,120",
+          "put A Ace+-196,130",
+          "light hall Ace c=8fb8ff r=200",
+          "motes snow n=40",
+          "cam KeepStatue#1 KeepStatue#2 KeepSpire#2 reach=1.4",
+          "snd AceBreath",
+          "fade 0 t=1.6",
+          "wait 1.2",
+          "cam Ace reach=2.3",
+          "act Ace Rise t=1.8",
+          "snd IceBreak",
+          "burst Ace c=bfe0ff n=46 v=190",
+          "shake .35 .6",
+          "go Ace KeepStatue#1+150,104 v=34 dir=Down",
+          "cam Ace W A reach=1.8",
+          "look Ace",
+          "say 1",
+          "walk W Ace+-120,60 v=110",
+          "pose W Guard Ace",
+          "say 2",
+          "act Ace Command t=1.1 s=AceRoar",
+          "snd BlizzardGust",
+          "flash .6 c=dff0ff",
+          "burst Ace c=ffffff n=60 v=220",
+          "wait .4",
+          "unboss Ace",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "song none",
+          "boss Ace @800,610 mode=Wounded now=1",
+          "put W Ace+-110,40",
+          "put A Ace+-154,50",
+          "look Ace",
+          "cam Ace W A reach=2",
+          "motes snow n=36",
+          "wait .4",
+          "fade 0 t=1.2",
+          "snd AceDefeatGroan",
+          "wait 1",
+          "act Ace Collapse t=2.5 s=AceHurt",
+          "burst Ace c=bfe0ff n=60 v=70 s=IceBreak",
+          "wait .9",
+          "face A W",
+          "face W A",
+          "say 2",
+          "wait .9",
+          "snd SlowClap",
+          "wait 1.3",
+          "hop A",
+          "look Ace+260,-40",
+          "snd SlowClap",
+          "wait 1.1",
+          "snd JokerChuckle",
+          "cam Ace+250,-30 reach=2.2",
+          "light dark Ace+250,-30 c=8a3bd0 r=130",
+          "boss Joker Ace+250,10 mode=Clap dir=Left",
+          "wait 1.4",
+          "snd SlowClap",
+          "wait 1",
+          "cam Joker W A reach=1.7",
+          "say 1",
+          "walk W A+50,-6 v=120",
+          "pose W Guard Joker",
+          "say 1",
+          "act Joker Bow t=2.2 s=CloakBow",
+          "say 1",
+          "holo web web Joker+190,40 ring=Jack,Queen,King,Ace mid=Joker tint=e79cff",
+          "cam Joker web W A reach=1.5",
+          "wait 3",
+          "act Joker Mock",
+          "say 2",
+          "unholo web",
+          "say 2",
+          "act Joker Clap t=1.3 s=SlowClap",
+          "act Joker LongLaugh s=JokerLaughLong",
+          "shake .5 1.6",
+          "vortex nexus Joker+250,-60 r=180 rate=1 kind=gold s=RiftCharge",
+          "cam Joker nexus W A reach=1.2",
+          "snd GateOpen",
+          "wait 2.6",
+          "snd JokerLaughManiac",
+          "go Joker nexus+-70,80 v=90",
+          "act Joker Vanish t=1 s=Teleport",
+          "unboss Joker now=1",
+          "wait .8",
+          "pose W",
+          "face A W",
+          "face W nexus",
+          "wait .6",
+          "fade 1 t=1.2",
+          "mark",
+          "fade 1 now=1",
+          "card Card1 Card2 t=4"
+        ]
+      },
+      "BossTitle": "ACE",
+      "Card1": "CHAPTER 5 — CELESTIAL NEXUS UNLOCKED",
+      "Card2": "The road does not end here.",
+      "Flags": [
+        "jokerRevealed"
+      ],
+      "Reveal": true
+    },
+    "Mission5-1": {
+      "Kind": "Mission",
+      "Level": "5-1",
+      "Chapter": 5,
+      "Title": "BEYOND THE LAST GATE",
+      "Subtitle": "Celestial Nexus",
+      "RecordTitle": "5-1  -  Beyond the Last Gate",
+      "RecordSummary": "The Nexus is tied to every world there is.",
+      "Category": "Nexus Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE FIRST GATE HOLDS",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "So... this is where it was all leading.",
+          "Key": "story.nexus_05_01.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "If the Joker is here, we’ll stop him.",
+          "Key": "story.nexus_05_01.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "These gates are joined to so many dimensions. To every world.",
+          "Key": "story.nexus_05_01.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "And if they all open?",
+          "Key": "story.nexus_05_01.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Then what happened to Emberfall happens everywhere.",
+          "Key": "story.nexus_05_01.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "hide W",
+          "hide A",
+          "vortex gate GatePortal#1+-30,-30 r=84 flat=1.2 kind=gold",
+          "cam gate reach=1.8",
+          "motes void n=60",
+          "fade 0 t=1.6",
+          "wait .5",
+          "from W gate GatePortal#1+40,90",
+          "from A gate GatePortal#1+84,80",
+          "unvortex gate",
+          "look GateRing#1",
+          "cam W A GateRing#1 GatePylon#1 GatePortal#2 reach=1.05",
+          "snd CelestialSwell",
+          "wait 3",
+          "cam W A reach=2",
+          "say 1",
+          "face W A",
+          "say 1",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "put W GateRing#2+-120,90",
+          "put A GateRing#2+-70,96",
+          "cam W A GateRing#2 reach=1.8",
+          "motes void n=50",
+          "fade 0 t=0.9",
+          "walk A GateRing#2+-16,90 v=70",
+          "face A GateRing#2",
+          "pose A ReachUp",
+          "holo gates gates GateRing#2+0,10",
+          "wait 2.8",
+          "say 1",
+          "face W A",
+          "say 1",
+          "pose A",
+          "face A W",
+          "say 1",
+          "unholo gates",
+          "wait .5",
+          "fade 1 t=1.2"
+        ]
+      }
+    },
+    "Mission5-2": {
+      "Kind": "Mission",
+      "Level": "5-2",
+      "Chapter": 5,
+      "Title": "THE SHATTERED CONSTELLATION",
+      "Subtitle": "Celestial Nexus",
+      "RecordTitle": "5-2  -  The Shattered Constellation",
+      "RecordSummary": "The Joker plays with his guests while the old seal gives way.",
+      "Category": "Nexus Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE ROAD IS OPEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "All this way? Hahaha! Don’t disappoint me now!",
+          "Voice": "JokerLaughMedium",
+          "Key": "story.nexus_05_02.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "It’s only a projection. Save your strength for the real one.",
+          "Key": "story.nexus_05_02.lines_02"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 2,
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "More guests! I do love a full house.",
+          "Key": "story.nexus_05_02.comms_01"
+        },
+        {
+          "Wave": 14,
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Still standing? How delightful.",
+          "Key": "story.nexus_05_02.comms_02"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "The Celestial seal... it’s breaking apart.",
+          "Key": "story.nexus_05_02.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Where is it controlled from?",
+          "Key": "story.nexus_05_02.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "The control center, at the middle of the gates. We have to hurry.",
+          "Key": "story.nexus_05_02.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "put W CityNexStatue#2+-60,130",
+          "put A CityNexStatue#2+-14,136",
+          "cam W A CityNexStatue#1 CityNexStatue#2 reach=1.5",
+          "motes void n=50",
+          "fade 0 t=1.2",
+          "wait .4",
+          "snd JokerLaughSinister",
+          "hop A",
+          "boss Joker CityNexStatue#2+150,40 id=ghost ghost=b48cff scale=1.45 mode=Smirk",
+          "light g ghost c=8a3bd0 r=170",
+          "shake .3 .7",
+          "look ghost",
+          "wait 1.6",
+          "cam ghost W A reach=1.7",
+          "say 1",
+          "act ghost LongLaugh s=JokerLaughManiac",
+          "wait 1.8",
+          "pose W Guard ghost",
+          "say 1",
+          "act ghost Mock t=1 s=JokerScoff",
+          "unboss ghost",
+          "unlight g",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "put W CityNexStatue#1+-150,120",
+          "put A CityNexStatue#1+-100,124",
+          "cam W A CityNexStatue#1 reach=1.8",
+          "motes void n=50",
+          "fade 0 t=0.9",
+          "holo seal seal CityNexWell+120,10 s=CelestialSwell",
+          "look CityNexStatue#1",
+          "wait 2",
+          "crack seal",
+          "wait 1.6",
+          "say 1",
+          "face W A",
+          "say 2",
+          "unholo seal",
+          "fade 1 t=1.2"
+        ]
+      }
+    },
+    "Mission5-3": {
+      "Kind": "Mission",
+      "Level": "5-3",
+      "Chapter": 5,
+      "Title": "THE LAST SANCTUARY",
+      "Subtitle": "Celestial Nexus",
+      "RecordTitle": "5-3  -  The Last Sanctuary",
+      "RecordSummary": "There is a way to close the gates forever. Astra keeps part of it to herself.",
+      "Category": "Nexus Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE SANCTUARY HOLDS",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Astra",
+          "Expression": "surprised",
+          "Text": "Every gate there is... and my family’s research.",
+          "Key": "story.nexus_05_03.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "They can be closed for good. But it takes an enormous amount of Celestial energy.",
+          "Key": "story.nexus_05_03.lines_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "Find out how. I’ll hold them here.",
+          "Key": "story.nexus_05_03.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [
+        {
+          "Wave": 1,
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Reading the mechanism. It’s older than anything I’ve studied.",
+          "Key": "story.nexus_05_03.comms_01"
+        },
+        {
+          "Wave": 14,
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "I... think I understand how it works now.",
+          "Key": "story.nexus_05_03.comms_02"
+        }
+      ],
+      "Cinematic": [
+        {
+          "Speaker": "Warden",
+          "Expression": "happy",
+          "Text": "When this is all over, we’re going home.",
+          "Key": "story.nexus_05_03.cinematic_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "Yes...",
+          "Key": "story.nexus_05_03.cinematic_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "You don’t sound sure.",
+          "Key": "story.nexus_05_03.cinematic_03"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tender",
+          "Text": "I just... want to remember this moment.",
+          "Key": "story.nexus_05_03.cinematic_04"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "prop machine TerminalOff post0+-64,20 now=1 keep=1",
+          "put A machine+-60,50",
+          "put W machine+-104,54",
+          "cam W A machine reach=2",
+          "motes gold n=40",
+          "fade 0 t=1.3",
+          "&walk W machine+-80,20 v=70",
+          "walk A machine+-32,14 v=66",
+          "join",
+          "pose A Reach machine",
+          "wait .7",
+          "prop machine TerminalOn",
+          "light term machine c=f0c86a r=130",
+          "holo gates gates machine+-170,180",
+          "cam machine W A reach=1.8",
+          "wait 3",
+          "say 2",
+          "face W A",
+          "say 1",
+          "unholo gates",
+          "pose A",
+          "&walk W post0 v=130",
+          "walk A post1 v=130",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "song StarlightPromise",
+          "unprop machine",
+          "put W RingOrbital#1+-60,150",
+          "put A RingOrbital#1+10,150",
+          "cam W A reach=2.3",
+          "motes gold n=46",
+          "light soft mid c=f6e2a8 r=150",
+          "fade 0 t=1.8",
+          "face W Up",
+          "pose A Sad Right",
+          "wait 1.6",
+          "say 1",
+          "wait .9",
+          "say 1",
+          "face W A",
+          "say 1",
+          "pose A",
+          "face A W",
+          "wait .5",
+          "say 1",
+          "meet",
+          "duo BothHands t=1.4",
+          "duo Beside t=2.2",
+          "cam W A reach=2.7",
+          "duo BothHands t=3.2",
+          "snd AstraSigh",
+          "wait 1",
+          "fade 1 t=2.2"
+        ]
+      },
+      "Objective": "GATE ANALYSIS"
+    },
+    "Mission5-4": {
+      "Kind": "Mission",
+      "Level": "5-4",
+      "Chapter": 5,
+      "Title": "THE JOKER’S MASQUERADE",
+      "Subtitle": "Celestial Nexus",
+      "RecordTitle": "5-4  -  The Joker’s Masquerade",
+      "RecordSummary": "The Joker dresses the Rift in the faces of the fallen. They are only echoes.",
+      "Category": "Nexus Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "THE MASKS ARE BROKEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "What do you say we relive those lovely memories of yours?",
+          "Voice": "JokerChuckle",
+          "Key": "story.nexus_05_04.lines_01"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "worried",
+          "Text": "Those aren’t them. They’re only echoes, made of Rift energy.",
+          "Key": "story.nexus_05_04.lines_02"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "Jack died in Emberfall. Whatever wears his face can fall too.",
+          "Key": "story.nexus_05_04.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "ENOUGH!",
+          "Voice": "JokerAngryRoar",
+          "Still": true,
+          "Key": "story.nexus_05_04.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "neutral",
+          "Text": "He’s running to the heart of the gates.",
+          "Key": "story.nexus_05_04.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "neutral",
+          "Text": "Then that’s where it ends.",
+          "Key": "story.nexus_05_04.cinematic_03"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "boss Joker HeartReactor#1+0,110 mode=Smirk now=1",
+          "put W Joker+-210,40",
+          "put A Joker+-254,50",
+          "cam Joker reach=2",
+          "motes void n=60",
+          "fade 0 t=1.2",
+          "snd JokerLaughSinister",
+          "wait 1.2",
+          "look Joker",
+          "cam Joker W A reach=1.6",
+          "say 1",
+          "act Joker LongLaugh s=JokerLaughLong",
+          "boss Queen Joker+-110,64 id=e2 ghost=8fd0ff scale=.9",
+          "burst e2 c=c79bff n=24 s=RiftOpen",
+          "wait .5",
+          "boss King Joker+150,70 id=e3 ghost=dcffc0 scale=.9",
+          "burst e3 c=c79bff n=24",
+          "wait .5",
+          "boss Ace Joker+34,120 id=e4 ghost=b8c8ff scale=.9",
+          "wait .5",
+          "boss Jack Joker+250,20 id=e1",
+          "burst e1 c=c79bff n=24",
+          "burst e4 c=c79bff n=24 s=RiftOpen",
+          "cam Joker e1 e2 e3 W reach=1.3",
+          "shake .4 .8",
+          "wait 1.5",
+          "say 1",
+          "pose W Guard Joker",
+          "say 1",
+          "snd JokerGiggle",
+          "unboss e1",
+          "unboss e2",
+          "unboss e3",
+          "unboss e4",
+          "act Joker Vanish t=1 s=Teleport",
+          "unboss Joker now=1",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "boss Joker HeartReactor#1+40,110 mode=Angry now=1",
+          "put W Joker+-200,40",
+          "put A Joker+-244,50",
+          "look Joker",
+          "cam Joker W A reach=1.8",
+          "motes void n=60",
+          "fade 0 t=0.8",
+          "snd JokerGrowl",
+          "wait 1.4",
+          "cam Joker reach=2.4",
+          "act Joker Rage s=JokerFuriousRoar",
+          "shake 1 1.5",
+          "flash .5 c=c46bff",
+          "burst Joker c=e79cff n=70 v=260",
+          "wait 1",
+          "say 1",
+          "act Joker Vanish t=1 s=Teleport",
+          "unboss Joker now=1",
+          "cam W A reach=2",
+          "face A W",
+          "face W A",
+          "say 2",
+          "wait .5",
+          "fade 1 t=1.2"
+        ]
+      },
+      "EchoLabel": "RIFT ECHO",
+      "Echoes": {
+        "W6": "Jack",
+        "W12": "Queen",
+        "W18": "King",
+        "W24": "Ace"
+      }
+    },
+    "Mission5-5": {
+      "Kind": "Mission",
+      "Level": "5-5",
+      "Chapter": 5,
+      "Title": "THE LAST STARLIGHT",
+      "Subtitle": "Celestial Nexus",
+      "RecordTitle": "5-5  -  The Last Starlight",
+      "RecordSummary": "The last gate closes. A promise is kept.",
+      "Category": "Nexus Chronicles",
+      "StartBanner": "MISSION START",
+      "StageClear": "STAGE CLEAR",
+      "Secured": "JOKER HAS FALLEN",
+      "Finale": "chapter",
+      "Lines": [
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Welcome to the end of the show!",
+          "Voice": "JokerLaughMedium",
+          "Key": "story.nexus_05_05.lines_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "Your show ends here.",
+          "Key": "story.nexus_05_05.lines_02"
+        },
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Hahaha! Then... let us see who laughs last!",
+          "Voice": "JokerLaughManiac",
+          "Key": "story.nexus_05_05.lines_03"
+        }
+      ],
+      "Shield": [],
+      "Comms": [],
+      "Cinematic": [
+        {
+          "Speaker": "Joker",
+          "Expression": "neutral",
+          "Text": "Haha... the curtain falls... but the stage... falls with it...",
+          "Still": true,
+          "Voice": "JokerChuckle",
+          "Key": "story.nexus_05_05.cinematic_01"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "Astra? What does it say?",
+          "Key": "story.nexus_05_05.cinematic_02"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "It needs a living Celestial light. Nothing else will close it.",
+          "Key": "story.nexus_05_05.cinematic_03"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "worried",
+          "Text": "No... there has to be another way!",
+          "Key": "story.nexus_05_05.cinematic_04"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "We’ve looked for every way, Warden.",
+          "Key": "story.nexus_05_05.cinematic_05"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "angry",
+          "Text": "We promised we’d go home together!",
+          "Key": "story.nexus_05_05.cinematic_06"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "sad",
+          "Text": "I know...",
+          "Key": "story.nexus_05_05.cinematic_07"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "sad",
+          "Text": "Then what about our garden?!",
+          "Key": "story.nexus_05_05.cinematic_08"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tearsmile",
+          "Text": "You still have the seed, don’t you?",
+          "Key": "story.nexus_05_05.cinematic_09"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tears",
+          "Text": "Astra... don’t...",
+          "Key": "story.nexus_05_05.cinematic_10"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tearsmile",
+          "Text": "Then please plant it for me, okay?",
+          "Key": "story.nexus_05_05.cinematic_11"
+        },
+        {
+          "Speaker": "Astra",
+          "Expression": "tearsmile",
+          "Text": "Go home, Warden.",
+          "Key": "story.nexus_05_05.cinematic_12"
+        },
+        {
+          "Speaker": "Warden",
+          "Expression": "tears",
+          "Text": "...Astra?",
+          "Key": "story.nexus_05_05.cinematic_13"
+        },
+        {
+          "Speaker": "WardenOlder",
+          "Expression": "tender",
+          "Text": "Look, Astra...",
+          "Key": "story.nexus_05_05.cinematic_14"
+        },
+        {
+          "Speaker": "WardenOlder",
+          "Expression": "neutral",
+          "Text": "You said you wanted to watch it grow big.",
+          "Key": "story.nexus_05_05.cinematic_15"
+        },
+        {
+          "Speaker": "WardenOlder",
+          "Expression": "tender",
+          "Text": "Now... the whole garden is full.",
+          "Key": "story.nexus_05_05.cinematic_16"
+        },
+        {
+          "Speaker": "WardenOlder",
+          "Expression": "sad",
+          "Text": "I’m sorry I was late to keep our promise.",
+          "Key": "story.nexus_05_05.cinematic_17"
+        },
+        {
+          "Speaker": "WardenOlder",
+          "Expression": "tears",
+          "Text": "I miss you.",
+          "Key": "story.nexus_05_05.cinematic_18"
+        }
+      ],
+      "Ending": [],
+      "Script": {
+        "Opening": [
+          "fade 1 now=1",
+          "vortex core CourtCards#2+170,40 r=165 kind=gold s=RiftCharge rate=4",
+          "boss Joker core+0,170 dir=Up now=1",
+          "put W Joker+-60,170",
+          "put A Joker+-12,180",
+          "look Joker",
+          "cam core W A reach=1.15",
+          "motes void n=70",
+          "snd CelestialSwell",
+          "fade 0 t=2",
+          "&walk W Joker+-50,130 v=46",
+          "walk A Joker+0,138 v=46",
+          "join",
+          "look Joker",
+          "cam Joker W A reach=1.9",
+          "wait 1",
+          "turn Joker Left",
+          "wait .7",
+          "turn Joker Down",
+          "act Joker Smirk s=JokerChuckle",
+          "wait 1.2",
+          "act Joker Bow t=2.8 s=CloakBow",
+          "act Joker LongLaugh s=JokerLaughLong",
+          "shake .4 1",
+          "wait 1.8",
+          "act Joker Smirk",
+          "say 1",
+          "pose W Guard Joker",
+          "say 2",
+          "act Joker Rage s=JokerAngryRoar",
+          "shake .7 1",
+          "flash .5 c=c46bff",
+          "wait .9",
+          "act Joker Vanish t=1 s=Teleport",
+          "unboss Joker now=1",
+          "unvortex core",
+          "pose W",
+          "&walk W post0 v=240",
+          "walk A post1 v=232",
+          "join"
+        ],
+        "Closing": [
+          "fade 1 t=.5",
+          "song none",
+          "boss Joker fallen mode=Wounded now=1",
+          "put W Joker+-120,40",
+          "put A Joker+-164,50",
+          "look Joker",
+          "cam Joker W A reach=2",
+          "motes void n=50",
+          "wait .5",
+          "fade 0 t=1.2",
+          "snd JokerDefeatGroan",
+          "wait 1.1",
+          "say 1",
+          "act Joker Collapse t=2.6",
+          "burst Joker c=e79cff n=70 v=80 s=RiftClose",
+          "wait .6",
+          "unboss Joker now=1",
+          "shake .8 2",
+          "snd SealCrack",
+          "flash .6 c=fff2c0",
+          "wait 1.4",
+          "fade 1 t=.5",
+          "vortex core CourtCards#2+170,40 r=170 kind=gold rate=6 wild=2 s=GateOpen",
+          "prop machine TerminalOn core+-70,205 now=1",
+          "put A machine+42,14",
+          "put W machine+120,30",
+          "cam core machine W A reach=1.2",
+          "light c core c=fff2c0 r=260 up=0",
+          "shake .5 2",
+          "fade 0 t=1",
+          "wait .8",
+          "cam A machine W reach=2.1",
+          "pose A Reach machine",
+          "snd HologramOn",
+          "holo seal seal machine+0,-30",
+          "wait 1.5",
+          "crack seal",
+          "face W A",
+          "wait 1",
+          "say 1",
+          "pose A Sad",
+          "song LastGoodbye",
+          "wait 1.2",
+          "say 1",
+          "unholo seal",
+          "walk W A+60,4 v=130",
+          "face W A",
+          "face A W",
+          "say 4",
+          "snd WardenDistress",
+          "say 1",
+          "unprop machine",
+          "pose A",
+          "wait .8",
+          "meet",
+          "cam W A reach=2.6",
+          "duo BothHands t=1.8",
+          "snd AstraCry",
+          "say 3",
+          "snd WardenCry",
+          "wait .6",
+          "duo Hug t=2.2",
+          "light love mid c=fff2c0 r=110 t=5",
+          "motes gold n=60",
+          "cam W A reach=2.9",
+          "wait 2.4",
+          "duo HugTight t=3.4",
+          "cam W+-30,0 A reach=2.9",
+          "wait 2.2",
+          "cam W A+30,0 reach=2.9",
+          "burst mid c=fff2c0 n=30 v=40 life=2",
+          "wait 2.6",
+          "snd AstraSigh",
+          "duo BothHands t=1.4",
+          "duo off",
+          "unlight love",
+          "light her A c=fff2c0 r=120 up=34",
+          "pose A Cast",
+          "snd CelestialSwell",
+          "pose W Reach A",
+          "wait 1",
+          "cam W A core reach=1.5",
+          "carry W core+330,230 t=2",
+          "burst W c=fff2c0 n=40 s=CelestialRelease",
+          "face W A",
+          "snd WardenDistress",
+          "wait .3",
+          "&walk A core+0,150 v=60",
+          "walk W W+-90,-20 v=170",
+          "light wall W+-70,-10 c=fff2c0 r=90",
+          "pose W Reach A",
+          "join",
+          "face A W",
+          "cam A W reach=1.9",
+          "wait 1",
+          "say 1",
+          "face A Up",
+          "pose A CastUp",
+          "snd CelestialSwell",
+          "light her A c=fff6dc r=200 up=34 t=2",
+          "cam A core reach=1.6",
+          "burst A c=fff2c0 n=60 v=120 life=2",
+          "shake .4 3",
+          "size core 110 rate=.5 wild=4",
+          "wait 2.6",
+          "pose W Kneel A",
+          "light her A c=ffffff r=320 up=34 t=2",
+          "size core 40 rate=.7",
+          "snd GateImplode",
+          "burst A c=ffffff n=90 v=220 life=2",
+          "wait 2",
+          "fade 1 t=2.6 c=fffaf0",
+          "hide A",
+          "unlight her",
+          "unlight c",
+          "unlight wall",
+          "unvortex core s=CelestialRelease",
+          "wait 1.2",
+          "cam W core+0,150 reach=2",
+          "fade 0 t=2.6 c=fffaf0",
+          "motes gold n=34",
+          "wait 1.8",
+          "pose W Cry",
+          "snd WardenCry",
+          "wait 3",
+          "say 1",
+          "wait 2.4",
+          "fade 1 t=2.4 c=000000",
+          "wait .6",
+          "card Card1 - t=4",
+          "mark",
+          "fade 1 now=1",
+          "song GardenOfStarlight",
+          "garden",
+          "snd GardenWind",
+          "card Card4 - t=3.2",
+          "gcam 500 420 1.45 now=1",
+          "fade 0 t=3",
+          "wait 2.2",
+          "gcam 1000 470 1.15 rate=.32 t=5",
+          "gwalk 820 618",
+          "&gwalk 1080 606",
+          "gcam 1080 490 1.5 rate=.45 t=3",
+          "join",
+          "gwalk 1140 520",
+          "gcam 1170 480 1.9 rate=.5",
+          "gface Right",
+          "wait 1.4",
+          "gpose Kneel t=1.4",
+          "snd WardenSigh",
+          "gpose KneelReach t=.6",
+          "glay",
+          "wait 1.4",
+          "gpose Kneel",
+          "say 1",
+          "gcam 1250 350 1.35 rate=.5 t=3.6",
+          "say 2",
+          "gcam 1170 480 2 rate=.5 t=1.8",
+          "gpose KneelReach t=1.8",
+          "say 1",
+          "gpose Kneel",
+          "snd GardenWind",
+          "wait 4.5",
+          "say 1",
+          "wait 2.2",
+          "gcam 1000 470 1 rate=.22 t=6",
+          "gcam 900 -560 1 rate=.2",
+          "&gstar 7",
+          "snd GardenWind",
+          "wait 8",
+          "card Card1 Card2 t=6",
+          "wait .6",
+          "card Card3 - t=4",
+          "fade 1 t=2.4"
+        ]
+      },
+      "BossTitle": "JOKER",
+      "Card1": "THE LAST STARLIGHT",
+      "Card2": "Some promises bloom, even after the last goodbye.",
+      "Card3": "THE END",
+      "Card4": "Years later. Emberfall.",
+      "Flags": [
+        "jokerDefeated",
+        "epilogueUnlocked"
+      ],
+      "Solemn": true
     }
   },
   "Records": [
@@ -1523,15 +4555,231 @@
     "Mission1-4",
     "story_emberfall_01_04",
     "Mission1-5",
-    "story_emberfall_01_05"
+    "story_emberfall_01_05",
+    "Mission2-1",
+    "Mission2-2",
+    "Mission2-3",
+    "Mission2-4",
+    "Mission2-5",
+    "Mission3-1",
+    "Mission3-2",
+    "Mission3-3",
+    "Mission3-4",
+    "Mission3-5",
+    "Mission4-1",
+    "Mission4-2",
+    "Mission4-3",
+    "Mission4-4",
+    "Mission4-5",
+    "Mission5-1",
+    "Mission5-2",
+    "Mission5-3",
+    "Mission5-4",
+    "Mission5-5"
   ],
   "Art": {
-    "Sketch": "assets/prologue/story/dream_sketch.png"
+    "Sketch": "assets/prologue/story/dream_sketch.png",
+    "BossStory": {
+      "Queen": {
+        "Modes": [
+          "Throne",
+          "Rise",
+          "Speak",
+          "Command",
+          "Wounded",
+          "Collapse"
+        ],
+        "Views": {
+          "Down": {
+            "Image": "assets/story/queen_story_down.png",
+            "CellWidth": 110,
+            "CellHeight": 182,
+            "Anchor": [
+              0.51818,
+              0.95604
+            ]
+          },
+          "Left": {
+            "Image": "assets/story/queen_story_left.png",
+            "CellWidth": 110,
+            "CellHeight": 180,
+            "Anchor": [
+              0.46364,
+              0.95556
+            ]
+          }
+        }
+      },
+      "King": {
+        "Modes": [
+          "Throne",
+          "Rise",
+          "Speak",
+          "Command",
+          "Wounded",
+          "Collapse"
+        ],
+        "Views": {
+          "Down": {
+            "Image": "assets/story/king_story_down.png",
+            "CellWidth": 140,
+            "CellHeight": 176,
+            "Anchor": [
+              0.56429,
+              0.90909
+            ]
+          },
+          "Left": {
+            "Image": "assets/story/king_story_left.png",
+            "CellWidth": 132,
+            "CellHeight": 168,
+            "Anchor": [
+              0.61364,
+              0.92857
+            ]
+          }
+        }
+      },
+      "Ace": {
+        "Modes": [
+          "Throne",
+          "Rise",
+          "Speak",
+          "Command",
+          "Wounded",
+          "Collapse"
+        ],
+        "Views": {
+          "Down": {
+            "Image": "assets/story/ace_story_down.png",
+            "CellWidth": 150,
+            "CellHeight": 218,
+            "Anchor": [
+              0.67333,
+              0.88073
+            ]
+          },
+          "Left": {
+            "Image": "assets/story/ace_story_left.png",
+            "CellWidth": 152,
+            "CellHeight": 216,
+            "Anchor": [
+              0.63816,
+              0.87963
+            ]
+          }
+        }
+      },
+      "Joker": {
+        "Modes": [
+          "Speak",
+          "Bow",
+          "Clap",
+          "Laugh",
+          "LongLaugh",
+          "Mock",
+          "Smirk",
+          "Angry",
+          "Rage",
+          "Vanish",
+          "Wounded",
+          "Collapse"
+        ],
+        "Views": {
+          "Down": {
+            "Image": "assets/story/joker_story_down.png",
+            "CellWidth": 154,
+            "CellHeight": 216,
+            "Anchor": [
+              0.64286,
+              0.91667
+            ]
+          },
+          "Left": {
+            "Image": "assets/story/joker_story_left.png",
+            "CellWidth": 162,
+            "CellHeight": 208,
+            "Anchor": [
+              0.56173,
+              0.92308
+            ]
+          }
+        }
+      }
+    },
+    "Poses": [
+      "Reach",
+      "ReachUp",
+      "Kneel",
+      "KneelReach",
+      "Lie",
+      "Fall",
+      "Guard",
+      "Hold",
+      "HoldUp",
+      "Shiver",
+      "Cast",
+      "CastUp",
+      "Cry",
+      "HandHold",
+      "Laugh",
+      "Stow",
+      "Sad",
+      "Hurt"
+    ],
+    "Duo": [
+      "BothHands",
+      "Hug",
+      "HugTight",
+      "Beside",
+      "BesideBack"
+    ],
+    "Props": [
+      "TerminalOff",
+      "TerminalOn",
+      "SeedBoxClosed",
+      "SeedBoxOpen",
+      "Seed",
+      "Book",
+      "Tablet",
+      "Bouquet",
+      "BouquetLaid",
+      "Grave",
+      "EmblemCrown",
+      "EmblemFamily",
+      "EmblemGuardian",
+      "StarMap",
+      "SkiffTide",
+      "SkiffGrove",
+      "SkiffFrost",
+      "Remains",
+      "Door0",
+      "Door1",
+      "Door2",
+      "Door3",
+      "Door4",
+      "Withered",
+      "Sapling",
+      "Desk"
+    ],
+    "StoryFiles": [
+      "assets/story/warden_story.png",
+      "assets/story/astra_story.png",
+      "assets/story/warden_older_story.png",
+      "assets/story/warden_older_sheet.png",
+      "assets/story/duo_story.png",
+      "assets/story/saga_props.png",
+      "assets/story/bloom_trees.png"
+    ]
   },
   "Categories": [
     "Prologue",
     "Emberfall Chronicles",
-    "Field Notes"
+    "Field Notes",
+    "Tidelands Chronicles",
+    "Aethergrove Chronicles",
+    "Frostvoid Chronicles",
+    "Nexus Chronicles"
   ],
   "Unlocks": {
     "1-1": [
@@ -1553,6 +4801,66 @@
     "1-5": [
       "Mission1-5",
       "story_emberfall_01_05"
+    ],
+    "2-1": [
+      "Mission2-1"
+    ],
+    "2-2": [
+      "Mission2-2"
+    ],
+    "2-3": [
+      "Mission2-3"
+    ],
+    "2-4": [
+      "Mission2-4"
+    ],
+    "2-5": [
+      "Mission2-5"
+    ],
+    "3-1": [
+      "Mission3-1"
+    ],
+    "3-2": [
+      "Mission3-2"
+    ],
+    "3-3": [
+      "Mission3-3"
+    ],
+    "3-4": [
+      "Mission3-4"
+    ],
+    "3-5": [
+      "Mission3-5"
+    ],
+    "4-1": [
+      "Mission4-1"
+    ],
+    "4-2": [
+      "Mission4-2"
+    ],
+    "4-3": [
+      "Mission4-3"
+    ],
+    "4-4": [
+      "Mission4-4"
+    ],
+    "4-5": [
+      "Mission4-5"
+    ],
+    "5-1": [
+      "Mission5-1"
+    ],
+    "5-2": [
+      "Mission5-2"
+    ],
+    "5-3": [
+      "Mission5-3"
+    ],
+    "5-4": [
+      "Mission5-4"
+    ],
+    "5-5": [
+      "Mission5-5"
     ]
   },
   "Superseded": {

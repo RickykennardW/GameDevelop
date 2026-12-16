@@ -37,7 +37,7 @@ def scene_slug(sid):
 
 
 LINE_FIELDS = ('Lines', 'Victory', 'Comms', 'Cinematic', 'Ending', 'Refinery', 'Shield')
-SCENE_TEXT = ('Title', 'Subtitle', 'RecordTitle', 'RecordSummary', 'StageClear', 'Secured', 'BossTitle')
+SCENE_TEXT = ('Title', 'Subtitle', 'RecordTitle', 'RecordSummary', 'StageClear', 'Secured', 'BossTitle', 'Card1', 'Card2', 'Card3', 'Card4', 'Objective', 'EchoLabel')
 
 
 def story_entries():

@@ -28,7 +28,7 @@ if(!r){
  };
  // The Prologue owns its training waves (tools/prologue-runtime.js); the native wave manager never starts one there.
  // Stage 1-4 Last Departure (level.Survival): its one wave starts with PLAY once the intro is over (tools/outpost-runtime.js runs the evacuation).
- r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready);
+ r.canStart=wave=>!level.Prologue&&(level.Id!=='1-2'||!!scene.__missionStory?.junction?.ready&&!scene.__missionStory.modal())&&(!['1-3','1-4'].includes(level.Id)||!!scene.__outpost?.ready?.())&&(scene.__missionStory?.def?.Finale!=='jack'||!!scene.__missionStory.director?.ready)&&(scene.__missionStory?.def?.Finale!=='chapter'||!!scene.__missionStory.director&&!scene.__missionStory.director.holds(wave));
  r.spawned=(enemy,type,index,wave=sv.get('Wave').getAsNumber())=>{
   const spec=(level.Survival&&scene.__outpost?.spawnSpec?.(index))||level.Waves[wave-1];if(!spec)return;const v=enemy.getVariables(),health=enemy.getBehavior('Health'),stats=sv.get('EnemyTypes').getChild(type).toJSObject();
   const isBoss=spec.Boss&&index===0,hp=Math.ceil(stats.HP*spec.HealthScale);
@@ -150,12 +150,12 @@ if(!r){
   const allowed=[];
   if(r.result.visible){
    r.resultAge+=real;r.result.alpha=Math.min(1,r.resultAge/.4);r.resultShade.clear().beginFill(0x050719,.78).drawRect(0,0,W,H).endFill();
-   const next=C.config.Levels[level.Index],chapterEnd=level.Id==='1-5',tr=t=>game.__i18n?.tr(t)||t;
-   r.resultTitle.text=chapterEnd?'CHAPTER 01 COMPLETE':level.Index===C.config.Levels.length?'CAMPAIGN COMPLETE':'MISSION COMPLETE';
-   r.resultInfo.text=chapterEnd?'EMBERFALL':level.Id+'  /  '+tr(level.Name);
-   r.resultProgress.text=chapterEnd?'TO BE CONTINUED...':sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';
+   const next=C.config.Levels[level.Index],last=level.Id==='5-5',chapterEnd=level.Id==='1-5'||!!level.Boss,closing=C.config.Chapters[level.Chapter-1]?.Name||'',tr=t=>game.__i18n?.tr(t)||t;
+   r.resultTitle.text=last?'THE LAST STARLIGHT':chapterEnd?'CHAPTER 0'+level.Chapter+' COMPLETE':'MISSION COMPLETE';
+   r.resultInfo.text=chapterEnd?['EMBERFALL','TIDELANDS','AETHERGROVE','FROSTVOID','CELESTIAL NEXUS'][level.Chapter-1]:level.Id+'  /  '+tr(level.Name);
+   r.resultProgress.text=last?'Some promises bloom, even after the last goodbye.':chapterEnd?'TO BE CONTINUED...':sv.get('Lives').getAsNumber()+' LIVES REMAINING  /  '+C.visibleLevels().filter(l=>C.save.Completed[l.Id]).length+' OF '+C.visibleLevels().length+' MISSIONS COMPLETE';
    r.resultButtons[0].text.text=chapterEnd?'RETURN TO CHAPTERS':'NEXT STAGE';
-   r.nextStageInfo.text=next?chapterEnd?tr('CHAPTER 2 — TIDELANDS'):next.Id+' · '+tr(next.Name):'';
+   r.nextStageInfo.text=next?chapterEnd?tr(['CHAPTER 2 — TIDELANDS','CHAPTER 3 — AETHERGROVE','CHAPTER 4 — FROSTVOID','CHAPTER 5 — CELESTIAL NEXUS'][level.Chapter-1]):next.Id+' · '+tr(next.Name):'';
    const type=game.__typography,headingWidth=Math.min(W-32/display,640*s),column=Math.min(W-36/display,Math.max(330*s,258/display));
    const gap=Math.max(10*s,8/display),bh=Math.max(56*s,44/display);
    const headings=[[r.resultTitle,'screen'],[r.resultInfo,'card'],[r.resultProgress,'caption']];
@@ -178,7 +178,7 @@ if(!r){
   if(level.Prologue&&scene.__prologue)scene.__prologue.after(real,dt);
   const action=r.input(r.transition?[]:allowed);for(const b of r.resultButtons)r.paint(b,r.hover===b.id);
   if(action==='levels')r.leave(C.config.LevelsScene);else if(action==='menu')r.leave(C.config.MenuScene);else if(action==='nextmission'){
-   if(level.Id==='1-5'){C.chapter=2;C.selected='2-1';r.leave(C.config.LevelsScene);}
+   if(level.Boss){C.chapter=level.Chapter+1;C.selected=C.chapter+'-1';r.leave(C.config.LevelsScene);}
    else r.leave(C.config.GameplayScene,C.config.Levels[level.Index].Id);
   }
   if(r.transition){r.transition.age+=real;r.root.alpha=Math.max(0,1-r.transition.age/.3);if(r.transition.age>=.3&&!r.transition.requested){r.transition.requested=true;gdjs.evtTools.runtimeScene.replaceScene(scene,r.transition.target,false);}}

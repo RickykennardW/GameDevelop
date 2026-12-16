@@ -1,0 +1,1314 @@
+{
+ "method": "numpy synthesis (tools/compose-saga-audio.py), local Chromium WebCodecs Opus; no samples, speech synthesis or downloads",
+ "sampleRate": 48000,
+ "assets": [
+  {
+   "id": "queen_hum",
+   "file": "assets/audio/voices/queen_hum.ogg",
+   "bytes": 26806,
+   "sha256": "a8806dead9423438f9018501dbfec96e9ff24cef994a4280a8592cb65721f8b7",
+   "decoded": {
+    "duration": 2.8,
+    "samples": 134400,
+    "channels": 1,
+    "rms": 0.2861449660840035,
+    "peak": 0.5509847402572632,
+    "loopJump": 0.000714421970769763,
+    "edgeRMS": 0.10363215015115819
+   }
+  },
+  {
+   "id": "queen_laugh_cold",
+   "file": "assets/audio/voices/queen_laugh_cold.ogg",
+   "bytes": 19334,
+   "sha256": "43cf5b1fdaba1f6944fa29f5606f2bbcee70276bde11a50448c77e3e676b09fd",
+   "decoded": {
+    "duration": 2,
+    "samples": 96000,
+    "channels": 1,
+    "rms": 0.1473168928174602,
+    "peak": 0.5378683805465698,
+    "loopJump": 3.653756414223608e-05,
+    "edgeRMS": 0.013181681978801438
+   }
+  },
+  {
+   "id": "queen_resonance",
+   "file": "assets/audio/voices/queen_resonance.ogg",
+   "bytes": 30549,
+   "sha256": "983e1dd84a8d516d8a7ff8562b527ce97a9eac7729bc97b4431dc265bb44f0e8",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.20415091286627282,
+    "peak": 0.557172954082489,
+    "loopJump": 5.4557103339902824e-05,
+    "edgeRMS": 0.02258142902554619
+   }
+  },
+  {
+   "id": "queen_shriek",
+   "file": "assets/audio/voices/queen_shriek.ogg",
+   "bytes": 17353,
+   "sha256": "24965fc3ad30bb98bc18ed0197aafb00b0a3f9003d5c9b04471f9189d696bc9d",
+   "decoded": {
+    "duration": 1.8,
+    "samples": 86400,
+    "channels": 1,
+    "rms": 0.18976196702903386,
+    "peak": 0.5750188231468201,
+    "loopJump": 0.0017235807463293895,
+    "edgeRMS": 0.053682008625271165
+   }
+  },
+  {
+   "id": "queen_attack",
+   "file": "assets/audio/voices/queen_attack.ogg",
+   "bytes": 6969,
+   "sha256": "7fdb205733c9e3e17d4b8c77ed7b875e86dfbc6aec73be109f5a2008cd48e4ff",
+   "decoded": {
+    "duration": 0.7,
+    "samples": 33600,
+    "channels": 1,
+    "rms": 0.16942305372635613,
+    "peak": 0.5960184335708618,
+    "loopJump": 0.016121260734507814,
+    "edgeRMS": 0.19757436336381473
+   }
+  },
+  {
+   "id": "queen_defeat",
+   "file": "assets/audio/voices/queen_defeat.ogg",
+   "bytes": 23044,
+   "sha256": "d2006c6e3ff15773f6cd2306b9f04d7c719513dd5e0396c124f7fa738617f7ad",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.13042546680847564,
+    "peak": 0.5337159037590027,
+    "loopJump": 0.0008986132670543157,
+    "edgeRMS": 0.02991871383426238
+   }
+  },
+  {
+   "id": "queen_hurt",
+   "file": "assets/audio/voices/queen_hurt.ogg",
+   "bytes": 4525,
+   "sha256": "4dc6ac22abe7e8a343a0db44d80e3a4a68060287144b4b6c9f7310b4bc794636",
+   "decoded": {
+    "duration": 0.45,
+    "samples": 21600,
+    "channels": 1,
+    "rms": 0.15610788366896022,
+    "peak": 0.5522152781486511,
+    "loopJump": 0.008709603280294687,
+    "edgeRMS": 0.14228693393126043
+   }
+  },
+  {
+   "id": "king_growl",
+   "file": "assets/audio/voices/king_growl.ogg",
+   "bytes": 21258,
+   "sha256": "8740d4b343ac9675dbab92f9d9d002a52f502b930df92836118e1e4779d0c01c",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.1368459582419289,
+    "peak": 0.555056095123291,
+    "loopJump": 0.00015336808064603247,
+    "edgeRMS": 0.02853318887291613
+   }
+  },
+  {
+   "id": "king_command",
+   "file": "assets/audio/voices/king_command.ogg",
+   "bytes": 9350,
+   "sha256": "957de98448f10d0f593b9a0ea8fefed9a07d987ac24aab6edcea0888083d1f15",
+   "decoded": {
+    "duration": 0.95,
+    "samples": 45600,
+    "channels": 1,
+    "rms": 0.1449508045004968,
+    "peak": 0.5173543691635132,
+    "loopJump": 0.0003258019860368222,
+    "edgeRMS": 0.09041278200422657
+   }
+  },
+  {
+   "id": "king_roar",
+   "file": "assets/audio/voices/king_roar.ogg",
+   "bytes": 26836,
+   "sha256": "b09f2166c986c8517fa5210fc65c4afbccf6dfa67174b3342126b4be7598d375",
+   "decoded": {
+    "duration": 2.8,
+    "samples": 134400,
+    "channels": 1,
+    "rms": 0.15249703154280747,
+    "peak": 0.5455309748649597,
+    "loopJump": 0.0021400974364951253,
+    "edgeRMS": 0.21552942828138266
+   }
+  },
+  {
+   "id": "king_cast",
+   "file": "assets/audio/voices/king_cast.ogg",
+   "bytes": 14541,
+   "sha256": "97c2e663b691ff1f9e97e4db6d39d0a448493cfa99c175e44af6aa897f213f12",
+   "decoded": {
+    "duration": 1.5,
+    "samples": 72000,
+    "channels": 1,
+    "rms": 0.1338663267455837,
+    "peak": 0.5532853007316589,
+    "loopJump": 0.003687361560878344,
+    "edgeRMS": 0.01922292580755123
+   }
+  },
+  {
+   "id": "king_rage",
+   "file": "assets/audio/voices/king_rage.ogg",
+   "bytes": 23062,
+   "sha256": "70ebe536a955f37bbe642f57b434d05eb69b29e3e40bdced8524bfe3aa8d9e13",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.15408903933052173,
+    "peak": 0.5547186732292175,
+    "loopJump": 0.0021666196698788553,
+    "edgeRMS": 0.042265066634657456
+   }
+  },
+  {
+   "id": "king_attack",
+   "file": "assets/audio/voices/king_attack.ogg",
+   "bytes": 7982,
+   "sha256": "db83d6236702e03608d793a1f5198b16bb84cb4f09112f7f7c53df99a3e31ed6",
+   "decoded": {
+    "duration": 0.8,
+    "samples": 38400,
+    "channels": 1,
+    "rms": 0.12107252663160452,
+    "peak": 0.5248244404792786,
+    "loopJump": 0.0010814645938808098,
+    "edgeRMS": 0.09550702465275433
+   }
+  },
+  {
+   "id": "king_defeat",
+   "file": "assets/audio/voices/king_defeat.ogg",
+   "bytes": 30707,
+   "sha256": "95d985094f4a15d108282966e39edccf5dabe18a4a42d360ac066fa18ca711c9",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.14210512725385166,
+    "peak": 0.5592260956764221,
+    "loopJump": 0.003866285755066201,
+    "edgeRMS": 0.061114698389329154
+   }
+  },
+  {
+   "id": "king_hurt",
+   "file": "assets/audio/voices/king_hurt.ogg",
+   "bytes": 5563,
+   "sha256": "91711830d3499c1335f6f52ee334e199c762a0b42663a034c49721c5f8a81a57",
+   "decoded": {
+    "duration": 0.55,
+    "samples": 26400,
+    "channels": 1,
+    "rms": 0.14123150014012278,
+    "peak": 0.5058774948120117,
+    "loopJump": 6.473809480667114e-05,
+    "edgeRMS": 0.11208460606992228
+   }
+  },
+  {
+   "id": "ace_breath",
+   "file": "assets/audio/voices/ace_breath.ogg",
+   "bytes": 24959,
+   "sha256": "f6fe9c5ecf6f2cd5a6d0470fe04e3dae060c49e1b535245ad0fcb99b2f8af950",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.11357609200191597,
+    "peak": 0.549235999584198,
+    "loopJump": 0.00015689845713495743,
+    "edgeRMS": 0.007988246968945959
+   }
+  },
+  {
+   "id": "ace_hum",
+   "file": "assets/audio/voices/ace_hum.ogg",
+   "bytes": 23048,
+   "sha256": "82bd5a5d2a469120877f628ef2390817b4968ea89c912fbb6ab59f64c3485482",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.14606747595609793,
+    "peak": 0.5504626631736755,
+    "loopJump": 9.616749593988061e-05,
+    "edgeRMS": 0.026726267287911363
+   }
+  },
+  {
+   "id": "ace_grunt",
+   "file": "assets/audio/voices/ace_grunt.ogg",
+   "bytes": 6054,
+   "sha256": "159a9fb06104591f26d9822131af6b82b8cd3b73e53721b54fc53b1423b8f4ff",
+   "decoded": {
+    "duration": 0.6,
+    "samples": 28800,
+    "channels": 1,
+    "rms": 0.09692516956010455,
+    "peak": 0.5609154105186462,
+    "loopJump": 0.00291423722228501,
+    "edgeRMS": 0.12577575187274806
+   }
+  },
+  {
+   "id": "ace_roar",
+   "file": "assets/audio/voices/ace_roar.ogg",
+   "bytes": 21151,
+   "sha256": "9fb38b16ca8916fde6bf68079cd47210e0be16c4b0b84b07330678c9bc3c6787",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.14250350766748865,
+    "peak": 0.5665963888168335,
+    "loopJump": 0.0008121870923787355,
+    "edgeRMS": 0.0353667565607486
+   }
+  },
+  {
+   "id": "ace_rage",
+   "file": "assets/audio/voices/ace_rage.ogg",
+   "bytes": 23035,
+   "sha256": "2d2c3c97061a2072917d3d52006b3ce8a026d6cd63901cf4cb01d423f3d3b3b0",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.14716542616563105,
+    "peak": 0.5485237240791321,
+    "loopJump": 0.0002649424714036286,
+    "edgeRMS": 0.02588661423666966
+   }
+  },
+  {
+   "id": "ace_defeat",
+   "file": "assets/audio/voices/ace_defeat.ogg",
+   "bytes": 28723,
+   "sha256": "2230e27a239d6cfbe5d11eb345b7db1376cc11fb5bc3ef6060ce6cb5bbfccf02",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.10872562450244617,
+    "peak": 0.5437468886375427,
+    "loopJump": 0.00010574929183349013,
+    "edgeRMS": 0.06866904665760615
+   }
+  },
+  {
+   "id": "ace_hurt",
+   "file": "assets/audio/voices/ace_hurt.ogg",
+   "bytes": 4527,
+   "sha256": "a59330f06bcc15b1e5501f0505b246fbc8f0fc6da6abd0165164fbe7a63cfc52",
+   "decoded": {
+    "duration": 0.45,
+    "samples": 21600,
+    "channels": 1,
+    "rms": 0.11726917656890659,
+    "peak": 0.5614395141601562,
+    "loopJump": 0.00729871934527182,
+    "edgeRMS": 0.14222382522505767
+   }
+  },
+  {
+   "id": "joker_laugh_short",
+   "file": "assets/audio/voices/joker_laugh_short.ogg",
+   "bytes": 9820,
+   "sha256": "5a1b0f1de4668d83f447937320fbb59c40c6d23e66bfa0c1b06b33d98a328e1f",
+   "decoded": {
+    "duration": 1,
+    "samples": 48000,
+    "channels": 1,
+    "rms": 0.1341505857435729,
+    "peak": 0.5436537861824036,
+    "loopJump": 0.00037974456245137844,
+    "edgeRMS": 0.034927568394676194
+   }
+  },
+  {
+   "id": "joker_laugh_medium",
+   "file": "assets/audio/voices/joker_laugh_medium.ogg",
+   "bytes": 19285,
+   "sha256": "865b23803156ebb6de9c8a5e692e31d9d58223f6f2d39fd998d05e8d1433ca3b",
+   "decoded": {
+    "duration": 2,
+    "samples": 96000,
+    "channels": 1,
+    "rms": 0.1568960252713735,
+    "peak": 0.5594548583030701,
+    "loopJump": 0.0015994928066902503,
+    "edgeRMS": 0.03119653458176667
+   }
+  },
+  {
+   "id": "joker_laugh_long",
+   "file": "assets/audio/voices/joker_laugh_long.ogg",
+   "bytes": 43865,
+   "sha256": "9902b6e0b20b41ab86735e84de7f8028b336e71c96595c9739794b1b1aafc995",
+   "decoded": {
+    "duration": 4.6,
+    "samples": 220800,
+    "channels": 1,
+    "rms": 0.13760699643500432,
+    "peak": 0.5417653918266296,
+    "loopJump": 0.0001564981648698449,
+    "edgeRMS": 0.021530582582246542
+   }
+  },
+  {
+   "id": "joker_laugh_sinister",
+   "file": "assets/audio/voices/joker_laugh_sinister.ogg",
+   "bytes": 36378,
+   "sha256": "42f8f1e3d7bdedff289fbae3dce39672aa8c133883d7c4bfa21e9fae9cbf111b",
+   "decoded": {
+    "duration": 3.8,
+    "samples": 182400,
+    "channels": 1,
+    "rms": 0.12248528938827367,
+    "peak": 0.5703153610229492,
+    "loopJump": 0.00022741654811397893,
+    "edgeRMS": 0.010269109525754286
+   }
+  },
+  {
+   "id": "joker_laugh_maniac",
+   "file": "assets/audio/voices/joker_laugh_maniac.ogg",
+   "bytes": 41956,
+   "sha256": "2a3067fd30640d1655097cd94acacacbc4aae956d47ce80e65893a215bcde1b0",
+   "decoded": {
+    "duration": 4.4,
+    "samples": 211200,
+    "channels": 1,
+    "rms": 0.1484098788251795,
+    "peak": 0.5534247159957886,
+    "loopJump": 0.00041504889668431133,
+    "edgeRMS": 0.035284702301987936
+   }
+  },
+  {
+   "id": "joker_chuckle_mocking",
+   "file": "assets/audio/voices/joker_chuckle_mocking.ogg",
+   "bytes": 14593,
+   "sha256": "66928a3dcaa82be9ab4a583f03f4d016620413c2185fe55539e213469d214418",
+   "decoded": {
+    "duration": 1.5,
+    "samples": 72000,
+    "channels": 1,
+    "rms": 0.14734336654698424,
+    "peak": 0.5647361278533936,
+    "loopJump": 0.0002734227905420994,
+    "edgeRMS": 0.017161065903545818
+   }
+  },
+  {
+   "id": "joker_giggle_creepy",
+   "file": "assets/audio/voices/joker_giggle_creepy.ogg",
+   "bytes": 27815,
+   "sha256": "e26ff48775cb7bd451547c78a1736473bdabe92d8fbe0a4ecf0f3b86a7f45738",
+   "decoded": {
+    "duration": 2.9,
+    "samples": 139200,
+    "channels": 1,
+    "rms": 0.12437124060189324,
+    "peak": 0.5804122090339661,
+    "loopJump": 2.070503160211956e-05,
+    "edgeRMS": 0.01383916511704849
+   }
+  },
+  {
+   "id": "joker_scoff",
+   "file": "assets/audio/voices/joker_scoff.ogg",
+   "bytes": 6061,
+   "sha256": "38f28cb29d97ade984b618365f4be0633a46f292d48f9aaad48de07601384366",
+   "decoded": {
+    "duration": 0.6,
+    "samples": 28800,
+    "channels": 1,
+    "rms": 0.10899452739144289,
+    "peak": 0.5473222136497498,
+    "loopJump": 0.015415609173942357,
+    "edgeRMS": 0.12910087114449967
+   }
+  },
+  {
+   "id": "joker_clap_laugh",
+   "file": "assets/audio/voices/joker_clap_laugh.ogg",
+   "bytes": 28818,
+   "sha256": "188b7d4caf51bf72b274122be1507c3ad7ce4e4c368ce2ff37cbd9d725fca074",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.1095760932636993,
+    "peak": 0.5287091732025146,
+    "loopJump": 0.0003257596940784424,
+    "edgeRMS": 0.00023978127579345714
+   }
+  },
+  {
+   "id": "joker_low_growl",
+   "file": "assets/audio/voices/joker_low_growl.ogg",
+   "bytes": 21254,
+   "sha256": "ec39e33dffb85d10be1f7a58b02797e0e905f7b4c97f4e9eedd4f5ef03eb0c5c",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.14020156273630463,
+    "peak": 0.5524874925613403,
+    "loopJump": 0.0001794187555788085,
+    "edgeRMS": 0.03075437527545721
+   }
+  },
+  {
+   "id": "joker_angry_roar",
+   "file": "assets/audio/voices/joker_angry_roar.ogg",
+   "bytes": 23032,
+   "sha256": "dce8afdecde1d1fe820645c719b175537caa30287edf1885a9da1f5b2b95662e",
+   "decoded": {
+    "duration": 2.4,
+    "samples": 115200,
+    "channels": 1,
+    "rms": 0.16961296072142645,
+    "peak": 0.5495942831039429,
+    "loopJump": 0.0002886265137931332,
+    "edgeRMS": 0.06190685662441891
+   }
+  },
+  {
+   "id": "joker_furious_roar",
+   "file": "assets/audio/voices/joker_furious_roar.ogg",
+   "bytes": 32478,
+   "sha256": "c54803c97a9721928ed72c7fb58bd5d22ef315cfd82166e82f15ba4c23d8e592",
+   "decoded": {
+    "duration": 3.4,
+    "samples": 163200,
+    "channels": 1,
+    "rms": 0.13591151393238235,
+    "peak": 0.5543698668479919,
+    "loopJump": 0.0007355016568908468,
+    "edgeRMS": 0.01296145075334057
+   }
+  },
+  {
+   "id": "joker_attack_grunt",
+   "file": "assets/audio/voices/joker_attack_grunt.ogg",
+   "bytes": 6057,
+   "sha256": "70ab9720d6b6f912d6ca08ab5ab8ed10aeab8938a0890cc98928d4077412187f",
+   "decoded": {
+    "duration": 0.6,
+    "samples": 28800,
+    "channels": 1,
+    "rms": 0.13563828630924157,
+    "peak": 0.5910807251930237,
+    "loopJump": 0.0014735090953763574,
+    "edgeRMS": 0.1666915701343414
+   }
+  },
+  {
+   "id": "joker_cast_grunt",
+   "file": "assets/audio/voices/joker_cast_grunt.ogg",
+   "bytes": 12618,
+   "sha256": "3ac0aa164cc00ee0c18c7294830d8dfa01763a253caaa598dbf254da0b93c7e1",
+   "decoded": {
+    "duration": 1.3,
+    "samples": 62400,
+    "channels": 1,
+    "rms": 0.14942461374353813,
+    "peak": 0.5540803670883179,
+    "loopJump": 9.110707287618425e-05,
+    "edgeRMS": 0.015406483225971395
+   }
+  },
+  {
+   "id": "joker_phase_transition",
+   "file": "assets/audio/voices/joker_phase_transition.ogg",
+   "bytes": 32487,
+   "sha256": "691391ac0cdd52348d6cf4ce9f1c65bf7b4e9ee16036e18a9989e2a176921b21",
+   "decoded": {
+    "duration": 3.4,
+    "samples": 163200,
+    "channels": 1,
+    "rms": 0.16029167484142962,
+    "peak": 0.5731551647186279,
+    "loopJump": 0.00042277140892110765,
+    "edgeRMS": 0.05273520390418338
+   }
+  },
+  {
+   "id": "joker_damage_grunt",
+   "file": "assets/audio/voices/joker_damage_grunt.ogg",
+   "bytes": 4335,
+   "sha256": "7ab135676cd5a49c183fb66c03fb181a132de376b0c40723b21a8c0a880b8bc8",
+   "decoded": {
+    "duration": 0.42,
+    "samples": 20160,
+    "channels": 1,
+    "rms": 0.13440454636820784,
+    "peak": 0.5439693927764893,
+    "loopJump": 0.00014725160144735128,
+    "edgeRMS": 0.157878006358664
+   }
+  },
+  {
+   "id": "joker_defeat_groan",
+   "file": "assets/audio/voices/joker_defeat_groan.ogg",
+   "bytes": 38268,
+   "sha256": "118fda5fe758c4de73c9fb9daa20013bade2918478dcbbc231b35ee0c708bbe6",
+   "decoded": {
+    "duration": 4,
+    "samples": 192000,
+    "channels": 1,
+    "rms": 0.133589023526049,
+    "peak": 0.558234691619873,
+    "loopJump": 0.0009771707700565457,
+    "edgeRMS": 0.11936112124655562
+   }
+  },
+  {
+   "id": "warden_surprise",
+   "file": "assets/audio/voices/warden_surprise.ogg",
+   "bytes": 4597,
+   "sha256": "8000d7c49576e443892513b26973f9b3800443101080b02c9bc975c400ae435e",
+   "decoded": {
+    "duration": 0.45,
+    "samples": 21600,
+    "channels": 1,
+    "rms": 0.1500547779957864,
+    "peak": 0.5363377928733826,
+    "loopJump": 0.0050867467653006315,
+    "edgeRMS": 0.13745133928437306
+   }
+  },
+  {
+   "id": "warden_concern",
+   "file": "assets/audio/voices/warden_concern.ogg",
+   "bytes": 7460,
+   "sha256": "b4a298e3ea31ff46c5aa6852b20a23c2e71db8e8a836c6ea5f5121b8731dc7fe",
+   "decoded": {
+    "duration": 0.75,
+    "samples": 36000,
+    "channels": 1,
+    "rms": 0.2034017949956504,
+    "peak": 0.5621504187583923,
+    "loopJump": 0.00010506652678438089,
+    "edgeRMS": 0.08336288027959078
+   }
+  },
+  {
+   "id": "warden_hurt",
+   "file": "assets/audio/voices/warden_hurt.ogg",
+   "bytes": 5570,
+   "sha256": "4f5a25bbfa16fabe964fa5081651b4ab6cd521104fb882aa5dd215dcd4cce637",
+   "decoded": {
+    "duration": 0.55,
+    "samples": 26400,
+    "channels": 1,
+    "rms": 0.14284386165263524,
+    "peak": 0.5755073428153992,
+    "loopJump": 0.007353555367444642,
+    "edgeRMS": 0.16173026571237534
+   }
+  },
+  {
+   "id": "warden_chuckle",
+   "file": "assets/audio/voices/warden_chuckle.ogg",
+   "bytes": 9351,
+   "sha256": "7c0bf73594bb49f1fd15e7be3081c1326eb12b489cebeaa03824c88ec0887ded",
+   "decoded": {
+    "duration": 0.95,
+    "samples": 45600,
+    "channels": 1,
+    "rms": 0.13823454093349088,
+    "peak": 0.5418447256088257,
+    "loopJump": 0.0015643529368389864,
+    "edgeRMS": 0.04589379343371441
+   }
+  },
+  {
+   "id": "warden_sigh",
+   "file": "assets/audio/voices/warden_sigh.ogg",
+   "bytes": 12694,
+   "sha256": "58f546a5cce18d6ca555f16030a119b98ee9cd82274c96c6e31ef3b09d034ecf",
+   "decoded": {
+    "duration": 1.3,
+    "samples": 62400,
+    "channels": 1,
+    "rms": 0.11154643560285539,
+    "peak": 0.5464711785316467,
+    "loopJump": 0.000496098013172741,
+    "edgeRMS": 0.016744504799676874
+   }
+  },
+  {
+   "id": "warden_cry",
+   "file": "assets/audio/voices/warden_cry.ogg",
+   "bytes": 22203,
+   "sha256": "c6e742794bc003dafd06d19369439e58e8cc61a00f03a7662adc8c5acfe13b63",
+   "decoded": {
+    "duration": 2.3,
+    "samples": 110400,
+    "channels": 1,
+    "rms": 0.13438623484039422,
+    "peak": 0.5491253733634949,
+    "loopJump": 5.344479271363056e-06,
+    "edgeRMS": 0.008240867335130608
+   }
+  },
+  {
+   "id": "warden_distress",
+   "file": "assets/audio/voices/warden_distress.ogg",
+   "bytes": 10762,
+   "sha256": "5b2a6bc817fdfe5ce7998e218eed1b4dc6a84ae1e88e54f676e29d86f2d42178",
+   "decoded": {
+    "duration": 1.1,
+    "samples": 52800,
+    "channels": 1,
+    "rms": 0.1984818469374526,
+    "peak": 0.5593748688697815,
+    "loopJump": 0.00028470786492107436,
+    "edgeRMS": 0.10265503454627968
+   }
+  },
+  {
+   "id": "astra_surprise",
+   "file": "assets/audio/voices/astra_surprise.ogg",
+   "bytes": 4626,
+   "sha256": "7f48778e8b1f516e261a4f19131ab36ba018c08e16329551a431cab424b7c660",
+   "decoded": {
+    "duration": 0.45,
+    "samples": 21600,
+    "channels": 1,
+    "rms": 0.16743481332709254,
+    "peak": 0.5528416037559509,
+    "loopJump": 0.008618504798505455,
+    "edgeRMS": 0.1822912656315166
+   }
+  },
+  {
+   "id": "astra_concern",
+   "file": "assets/audio/voices/astra_concern.ogg",
+   "bytes": 7460,
+   "sha256": "cde01f0747f3a77ca1271031f7429b5893927e84955f300b389cbd62255c7f9e",
+   "decoded": {
+    "duration": 0.75,
+    "samples": 36000,
+    "channels": 1,
+    "rms": 0.25327926705936393,
+    "peak": 0.5600738525390625,
+    "loopJump": 0.0004832104405068094,
+    "edgeRMS": 0.10062107175416504
+   }
+  },
+  {
+   "id": "astra_hurt",
+   "file": "assets/audio/voices/astra_hurt.ogg",
+   "bytes": 5570,
+   "sha256": "9de499e8d776303c35186a6d3bd892304d43564e4737ee15eead337e39cba306",
+   "decoded": {
+    "duration": 0.55,
+    "samples": 26400,
+    "channels": 1,
+    "rms": 0.19443342736504216,
+    "peak": 0.5618261098861694,
+    "loopJump": 0.0035468121350277215,
+    "edgeRMS": 0.21560826821668028
+   }
+  },
+  {
+   "id": "astra_chuckle",
+   "file": "assets/audio/voices/astra_chuckle.ogg",
+   "bytes": 9350,
+   "sha256": "e53acb8e180f8fcdbc9235c0a2b6748b4cb296f54af03058f45a52c53b5eed1f",
+   "decoded": {
+    "duration": 0.95,
+    "samples": 45600,
+    "channels": 1,
+    "rms": 0.17913340593805444,
+    "peak": 0.5903196334838867,
+    "loopJump": 0.001698327684010792,
+    "edgeRMS": 0.04483073943516009
+   }
+  },
+  {
+   "id": "astra_sigh",
+   "file": "assets/audio/voices/astra_sigh.ogg",
+   "bytes": 12677,
+   "sha256": "6ad37bc970dcb903ca879c5cc9446b74aaa208c23cd79fc246fca62339a2bce1",
+   "decoded": {
+    "duration": 1.3,
+    "samples": 62400,
+    "channels": 1,
+    "rms": 0.12123316508007458,
+    "peak": 0.5435372591018677,
+    "loopJump": 7.955916544233332e-05,
+    "edgeRMS": 0.014971787446048697
+   }
+  },
+  {
+   "id": "astra_cry",
+   "file": "assets/audio/voices/astra_cry.ogg",
+   "bytes": 22097,
+   "sha256": "b4f7f9150c69e439a186a2566073474b1d2cf4bf701049fd84f81ea9aae99b20",
+   "decoded": {
+    "duration": 2.3,
+    "samples": 110400,
+    "channels": 1,
+    "rms": 0.16273575607159574,
+    "peak": 0.579220175743103,
+    "loopJump": 2.8180815789369262e-05,
+    "edgeRMS": 0.011338904457368456
+   }
+  },
+  {
+   "id": "astra_distress",
+   "file": "assets/audio/voices/astra_distress.ogg",
+   "bytes": 10767,
+   "sha256": "356e572899af1da97a9a3d2e957beb62923f7587e6297097c92ca3b361efe800",
+   "decoded": {
+    "duration": 1.1,
+    "samples": 52800,
+    "channels": 1,
+    "rms": 0.2600572295337785,
+    "peak": 0.5507555603981018,
+    "loopJump": 0.00022729087504558265,
+    "edgeRMS": 0.1383612342806566
+   }
+  },
+  {
+   "id": "slow_clap",
+   "file": "assets/audio/story/slow_clap.ogg",
+   "bytes": 6450,
+   "sha256": "b8d37da83441e511dc896773d033de950198ca192115bc78f9c364ea70cfba22",
+   "decoded": {
+    "duration": 0.7,
+    "samples": 33600,
+    "channels": 1,
+    "rms": 0.04454298258478236,
+    "peak": 0.5410282611846924,
+    "loopJump": 0.0003849935101953583,
+    "edgeRMS": 0.11511468804412284
+   }
+  },
+  {
+   "id": "body_fall",
+   "file": "assets/audio/story/body_fall.ogg",
+   "bytes": 8026,
+   "sha256": "b56a16349912d768e24dd5828b17015f723f6fbae4fb92431930a12e05f83bcd",
+   "decoded": {
+    "duration": 0.8,
+    "samples": 38400,
+    "channels": 1,
+    "rms": 0.0971702035318347,
+    "peak": 0.5307071805000305,
+    "loopJump": 0.007774903904646635,
+    "edgeRMS": 0.21232124739366165
+   }
+  },
+  {
+   "id": "stone_door",
+   "file": "assets/audio/story/stone_door.ogg",
+   "bytes": 34411,
+   "sha256": "b122972532f5b58b52e99ab437ec3bd5b29d3b794b2fa1a8931ca24a91be8c8e",
+   "decoded": {
+    "duration": 3.6,
+    "samples": 172800,
+    "channels": 1,
+    "rms": 0.08781847211957129,
+    "peak": 0.5121585130691528,
+    "loopJump": 0.000601928060859791,
+    "edgeRMS": 0.009567777560374163
+   }
+  },
+  {
+   "id": "water_surge",
+   "file": "assets/audio/story/water_surge.ogg",
+   "bytes": 24969,
+   "sha256": "fb7d59a08a8d2b3eee3dec19dc7ce69997b4a67564caf41fa38ed006db5926ea",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.22384617311726152,
+    "peak": 0.5358789563179016,
+    "loopJump": 0.00026145371521124616,
+    "edgeRMS": 0.01332309138232875
+   }
+  },
+  {
+   "id": "wave_wash",
+   "file": "assets/audio/story/wave_wash.ogg",
+   "bytes": 38232,
+   "sha256": "4e306acdcec841c643a50ac24a296aa9bde89612b9cf3575aa75bdd241d183b8",
+   "decoded": {
+    "duration": 4,
+    "samples": 192000,
+    "channels": 1,
+    "rms": 0.1008694802414453,
+    "peak": 0.5525479912757874,
+    "loopJump": 5.076454442587419e-06,
+    "edgeRMS": 0.002300142530234297
+   }
+  },
+  {
+   "id": "roots_grow",
+   "file": "assets/audio/story/roots_grow.ogg",
+   "bytes": 24888,
+   "sha256": "926025799c2d633b64a387770e99040cbaad0762ea5d5cb133ae0bf44f7c954c",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.1595209269434333,
+    "peak": 0.5326969623565674,
+    "loopJump": 0.004666586290113628,
+    "edgeRMS": 0.008260996186134708
+   }
+  },
+  {
+   "id": "ice_break",
+   "file": "assets/audio/story/ice_break.ogg",
+   "bytes": 13223,
+   "sha256": "d3efacedd60e06d366e356b6ff6398050db4d18c9d3d2e8aa1cdd6ed8d298c75",
+   "decoded": {
+    "duration": 1.4,
+    "samples": 67200,
+    "channels": 1,
+    "rms": 0.05535815060091002,
+    "peak": 0.540740966796875,
+    "loopJump": 0.016478460747748613,
+    "edgeRMS": 0.13084889694015617
+   }
+  },
+  {
+   "id": "seed_chime",
+   "file": "assets/audio/story/seed_chime.ogg",
+   "bytes": 30695,
+   "sha256": "6a7d5749771b09303272b4ebfedd655255d66f3f614f2c388f655caac6427a29",
+   "decoded": {
+    "duration": 3.2,
+    "samples": 153600,
+    "channels": 1,
+    "rms": 0.12107343694867868,
+    "peak": 0.5333706140518188,
+    "loopJump": 0.00021988372327541583,
+    "edgeRMS": 0.11425314467752269
+   }
+  },
+  {
+   "id": "hologram_on",
+   "file": "assets/audio/story/hologram_on.ogg",
+   "bytes": 15534,
+   "sha256": "7486018c1c5aee029e2ed9da6068108aa4e1bba71619b5dcb98aebac079b957d",
+   "decoded": {
+    "duration": 1.6,
+    "samples": 76800,
+    "channels": 1,
+    "rms": 0.1498044819202088,
+    "peak": 0.5511040687561035,
+    "loopJump": 0.0061740974633721635,
+    "edgeRMS": 0.2532076126761781
+   }
+  },
+  {
+   "id": "fusion_reaction",
+   "file": "assets/audio/story/fusion_reaction.ogg",
+   "bytes": 25014,
+   "sha256": "bf23eaaa74aae8b98dd4a8e9ad0685f90643fe3727cdbd247fea1c877fde259f",
+   "decoded": {
+    "duration": 2.6,
+    "samples": 124800,
+    "channels": 1,
+    "rms": 0.16064082226855075,
+    "peak": 0.5427535176277161,
+    "loopJump": 0.00045093696735420963,
+    "edgeRMS": 0.019288465920435743
+   }
+  },
+  {
+   "id": "gate_open",
+   "file": "assets/audio/story/gate_open.ogg",
+   "bytes": 41994,
+   "sha256": "dae24fd1a73dc9670cfb2c34477532c9281fd346aa5dd004664370762608d683",
+   "decoded": {
+    "duration": 4.4,
+    "samples": 211200,
+    "channels": 1,
+    "rms": 0.16064347329845952,
+    "peak": 0.5400364398956299,
+    "loopJump": 0.00015659036830584228,
+    "edgeRMS": 0.004145357074196293
+   }
+  },
+  {
+   "id": "celestial_swell",
+   "file": "assets/audio/story/celestial_swell.ogg",
+   "bytes": 47683,
+   "sha256": "ccedd674c2ae5b9999fdc5b8e5b428397d86ff7955e17f3bc5d4909c8a0f78b1",
+   "decoded": {
+    "duration": 5,
+    "samples": 240000,
+    "channels": 1,
+    "rms": 0.11477853589880446,
+    "peak": 0.5522184371948242,
+    "loopJump": 5.045464916975106e-07,
+    "edgeRMS": 0.0003473195206522793
+   }
+  },
+  {
+   "id": "celestial_release",
+   "file": "assets/audio/story/celestial_release.ogg",
+   "bytes": 57138,
+   "sha256": "e988fc5f254c8d0369cf93a234ab8760495ee0da0844b627cb08bd01ea4a8ce8",
+   "decoded": {
+    "duration": 6,
+    "samples": 288000,
+    "channels": 1,
+    "rms": 0.13796374045847073,
+    "peak": 0.5354148149490356,
+    "loopJump": 2.305407906533219e-05,
+    "edgeRMS": 0.0023807324498695236
+   }
+  },
+  {
+   "id": "gate_implode",
+   "file": "assets/audio/story/gate_implode.ogg",
+   "bytes": 28701,
+   "sha256": "4882a84d59be02f3f1aa02fbf598980231595d5b6945aa63918633cc2506b98a",
+   "decoded": {
+    "duration": 3,
+    "samples": 144000,
+    "channels": 1,
+    "rms": 0.18453991729034053,
+    "peak": 0.5559996366500854,
+    "loopJump": 0.0008932788405218162,
+    "edgeRMS": 0.006850696475149158
+   }
+  },
+  {
+   "id": "seal_crack",
+   "file": "assets/audio/story/seal_crack.ogg",
+   "bytes": 21240,
+   "sha256": "6fcdb9a27ae570b84bf31d265aa3542c4525ce9cacdf045038a3db227f274c05",
+   "decoded": {
+    "duration": 2.2,
+    "samples": 105600,
+    "channels": 1,
+    "rms": 0.08176693859750148,
+    "peak": 0.5341195464134216,
+    "loopJump": 0.0013649193570017815,
+    "edgeRMS": 0.18223016709545953
+   }
+  },
+  {
+   "id": "cloak_bow",
+   "file": "assets/audio/story/cloak_bow.ogg",
+   "bytes": 8902,
+   "sha256": "5ddaea012f261d5155627256e11bab7f8fa712b347b2fdcb02ddd622bcf6e8e7",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.13219470379657114,
+    "peak": 0.5339263677597046,
+    "loopJump": 1.0332902803611432e-05,
+    "edgeRMS": 0.00635807799226979
+   }
+  },
+  {
+   "id": "teleport",
+   "file": "assets/audio/story/teleport.ogg",
+   "bytes": 8927,
+   "sha256": "c1651dd551b01701a98ac993970c671204fcd23662fd614d7d8d8172b20f0284",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.21043709068173702,
+    "peak": 0.5400092005729675,
+    "loopJump": 0.0007605005666846409,
+    "edgeRMS": 0.15394771331803578
+   }
+  },
+  {
+   "id": "flower_rest",
+   "file": "assets/audio/story/flower_rest.ogg",
+   "bytes": 8973,
+   "sha256": "00b3bdfb7c35a9e5c855425164dd14afe857f9db398096e9f3e4b18f71159dc8",
+   "decoded": {
+    "duration": 0.9,
+    "samples": 43200,
+    "channels": 1,
+    "rms": 0.13068348733334098,
+    "peak": 0.5948975086212158,
+    "loopJump": 1.4537131391989533e-06,
+    "edgeRMS": 0.005293837041498217
+   }
+  },
+  {
+   "id": "garden_wind",
+   "file": "assets/audio/story/garden_wind.ogg",
+   "bytes": 57134,
+   "sha256": "f0953c58cc2b8f40fa96dcb08ac0753bffe0442349129db65f1519910f110c86",
+   "decoded": {
+    "duration": 6,
+    "samples": 288000,
+    "channels": 1,
+    "rms": 0.10715038041868397,
+    "peak": 0.5352067351341248,
+    "loopJump": 1.684554149505857e-07,
+    "edgeRMS": 0.0006312511071827244
+   }
+  },
+  {
+   "id": "blizzard_gust",
+   "file": "assets/audio/story/blizzard_gust.ogg",
+   "bytes": 34445,
+   "sha256": "0039b9102fb84d62c936f4e4b2949e19b600b294d3205ee39e313a369793fd1f",
+   "decoded": {
+    "duration": 3.6,
+    "samples": 172800,
+    "channels": 1,
+    "rms": 0.1367739678283034,
+    "peak": 0.5448383688926697,
+    "loopJump": 4.551548158815422e-06,
+    "edgeRMS": 0.0006873231287656819
+   }
+  },
+  {
+   "id": "CrownOfTheAbyss",
+   "file": "assets/audio/music/crown_of_the_abyss.ogg",
+   "bytes": 2125817,
+   "sha256": "ef9dc8a186c49e4dfa561e2519f51d1c4e8bea822d50b7bdb59f9f1029d7476c",
+   "decoded": {
+    "duration": 137.14285416666667,
+    "samples": 6582857,
+    "channels": 2,
+    "rms": 0.08263484612455138,
+    "peak": 0.3793107271194458,
+    "loopJump": 0.004392806440591812,
+    "edgeRMS": 0.0683729776656263
+   },
+   "score": {
+    "title": "Crown of the Abyss",
+    "bpm": 84,
+    "bars": 48,
+    "seconds": 137.14,
+    "key": "C# minor",
+    "layers": [
+     "undertow and surf",
+     "harp waves",
+     "wordless choir",
+     "horn and brass theme",
+     "deep triplet drums",
+     "bells",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "ThroneOfTheAncients",
+   "file": "assets/audio/music/throne_of_the_ancients.ogg",
+   "bytes": 2101007,
+   "sha256": "4d8d8da02d217945b46c44aa5d402740aa5539bf815fe8da737531482c624a0b",
+   "decoded": {
+    "duration": 135.65216666666666,
+    "samples": 6511304,
+    "channels": 2,
+    "rms": 0.08547759631430234,
+    "peak": 0.41699206829071045,
+    "loopJump": 0.008943386375904083,
+    "edgeRMS": 0.09664105316254216
+   },
+   "score": {
+    "title": "Throne of the Ancients",
+    "bpm": 92,
+    "bars": 52,
+    "seconds": 135.65,
+    "key": "E Phrygian",
+    "layers": [
+     "log drums",
+     "great skin drums",
+     "low wordless chant",
+     "heavy brass theme",
+     "dark strings",
+     "wooden flute",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "FrozenGambit",
+   "file": "assets/audio/music/the_frozen_gambit.ogg",
+   "bytes": 2028899,
+   "sha256": "a15ae8659b9227e60d2ada5d84488775d8d81e94989ab9856ced5e6d01118fb6",
+   "decoded": {
+    "duration": 130.90908333333334,
+    "samples": 6283636,
+    "channels": 2,
+    "rms": 0.08428187567612783,
+    "peak": 0.4042894244194031,
+    "loopJump": 0.013678284594789147,
+    "edgeRMS": 0.08700771014466924
+   },
+   "score": {
+    "title": "The Frozen Gambit",
+    "bpm": 132,
+    "bars": 72,
+    "seconds": 130.91,
+    "key": "B minor (harmonic)",
+    "layers": [
+     "staccato string figure",
+     "low brass theme",
+     "icy bells",
+     "epic drums",
+     "blizzard air",
+     "cold choir",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "LastLaugh",
+   "file": "assets/audio/music/the_last_laugh.ogg",
+   "bytes": 2308298,
+   "sha256": "3627ce099665a2918380336a71d240d77800e427806702c621b8f73d842a1009",
+   "decoded": {
+    "duration": 148.96552083333333,
+    "samples": 7150345,
+    "channels": 2,
+    "rms": 0.08349098973232381,
+    "peak": 0.4238596558570862,
+    "loopJump": 0.001761576160788536,
+    "edgeRMS": 0.09726283384406628
+   },
+   "score": {
+    "title": "The Last Laugh",
+    "bpm": 174,
+    "bars": 144,
+    "seconds": 148.97,
+    "key": "G minor with a tritone (waltz)",
+    "layers": [
+     "calliope",
+     "bent music box",
+     "oom-pah-pah brass and bass",
+     "laughing brass and chant accents",
+     "theatrical strings",
+     "boss drums",
+     "four-against-three hammer",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "StarlightPromise",
+   "file": "assets/audio/music/starlight_promise.ogg",
+   "bytes": 1804055,
+   "sha256": "0a97e9a76a67a7925031689e8edc1de31a5aeccf96c566af77eaafb8ac94700d",
+   "decoded": {
+    "duration": 116.36364583333334,
+    "samples": 5585455,
+    "channels": 2,
+    "rms": 0.06112929205573635,
+    "peak": 0.34587839245796204,
+    "loopJump": 0.0019269604235887527,
+    "edgeRMS": 0.0468219673146854
+   },
+   "score": {
+    "title": "Starlight Promise",
+    "bpm": 66,
+    "bars": 32,
+    "seconds": 116.36,
+    "key": "F major",
+    "layers": [
+     "harp",
+     "celesta (Starlight motif)",
+     "flute and strings melody",
+     "warm pads",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "LastGoodbye",
+   "file": "assets/audio/music/last_goodbye.ogg",
+   "bytes": 2126220,
+   "sha256": "9eac04cc899b1ad1ddf09e368510e673d0bf3f652156a1f281a99901757dc6a7",
+   "decoded": {
+    "duration": 137.14285416666667,
+    "samples": 6582857,
+    "channels": 2,
+    "rms": 0.06501680895329431,
+    "peak": 0.3596525192260742,
+    "loopJump": 0.0026954002678394318,
+    "edgeRMS": 0.05185493459726933
+   },
+   "score": {
+    "title": "Last Goodbye",
+    "bpm": 56,
+    "bars": 32,
+    "seconds": 137.14,
+    "key": "D minor",
+    "layers": [
+     "bowed strings",
+     "lone celesta",
+     "flute and horn",
+     "wordless choir",
+     "circular hall reverb"
+    ]
+   }
+  },
+  {
+   "id": "GardenOfStarlight",
+   "file": "assets/audio/music/garden_of_starlight.ogg",
+   "bytes": 1984421,
+   "sha256": "c9595d4b5e3a008e6e8a9db36bec0e77d74c6a59659f514777cdaba322aaaca5",
+   "decoded": {
+    "duration": 128,
+    "samples": 6144000,
+    "channels": 2,
+    "rms": 0.05736136007019563,
+    "peak": 0.2698597311973572,
+    "loopJump": 0.003980823326855898,
+    "edgeRMS": 0.053814299591662534
+   },
+   "score": {
+    "title": "Garden of Starlight",
+    "bpm": 60,
+    "bars": 32,
+    "seconds": 128.0,
+    "key": "F major",
+    "layers": [
+     "harp",
+     "celesta (Starlight motif)",
+     "flute",
+     "strings",
+     "night wind",
+     "circular hall reverb"
+    ]
+   }
+  }
+ ]
+}
