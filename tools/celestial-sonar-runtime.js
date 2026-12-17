@@ -17,16 +17,25 @@ if(!sonar){
   const g=enemy.__golemState,cast=g?.casting?Math.max(0,scene.__voidGolem.config.Skill.CastDuration-(scene.__voidGolem.frameTime-g.castStart)):0;
   const eta=(distance/speed+cast)/scale;if(!Number.isFinite(eta))return null;return{id:enemy.getUniqueId(),eta,distance,speed,cast};
  };
+ // The ring belongs to whoever is being defended: Warden and Astra when they are on the field (they stand past the road's end,
+ // and story posts move them), the road's end otherwise. It grows so both of them are always inside.
+ sonar.target=end=>{
+  const base=scene.getObjects('BaseMarker')[0],r=(base?base.getWidth()*(scene.__worldStyle?.base||1)/2:40)+10;
+  const crew=Object.values(scene.__missionStory?.actors||{}).filter(a=>a&&!a.gone&&Number.isFinite(a.x)&&Number.isFinite(a.y)&&a.sprite&&!a.sprite.destroyed&&a.sprite.visible&&a.sprite.worldAlpha>.05);
+  if(!crew.length)return{x:end.X,y:end.Y,r};
+  const xs=crew.map(a=>a.x),ys=crew.map(a=>a.y-30),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
+  return{x,y,r:Math.max(r,...crew.map(a=>Math.hypot(a.x-x,a.y-30-y)+38))};
+ };
  sonar.paint=()=>{
   world.clear();hud.clear();mark.visible=false;if(sonar.state==='NORMAL')return;
-  const end=sonar.points?.at(-1),base=scene.getObjects('BaseMarker')[0];if(!end||!base)return;
+  const end=sonar.points?.at(-1);if(!end)return;const at=sonar.at=sonar.target(end);
   const critical=sonar.state==='CRITICAL',color=critical?0xff7c94:0xe9ba70,period=critical?config.CriticalPeriod:config.WarningPeriod,phase=(sonar.now%period)/period,zoom=scene.getLayer('').getCameraZoom();
-  const r=base.getWidth()*(scene.__worldStyle?.base||1)/2+10,reduced=config.ReducedMotion||typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=at.r,reduced=config.ReducedMotion||typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   for(let i=0;i<(critical?2:1);i++){
-   const t=reduced?i*.35:(phase+i*.45)%1;world.lineStyle(1.2/zoom,color,reduced?.75:(1-t)*.72+.12).drawCircle(end.X,end.Y,r+(reduced?i*10:t*30));
+   const t=reduced?i*.35:(phase+i*.45)%1;world.lineStyle(1.2/zoom,color,reduced?.75:(1-t)*.72+.12).drawCircle(at.x,at.y,r+(reduced?i*10:t*30));
   }
   // Different ring counts and notch patterns distinguish urgency beyond hue.
-  for(let i=0;i<(critical?8:4);i++){const a=i*Math.PI/(critical?4:2),ra=r+3;world.lineStyle(1.5/zoom,color,.8).moveTo(end.X+Math.cos(a)*ra,end.Y+Math.sin(a)*ra).lineTo(end.X+Math.cos(a)*(ra+9),end.Y+Math.sin(a)*(ra+9));}
+  for(let i=0;i<(critical?8:4);i++){const a=i*Math.PI/(critical?4:2),ra=r+3;world.lineStyle(1.5/zoom,color,.8).moveTo(at.x+Math.cos(a)*ra,at.y+Math.sin(a)*ra).lineTo(at.x+Math.cos(a)*(ra+9),at.y+Math.sin(a)*(ra+9));}
   const lives=scene.getObjects('LivesText')[0];if(lives){const x=lives.getX(),y=lives.getY(),w=lives.getWidth(),h=lives.getHeight();hud.lineStyle(1,color,.8).drawRoundedRect(x-4,y-2,w+8,h+4,5);if(critical)hud.lineStyle(1,color,.4).drawRoundedRect(x-6,y-4,w+12,h+8,6);mark.text=critical?'!!':'!';mark.style.fill=color;mark.position.set(x+w-7,y-10);mark.visible=true;}
  };
  sonar.update=()=>{

@@ -51,7 +51,9 @@ function install(){
   else if(name[0]!=='@')D.known.set(name,{x:p.x,y:p.y});
   return dx||dy?{x:p.x+dx,y:p.y+dy}:p;
  };
- const posts=[];{const h=M.hub;posts.push(nearest({x:h.x-25,y:h.y},posts));posts.push(nearest({x:h.x+25,y:h.y},posts));}
+ const posts=[];{const h=M.hub;posts.push(nearest({x:h.x-25,y:h.y},posts));posts.push(nearest({x:h.x+25,y:h.y},posts));
+  // a building on the finish can split them to its two sides, with the shield on neither: then both keep to the side nearer the road
+  if(dist(...posts)>90){const keep=dist(posts[0],{x:last.X,y:last.Y})<=dist(posts[1],{x:last.X,y:last.Y})?posts[0]:posts[1],a=nearest({x:keep.x-50,y:keep.y},[keep]),b=nearest({x:keep.x+50,y:keep.y},[keep]);posts.splice(0,2,keep,dist(a,keep)<dist(b,keep)?a:b);}}
  if(posts[0].x>posts[1].x)posts.reverse();
  // The shield is drawn over the two; the finish and the buildable area keep their own footprints.
  M.shieldOn=false;M.shieldFade=0;scene.__freePlacement.extraBlockers=[];scene.__freePlacement.refresh();M.hub.x=posts[0].x;M.hub.y=posts[0].y;M.hub.cx=(posts[0].x+posts[1].x)/2;M.hub.cy=(posts[0].y+posts[1].y)/2-46;

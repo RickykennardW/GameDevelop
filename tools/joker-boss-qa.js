@@ -60,8 +60,9 @@
  let guard=0;while(st.phase==='walk'&&guard++<900)step(1,50);
  ok(st.phase==='select'&&JK.stats.selects===1&&Math.abs((st.castStart-st.introUntil)-P0.FirstDelay)<.2,'the first card is drawn '+P0.FirstDelay+' s after the intro');
  // abandon that natural first card: the test builds a defense first and triggers each card itself
+ // the defense is measured a little further along the road, where there is room for six towers (he walks slowly since 2026-12-17)
  const hold={x:st.hold.x,y:st.hold.y},keep=()=>{e.setPosition(hold.x,hold.y);if(h.Health()<h.MaxHealth()*.75&&st.stage===0)h.SetHealth(h.MaxHealth());V.get('Lives').setNumber(99);};
- guard=0;while(st.phase!=='walk'&&guard++<200)step(1,50);st.next=JK.now+1e5;pin=keep;
+ guard=0;while(st.phase!=='walk'&&guard++<200)step(1,50);st.next=JK.now+1e5;{const q=V.get('MonsterPathPoints').toJSObject()[e.getVariables().get('Waypoint').getAsNumber()],dx=q.X-e.getCenterXInScene(),dy=q.Y-e.getCenterYInScene(),d=Math.hypot(dx,dy),n=Math.min(120,Math.max(0,d-10));e.setPosition(e.getX()+dx/d*n,e.getY()+dy/d*n);}hold.x=e.getX();hold.y=e.getY();pin=keep;
  V.get('Money').setNumber(150000);const shop=S.__towerShopUI,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
  const sites=(lo,hi)=>{const out=[];for(let y=cy-hi;y<=cy+hi;y+=12)for(let x=cx-hi;x<=cx+hi;x+=12){const d=Math.hypot(x-cx,y-cy);if(d>=lo&&d<=hi)out.push([x,y,d]);}return out.sort((a,b)=>a[2]-b[2]);};
  const buy=(type,lo,hi)=>{V.get('SelectedTower').setNumber(0);P.stop?.();const spot=sites(lo,hi).find(([x,y])=>P.validate(type,x,y).valid);if(!spot)return null;const card=shop.cards.find(c=>c.item.Type===type).background;

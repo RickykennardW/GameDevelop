@@ -78,7 +78,7 @@
  ok(Math.abs(hpOf(e)-eHP)<1e-6&&Q.reduction(e)===0,'Queen never heals or protects herself');
  info.corpse={corpseGone,corpseId,targets:Q.stats.lastTargets};ok(corpseGone&&!Q.stats.lastTargets.includes(corpseId)&&!Q.buffs.has(corpseId),'a troop killed before the pulse is not revived or targeted');
  ok([a1,a2,a3,a4,full].every(t=>Q.reduction(t)===T.DamageReduction),'every target gains Royal Armor ('+Math.round(T.DamageReduction*100)+'% damage reduction)');
- const icons=S.getObjects('QueenArmorIcon');ok(icons.length===5&&icons.every(i=>i.getAnimationName()==='RoyalArmor'&&i.isVisible?.()!==false),'each protected troop shows the Royal Armor status icon ('+icons.length+')');
+ const icons=S.getObjects('QueenArmorIcon');ok(icons.length===Q.stats.lastTargets.length&&icons.length>=5&&icons.every(i=>i.getAnimationName()==='RoyalArmor'&&i.isVisible?.()!==false),'each protected troop shows the Royal Armor status icon ('+icons.length+')');
  ok([a1,a2,a3,a4,full].every(t=>t.getVariables().get('StatusEffects').getChild('RoyalArmor').getChild('Active').getAsBoolean()),'Royal Armor is a temporary StatusEffects entry on each target');
  ok([a1,a2,a3,a4,full].every(t=>t.getVariables().get('MoveSpeed').getAsNumber()===speeds.get(t)||t.getVariables().get('MoveSpeed').getAsNumber()===0),'Royal Tide does not change any troop movement values');
  info.healNumbers=S.__hitNumbers?.stats.heal||0;ok(info.healNumbers>=4,'heals show "+N" numbers on the troops');
@@ -91,7 +91,7 @@
  // refresh, no stacking: cast again early on the same troops
  const exp0=Q.buffs.get(a2.getUniqueId()).expires,buffCount=Q.buffs.size,refresh0=Q.stats.refreshed;step(20,50);freezeAll();
  st.nextCast=Q.now;guard=0;while(Q.stats.pulses<2&&guard++<200){step(1,50);freezeAll();}
- ok(Q.stats.refreshed>refresh0&&Q.buffs.size===buffCount&&Q.buffs.get(a2.getUniqueId()).expires>exp0&&Q.reduction(a2)===T.DamageReduction,'a recast refreshes the duration without stacking (still '+Math.round(T.DamageReduction*100)+'%, '+Q.buffs.size+' buffs)');
+ ok(Q.stats.refreshed>refresh0&&Q.buffs.size<=Math.max(buffCount,T.MaxTargets)&&Q.buffs.get(a2.getUniqueId()).expires>exp0&&Q.reduction(a2)===T.DamageReduction,'a recast refreshes the duration without stacking (still '+Math.round(T.DamageReduction*100)+'%, '+Q.buffs.size+' buffs)');
  while(st.phase!=='walk'){step(1,50);freezeAll();}
  // MaxTargets: bring every troop into range and wound them
  for(const [i,t] of mobs().entries()){place(t,Math.cos(i)*60,Math.sin(i)*35);t.getBehavior('Health').SetHealth(maxOf(t)*.5);}

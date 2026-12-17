@@ -55,6 +55,8 @@ def allocate(weights, n):
 
 
 def build_level(level, chapter):
+    if level.get('Survival'):                                             # 1-4 has no waves: tools/build-outpost.py owns it
+        return None
     lid = level['Id']; c = str(level['Chapter']); i = level['Number'] - 1
     ch = B['Chapters'][c]; L = B['Levels'][lid]
     W = ch['Waves'][i]
@@ -93,7 +95,7 @@ def build_level(level, chapter):
         for t, k in allocate(mix, n).items(): counts[t] = counts.get(t, 0) + k
         counts = {t: counts[t] for t in ORDER + ['VoidGolem'] if t in counts}
         waves.append({'Number': w, 'Enemies': counts, 'SpawnInterval': round(min(2.0, max(0.3, spawn / max(1, sum(counts.values())))), 3),
-                      'HealthScale': round(min(3.0, max(0.5, hs_wave)), 3), 'SpeedScale': round(ch['SpeedScale'], 3), 'Boss': boss and last,
+                      'HealthScale': round(min(3.0, max(0.5, hs_wave)) * ch.get('Toughness', [1] * 5)[i], 3), 'SpeedScale': round(ch['SpeedScale'], 3), 'Boss': boss and last,
                       'Rhythm': R['Name']})
         planned += income * share[w - 1]
     # Rewards: one per-mission table so kills pay KillShare of income; the rest is clear Gold.
@@ -110,6 +112,7 @@ def build_level(level, chapter):
     clear_total = max(0, income - kill_total)
     for wv, s in zip(waves, share):
         wv['CompletionGold'] = int(round(clear_total * s / 5) * 5)
+    if boss: waves[-2]['CompletionGold'] += bc.get('Supply', 0)              # building Gold for the boss fight
     level.update(StartingGold=start, StartingLives=round(ch['Lives'] * PROFILE['Lives']), Waves=waves, EnemyRewards=rewards,
                  ExpectedKillGold=sum(wv['ExpectedGold'] for wv in waves), Identity=L['Identity'])
     level.pop('EliteSpawnSlots', None)
@@ -127,7 +130,8 @@ for chapter in cfg['Chapters']:
         chapter['Boss'].update(bc)
 for level in cfg['Levels']:
     chapter = next(c for c in cfg['Chapters'] if c['Id'] == level['Chapter'])
-    rows.append(build_level(level, chapter))
+    row = build_level(level, chapter)
+    if row: rows.append(row)
 print(f"{'id':5} {'waves':>5} {'start':>6} {'kill':>6} {'clear':>6} {'total':>6} {'enemies':>7} {'~min':>5}  rewards")
 for r in rows:
     print(f"{r['id']:5} {r['waves']:>5} {r['start']:>6} {r['kill']:>6} {r['clear']:>6} {r['total']:>6} {r['enemies']:>7} {r['estMinutes']:>5}  " + ' '.join(f"{k[:5]}{v}" for k, v in r['rewards'].items()))
@@ -135,4 +139,10 @@ import campaign_roster                                                     # cha
 campaign_roster.apply(cfg, TYPES); campaign_roster.check(cfg)
 if '--report' not in sys.argv:
     (ROOT / 'tools/campaign-config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # The boss archetypes carry the same numbers as the chapter (the Archive and the boss runtimes read both).
+    for chapter in cfg['Chapters']:
+        entry = next(c for c in next(v for v in scene['variables'] if v['name'] == 'EnemyTypes')['children'] if c['name'] == chapter['Boss']['Type'])
+        for field in entry['children']:
+            if field['name'] in ('HP', 'Armor', 'Speed', 'Reward'): field['value'] = chapter['Boss'][field['name']]
+    (ROOT / 'layouts/game-scene.json').write_text(json.dumps(scene, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Wrote 25 generated missions to tools/campaign-config.json. No backup created.')

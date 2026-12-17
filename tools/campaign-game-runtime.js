@@ -96,6 +96,17 @@ if(!r){
   r.bossMask.clear().beginFill(0xffffff).drawCircle(px,py,24*unit).endFill();portrait.mask=r.bossMask;
   r.bossUI.addChild(portrait);
  };
+ // Boss supplies (Chapters[].Boss.Supply in tools/balance-config.json): the last wave before a boss pays a large extra clear reward, so
+ // the player can build for a Jack-sized fight. It is part of that wave's CompletionGold; this notice only tells the player.
+ r.drawSupply=(real,W,s)=>{
+  const gold=level.Boss&&chapter.Boss.Supply||0;if(!gold||r.supplyDone)return;
+  if(!r.supply){if(sv.get('LastRewardedWave').getAsNumber()!==level.Waves.length-1||sv.get('CampaignModal').getAsBoolean()||!r.boss&&scene.getObjects('WaveBannerPanel').some(o=>!o.isHidden()))return;   // after the wave-cleared box
+   const c=new PIXI.Container();u.root.addChild(c);r.supply={age:0,c,g:new PIXI.Graphics()};c.addChild(r.supply.g);r.supply.title=u.text('BOSS SUPPLIES  +'+gold+' GOLD',16,0xffe2a8,true,c);r.supply.info=u.text('Build and upgrade now: the boss comes next.',12,0xd5d9ee,false,c);scene.__audio?.play('StoryChime');}
+  const q=r.supply;q.age+=real;if(q.age>9||r.boss||r.finished){r.supplyDone=true;q.c.destroy({children:true});r.supply=null;return;}
+  const mw=scene.__towerShopUI?.sidebarX||W,hud=scene.getObjects('HUDPanel')[0],bottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root,scene.__missionStory?.c].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(v=>Number.isFinite(v)&&v<W*.4),y=Math.max(bottom,...notices)+14*s;
+  q.title.style.fontSize=16*s;q.info.style.fontSize=12*s;for(const x of [q.title,q.info])x.anchor.set(.5,0);const w=Math.max(q.title.width,q.info.width)+36*s,x=mw/2;q.title.position.set(x,y+9*s);q.info.position.set(x,y+31*s);q.c.alpha=Math.min(1,q.age*4,(9-q.age)*1.5);
+  q.rect={x:x-w/2,y,w,h:56*s};q.g.clear().lineStyle(1.5*s,0xc9a96a,.95).beginFill(0x0b0e22,.95).drawRoundedRect(x-w/2,y,w,56*s,8*s).endFill();
+ };
  r.after=()=>{
   if(r.disposed)return;const time=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,time.getElapsedTime()/1000)),real=time.getTimeScale()>0?dt/time.getTimeScale():0;r.realAge+=real;
   if(r.bossEscaped){sv.get('Lives').setNumber(0);scene.getObjects('LivesText')[0]?.setString('0');}
@@ -104,6 +115,7 @@ if(!r){
   if(!sv.get('CampaignCombatPaused').getAsBoolean()){r.now+=dt;r.bossTick(dt);}
   if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4','1-5'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}
   const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);
+  r.drawSupply(real,W,s);
   r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();
   if(r.bossUI.visible&&level.Id==='1-5')r.drawJackPanel(W,display);
   else if(r.bossUI.visible){

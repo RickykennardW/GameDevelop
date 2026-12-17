@@ -142,6 +142,24 @@ if(!cr&&sv.has('CreatureConfig')){
   const ids=[...met.keys()].sort((a,b)=>order.indexOf(refOf(a))-order.indexOf(refOf(b))),summoned=Object.keys(types).filter(t=>types[t].DiscoverOn==='Summon'&&new RegExp('^STAGE '+chapter.Id+'-').test(types[t].FirstAppearance||'')),boss=chapter.Boss.Type&&types[chapter.Boss.Type]?[chapter.Boss.Type]:[];
   return{chapter:chapter.Id,name:C.Archive[chapter.Id].Name,glow:hex(C.Archive[chapter.Id].Glow),ids:[...ids,...summoned,...boss],first:Object.fromEntries(met)};
  }):null;
+ // The stats an enemy really has in battle: base value x the wave's HP / speed scale (tools/campaign-game-runtime.js spawned()),
+ // boss values from the chapter, Gold from the mission. Lowest and highest in the mission being played when the
+ // enemy is in it, over the whole campaign otherwise (`mission` is null then); `now` = the wave in play, when it is in it.
+ cr.combat=id=>cr.battleStats(id,scene.__campaignRun?.level.Id)||cr.battleStats(id);
+ cr.battleStats=(id,only)=>{
+  const t=types[id];if(!campaign||!t)return null;const run=scene.__campaignRun,chapter=campaign.Chapters.find(c=>c.Boss?.Type===id);
+  if(chapter)return{HP:[chapter.Boss.HP,chapter.Boss.HP],Speed:[chapter.Boss.Speed,chapter.Boss.Speed],Armor:chapter.Boss.Armor,Reward:[chapter.Boss.Reward,chapter.Boss.Reward],mission:null,now:null};
+  const summoned=t.Classification==='Summoned',outpost=sv.has('OutpostConfig')?sv.get('OutpostConfig').toJSObject().Levels||{}:{},hp=[],speed=[],gold=[];let now=null;
+  const add=(level,spec)=>{const r={HP:Math.ceil(t.HP*spec.HealthScale),Speed:t.Speed*spec.SpeedScale,Reward:summoned?t.Reward:level.EnemyRewards?.[id]??t.Reward};hp.push(r.HP);speed.push(r.Speed);gold.push(r.Reward);return r;};
+  for(const level of campaign.Levels){
+   if(only&&level.Id!==only)continue;
+   if(summoned){if(level.Boss&&new RegExp('^STAGE '+level.Id+'\\b').test(t.FirstAppearance||''))add(level,level.Waves.at(-1));continue;}
+   const phases=level.Survival&&outpost[level.Id]?.Phases;
+   if(phases){for(const p of phases)if(p.Pattern.includes(id))add(level,p);continue;}
+   for(const w of level.Waves)if(w.Enemies[id]||w.Boss&&id==='VoidHound'&&campaign.Chapters.find(c=>c.Id===level.Chapter)?.Boss.Type==='Jack'){const r=add(level,w);if(run?.level.Id===level.Id&&w.Number===sv.get('Wave').getAsNumber())now={wave:w.Number,...r};}
+  }
+  if(!hp.length)return null;const span=l=>[Math.min(...l),Math.max(...l)];return{HP:span(hp),Speed:span(speed),Armor:t.Armor,Reward:span(gold),mission:only||null,now};
+ };
  cr.dispose=()=>{for(const t of cr.textures.values())t.destroy(false);cr.textures.clear();for(const k of ['ground','add'])if(cr[k]&&!cr[k].destroyed)cr[k].destroy();};
  if(!gdjs.__creatureCallbacks){gdjs.__creatureCallbacks=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>s.__creatures?.dispose());}
 }

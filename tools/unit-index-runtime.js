@@ -82,7 +82,7 @@ if(!down&&index.wasDown&&index.pressed===hover){
 if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='index')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){sv.get('IndexOpen').setBoolean(false);open=false;}
 if(!down)index.dragging=null;
 index.scroll=Math.max(0,Math.min(index.maxScroll||0,index.scroll));
-const key=JSON.stringify([index.chapter,seen(5),index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);
+const key=JSON.stringify([monsters?sv.get('Wave').getAsNumber():0,index.chapter,seen(5),index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);
 if(index.renderKey===key){index.wasDown=down;if(!down)index.pressed='';return;}index.renderKey=key;index.renderCount=(index.renderCount||0)+1;
 Object.values(index.objects).forEach(o=>o.hide());index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];
 for(const g of Object.values(index.graphics))g.clear();
@@ -158,7 +158,9 @@ if(selected){
  const description=text('detailDescription',desc,tx,yy,tw,13,C.muted,false,'IndexDetail');yy+=description.getHeight()+18;
  const evolution=e.fusion&&scene.__fusionEvolution;
  const config=e.fusion?(evolution?.stats(e.id)|| (e.definition.StatsConfig?sv.get(e.definition.StatsConfig).toJSObject():e.definition.Stats||{})):null;
- const stats=locked||e.story?[]:e.monster?[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];
+ // Enemies show what they really have in battle, lowest to highest in this mission (or the whole campaign) (tools/creature-runtime.js cr.combat).
+ const battle=e.monster&&!locked?scene.__creatures?.combat?.(e.id):null,num=n=>String(Math.round(n*10)/10),span=([a,b])=>num(a)===num(b)?num(a):num(a)+' - '+num(b);index.battle=battle;
+ const stats=locked||e.story?[]:e.monster?battle?[['HP',span(battle.HP)],['ARMOR',num(battle.Armor)],['SPEED',span(battle.Speed)+' px/s'],['REWARD',span(battle.Reward)+' Gold']]:[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];
  index.statValues=stats;const statsTop=yy,cellW=(tw-10)/2;
  for(const [i,[name,value]]of stats.entries()){
   const sx=tx+i%2*(cellW+10),sy=statsTop+Math.floor(i/2)*64;box('IndexDetail',{x:sx,y:sy,w:cellW,h:54},0x201d38,0x393551,6);
@@ -196,6 +198,8 @@ if(selected){
   sectionY+=cols===2?Math.max(...starts):starts.reduce((a,b)=>a+b,0);paragraph('starRule','Level 3 specializes one path. The other path can reach level 2. Maximum level '+upgradeConfig.MaxLevel+'.');
  }else if(e.monster&&!locked){
   section('abilityHeading','ENEMY PROFILE');if(home)paragraph('monsterRole','ROLE  /  '+scene.__creatures.role(e.id).toUpperCase());paragraph('monsterProfile',!e.SpecialAbility||e.SpecialAbility==='None'?'No special ability.':'SPECIAL ABILITY  /  '+e.SpecialAbility);
+  if(battle?.now)paragraph('monsterNow','IN THIS WAVE  /  '+num(battle.now.HP)+' HP  /  '+num(battle.now.Speed)+' px/s  /  '+num(battle.now.Reward)+' Gold');
+  if(battle&&home&&e.Classification!=='Boss')paragraph('monsterGrowth',battle.mission?'STATS IN STAGE '+battle.mission+'  /  HP grows from wave to wave.':'STATS IN ALL STAGES  /  HP grows in later waves and stages.');
   if(e.Classification==='Elite'){
    const skill=sv.get('VoidGolemConfig').toJSObject().Skill;   // every elite casts the same fortification under its own name
    paragraph('golemSkill','Stops to cast '+e.SpecialAbility+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');

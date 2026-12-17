@@ -110,7 +110,7 @@
     const before=num('Money');if(s.tier===0?RF.restore(o):RF.upgrade(o)){refWave=w;spend.refinery+=before-num('Money');log.push({w:w+1,a:'refinery',tier:s.tier});return true;}
    }return false;
   };
-  const invest=()=>{
+  const invest=()=>{if(R.level.Boss&&num('Wave')>=waves-1&&!cfg.late){cfg.late=true;if(!strategy.startsWith('low2'))cfg.cap=strategy.startsWith('beginner')?cfg.cap*2:60;} // the boss supplies buy more towers
    for(let n=0;n<60;n++){
     const ts=towers(),w=num('Wave'),progress=w/waves;
     if(cfg.fusion&&pair.done&&evolve())continue;
@@ -133,7 +133,7 @@
   const rows=[];let won=false;
   for(const spec of R.level.Waves){
    invest();for(let n=0;n<3000&&!R.canStart(spec.Number);n++){const ms=S.__missionStory,k=ms?.skip?.visible&&ms.skip.rect?ms.skip:ms?.d?.root.visible&&ms.d.next?.rect?ms.d.next:null;if(k)click(k.rect.x+k.rect.w/2,k.rect.y+k.rect.h/2);else step();}const lives0=num('Lives'),money0=num('Money'),kill0=gold.kill;R.pendingWave=true;step(2);
-   let t=0;for(let k=0;k<40000&&num('LastRewardedWave')<spec.Number&&!V.get('GameOver').getAsBoolean();k++){step(1,STEP,false);const d=S.getTimeManager().getElapsedTime()/1000;t+=d;active+=d;if(k%400===0)await wait(0);}
+   let t=0;for(let k=0;k<40000&&num('LastRewardedWave')<spec.Number&&!V.get('GameOver').getAsBoolean();k++){step(1,STEP,false);const d=S.getTimeManager().getElapsedTime()/1000;t+=d;active+=d;if(R.boss&&S.getObjects('Enemy').includes(R.boss.enemy)){const bh=R.boss.enemy.getBehavior('Health');bossLog.last={hp:Math.round(bh.Health()),max:bh.MaxHealth(),t:Math.round(active-bossLog.spawned)};}if(k%400===0)await wait(0);}
    step(4,STEP,false); // let same-wave payouts (refinery income lands one frame after the clear reward) settle before investing
    const paid=num('LastRewardedWave')>=spec.Number;
    gold.clear+=paid?(spec.CompletionGold||0):0;leaks+=lives0-num('Lives');
@@ -145,7 +145,7 @@
   const dmg=[...towers(),...fusions()].map(t=>({t:(ev.type(t)||t.getName()).replace('Tower',''),d:Math.round(t.getVariables().get('DamageDealt').getAsNumber())})).sort((a,b)=>b.d-a.d);
   const res={id,strategy,won,waves,survived:rows.length,lives:num('Lives'),startLives:R.level.StartingLives,active:+active.toFixed(0),
    gold:{...gold,final:num('Money')},spend,towers:levels,fusions:fusions().map(t=>ev.type(t)+' E'+ev.tier(t)),leaks,
-   boss:R.level.Boss?{spawnedAt:+bossLog.spawned.toFixed?.(0),killSeconds:bossLog.died>=0?+(bossLog.died-bossLog.spawned).toFixed(1):null,hpLeft:bossLog.hpLeft??null,maxHP:bossLog.maxHP??null}:null,
+   boss:R.level.Boss?{spawnedAt:+bossLog.spawned.toFixed?.(0),killSeconds:bossLog.died>=0?+(bossLog.died-bossLog.spawned).toFixed(1):null,hpLeft:bossLog.hpLeft??null,maxHP:bossLog.maxHP??null,last:bossLog.last}:null,
    routeLength:Math.round(routeLength),bestCover,observed,damage:dmg.slice(0,8),actions:log.length,firstFusionWave:log.find(l=>l.a==='fuse')?.w||null,
    evolutions:log.filter(l=>l.a==='evolve').map(l=>l.w),rows:rows.map(r=>[r.w,r.t,r.lives,r.bank,r.towers])};
   results.push(res);console.log('BALANCE PROGRESS '+JSON.stringify({...res,rows:undefined,damage:undefined}));

@@ -25,7 +25,8 @@
         "Reserves": [],
         "ReserveThreshold": 0.5,
         "Pattern": "Undead Hound Summon: Jack plants his burning sword and twenty Void Hounds climb out of the ground in two packs of ten (25–30 s cooldown after recovery). His fireball stuns one tower for 3 s. He is never shielded: keep firing.",
-        "Type": "Jack"
+        "Type": "Jack",
+        "Supply": 14000
       },
       "MapId": "1-1",
       "Status": "IMPLEMENTED"
@@ -38,9 +39,9 @@
       "Background": "assets/ui/campaign/chapter_2.svg",
       "Boss": {
         "Name": "Queen, the Drowned Sovereign",
-        "HP": 7000,
-        "Armor": 10,
-        "Speed": 36,
+        "HP": 52000,
+        "Armor": 5,
+        "Speed": 23,
         "Reward": 500,
         "CastCooldown": 12,
         "ShieldPercent": 0,
@@ -50,7 +51,8 @@
         "Reserves": [],
         "ReserveThreshold": 0.5,
         "Pattern": "Royal Tide: Queen stops, raises her scepter and releases a healing wave: up to 6 nearby troops regain 12% HP and take 20% less damage for 7 s (18 s cooldown, faster below 50% HP). She never heals herself and stays vulnerable while casting: focus her down.",
-        "Type": "Queen"
+        "Type": "Queen",
+        "Supply": 18000
       },
       "MapId": "2-1",
       "Status": "IMPLEMENTED"
@@ -63,9 +65,9 @@
       "Background": "assets/ui/campaign/chapter_3.svg",
       "Boss": {
         "Name": "King, the Conqueror",
-        "HP": 9500,
-        "Armor": 15,
-        "Speed": 35,
+        "HP": 54000,
+        "Armor": 6,
+        "Speed": 21,
         "Reward": 800,
         "CastCooldown": 11,
         "ShieldPercent": 0,
@@ -75,7 +77,8 @@
         "Reserves": [],
         "ReserveThreshold": 0.5,
         "Pattern": "Root Binding: King stops, raises his greatclub and slams it down. Corrupted roots erupt toward up to 3 of your towers within his reach and stun them for 3 s (22 s cooldown, a little faster below 50% HP). Spread your towers so one cast cannot bind your whole defense.",
-        "Type": "King"
+        "Type": "King",
+        "Supply": 22000
       },
       "MapId": "3-1",
       "Status": "IMPLEMENTED"
@@ -88,9 +91,9 @@
       "Background": "assets/ui/campaign/chapter_4.svg",
       "Boss": {
         "Name": "Ace, the Frost Executioner",
-        "HP": 11000,
-        "Armor": 18,
-        "Speed": 37,
+        "HP": 56000,
+        "Armor": 6,
+        "Speed": 23,
         "Reward": 1200,
         "CastCooldown": 10,
         "ShieldPercent": 0,
@@ -100,7 +103,8 @@
         "Reserves": [],
         "ReserveThreshold": 0.5,
         "Pattern": "Hailstorm: every 20 s a hailstorm slows up to 4 towers within his reach by 35% for 8 s (they still fire). Ice Rain: every 32 s ice falls on up to 2 towers and freezes them for 7 s; click or tap a frozen tower 5 times to break the ice early. Spread your towers and rescue the important ones first.",
-        "Type": "Ace"
+        "Type": "Ace",
+        "Supply": 24000
       },
       "MapId": "4-1",
       "Status": "IMPLEMENTED"
@@ -113,9 +117,9 @@
       "Background": "assets/ui/campaign/chapter_5.svg",
       "Boss": {
         "Name": "Joker, the Final Conductor",
-        "HP": 16000,
-        "Armor": 20,
-        "Speed": 38,
+        "HP": 70000,
+        "Armor": 8,
+        "Speed": 28,
         "Reward": 2000,
         "CastCooldown": 9,
         "ShieldPercent": 0,
@@ -125,7 +129,8 @@
         "Reserves": [],
         "ReserveThreshold": 0.5,
         "Pattern": "The Conductor's Repertoire: before every ability Joker draws one of four floating cards and shows it above his head: Jack summons troops, Queen heals and armours nearby troops, King's roots stun up to 3 towers, Ace slows towers with hail or freezes them with ice rain (click or tap a frozen tower 5 times to break it). Below 70% HP he chains two cards in a row; below 30% the rotation quickens. Watch the card, then answer it.",
-        "Type": "Joker"
+        "Type": "Joker",
+        "Supply": 28000
       },
       "MapId": "5-1",
       "Status": "IMPLEMENTED"
@@ -953,7 +958,7 @@
           "Boss": false,
           "Rhythm": "Pressure",
           "ExpectedGold": 396,
-          "CompletionGold": 169
+          "CompletionGold": 14169
         },
         {
           "Number": 14,
@@ -1004,7 +1009,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.429,
-          "HealthScale": 1.0,
+          "HealthScale": 1.1,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1020,7 +1025,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.304,
-          "HealthScale": 1.032,
+          "HealthScale": 1.135,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1034,7 +1039,7 @@
             "RiptideStalker": 14
           },
           "SpawnInterval": 0.639,
-          "HealthScale": 0.972,
+          "HealthScale": 1.069,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Rush",
@@ -1050,7 +1055,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.411,
-          "HealthScale": 1.189,
+          "HealthScale": 1.308,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1066,7 +1071,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.781,
-          "HealthScale": 1.129,
+          "HealthScale": 1.241,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1079,7 +1084,7 @@
             "ShellwardSentry": 12
           },
           "SpawnInterval": 1.012,
-          "HealthScale": 1.298,
+          "HealthScale": 1.427,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Armor",
@@ -1095,7 +1100,7 @@
             "ShellwardSentry": 6
           },
           "SpawnInterval": 0.629,
-          "HealthScale": 1.193,
+          "HealthScale": 1.312,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1111,7 +1116,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.867,
-          "HealthScale": 1.329,
+          "HealthScale": 1.462,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1127,7 +1132,7 @@
             "ShellwardSentry": 8
           },
           "SpawnInterval": 0.516,
-          "HealthScale": 1.257,
+          "HealthScale": 1.383,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1143,7 +1148,7 @@
             "ShellwardSentry": 9
           },
           "SpawnInterval": 0.462,
-          "HealthScale": 1.289,
+          "HealthScale": 1.418,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1157,7 +1162,7 @@
             "RiptideStalker": 37
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.513,
+          "HealthScale": 1.664,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Rush",
@@ -1173,7 +1178,7 @@
             "ShellwardSentry": 7
           },
           "SpawnInterval": 0.613,
-          "HealthScale": 1.468,
+          "HealthScale": 1.615,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1189,7 +1194,7 @@
             "ShellwardSentry": 14
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.523,
+          "HealthScale": 1.675,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1205,7 +1210,7 @@
             "ShellwardSentry": 14
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 1.661,
+          "HealthScale": 1.827,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1221,7 +1226,7 @@
             "ShellwardSentry": 15
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 1.827,
+          "HealthScale": 2.01,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1264,7 +1269,7 @@
             "ShellwardSentry": 1
           },
           "SpawnInterval": 1.25,
-          "HealthScale": 1.0,
+          "HealthScale": 1.15,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1278,7 +1283,7 @@
             "RiptideStalker": 5
           },
           "SpawnInterval": 0.615,
-          "HealthScale": 0.818,
+          "HealthScale": 0.941,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -1294,7 +1299,7 @@
             "ShellwardSentry": 1
           },
           "SpawnInterval": 0.84,
-          "HealthScale": 1.069,
+          "HealthScale": 1.23,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1310,7 +1315,7 @@
             "ShellwardSentry": 1
           },
           "SpawnInterval": 1.138,
-          "HealthScale": 1.197,
+          "HealthScale": 1.377,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1326,7 +1331,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 0.592,
-          "HealthScale": 1.138,
+          "HealthScale": 1.309,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1342,7 +1347,7 @@
             "ShellwardSentry": 3
           },
           "SpawnInterval": 0.424,
-          "HealthScale": 1.173,
+          "HealthScale": 1.349,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1356,7 +1361,7 @@
             "RiptideStalker": 11
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 1.077,
+          "HealthScale": 1.238,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -1372,7 +1377,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 0.63,
-          "HealthScale": 1.347,
+          "HealthScale": 1.55,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1388,7 +1393,7 @@
             "ShellwardSentry": 3
           },
           "SpawnInterval": 0.37,
-          "HealthScale": 1.277,
+          "HealthScale": 1.468,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1402,7 +1407,7 @@
             "RiptideStalker": 13
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.594,
+          "HealthScale": 1.833,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -1418,7 +1423,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.385,
+          "HealthScale": 1.593,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1434,7 +1439,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 1.934,
+          "HealthScale": 2.224,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1450,7 +1455,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.157,
+          "HealthScale": 2.481,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1466,7 +1471,7 @@
             "ShellwardSentry": 4
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.378,
+          "HealthScale": 2.735,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1509,7 +1514,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.25,
-          "HealthScale": 1.0,
+          "HealthScale": 1.2,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1525,7 +1530,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.14,
-          "HealthScale": 1.02,
+          "HealthScale": 1.223,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1539,7 +1544,7 @@
             "ShellwardSentry": 5
           },
           "SpawnInterval": 1.169,
-          "HealthScale": 1.289,
+          "HealthScale": 1.547,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -1555,7 +1560,7 @@
             "ShellwardSentry": 2
           },
           "SpawnInterval": 1.348,
-          "HealthScale": 1.148,
+          "HealthScale": 1.378,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1572,7 +1577,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 0.92,
-          "HealthScale": 1.078,
+          "HealthScale": 1.294,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1586,7 +1591,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 1.13,
-          "HealthScale": 1.227,
+          "HealthScale": 1.473,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Armor",
@@ -1603,7 +1608,7 @@
             "AbyssalHulk": 3
           },
           "SpawnInterval": 0.771,
-          "HealthScale": 1.117,
+          "HealthScale": 1.341,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1620,7 +1625,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 1.075,
-          "HealthScale": 1.233,
+          "HealthScale": 1.48,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1637,7 +1642,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.636,
-          "HealthScale": 1.157,
+          "HealthScale": 1.388,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1654,7 +1659,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.588,
-          "HealthScale": 1.176,
+          "HealthScale": 1.411,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1669,7 +1674,7 @@
             "AbyssalHulk": 9
           },
           "SpawnInterval": 0.841,
-          "HealthScale": 1.483,
+          "HealthScale": 1.78,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -1686,7 +1691,7 @@
             "AbyssalHulk": 3
           },
           "SpawnInterval": 0.804,
-          "HealthScale": 1.318,
+          "HealthScale": 1.582,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1703,7 +1708,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.486,
-          "HealthScale": 1.235,
+          "HealthScale": 1.482,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1717,7 +1722,7 @@
             "AbyssalHulk": 9
           },
           "SpawnInterval": 0.609,
-          "HealthScale": 1.402,
+          "HealthScale": 1.683,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Armor",
@@ -1734,7 +1739,7 @@
             "AbyssalHulk": 6
           },
           "SpawnInterval": 0.427,
-          "HealthScale": 1.274,
+          "HealthScale": 1.529,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1751,7 +1756,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.632,
-          "HealthScale": 1.403,
+          "HealthScale": 1.684,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1768,7 +1773,7 @@
             "AbyssalHulk": 7
           },
           "SpawnInterval": 0.383,
-          "HealthScale": 1.313,
+          "HealthScale": 1.576,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1785,7 +1790,7 @@
             "AbyssalHulk": 8
           },
           "SpawnInterval": 0.361,
-          "HealthScale": 1.333,
+          "HealthScale": 1.599,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1800,7 +1805,7 @@
             "AbyssalHulk": 17
           },
           "SpawnInterval": 0.507,
-          "HealthScale": 1.677,
+          "HealthScale": 2.013,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -1817,7 +1822,7 @@
             "AbyssalHulk": 6
           },
           "SpawnInterval": 0.499,
-          "HealthScale": 1.488,
+          "HealthScale": 1.785,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1834,7 +1839,7 @@
             "AbyssalHulk": 9
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 1.434,
+          "HealthScale": 1.72,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1851,7 +1856,7 @@
             "AbyssalHulk": 9
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.896,
+          "HealthScale": 2.275,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1868,7 +1873,7 @@
             "AbyssalHulk": 10
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.007,
+          "HealthScale": 2.408,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1885,7 +1890,7 @@
             "AbyssalHulk": 10
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.117,
+          "HealthScale": 2.54,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1929,7 +1934,7 @@
             "AbyssalHulk": 1
           },
           "SpawnInterval": 1.25,
-          "HealthScale": 1.0,
+          "HealthScale": 1.15,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -1946,7 +1951,7 @@
             "AbyssalHulk": 1
           },
           "SpawnInterval": 0.798,
-          "HealthScale": 1.028,
+          "HealthScale": 1.182,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1963,7 +1968,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 0.672,
-          "HealthScale": 1.056,
+          "HealthScale": 1.215,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -1980,7 +1985,7 @@
             "AbyssalHulk": 1
           },
           "SpawnInterval": 1.113,
-          "HealthScale": 1.176,
+          "HealthScale": 1.353,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -1997,7 +2002,7 @@
             "AbyssalHulk": 1
           },
           "SpawnInterval": 0.958,
-          "HealthScale": 1.207,
+          "HealthScale": 1.388,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2014,7 +2019,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 0.54,
-          "HealthScale": 1.141,
+          "HealthScale": 1.312,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2031,7 +2036,7 @@
             "AbyssalHulk": 3
           },
           "SpawnInterval": 0.383,
-          "HealthScale": 1.169,
+          "HealthScale": 1.344,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2048,7 +2053,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.341,
-          "HealthScale": 1.197,
+          "HealthScale": 1.376,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2065,7 +2070,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 0.591,
-          "HealthScale": 1.329,
+          "HealthScale": 1.528,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2083,7 +2088,7 @@
             "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.318,
-          "HealthScale": 1.327,
+          "HealthScale": 1.526,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Elite",
@@ -2100,7 +2105,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 1.281,
+          "HealthScale": 1.473,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2117,7 +2122,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 1.75,
+          "HealthScale": 2.013,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2134,7 +2139,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.948,
+          "HealthScale": 2.24,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2151,7 +2156,7 @@
             "AbyssalHulk": 4
           },
           "SpawnInterval": 0.402,
-          "HealthScale": 1.481,
+          "HealthScale": 1.703,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2168,7 +2173,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.34,
+          "HealthScale": 2.691,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2185,7 +2190,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.533,
+          "HealthScale": 2.913,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2202,7 +2207,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.755,
+          "HealthScale": 3.168,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2246,7 +2251,7 @@
             "AbyssalHulk": 1
           },
           "SpawnInterval": 1.429,
-          "HealthScale": 1.0,
+          "HealthScale": 1.2,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2263,7 +2268,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 1.033,
-          "HealthScale": 1.025,
+          "HealthScale": 1.23,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2277,7 +2282,7 @@
             "RiptideStalker": 21
           },
           "SpawnInterval": 0.427,
-          "HealthScale": 0.959,
+          "HealthScale": 1.15,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Rush",
@@ -2294,7 +2299,7 @@
             "AbyssalHulk": 2
           },
           "SpawnInterval": 1.1,
-          "HealthScale": 1.166,
+          "HealthScale": 1.399,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2311,7 +2316,7 @@
             "AbyssalHulk": 3
           },
           "SpawnInterval": 0.63,
-          "HealthScale": 1.1,
+          "HealthScale": 1.32,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2325,7 +2330,7 @@
             "AbyssalHulk": 6
           },
           "SpawnInterval": 0.778,
-          "HealthScale": 1.258,
+          "HealthScale": 1.509,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Armor",
@@ -2343,7 +2348,7 @@
             "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.444,
-          "HealthScale": 1.212,
+          "HealthScale": 1.455,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Elite",
@@ -2360,7 +2365,7 @@
             "AbyssalHulk": 3
           },
           "SpawnInterval": 0.685,
-          "HealthScale": 1.274,
+          "HealthScale": 1.529,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2377,7 +2382,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.409,
-          "HealthScale": 1.2,
+          "HealthScale": 1.44,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2391,7 +2396,7 @@
             "RiptideStalker": 11
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.788,
+          "HealthScale": 2.145,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -2409,7 +2414,7 @@
             "TidecallerNautilus": 1
           },
           "SpawnInterval": 0.317,
-          "HealthScale": 1.423,
+          "HealthScale": 1.708,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Elite",
@@ -2426,7 +2431,7 @@
             "AbyssalHulk": 7
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.314,
+          "HealthScale": 1.576,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2443,7 +2448,7 @@
             "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.456,
+          "HealthScale": 1.747,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2457,7 +2462,7 @@
             "RiptideStalker": 37
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.916,
+          "HealthScale": 3.5,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Rush",
@@ -2474,7 +2479,7 @@
             "AbyssalHulk": 7
           },
           "SpawnInterval": 0.386,
-          "HealthScale": 1.464,
+          "HealthScale": 1.757,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2491,7 +2496,7 @@
             "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.877,
+          "HealthScale": 2.253,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Build",
@@ -2508,7 +2513,7 @@
             "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.542,
+          "HealthScale": 3.05,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2525,12 +2530,12 @@
             "AbyssalHulk": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.736,
+          "HealthScale": 3.283,
           "SpeedScale": 0.96,
           "Boss": false,
           "Rhythm": "Pressure",
           "ExpectedGold": 512,
-          "CompletionGold": 210
+          "CompletionGold": 18210
         },
         {
           "Number": 19,
@@ -2542,7 +2547,7 @@
             "AbyssalHulk": 5
           },
           "SpawnInterval": 0.552,
-          "HealthScale": 1.573,
+          "HealthScale": 1.887,
           "SpeedScale": 0.96,
           "Boss": true,
           "Rhythm": "Recovery",
@@ -2586,7 +2591,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.429,
-          "HealthScale": 1.1,
+          "HealthScale": 1.32,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2603,7 +2608,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.04,
-          "HealthScale": 1.137,
+          "HealthScale": 1.364,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2617,7 +2622,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 1.35,
-          "HealthScale": 1.312,
+          "HealthScale": 1.574,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Armor",
@@ -2634,7 +2639,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.12,
-          "HealthScale": 1.312,
+          "HealthScale": 1.575,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2651,7 +2656,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.644,
-          "HealthScale": 1.247,
+          "HealthScale": 1.496,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2668,7 +2673,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.444,
-          "HealthScale": 1.283,
+          "HealthScale": 1.54,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2685,7 +2690,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.496,
-          "HealthScale": 1.32,
+          "HealthScale": 1.584,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2702,7 +2707,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.674,
-          "HealthScale": 1.472,
+          "HealthScale": 1.766,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2719,7 +2724,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.4,
-          "HealthScale": 1.393,
+          "HealthScale": 1.672,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2736,7 +2741,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.368,
-          "HealthScale": 1.43,
+          "HealthScale": 1.716,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2750,7 +2755,7 @@
             "RootmaulBehemoth": 12
           },
           "SpawnInterval": 0.483,
-          "HealthScale": 1.64,
+          "HealthScale": 1.968,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Armor",
@@ -2767,7 +2772,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.48,
-          "HealthScale": 1.631,
+          "HealthScale": 1.957,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2784,7 +2789,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.731,
+          "HealthScale": 2.078,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2801,7 +2806,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.39,
+          "HealthScale": 2.868,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2818,7 +2823,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 2.614,
+          "HealthScale": 3.137,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2835,7 +2840,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.871,
+          "HealthScale": 3.445,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2879,7 +2884,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.111,
-          "HealthScale": 1.1,
+          "HealthScale": 1.32,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2893,7 +2898,7 @@
             "BriarMantis": 18
           },
           "SpawnInterval": 0.493,
-          "HealthScale": 1.034,
+          "HealthScale": 1.24,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
@@ -2907,7 +2912,7 @@
             "BriarMantis": 8
           },
           "SpawnInterval": 0.397,
-          "HealthScale": 0.921,
+          "HealthScale": 1.105,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -2924,7 +2929,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 0.922,
-          "HealthScale": 1.298,
+          "HealthScale": 1.558,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -2941,7 +2946,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.496,
-          "HealthScale": 1.229,
+          "HealthScale": 1.475,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -2955,7 +2960,7 @@
             "BriarMantis": 30
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 1.41,
+          "HealthScale": 1.692,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
@@ -2972,7 +2977,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 1.333,
+          "HealthScale": 1.599,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -2989,7 +2994,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.542,
-          "HealthScale": 1.439,
+          "HealthScale": 1.727,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3006,7 +3011,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 1.39,
+          "HealthScale": 1.668,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3020,7 +3025,7 @@
             "BriarMantis": 34
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.344,
+          "HealthScale": 2.813,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
@@ -3034,7 +3039,7 @@
             "BriarMantis": 12
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 2.396,
+          "HealthScale": 2.875,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -3051,7 +3056,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 0.375,
-          "HealthScale": 1.579,
+          "HealthScale": 1.895,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3068,7 +3073,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.108,
+          "HealthScale": 2.529,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3082,7 +3087,7 @@
             "BriarMantis": 38
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
@@ -3099,7 +3104,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3116,7 +3121,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3133,7 +3138,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3150,7 +3155,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3194,7 +3199,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.429,
-          "HealthScale": 1.1,
+          "HealthScale": 1.375,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3211,7 +3216,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.046,
-          "HealthScale": 1.142,
+          "HealthScale": 1.428,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3226,7 +3231,7 @@
             "RootmaulBehemoth": 6
           },
           "SpawnInterval": 1.092,
-          "HealthScale": 1.469,
+          "HealthScale": 1.837,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -3243,7 +3248,7 @@
             "RootmaulBehemoth": 3
           },
           "SpawnInterval": 1.035,
-          "HealthScale": 1.331,
+          "HealthScale": 1.663,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3260,7 +3265,7 @@
             "RootmaulBehemoth": 6
           },
           "SpawnInterval": 0.538,
-          "HealthScale": 1.269,
+          "HealthScale": 1.587,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3274,7 +3279,7 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.586,
-          "HealthScale": 1.466,
+          "HealthScale": 1.833,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Armor",
@@ -3292,7 +3297,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.355,
-          "HealthScale": 1.427,
+          "HealthScale": 1.784,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3309,7 +3314,7 @@
             "RootmaulBehemoth": 6
           },
           "SpawnInterval": 0.575,
-          "HealthScale": 1.514,
+          "HealthScale": 1.893,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3326,7 +3331,7 @@
             "RootmaulBehemoth": 11
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.438,
+          "HealthScale": 1.798,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3343,7 +3348,7 @@
             "RootmaulBehemoth": 12
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.607,
+          "HealthScale": 2.009,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3358,7 +3363,7 @@
             "RootmaulBehemoth": 25
           },
           "SpawnInterval": 0.356,
-          "HealthScale": 1.889,
+          "HealthScale": 2.361,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -3375,7 +3380,7 @@
             "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.558,
+          "HealthScale": 3.198,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3392,7 +3397,7 @@
             "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.847,
+          "HealthScale": 3.559,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3409,7 +3414,7 @@
             "RootmaulBehemoth": 14
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3453,7 +3458,7 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.25,
-          "HealthScale": 1.1,
+          "HealthScale": 1.375,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3470,7 +3475,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.939,
-          "HealthScale": 1.131,
+          "HealthScale": 1.413,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3488,7 +3493,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.762,
-          "HealthScale": 1.224,
+          "HealthScale": 1.53,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3505,7 +3510,7 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 1.0,
-          "HealthScale": 1.293,
+          "HealthScale": 1.616,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3522,7 +3527,7 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.567,
-          "HealthScale": 1.222,
+          "HealthScale": 1.528,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3537,7 +3542,7 @@
             "RootmaulBehemoth": 10
           },
           "SpawnInterval": 0.686,
-          "HealthScale": 1.554,
+          "HealthScale": 1.942,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -3555,7 +3560,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.375,
-          "HealthScale": 1.353,
+          "HealthScale": 1.691,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3573,7 +3578,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.333,
-          "HealthScale": 1.385,
+          "HealthScale": 1.731,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3590,7 +3595,7 @@
             "RootmaulBehemoth": 5
           },
           "SpawnInterval": 0.528,
-          "HealthScale": 1.458,
+          "HealthScale": 1.823,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3607,7 +3612,7 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.388,
+          "HealthScale": 1.735,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3624,7 +3629,7 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.552,
+          "HealthScale": 1.94,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3642,7 +3647,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.318,
-          "HealthScale": 2.127,
+          "HealthScale": 2.658,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3659,7 +3664,7 @@
             "RootmaulBehemoth": 7
           },
           "SpawnInterval": 0.378,
-          "HealthScale": 1.591,
+          "HealthScale": 1.989,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -3676,7 +3681,7 @@
             "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.106,
+          "HealthScale": 2.632,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
@@ -3691,7 +3696,7 @@
             "RootmaulBehemoth": 27
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.985,
+          "HealthScale": 2.481,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -3709,7 +3714,7 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.319,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
@@ -3726,7 +3731,7 @@
             "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3743,7 +3748,7 @@
             "RootmaulBehemoth": 9
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3760,7 +3765,7 @@
             "RootmaulBehemoth": 10
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -3804,12 +3809,12 @@
             "RootmaulBehemoth": 1
           },
           "SpawnInterval": 1.111,
-          "HealthScale": 1.1,
+          "HealthScale": 1.375,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 129,
-          "CompletionGold": 135
+          "ExpectedGold": 131,
+          "CompletionGold": 130
         },
         {
           "Number": 2,
@@ -3821,11 +3826,11 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.861,
-          "HealthScale": 1.131,
+          "HealthScale": 1.413,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 184,
+          "ExpectedGold": 186,
           "CompletionGold": 145
         },
         {
@@ -3835,7 +3840,7 @@
             "BriarMantis": 28
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 1.06,
+          "HealthScale": 1.325,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
@@ -3852,11 +3857,11 @@
             "RootmaulBehemoth": 2
           },
           "SpawnInterval": 0.917,
-          "HealthScale": 1.293,
+          "HealthScale": 1.616,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 184,
+          "ExpectedGold": 186,
           "CompletionGold": 165
         },
         {
@@ -3869,11 +3874,11 @@
             "RootmaulBehemoth": 4
           },
           "SpawnInterval": 0.493,
-          "HealthScale": 1.222,
+          "HealthScale": 1.528,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 351,
+          "ExpectedGold": 355,
           "CompletionGold": 175
         },
         {
@@ -3883,12 +3888,12 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.583,
-          "HealthScale": 1.401,
+          "HealthScale": 1.751,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Armor",
           "ExpectedGold": 372,
-          "CompletionGold": 190
+          "CompletionGold": 185
         },
         {
           "Number": 7,
@@ -3898,11 +3903,11 @@
             "RootmaulBehemoth": 13
           },
           "SpawnInterval": 0.545,
-          "HealthScale": 1.592,
+          "HealthScale": 1.99,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Heavy",
-          "ExpectedGold": 406,
+          "ExpectedGold": 410,
           "CompletionGold": 200
         },
         {
@@ -3916,11 +3921,11 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.316,
-          "HealthScale": 1.509,
+          "HealthScale": 1.887,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
-          "ExpectedGold": 618,
+          "ExpectedGold": 625,
           "CompletionGold": 210
         },
         {
@@ -3933,11 +3938,11 @@
             "RootmaulBehemoth": 5
           },
           "SpawnInterval": 0.469,
-          "HealthScale": 1.458,
+          "HealthScale": 1.823,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 409,
+          "ExpectedGold": 414,
           "CompletionGold": 220
         },
         {
@@ -3950,12 +3955,12 @@
             "RootmaulBehemoth": 7
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.625,
+          "HealthScale": 2.031,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 603,
-          "CompletionGold": 235
+          "ExpectedGold": 610,
+          "CompletionGold": 230
         },
         {
           "Number": 11,
@@ -3964,7 +3969,7 @@
             "BriarMantis": 12
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -3982,11 +3987,11 @@
             "ElderbloomAncient": 1
           },
           "SpawnInterval": 0.318,
-          "HealthScale": 2.481,
+          "HealthScale": 3.101,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Elite",
-          "ExpectedGold": 672,
+          "ExpectedGold": 680,
           "CompletionGold": 255
         },
         {
@@ -3999,11 +4004,11 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.246,
+          "HealthScale": 2.808,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 651,
+          "ExpectedGold": 659,
           "CompletionGold": 265
         },
         {
@@ -4016,11 +4021,11 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.44,
+          "HealthScale": 3.05,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 668,
+          "ExpectedGold": 676,
           "CompletionGold": 275
         },
         {
@@ -4030,12 +4035,12 @@
             "BriarMantis": 38
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Rush",
           "ExpectedGold": 640,
-          "CompletionGold": 290
+          "CompletionGold": 285
         },
         {
           "Number": 16,
@@ -4047,11 +4052,11 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.055,
+          "HealthScale": 2.569,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 695,
+          "ExpectedGold": 703,
           "CompletionGold": 300
         },
         {
@@ -4064,11 +4069,11 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 710,
+          "ExpectedGold": 718,
           "CompletionGold": 310
         },
         {
@@ -4081,12 +4086,12 @@
             "RootmaulBehemoth": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.0,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 722,
-          "CompletionGold": 320
+          "ExpectedGold": 731,
+          "CompletionGold": 22320
         },
         {
           "Number": 19,
@@ -4096,21 +4101,21 @@
             "RootmaulBehemoth": 25
           },
           "SpawnInterval": 0.39,
-          "HealthScale": 2.047,
+          "HealthScale": 2.558,
           "SpeedScale": 1.0,
           "Boss": true,
           "Rhythm": "Heavy",
-          "ExpectedGold": 1625,
+          "ExpectedGold": 1565,
           "CompletionGold": 330
         }
       ],
-      "ExpectedKillGold": 10579,
+      "ExpectedKillGold": 10601,
       "MapId": "3-5",
       "MapName": "King's Living Throne",
       "EnemyRewards": {
         "Thornling": 10,
         "BriarMantis": 15,
-        "SamaraWraith": 12,
+        "SamaraWraith": 13,
         "RingbarkWarden": 17,
         "RootmaulBehemoth": 21,
         "ElderbloomAncient": 42
@@ -4140,7 +4145,7 @@
             "GlacialTusker": 1
           },
           "SpawnInterval": 1.0,
-          "HealthScale": 1.2,
+          "HealthScale": 1.5,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4154,7 +4159,7 @@
             "GlacierFang": 19
           },
           "SpawnInterval": 0.445,
-          "HealthScale": 1.124,
+          "HealthScale": 1.405,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4168,7 +4173,7 @@
             "GlacierFang": 23
           },
           "SpawnInterval": 0.374,
-          "HealthScale": 1.152,
+          "HealthScale": 1.44,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4185,7 +4190,7 @@
             "GlacialTusker": 1
           },
           "SpawnInterval": 0.824,
-          "HealthScale": 1.402,
+          "HealthScale": 1.753,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4202,7 +4207,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.476,
-          "HealthScale": 1.324,
+          "HealthScale": 1.655,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4219,7 +4224,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.339,
-          "HealthScale": 1.355,
+          "HealthScale": 1.693,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4233,7 +4238,7 @@
             "GlacierFang": 29
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 1.842,
+          "HealthScale": 2.302,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4250,7 +4255,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.53,
-          "HealthScale": 1.537,
+          "HealthScale": 1.921,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4267,7 +4272,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.479,
+          "HealthScale": 1.848,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4281,7 +4286,7 @@
             "GlacierFang": 31
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 2.597,
+          "HealthScale": 3.246,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4295,7 +4300,7 @@
             "GlacierFang": 32
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.885,
+          "HealthScale": 3.606,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4312,7 +4317,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.382,
-          "HealthScale": 1.671,
+          "HealthScale": 2.089,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4329,7 +4334,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.229,
+          "HealthScale": 2.787,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4346,7 +4351,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4360,7 +4365,7 @@
             "GlacierFang": 34
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4377,7 +4382,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.001,
+          "HealthScale": 2.501,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4394,7 +4399,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4408,7 +4413,7 @@
             "GlacierFang": 36
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4422,7 +4427,7 @@
             "GlacierFang": 37
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
@@ -4439,7 +4444,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4456,7 +4461,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4473,7 +4478,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4517,7 +4522,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 1.25,
-          "HealthScale": 1.2,
+          "HealthScale": 1.344,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4531,7 +4536,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 1.148,
-          "HealthScale": 1.39,
+          "HealthScale": 1.557,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Armor",
@@ -4548,7 +4553,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.711,
-          "HealthScale": 1.287,
+          "HealthScale": 1.441,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4565,7 +4570,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.917,
-          "HealthScale": 1.443,
+          "HealthScale": 1.616,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4582,7 +4587,7 @@
             "GlacialTusker": 6
           },
           "SpawnInterval": 0.515,
-          "HealthScale": 1.373,
+          "HealthScale": 1.538,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4596,7 +4601,7 @@
             "GlacialTusker": 9
           },
           "SpawnInterval": 0.53,
-          "HealthScale": 1.584,
+          "HealthScale": 1.774,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Armor",
@@ -4611,7 +4616,7 @@
             "GlacialTusker": 14
           },
           "SpawnInterval": 0.5,
-          "HealthScale": 1.811,
+          "HealthScale": 2.028,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -4628,7 +4633,7 @@
             "GlacialTusker": 6
           },
           "SpawnInterval": 0.536,
-          "HealthScale": 1.631,
+          "HealthScale": 1.826,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4645,7 +4650,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.602,
+          "HealthScale": 1.794,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4659,7 +4664,7 @@
             "GlacialTusker": 16
           },
           "SpawnInterval": 0.333,
-          "HealthScale": 1.778,
+          "HealthScale": 1.991,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Armor",
@@ -4676,7 +4681,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 2.078,
+          "HealthScale": 2.327,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4693,7 +4698,7 @@
             "GlacialTusker": 10
           },
           "SpawnInterval": 0.36,
-          "HealthScale": 1.819,
+          "HealthScale": 2.037,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4710,7 +4715,7 @@
             "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.555,
+          "HealthScale": 2.862,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4727,7 +4732,7 @@
             "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4744,7 +4749,7 @@
             "GlacialTusker": 12
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4761,7 +4766,7 @@
             "GlacialTusker": 13
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4805,7 +4810,7 @@
             "GlacialTusker": 1
           },
           "SpawnInterval": 0.833,
-          "HealthScale": 1.2,
+          "HealthScale": 1.44,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4819,7 +4824,7 @@
             "GlacierFang": 8
           },
           "SpawnInterval": 0.378,
-          "HealthScale": 0.969,
+          "HealthScale": 1.163,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -4833,7 +4838,7 @@
             "GlacierFang": 9
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 1.005,
+          "HealthScale": 1.206,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -4850,7 +4855,7 @@
             "GlacialTusker": 1
           },
           "SpawnInterval": 0.757,
-          "HealthScale": 1.386,
+          "HealthScale": 1.663,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4867,7 +4872,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.432,
-          "HealthScale": 1.304,
+          "HealthScale": 1.565,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4884,7 +4889,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 1.393,
+          "HealthScale": 1.671,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -4898,7 +4903,7 @@
             "GlacierFang": 10
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 1.807,
+          "HealthScale": 2.169,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -4915,7 +4920,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.475,
-          "HealthScale": 1.499,
+          "HealthScale": 1.799,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4932,7 +4937,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 1.592,
+          "HealthScale": 1.911,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -4946,7 +4951,7 @@
             "GlacierFang": 10
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 2.49,
+          "HealthScale": 2.988,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -4960,7 +4965,7 @@
             "GlacierFang": 11
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.77,
+          "HealthScale": 3.324,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -4977,7 +4982,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.349,
-          "HealthScale": 1.612,
+          "HealthScale": 1.934,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -4994,7 +4999,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.341,
+          "HealthScale": 2.809,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5011,7 +5016,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5025,7 +5030,7 @@
             "GlacierFang": 11
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -5042,7 +5047,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 2.08,
+          "HealthScale": 2.496,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5059,7 +5064,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5073,7 +5078,7 @@
             "GlacierFang": 12
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -5087,7 +5092,7 @@
             "GlacierFang": 12
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -5104,7 +5109,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.727,
+          "HealthScale": 3.272,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5121,7 +5126,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5138,7 +5143,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5152,7 +5157,7 @@
             "GlacierFang": 13
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -5169,7 +5174,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5186,7 +5191,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5203,7 +5208,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5247,7 +5252,7 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 1.0,
-          "HealthScale": 1.2,
+          "HealthScale": 1.44,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5264,7 +5269,7 @@
             "GlacialTusker": 3
           },
           "SpawnInterval": 0.792,
-          "HealthScale": 1.238,
+          "HealthScale": 1.486,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5282,7 +5287,7 @@
             "CryolithOracle": 2
           },
           "SpawnInterval": 0.662,
-          "HealthScale": 1.346,
+          "HealthScale": 1.615,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Elite",
@@ -5299,7 +5304,7 @@
             "GlacialTusker": 4
           },
           "SpawnInterval": 0.777,
-          "HealthScale": 1.426,
+          "HealthScale": 1.711,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5316,7 +5321,7 @@
             "GlacialTusker": 7
           },
           "SpawnInterval": 0.414,
-          "HealthScale": 1.353,
+          "HealthScale": 1.624,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5331,7 +5336,7 @@
             "GlacialTusker": 13
           },
           "SpawnInterval": 0.521,
-          "HealthScale": 1.726,
+          "HealthScale": 2.071,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -5349,7 +5354,7 @@
             "CryolithOracle": 2
           },
           "SpawnInterval": 0.31,
-          "HealthScale": 1.557,
+          "HealthScale": 1.869,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Elite",
@@ -5366,7 +5371,7 @@
             "GlacialTusker": 9
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.064,
+          "HealthScale": 2.477,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5383,7 +5388,7 @@
             "GlacialTusker": 8
           },
           "SpawnInterval": 0.398,
-          "HealthScale": 1.633,
+          "HealthScale": 1.96,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5400,7 +5405,7 @@
             "GlacialTusker": 10
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.149,
+          "HealthScale": 2.579,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5417,7 +5422,7 @@
             "GlacialTusker": 10
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.387,
+          "HealthScale": 2.864,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5435,7 +5440,7 @@
             "CryolithOracle": 2
           },
           "SpawnInterval": 0.308,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Elite",
@@ -5452,7 +5457,7 @@
             "GlacialTusker": 10
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 2.085,
+          "HealthScale": 2.502,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5469,7 +5474,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
@@ -5484,7 +5489,7 @@
             "GlacialTusker": 26
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -5501,7 +5506,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5518,7 +5523,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5535,7 +5540,7 @@
             "GlacialTusker": 11
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5579,12 +5584,12 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.909,
-          "HealthScale": 1.2,
+          "HealthScale": 1.296,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 219,
-          "CompletionGold": 190
+          "ExpectedGold": 222,
+          "CompletionGold": 185
         },
         {
           "Number": 2,
@@ -5596,12 +5601,12 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.685,
-          "HealthScale": 1.236,
+          "HealthScale": 1.335,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 296,
-          "CompletionGold": 205
+          "ExpectedGold": 300,
+          "CompletionGold": 200
         },
         {
           "Number": 3,
@@ -5610,12 +5615,12 @@
             "GlacierFang": 27
           },
           "SpawnInterval": 0.33,
-          "HealthScale": 1.444,
+          "HealthScale": 1.559,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
-          "ExpectedGold": 583,
-          "CompletionGold": 220
+          "ExpectedGold": 610,
+          "CompletionGold": 215
         },
         {
           "Number": 4,
@@ -5627,11 +5632,11 @@
             "GlacialTusker": 2
           },
           "SpawnInterval": 0.677,
-          "HealthScale": 1.419,
+          "HealthScale": 1.533,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 313,
+          "ExpectedGold": 317,
           "CompletionGold": 235
         },
         {
@@ -5644,11 +5649,11 @@
             "GlacialTusker": 5
           },
           "SpawnInterval": 0.358,
-          "HealthScale": 1.344,
+          "HealthScale": 1.452,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 623,
+          "ExpectedGold": 631,
           "CompletionGold": 250
         },
         {
@@ -5658,7 +5663,7 @@
             "GlacialTusker": 10
           },
           "SpawnInterval": 0.438,
-          "HealthScale": 1.544,
+          "HealthScale": 1.667,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Armor",
@@ -5673,7 +5678,7 @@
             "GlacialTusker": 16
           },
           "SpawnInterval": 0.432,
-          "HealthScale": 1.757,
+          "HealthScale": 1.898,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -5691,12 +5696,12 @@
             "CryolithOracle": 2
           },
           "SpawnInterval": 0.306,
-          "HealthScale": 2.133,
+          "HealthScale": 2.304,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Elite",
-          "ExpectedGold": 852,
-          "CompletionGold": 300
+          "ExpectedGold": 864,
+          "CompletionGold": 295
         },
         {
           "Number": 9,
@@ -5708,12 +5713,12 @@
             "GlacialTusker": 6
           },
           "SpawnInterval": 0.34,
-          "HealthScale": 1.615,
+          "HealthScale": 1.744,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Recovery",
-          "ExpectedGold": 723,
-          "CompletionGold": 315
+          "ExpectedGold": 732,
+          "CompletionGold": 310
         },
         {
           "Number": 10,
@@ -5725,12 +5730,12 @@
             "GlacialTusker": 6
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.46,
+          "HealthScale": 2.656,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 778,
-          "CompletionGold": 330
+          "ExpectedGold": 788,
+          "CompletionGold": 325
         },
         {
           "Number": 11,
@@ -5739,12 +5744,12 @@
             "GlacierFang": 33
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
-          "ExpectedGold": 711,
-          "CompletionGold": 345
+          "ExpectedGold": 744,
+          "CompletionGold": 340
         },
         {
           "Number": 12,
@@ -5753,12 +5758,12 @@
             "GlacierFang": 11
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Swarm",
-          "ExpectedGold": 615,
-          "CompletionGold": 360
+          "ExpectedGold": 626,
+          "CompletionGold": 355
         },
         {
           "Number": 13,
@@ -5771,11 +5776,11 @@
             "CryolithOracle": 2
           },
           "SpawnInterval": 0.31,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Elite",
-          "ExpectedGold": 933,
+          "ExpectedGold": 945,
           "CompletionGold": 375
         },
         {
@@ -5788,11 +5793,11 @@
             "GlacialTusker": 7
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 842,
+          "ExpectedGold": 853,
           "CompletionGold": 390
         },
         {
@@ -5805,11 +5810,11 @@
             "GlacialTusker": 7
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Build",
-          "ExpectedGold": 864,
+          "ExpectedGold": 875,
           "CompletionGold": 405
         },
         {
@@ -5819,12 +5824,12 @@
             "GlacierFang": 37
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Rush",
-          "ExpectedGold": 801,
-          "CompletionGold": 425
+          "ExpectedGold": 838,
+          "CompletionGold": 420
         },
         {
           "Number": 17,
@@ -5836,12 +5841,12 @@
             "GlacialTusker": 7
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 895,
-          "CompletionGold": 440
+          "ExpectedGold": 906,
+          "CompletionGold": 435
         },
         {
           "Number": 18,
@@ -5853,12 +5858,12 @@
             "GlacialTusker": 8
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.24,
           "SpeedScale": 1.03,
           "Boss": false,
           "Rhythm": "Pressure",
-          "ExpectedGold": 923,
-          "CompletionGold": 455
+          "ExpectedGold": 934,
+          "CompletionGold": 24450
         },
         {
           "Number": 19,
@@ -5867,24 +5872,24 @@
             "GlacialTusker": 18
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.427,
+          "HealthScale": 2.621,
           "SpeedScale": 1.03,
           "Boss": true,
           "Rhythm": "Armor",
-          "ExpectedGold": 2484,
-          "CompletionGold": 470
+          "ExpectedGold": 2320,
+          "CompletionGold": 465
         }
       ],
-      "ExpectedKillGold": 14752,
+      "ExpectedKillGold": 14802,
       "MapId": "4-5",
       "MapName": "Ace's Executioner Citadel",
       "EnemyRewards": {
         "Rimeling": 14,
-        "GlacierFang": 19,
+        "GlacierFang": 20,
         "Hoarwing": 17,
         "IceboundWarden": 22,
         "GlacialTusker": 28,
-        "CryolithOracle": 55
+        "CryolithOracle": 56
       },
       "Identity": "The Void Sovereign: surges and a twin escort.",
       "DefaultEnemy": "Rimeling"
@@ -5911,7 +5916,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 1.0,
-          "HealthScale": 1.3,
+          "HealthScale": 1.625,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -5928,7 +5933,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.732,
-          "HealthScale": 1.34,
+          "HealthScale": 1.675,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -5945,7 +5950,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.5,
-          "HealthScale": 1.38,
+          "HealthScale": 1.725,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -5962,7 +5967,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.827,
-          "HealthScale": 1.54,
+          "HealthScale": 1.925,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -5979,7 +5984,7 @@
             "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.44,
-          "HealthScale": 1.46,
+          "HealthScale": 1.825,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -5993,7 +5998,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.536,
-          "HealthScale": 1.677,
+          "HealthScale": 2.096,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -6010,7 +6015,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.338,
-          "HealthScale": 1.54,
+          "HealthScale": 1.925,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6027,7 +6032,7 @@
             "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.47,
-          "HealthScale": 1.714,
+          "HealthScale": 2.142,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6041,7 +6046,7 @@
             "RiftStrider": 31
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6058,7 +6063,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.395,
-          "HealthScale": 1.801,
+          "HealthScale": 2.251,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6075,7 +6080,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.307,
+          "HealthScale": 2.883,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6092,7 +6097,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 2.577,
+          "HealthScale": 3.221,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6109,7 +6114,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6126,7 +6131,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.193,
+          "HealthScale": 2.741,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6143,7 +6148,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6157,7 +6162,7 @@
             "EclipseJuggernaut": 17
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 2.966,
+          "HealthScale": 3.708,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -6174,7 +6179,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6191,7 +6196,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.99,
+          "HealthScale": 3.738,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6208,7 +6213,7 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6225,7 +6230,7 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6242,7 +6247,7 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6286,7 +6291,7 @@
             "EclipseJuggernaut": 1
           },
           "SpawnInterval": 0.714,
-          "HealthScale": 1.3,
+          "HealthScale": 1.56,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6300,7 +6305,7 @@
             "RiftStrider": 25
           },
           "SpawnInterval": 0.34,
-          "HealthScale": 1.216,
+          "HealthScale": 1.459,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6317,7 +6322,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.385,
-          "HealthScale": 1.364,
+          "HealthScale": 1.637,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6334,7 +6339,7 @@
             "EclipseJuggernaut": 1
           },
           "SpawnInterval": 0.624,
-          "HealthScale": 1.514,
+          "HealthScale": 1.817,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6351,7 +6356,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.36,
-          "HealthScale": 1.428,
+          "HealthScale": 1.714,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6365,7 +6370,7 @@
             "RiftStrider": 28
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.326,
+          "HealthScale": 2.792,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6379,7 +6384,7 @@
             "RiftStrider": 10
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.426,
+          "HealthScale": 2.912,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6396,7 +6401,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.393,
-          "HealthScale": 1.653,
+          "HealthScale": 1.984,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6413,7 +6418,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 2.146,
+          "HealthScale": 2.575,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6427,7 +6432,7 @@
             "RiftStrider": 30
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6444,7 +6449,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6461,7 +6466,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 2.021,
+          "HealthScale": 2.425,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6478,7 +6483,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6492,7 +6497,7 @@
             "RiftStrider": 33
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6506,7 +6511,7 @@
             "RiftStrider": 11
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6523,7 +6528,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 2.804,
+          "HealthScale": 3.365,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6540,7 +6545,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6554,7 +6559,7 @@
             "RiftStrider": 34
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6571,7 +6576,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6588,7 +6593,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6605,7 +6610,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6619,7 +6624,7 @@
             "RiftStrider": 37
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
@@ -6633,7 +6638,7 @@
             "RiftStrider": 13
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6650,7 +6655,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6667,7 +6672,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6684,7 +6689,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.6,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -6728,7 +6733,7 @@
             "EclipseJuggernaut": 2
           },
           "SpawnInterval": 0.769,
-          "HealthScale": 1.3,
+          "HealthScale": 1.43,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6742,7 +6747,7 @@
             "RiftStrider": 9
           },
           "SpawnInterval": 0.33,
-          "HealthScale": 1.19,
+          "HealthScale": 1.309,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6756,7 +6761,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.697,
-          "HealthScale": 1.535,
+          "HealthScale": 1.688,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -6773,7 +6778,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.628,
-          "HealthScale": 1.528,
+          "HealthScale": 1.681,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6790,7 +6795,7 @@
             "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.352,
-          "HealthScale": 1.445,
+          "HealthScale": 1.59,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6804,7 +6809,7 @@
             "RiftStrider": 10
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 2.558,
+          "HealthScale": 2.814,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6819,7 +6824,7 @@
             "EclipseJuggernaut": 16
           },
           "SpawnInterval": 0.437,
-          "HealthScale": 1.883,
+          "HealthScale": 2.071,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -6836,7 +6841,7 @@
             "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.374,
-          "HealthScale": 1.686,
+          "HealthScale": 1.855,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6850,7 +6855,7 @@
             "EclipseJuggernaut": 14
           },
           "SpawnInterval": 0.328,
-          "HealthScale": 1.782,
+          "HealthScale": 1.96,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -6867,7 +6872,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.829,
+          "HealthScale": 2.012,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6884,7 +6889,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.863,
+          "HealthScale": 3.149,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6898,7 +6903,7 @@
             "RiftStrider": 11
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6912,7 +6917,7 @@
             "EclipseJuggernaut": 16
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.685,
+          "HealthScale": 2.953,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -6929,7 +6934,7 @@
             "EclipseJuggernaut": 6
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 2.66,
+          "HealthScale": 2.926,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -6946,7 +6951,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -6960,7 +6965,7 @@
             "RiftStrider": 12
           },
           "SpawnInterval": 0.327,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
@@ -6975,7 +6980,7 @@
             "EclipseJuggernaut": 25
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -6992,7 +6997,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.322,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7006,7 +7011,7 @@
             "EclipseJuggernaut": 18
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
@@ -7023,7 +7028,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.325,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7040,7 +7045,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7057,7 +7062,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7074,7 +7079,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.3,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7118,7 +7123,7 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.833,
-          "HealthScale": 1.3,
+          "HealthScale": 1.625,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7133,7 +7138,7 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.851,
-          "HealthScale": 1.656,
+          "HealthScale": 2.069,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -7150,7 +7155,7 @@
             "EclipseJuggernaut": 5
           },
           "SpawnInterval": 0.497,
-          "HealthScale": 1.37,
+          "HealthScale": 1.712,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7167,7 +7172,7 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.666,
-          "HealthScale": 1.523,
+          "HealthScale": 1.904,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7185,7 +7190,7 @@
             "CelestialArbiter": 2
           },
           "SpawnInterval": 0.34,
-          "HealthScale": 1.517,
+          "HealthScale": 1.896,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Elite",
@@ -7202,7 +7207,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.489,
+          "HealthScale": 1.861,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7217,7 +7222,7 @@
             "EclipseJuggernaut": 17
           },
           "SpawnInterval": 0.39,
-          "HealthScale": 1.871,
+          "HealthScale": 2.339,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -7234,7 +7239,7 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.443,
+          "HealthScale": 3.054,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7251,7 +7256,7 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.356,
-          "HealthScale": 1.712,
+          "HealthScale": 2.14,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7268,7 +7273,7 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.461,
+          "HealthScale": 3.076,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7283,7 +7288,7 @@
             "EclipseJuggernaut": 23
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 2.418,
+          "HealthScale": 3.022,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -7300,7 +7305,7 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7317,7 +7322,7 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 2.317,
+          "HealthScale": 2.896,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7335,7 +7340,7 @@
             "CelestialArbiter": 2
           },
           "SpawnInterval": 0.305,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Elite",
@@ -7352,7 +7357,7 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7367,7 +7372,7 @@
             "EclipseJuggernaut": 25
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -7384,7 +7389,7 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7401,7 +7406,7 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
@@ -7418,7 +7423,7 @@
             "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7433,7 +7438,7 @@
             "EclipseJuggernaut": 26
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
@@ -7450,7 +7455,7 @@
             "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
@@ -7467,7 +7472,7 @@
             "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7484,7 +7489,7 @@
             "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7501,7 +7506,7 @@
             "EclipseJuggernaut": 11
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.75,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
@@ -7545,12 +7550,12 @@
             "EclipseJuggernaut": 3
           },
           "SpawnInterval": 0.714,
-          "HealthScale": 1.3,
+          "HealthScale": 1.456,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 341,
-          "CompletionGold": 240
+          "CompletionGold": 245
         },
         {
           "Number": 2,
@@ -7562,12 +7567,12 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.538,
-          "HealthScale": 1.335,
+          "HealthScale": 1.495,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 459,
-          "CompletionGold": 255
+          "CompletionGold": 260
         },
         {
           "Number": 3,
@@ -7576,12 +7581,12 @@
             "RiftStrider": 27
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 2.032,
+          "HealthScale": 2.276,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
           "ExpectedGold": 701,
-          "CompletionGold": 270
+          "CompletionGold": 280
         },
         {
           "Number": 4,
@@ -7593,12 +7598,12 @@
             "EclipseJuggernaut": 4
           },
           "SpawnInterval": 0.561,
-          "HealthScale": 1.523,
+          "HealthScale": 1.706,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
           "ExpectedGold": 459,
-          "CompletionGold": 285
+          "CompletionGold": 295
         },
         {
           "Number": 5,
@@ -7610,12 +7615,12 @@
             "EclipseJuggernaut": 7
           },
           "SpawnInterval": 0.329,
-          "HealthScale": 1.525,
+          "HealthScale": 1.708,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 803,
-          "CompletionGold": 300
+          "CompletionGold": 310
         },
         {
           "Number": 6,
@@ -7624,12 +7629,12 @@
             "EclipseJuggernaut": 13
           },
           "SpawnInterval": 0.346,
-          "HealthScale": 1.648,
+          "HealthScale": 1.846,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
           "ExpectedGold": 923,
-          "CompletionGold": 315
+          "CompletionGold": 325
         },
         {
           "Number": 7,
@@ -7639,12 +7644,12 @@
             "EclipseJuggernaut": 20
           },
           "SpawnInterval": 0.343,
-          "HealthScale": 1.871,
+          "HealthScale": 2.096,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Heavy",
           "ExpectedGold": 962,
-          "CompletionGold": 335
+          "CompletionGold": 340
         },
         {
           "Number": 8,
@@ -7657,12 +7662,12 @@
             "CelestialArbiter": 2
           },
           "SpawnInterval": 0.303,
-          "HealthScale": 2.756,
+          "HealthScale": 3.087,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Elite",
           "ExpectedGold": 1004,
-          "CompletionGold": 350
+          "CompletionGold": 360
         },
         {
           "Number": 9,
@@ -7674,12 +7679,12 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 1.867,
+          "HealthScale": 2.091,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
           "ExpectedGold": 872,
-          "CompletionGold": 365
+          "CompletionGold": 375
         },
         {
           "Number": 10,
@@ -7691,12 +7696,12 @@
             "EclipseJuggernaut": 8
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 895,
-          "CompletionGold": 380
+          "CompletionGold": 390
         },
         {
           "Number": 11,
@@ -7705,12 +7710,12 @@
             "RiftStrider": 11
           },
           "SpawnInterval": 0.32,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Swarm",
           "ExpectedGold": 685,
-          "CompletionGold": 395
+          "CompletionGold": 405
         },
         {
           "Number": 12,
@@ -7719,12 +7724,12 @@
             "RiftStrider": 32
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
           "ExpectedGold": 832,
-          "CompletionGold": 410
+          "CompletionGold": 425
         },
         {
           "Number": 13,
@@ -7736,12 +7741,12 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
           "ExpectedGold": 954,
-          "CompletionGold": 425
+          "CompletionGold": 440
         },
         {
           "Number": 14,
@@ -7753,12 +7758,12 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
           "ExpectedGold": 977,
-          "CompletionGold": 440
+          "CompletionGold": 455
         },
         {
           "Number": 15,
@@ -7771,12 +7776,12 @@
             "CelestialArbiter": 2
           },
           "SpawnInterval": 0.311,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Elite",
           "ExpectedGold": 1109,
-          "CompletionGold": 455
+          "CompletionGold": 470
         },
         {
           "Number": 16,
@@ -7788,12 +7793,12 @@
             "EclipseJuggernaut": 9
           },
           "SpawnInterval": 0.323,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 1003,
-          "CompletionGold": 475
+          "CompletionGold": 485
         },
         {
           "Number": 17,
@@ -7805,12 +7810,12 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 1036,
-          "CompletionGold": 490
+          "CompletionGold": 505
         },
         {
           "Number": 18,
@@ -7819,12 +7824,12 @@
             "RiftStrider": 35
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Rush",
           "ExpectedGold": 917,
-          "CompletionGold": 505
+          "CompletionGold": 520
         },
         {
           "Number": 19,
@@ -7836,12 +7841,12 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Recovery",
           "ExpectedGold": 1052,
-          "CompletionGold": 520
+          "CompletionGold": 535
         },
         {
           "Number": 20,
@@ -7853,12 +7858,12 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Build",
           "ExpectedGold": 1072,
-          "CompletionGold": 535
+          "CompletionGold": 550
         },
         {
           "Number": 21,
@@ -7867,12 +7872,12 @@
             "EclipseJuggernaut": 18
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Armor",
           "ExpectedGold": 1270,
-          "CompletionGold": 550
+          "CompletionGold": 565
         },
         {
           "Number": 22,
@@ -7884,12 +7889,12 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.324,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
           "ExpectedGold": 1095,
-          "CompletionGold": 565
+          "CompletionGold": 585
         },
         {
           "Number": 23,
@@ -7901,12 +7906,12 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.321,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": false,
           "Rhythm": "Pressure",
           "ExpectedGold": 1121,
-          "CompletionGold": 580
+          "CompletionGold": 28600
         },
         {
           "Number": 24,
@@ -7918,15 +7923,15 @@
             "EclipseJuggernaut": 10
           },
           "SpawnInterval": 0.326,
-          "HealthScale": 3.0,
+          "HealthScale": 3.36,
           "SpeedScale": 1.06,
           "Boss": true,
           "Rhythm": "Recovery",
-          "ExpectedGold": 3415,
-          "CompletionGold": 600
+          "ExpectedGold": 3121,
+          "CompletionGold": 615
         }
       ],
-      "ExpectedKillGold": 23957,
+      "ExpectedKillGold": 23663,
       "MapId": "5-5",
       "MapName": "Joker's Final Throne",
       "EnemyRewards": {

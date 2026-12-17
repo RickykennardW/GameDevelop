@@ -43,10 +43,20 @@
  V.get('IndexOpen').setBoolean(true);step(3);ok(X.cards.filter(c=>!c.locked).map(c=>c.id).join()==='BrineSkitter','only that entry opens');
  // every entry, discovered
  reveal(K.roster.flatMap(s=>s.ids));for(let n=0;n<10;n++){step();await wait(20);}
- for(const s of K.roster)for(const id of s.ids){pick(id);const t=T[id],d=X.detail,p=d.sprite.__archivePortrait,stat=Object.fromEntries(d.statValues),first=str('monsterFirstWave');
-  if(!(d.id===id&&!d.locked&&p.sprite.tint===0xffffff&&p.sprite.texture.valid&&stat.HP===t.HP&&stat.ARMOR===t.Armor&&stat.SPEED===t.Speed+' px/s'&&str('detailChapter')==='CHAPTER '+s.chapter+' — '+s.name&&str('monsterRole')?.startsWith('ROLE')))throw Error('bad entry '+id+JSON.stringify([stat,str('detailChapter'),str('monsterRole')]));
+ // Expected battle stats, worked out here straight from the campaign data (not from the Archive's own helper).
+ const R1=n=>String(Math.round(n*10)/10),battleStats=id=>{const cfg=C.config,t=T[id],boss=cfg.Chapters.find(c=>c.Boss.Type===id)?.Boss,rows=[];
+  if(boss)rows.push([boss.HP,boss.Speed,boss.Reward]);
+  else for(const l of cfg.Levels.filter((l,_,all)=>{const here=all.find(x=>x.Id===C.active);return here.Waves.some(w=>w.Enemies[id])?l===here:true;})){const specs=l.Survival?V.get('OutpostConfig').toJSObject().Levels[l.Id].Phases.filter(p=>p.Pattern.includes(id)):l.Waves.filter(w=>w.Enemies[id]||l.Id==='1-5'&&w.Boss&&id==='VoidHound'||l.Id==='5-5'&&w.Boss&&id==='JackSquire');
+   for(const w of specs)rows.push([Math.ceil(t.HP*w.HealthScale),t.Speed*w.SpeedScale,id==='JackSquire'?t.Reward:l.EnemyRewards[id]]);}
+  const s=i=>{const v=rows.map(r=>r[i]),a=R1(Math.min(...v)),b=R1(Math.max(...v));return a===b?a:a+' - '+b;};return{HP:s(0),Speed:s(1),Reward:s(2),Armor:boss?boss.Armor:t.Armor};};
+ for(const s of K.roster)for(const id of s.ids){pick(id);const t=T[id],real=battleStats(id),d=X.detail,p=d.sprite.__archivePortrait,stat=Object.fromEntries(d.statValues),first=str('monsterFirstWave');
+  if(!(d.id===id&&!d.locked&&p.sprite.tint===0xffffff&&p.sprite.texture.valid&&stat.HP===real.HP&&stat.ARMOR===String(real.Armor)&&stat.SPEED===real.Speed+' px/s'&&stat.REWARD===real.Reward+' Gold'&&str('detailChapter')==='CHAPTER '+s.chapter+' — '+s.name&&str('monsterRole')?.startsWith('ROLE')))throw Error('bad entry '+id+JSON.stringify([stat,str('detailChapter'),str('monsterRole')]));
   if(K.is(id)){const bound=D.portraits[id];if(!(str('detailRole')===t.Role&&d.description.getString()===t.Description&&p.sprite.texture===D.texture(id)&&D.texture(id)!==D.texture(id,true)&&bound.Image!==bound.Icon&&first==='FIRST APPEARANCE  /  '+t.FirstAppearance))throw Error('bad creature entry '+id+first);}
   overlaps(id);if(X.maxScroll>0){X.scroll=X.maxScroll;X.renderKey=null;step(2);overlaps(id+' scrolled');}}
+ // a live wave: the Archive's 'in this wave' line equals the enemy standing on the road
+ if(mode==='full'){V.get('IndexOpen').setBoolean(false);step(2);if(!S.getObjects('Enemy').length){S.__campaignRun.pendingWave=true;for(let i=0;i<200&&!S.getObjects('Enemy').length;i++)step(1,50);}
+  const e=S.getObjects('Enemy')[0],id=e?.getVariables().get('EnemyType').getAsString();V.get('IndexOpen').setBoolean(true);step(3);pick(id);const now=X.battle?.now;info.live=[id,e?.getBehavior('Health').MaxHealth(),e?.getVariables().get('MoveSpeed').getAsNumber(),e?.getVariables().get('GoldReward').getAsNumber(),now,str('monsterNow')];
+  ok(now&&now.HP===info.live[1]&&Math.abs(now.Speed-info.live[2])<1e-6&&now.Reward===info.live[3]&&str('monsterNow').includes(now.HP+' HP'),'the live wave line matches the real enemy ('+info.live[5]+')');}
  ok(true,'all '+K.roster.flatMap(s=>s.ids).length+' entries show the right name, portrait, chapter, role, stats and text');
  ok(!X.objects.variantHeading&&!X.variantStrip&&!X.objects.variantNote,'the outdated five-variant strip is gone');
  const golem=(pick('VoidGolem'),str('golemSkill'));pick('CryolithOracle');ok(golem.includes('Void Fortification')&&str('golemSkill').includes('Cryolith Ward')&&golem.split('. ').slice(1).join()===str('golemSkill').split('. ').slice(1).join(),'elites show their own ability with the same numbers');

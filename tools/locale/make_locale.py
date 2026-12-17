@@ -883,6 +883,9 @@ SECTIONS.append(('audit', [
     ('AOE {n}px / SPORES {n} PER {n}s', 'AREA {n}px / SPORA {n} PER {n} dtk'), ('AOE {n}px / LOCKED IMPACT POINT', 'AREA {n}px / TITIK HANTAM TERKUNCI'), ('{n} TARGETS', '{n} TARGET'),
     ('MASTER', 'UTAMA'), ('MUSIC', 'MUSIK'), ('INTERFACE', 'ANTARMUKA'), ('MUTE MUSIC', 'BISUKAN MUSIK'), ('UNMUTE MUSIC', 'BUNYIKAN MUSIK'), ('MUTE SFX', 'BISUKAN SFX'), ('UNMUTE SFX', 'BUNYIKAN SFX'),
     ('Saved on this device', 'Tersimpan di perangkat ini'), ('Settings for this session', 'Pengaturan untuk sesi ini'), ('AUTO ON', 'OTO NYALA'), ('AUTO OFF', 'OTO MATI'),
+    ('BOSS SUPPLIES  +{n} GOLD', 'BEKAL LAWAN BOS  +{n} GOLD'), ('Build and upgrade now: the boss comes next.', 'Bangun dan tingkatkan sekarang: bos datang berikutnya.'),
+    ('IN THIS WAVE  /  {a} HP  /  {b} px/s  /  {n} Gold', 'DI GELOMBANG INI  /  {a} HP  /  {b} px/s  /  {n} Gold'),
+    ('STATS IN STAGE {a}-{b}  /  HP grows from wave to wave.', 'STATISTIK DI TAHAP {a}-{b}  /  HP bertambah tiap gelombang.'), ('STATS IN ALL STAGES  /  HP grows in later waves and stages.', 'STATISTIK DI SEMUA TAHAP  /  HP bertambah di gelombang dan tahap berikutnya.'),
 ]))
 
 

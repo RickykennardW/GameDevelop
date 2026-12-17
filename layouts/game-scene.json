@@ -969,17 +969,17 @@
             {
               "name": "HP",
               "type": "number",
-              "value": 7000
+              "value": 52000
             },
             {
               "name": "Armor",
               "type": "number",
-              "value": 10
+              "value": 5
             },
             {
               "name": "Speed",
               "type": "number",
-              "value": 36
+              "value": 23
             },
             {
               "name": "Reward",
@@ -1056,17 +1056,17 @@
             {
               "name": "HP",
               "type": "number",
-              "value": 9500
+              "value": 54000
             },
             {
               "name": "Armor",
               "type": "number",
-              "value": 15
+              "value": 6
             },
             {
               "name": "Speed",
               "type": "number",
-              "value": 35
+              "value": 21
             },
             {
               "name": "Reward",
@@ -1143,17 +1143,17 @@
             {
               "name": "HP",
               "type": "number",
-              "value": 11000
+              "value": 56000
             },
             {
               "name": "Armor",
               "type": "number",
-              "value": 18
+              "value": 6
             },
             {
               "name": "Speed",
               "type": "number",
-              "value": 37
+              "value": 23
             },
             {
               "name": "Reward",
@@ -1230,17 +1230,17 @@
             {
               "name": "HP",
               "type": "number",
-              "value": 16000
+              "value": 70000
             },
             {
               "name": "Armor",
               "type": "number",
-              "value": 20
+              "value": 8
             },
             {
               "name": "Speed",
               "type": "number",
-              "value": 38
+              "value": 28
             },
             {
               "name": "Reward",
@@ -521802,6 +521802,17 @@
             "  r.bossMask.clear().beginFill(0xffffff).drawCircle(px,py,24*unit).endFill();portrait.mask=r.bossMask;",
             "  r.bossUI.addChild(portrait);",
             " };",
+            " // Boss supplies (Chapters[].Boss.Supply in tools/balance-config.json): the last wave before a boss pays a large extra clear reward, so",
+            " // the player can build for a Jack-sized fight. It is part of that wave's CompletionGold; this notice only tells the player.",
+            " r.drawSupply=(real,W,s)=>{",
+            "  const gold=level.Boss&&chapter.Boss.Supply||0;if(!gold||r.supplyDone)return;",
+            "  if(!r.supply){if(sv.get('LastRewardedWave').getAsNumber()!==level.Waves.length-1||sv.get('CampaignModal').getAsBoolean()||!r.boss&&scene.getObjects('WaveBannerPanel').some(o=>!o.isHidden()))return;   // after the wave-cleared box",
+            "   const c=new PIXI.Container();u.root.addChild(c);r.supply={age:0,c,g:new PIXI.Graphics()};c.addChild(r.supply.g);r.supply.title=u.text('BOSS SUPPLIES  +'+gold+' GOLD',16,0xffe2a8,true,c);r.supply.info=u.text('Build and upgrade now: the boss comes next.',12,0xd5d9ee,false,c);scene.__audio?.play('StoryChime');}",
+            "  const q=r.supply;q.age+=real;if(q.age>9||r.boss||r.finished){r.supplyDone=true;q.c.destroy({children:true});r.supply=null;return;}",
+            "  const mw=scene.__towerShopUI?.sidebarX||W,hud=scene.getObjects('HUDPanel')[0],bottom=hud?scene.getLayer('UI').convertInverseCoords(hud.getX(),hud.getY()+hud.getHeight(),0,[0,0])[1]:56,notices=[scene.__monsterDiscovery?.root,scene.__fusionDiscovery?.root,scene.__missionStory?.c].filter(n=>n?.visible).map(n=>n.getBounds().bottom).filter(v=>Number.isFinite(v)&&v<W*.4),y=Math.max(bottom,...notices)+14*s;",
+            "  q.title.style.fontSize=16*s;q.info.style.fontSize=12*s;for(const x of [q.title,q.info])x.anchor.set(.5,0);const w=Math.max(q.title.width,q.info.width)+36*s,x=mw/2;q.title.position.set(x,y+9*s);q.info.position.set(x,y+31*s);q.c.alpha=Math.min(1,q.age*4,(9-q.age)*1.5);",
+            "  q.rect={x:x-w/2,y,w,h:56*s};q.g.clear().lineStyle(1.5*s,0xc9a96a,.95).beginFill(0x0b0e22,.95).drawRoundedRect(x-w/2,y,w,56*s,8*s).endFill();",
+            " };",
             " r.after=()=>{",
             "  if(r.disposed)return;const time=scene.getTimeManager(),dt=Math.min(.2,Math.max(0,time.getElapsedTime()/1000)),real=time.getTimeScale()>0?dt/time.getTimeScale():0;r.realAge+=real;",
             "  if(r.bossEscaped){sv.get('Lives').setNumber(0);scene.getObjects('LivesText')[0]?.setString('0');}",
@@ -521810,6 +521821,7 @@
             "  if(!sv.get('CampaignCombatPaused').getAsBoolean()){r.now+=dt;r.bossTick(dt);}",
             "  if(!level.Prologue&&!r.finished&&r.validVictory()){r.finished=true;if(!['1-1','1-2','1-3','1-4','1-5'].includes(level.Id))C.complete(r);scene.__fusion?.finish();scene.__freePlacement?.stop();sv.get('SelectedTower').setNumber(0);sv.get('IndexOpen').setBoolean(false);for(const o of scene.getObjects('MessageText'))o.hide();r.before();}",
             "  const {W,H,s,display}=r.screen(),font=(n,min=9)=>Math.max(n*s,min/display),layer=scene.getLayer('CampaignUI');layer.show(true);layer.setCameraZoom(1);layer.setCameraX(W/2);layer.setCameraY(H/2);",
+            "  r.drawSupply(real,W,s);",
             "  r.bossUI.visible=!!r.boss&&!r.bossKilled&&!r.finished&&r.boss.enemy.getUniqueId()===r.boss.id;r.result.visible=r.finished&&!scene.__missionStory?.holding?.();",
             "  if(r.bossUI.visible&&level.Id==='1-5')r.drawJackPanel(W,display);",
             "  else if(r.bossUI.visible){",
@@ -528023,7 +528035,9 @@
             "  else if(name[0]!=='@')D.known.set(name,{x:p.x,y:p.y});",
             "  return dx||dy?{x:p.x+dx,y:p.y+dy}:p;",
             " };",
-            " const posts=[];{const h=M.hub;posts.push(nearest({x:h.x-25,y:h.y},posts));posts.push(nearest({x:h.x+25,y:h.y},posts));}",
+            " const posts=[];{const h=M.hub;posts.push(nearest({x:h.x-25,y:h.y},posts));posts.push(nearest({x:h.x+25,y:h.y},posts));",
+            "  // a building on the finish can split them to its two sides, with the shield on neither: then both keep to the side nearer the road",
+            "  if(dist(...posts)>90){const keep=dist(posts[0],{x:last.X,y:last.Y})<=dist(posts[1],{x:last.X,y:last.Y})?posts[0]:posts[1],a=nearest({x:keep.x-50,y:keep.y},[keep]),b=nearest({x:keep.x+50,y:keep.y},[keep]);posts.splice(0,2,keep,dist(a,keep)<dist(b,keep)?a:b);}}",
             " if(posts[0].x>posts[1].x)posts.reverse();",
             " // The shield is drawn over the two; the finish and the buildable area keep their own footprints.",
             " M.shieldOn=false;M.shieldFade=0;scene.__freePlacement.extraBlockers=[];scene.__freePlacement.refresh();M.hub.x=posts[0].x;M.hub.y=posts[0].y;M.hub.cx=(posts[0].x+posts[1].x)/2;M.hub.cy=(posts[0].y+posts[1].y)/2-46;",
@@ -528508,7 +528522,7 @@
                 "if((!scene.__pauseUI||scene.__pauseUI.escapeOwner==='index')&&gdjs.evtTools.input.wasKeyJustPressed(scene,'Escape')){sv.get('IndexOpen').setBoolean(false);open=false;}",
                 "if(!down)index.dragging=null;",
                 "index.scroll=Math.max(0,Math.min(index.maxScroll||0,index.scroll));",
-                "const key=JSON.stringify([index.chapter,seen(5),index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);",
+                "const key=JSON.stringify([monsters?sv.get('Wave').getAsNumber():0,index.chapter,seen(5),index.category,index.selected[index.category],index.scroll,index.collectionScroll,width,height,hover,open,discovery.revision,archive.revision]);",
                 "if(index.renderKey===key){index.wasDown=down;if(!down)index.pressed='';return;}index.renderKey=key;index.renderCount=(index.renderCount||0)+1;",
                 "Object.values(index.objects).forEach(o=>o.hide());index.cards=[];index.monsterCards=[];index.measuredTexts=[];index.artRects=[];",
                 "for(const g of Object.values(index.graphics))g.clear();",
@@ -528584,7 +528598,9 @@
                 " const description=text('detailDescription',desc,tx,yy,tw,13,C.muted,false,'IndexDetail');yy+=description.getHeight()+18;",
                 " const evolution=e.fusion&&scene.__fusionEvolution;",
                 " const config=e.fusion?(evolution?.stats(e.id)|| (e.definition.StatsConfig?sv.get(e.definition.StatsConfig).toJSObject():e.definition.Stats||{})):null;",
-                " const stats=locked||e.story?[]:e.monster?[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];",
+                " // Enemies show what they really have in battle, lowest to highest in this mission (or the whole campaign) (tools/creature-runtime.js cr.combat).",
+                " const battle=e.monster&&!locked?scene.__creatures?.combat?.(e.id):null,num=n=>String(Math.round(n*10)/10),span=([a,b])=>num(a)===num(b)?num(a):num(a)+' - '+num(b);index.battle=battle;",
+                " const stats=locked||e.story?[]:e.monster?battle?[['HP',span(battle.HP)],['ARMOR',num(battle.Armor)],['SPEED',span(battle.Speed)+' px/s'],['REWARD',span(battle.Reward)+' Gold']]:[['HP',e.HP],['ARMOR',e.Armor],['SPEED',e.Speed+' px/s'],['REWARD',e.Reward+' Gold']]:[['DAMAGE',e.fusion?config.Damage:e.damage],['INTERVAL',Number(e.fusion?config.AttackInterval:e.cooldown).toFixed(2)+' s'],['RANGE',(e.fusion?config.AttackRange:e.range)+' px'],[e.fusion?'RATE':'COST',e.fusion?(1/config.AttackInterval).toFixed(2)+' /s':e.price+' Gold']];",
                 " index.statValues=stats;const statsTop=yy,cellW=(tw-10)/2;",
                 " for(const [i,[name,value]]of stats.entries()){",
                 "  const sx=tx+i%2*(cellW+10),sy=statsTop+Math.floor(i/2)*64;box('IndexDetail',{x:sx,y:sy,w:cellW,h:54},0x201d38,0x393551,6);",
@@ -528622,6 +528638,8 @@
                 "  sectionY+=cols===2?Math.max(...starts):starts.reduce((a,b)=>a+b,0);paragraph('starRule','Level 3 specializes one path. The other path can reach level 2. Maximum level '+upgradeConfig.MaxLevel+'.');",
                 " }else if(e.monster&&!locked){",
                 "  section('abilityHeading','ENEMY PROFILE');if(home)paragraph('monsterRole','ROLE  /  '+scene.__creatures.role(e.id).toUpperCase());paragraph('monsterProfile',!e.SpecialAbility||e.SpecialAbility==='None'?'No special ability.':'SPECIAL ABILITY  /  '+e.SpecialAbility);",
+                "  if(battle?.now)paragraph('monsterNow','IN THIS WAVE  /  '+num(battle.now.HP)+' HP  /  '+num(battle.now.Speed)+' px/s  /  '+num(battle.now.Reward)+' Gold');",
+                "  if(battle&&home&&e.Classification!=='Boss')paragraph('monsterGrowth',battle.mission?'STATS IN STAGE '+battle.mission+'  /  HP grows from wave to wave.':'STATS IN ALL STAGES  /  HP grows in later waves and stages.');",
                 "  if(e.Classification==='Elite'){",
                 "   const skill=sv.get('VoidGolemConfig').toJSObject().Skill;   // every elite casts the same fortification under its own name",
                 "   paragraph('golemSkill','Stops to cast '+e.SpecialAbility+'. Grants +'+skill.ArmorBonus+' armor within '+skill.Radius+' px for '+skill.Duration+' s. Cooldown: '+skill.Cooldown+' s.');",
@@ -532313,6 +532331,24 @@
                     "  const ids=[...met.keys()].sort((a,b)=>order.indexOf(refOf(a))-order.indexOf(refOf(b))),summoned=Object.keys(types).filter(t=>types[t].DiscoverOn==='Summon'&&new RegExp('^STAGE '+chapter.Id+'-').test(types[t].FirstAppearance||'')),boss=chapter.Boss.Type&&types[chapter.Boss.Type]?[chapter.Boss.Type]:[];",
                     "  return{chapter:chapter.Id,name:C.Archive[chapter.Id].Name,glow:hex(C.Archive[chapter.Id].Glow),ids:[...ids,...summoned,...boss],first:Object.fromEntries(met)};",
                     " }):null;",
+                    " // The stats an enemy really has in battle: base value x the wave's HP / speed scale (tools/campaign-game-runtime.js spawned()),",
+                    " // boss values from the chapter, Gold from the mission. Lowest and highest in the mission being played when the",
+                    " // enemy is in it, over the whole campaign otherwise (`mission` is null then); `now` = the wave in play, when it is in it.",
+                    " cr.combat=id=>cr.battleStats(id,scene.__campaignRun?.level.Id)||cr.battleStats(id);",
+                    " cr.battleStats=(id,only)=>{",
+                    "  const t=types[id];if(!campaign||!t)return null;const run=scene.__campaignRun,chapter=campaign.Chapters.find(c=>c.Boss?.Type===id);",
+                    "  if(chapter)return{HP:[chapter.Boss.HP,chapter.Boss.HP],Speed:[chapter.Boss.Speed,chapter.Boss.Speed],Armor:chapter.Boss.Armor,Reward:[chapter.Boss.Reward,chapter.Boss.Reward],mission:null,now:null};",
+                    "  const summoned=t.Classification==='Summoned',outpost=sv.has('OutpostConfig')?sv.get('OutpostConfig').toJSObject().Levels||{}:{},hp=[],speed=[],gold=[];let now=null;",
+                    "  const add=(level,spec)=>{const r={HP:Math.ceil(t.HP*spec.HealthScale),Speed:t.Speed*spec.SpeedScale,Reward:summoned?t.Reward:level.EnemyRewards?.[id]??t.Reward};hp.push(r.HP);speed.push(r.Speed);gold.push(r.Reward);return r;};",
+                    "  for(const level of campaign.Levels){",
+                    "   if(only&&level.Id!==only)continue;",
+                    "   if(summoned){if(level.Boss&&new RegExp('^STAGE '+level.Id+'\\\\b').test(t.FirstAppearance||''))add(level,level.Waves.at(-1));continue;}",
+                    "   const phases=level.Survival&&outpost[level.Id]?.Phases;",
+                    "   if(phases){for(const p of phases)if(p.Pattern.includes(id))add(level,p);continue;}",
+                    "   for(const w of level.Waves)if(w.Enemies[id]||w.Boss&&id==='VoidHound'&&campaign.Chapters.find(c=>c.Id===level.Chapter)?.Boss.Type==='Jack'){const r=add(level,w);if(run?.level.Id===level.Id&&w.Number===sv.get('Wave').getAsNumber())now={wave:w.Number,...r};}",
+                    "  }",
+                    "  if(!hp.length)return null;const span=l=>[Math.min(...l),Math.max(...l)];return{HP:span(hp),Speed:span(speed),Armor:t.Armor,Reward:span(gold),mission:only||null,now};",
+                    " };",
                     " cr.dispose=()=>{for(const t of cr.textures.values())t.destroy(false);cr.textures.clear();for(const k of ['ground','add'])if(cr[k]&&!cr[k].destroyed)cr[k].destroy();};",
                     " if(!gdjs.__creatureCallbacks){gdjs.__creatureCallbacks=true;gdjs.callbacksRuntimeSceneUnloading.push(s=>s.__creatures?.dispose());}",
                     "}"
@@ -534232,16 +534268,25 @@
             "  const g=enemy.__golemState,cast=g?.casting?Math.max(0,scene.__voidGolem.config.Skill.CastDuration-(scene.__voidGolem.frameTime-g.castStart)):0;",
             "  const eta=(distance/speed+cast)/scale;if(!Number.isFinite(eta))return null;return{id:enemy.getUniqueId(),eta,distance,speed,cast};",
             " };",
+            " // The ring belongs to whoever is being defended: Warden and Astra when they are on the field (they stand past the road's end,",
+            " // and story posts move them), the road's end otherwise. It grows so both of them are always inside.",
+            " sonar.target=end=>{",
+            "  const base=scene.getObjects('BaseMarker')[0],r=(base?base.getWidth()*(scene.__worldStyle?.base||1)/2:40)+10;",
+            "  const crew=Object.values(scene.__missionStory?.actors||{}).filter(a=>a&&!a.gone&&Number.isFinite(a.x)&&Number.isFinite(a.y)&&a.sprite&&!a.sprite.destroyed&&a.sprite.visible&&a.sprite.worldAlpha>.05);",
+            "  if(!crew.length)return{x:end.X,y:end.Y,r};",
+            "  const xs=crew.map(a=>a.x),ys=crew.map(a=>a.y-30),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;",
+            "  return{x,y,r:Math.max(r,...crew.map(a=>Math.hypot(a.x-x,a.y-30-y)+38))};",
+            " };",
             " sonar.paint=()=>{",
             "  world.clear();hud.clear();mark.visible=false;if(sonar.state==='NORMAL')return;",
-            "  const end=sonar.points?.at(-1),base=scene.getObjects('BaseMarker')[0];if(!end||!base)return;",
+            "  const end=sonar.points?.at(-1);if(!end)return;const at=sonar.at=sonar.target(end);",
             "  const critical=sonar.state==='CRITICAL',color=critical?0xff7c94:0xe9ba70,period=critical?config.CriticalPeriod:config.WarningPeriod,phase=(sonar.now%period)/period,zoom=scene.getLayer('').getCameraZoom();",
-            "  const r=base.getWidth()*(scene.__worldStyle?.base||1)/2+10,reduced=config.ReducedMotion||typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;",
+            "  const r=at.r,reduced=config.ReducedMotion||typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;",
             "  for(let i=0;i<(critical?2:1);i++){",
-            "   const t=reduced?i*.35:(phase+i*.45)%1;world.lineStyle(1.2/zoom,color,reduced?.75:(1-t)*.72+.12).drawCircle(end.X,end.Y,r+(reduced?i*10:t*30));",
+            "   const t=reduced?i*.35:(phase+i*.45)%1;world.lineStyle(1.2/zoom,color,reduced?.75:(1-t)*.72+.12).drawCircle(at.x,at.y,r+(reduced?i*10:t*30));",
             "  }",
             "  // Different ring counts and notch patterns distinguish urgency beyond hue.",
-            "  for(let i=0;i<(critical?8:4);i++){const a=i*Math.PI/(critical?4:2),ra=r+3;world.lineStyle(1.5/zoom,color,.8).moveTo(end.X+Math.cos(a)*ra,end.Y+Math.sin(a)*ra).lineTo(end.X+Math.cos(a)*(ra+9),end.Y+Math.sin(a)*(ra+9));}",
+            "  for(let i=0;i<(critical?8:4);i++){const a=i*Math.PI/(critical?4:2),ra=r+3;world.lineStyle(1.5/zoom,color,.8).moveTo(at.x+Math.cos(a)*ra,at.y+Math.sin(a)*ra).lineTo(at.x+Math.cos(a)*(ra+9),at.y+Math.sin(a)*(ra+9));}",
             "  const lives=scene.getObjects('LivesText')[0];if(lives){const x=lives.getX(),y=lives.getY(),w=lives.getWidth(),h=lives.getHeight();hud.lineStyle(1,color,.8).drawRoundedRect(x-4,y-2,w+8,h+4,5);if(critical)hud.lineStyle(1,color,.4).drawRoundedRect(x-6,y-4,w+12,h+8,6);mark.text=critical?'!!':'!';mark.style.fill=color;mark.position.set(x+w-7,y-10);mark.visible=true;}",
             " };",
             " sonar.update=()=>{",

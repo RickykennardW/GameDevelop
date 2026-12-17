@@ -33,42 +33,43 @@
     "e": {"Name": "Elite", "Threat": 1.3, "Count": 0.9, "Elites": 1}
   },
   "Chapters": {
+    "Note": "Toughness (per mission) multiplies every HealthScale after the wave is composed: same bodies, spawn rhythm and Gold, more HP. Boss.Supply is extra clear Gold paid by the wave before the boss, so a good defense can be built for a Jack-sized fight (2026-12-17).",
     "1": {
       "Waves": [10, 12, 14, 15, 14], "StartGold": [420, 560, 600, 650, 700], "Income": [2000, 2700, 3400, 4100, 5200],
       "Lives": 20, "HealthScale": [0.9, 1.25], "SpeedScale": 0.92, "Spawn": [9, 15], "Threat": [0.07, 0.08, 0.094, 0.099, 0.099],
       "KillShare": 0.7, "Elites": 1,
-      "Boss": {"HP": 50000, "Armor": 5, "Speed": 32.3, "Reward": 300, "CastCooldown": 14, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
+      "Boss": {"HP": 50000, "Armor": 5, "Speed": 32.3, "Reward": 300, "Supply": 14000, "CastCooldown": 14, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     },
     "2": {
       "Waves": [15, 14, 24, 17, 19], "StartGold": [800, 850, 900, 950, 1000], "Income": [5200, 6200, 7200, 8200, 9600],
       "Lives": 18, "HealthScale": [1.0, 1.45], "SpeedScale": 0.96, "Spawn": [10, 16], "Threat": [0.098, 0.101, 0.104, 0.107, 0.107],
-      "KillShare": 0.7, "Elites": 1,
-      "Boss": {"HP": 7000, "Armor": 10, "Speed": 36, "Reward": 500, "CastCooldown": 12, "ShieldPercent": 18, "ShieldSeconds": 4, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
+      "Toughness": [1.1, 1.15, 1.2, 1.15, 1.2], "KillShare": 0.7, "Elites": 1,
+      "Boss": {"HP": 52000, "Armor": 5, "Speed": 23, "Reward": 500, "Supply": 18000, "CastCooldown": 12, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     },
     "3": {
       "Waves": [16, 18, 14, 19, 19], "StartGold": [1100, 1150, 1200, 1250, 1300], "Income": [9500, 10800, 12000, 13300, 15000],
       "Lives": 16, "HealthScale": [1.1, 1.65], "SpeedScale": 1.0, "Spawn": [10, 16], "Threat": [0.104, 0.107, 0.11, 0.114, 0.114],
-      "KillShare": 0.7, "Elites": 1,
-      "Boss": {"HP": 9500, "Armor": 15, "Speed": 35, "Reward": 800, "CastCooldown": 11, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard"], "ReserveThreshold": 0.5}
+      "Toughness": [1.2, 1.2, 1.25, 1.25, 1.25], "KillShare": 0.7, "Elites": 1,
+      "Boss": {"HP": 54000, "Armor": 6, "Speed": 21, "Reward": 800, "Supply": 22000, "CastCooldown": 11, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     },
     "4": {
       "Waves": [22, 16, 26, 18, 19], "StartGold": [1400, 1450, 1500, 1550, 1600], "Income": [14500, 16000, 17500, 19000, 21000],
       "Lives": 14, "HealthScale": [1.2, 1.85], "SpeedScale": 1.03, "Spawn": [10, 15], "Threat": [0.11, 0.114, 0.115, 0.12, 0.12],
-      "KillShare": 0.7, "Elites": 2,
-      "Boss": {"HP": 11000, "Armor": 18, "Speed": 37, "Reward": 1200, "CastCooldown": 10, "ShieldPercent": 10, "ShieldSeconds": 3, "SurgeMultiplier": 1.25, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidHound", "VoidHound", "VoidHound", "VoidHound"], "ReserveThreshold": 0.5}
+      "Toughness": [1.25, 1.12, 1.2, 1.2, 1.08], "KillShare": 0.7, "Elites": 2,
+      "Boss": {"HP": 56000, "Armor": 6, "Speed": 23, "Reward": 1200, "Supply": 24000, "CastCooldown": 10, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     },
     "5": {
       "Waves": [21, 26, 23, 24, 24], "StartGold": [1700, 1800, 1900, 2000, 2200], "Income": [21000, 23500, 26000, 28500, 34000],
       "Lives": 12, "HealthScale": [1.3, 2.1], "SpeedScale": 1.06, "Spawn": [10, 15], "Threat": [0.115, 0.12, 0.123, 0.127, 0.127],
-      "KillShare": 0.7, "Elites": 2,
-      "Boss": {"HP": 16000, "Armor": 20, "Speed": 38, "Reward": 2000, "CastCooldown": 9, "ShieldPercent": 15, "ShieldSeconds": 4, "SurgeMultiplier": 1.2, "SurgeSeconds": 4, "Reserves": ["VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidGuard", "VoidHound", "VoidHound", "VoidHound", "VoidHound", "VoidHound", "VoidHound"], "ReserveThreshold": 0.5}
+      "Toughness": [1.25, 1.2, 1.1, 1.25, 1.12], "KillShare": 0.7, "Elites": 2,
+      "Boss": {"HP": 70000, "Armor": 8, "Speed": 28, "Reward": 2000, "Supply": 28000, "CastCooldown": 9, "ShieldPercent": 0, "ShieldSeconds": 0, "SurgeMultiplier": 1, "SurgeSeconds": 4, "Reserves": [], "ReserveThreshold": 0.5}
     }
   },
   "Levels": {
     "Note": "Identity: Roster weights per archetype, the rhythm Pattern (cycled; the last waves are always a crescendo then the boss) and an optional unlock wave per type (Unlock). Wave counts are per map (Chapters.Waves): waves are sequential and a wave lasts about as long as its road takes to clear, so short roads get more, quicker waves to reach the chapter duration target.",
     "1-1": {"Identity": "Tutorial: Nova Wisps gather in increasingly dense waves.", "Roster": {"Basic": 1}, "Pattern": "bbrbpbrbpbbp", "Tutorial": true},
     "1-2": {"Identity": "Ashen Signal Junction: Nova Wisp download defense.", "Roster": {"Basic": 1}, "Pattern": "bbfrbpfr"},
-    "1-3": {"Identity": "Lava Crossing: steady sentinel streams on a short road.", "Roster": {"Basic": 4, "VoidHound": 1, "VoidSentinel": 3}, "Unlock": {"VoidSentinel": 3}, "Pattern": "bbsrbpbr"},
+    "1-3": {"Identity": "Defend Ember Hollow while Command gathers the civilians.", "Roster": {"Basic": 4, "VoidHound": 1, "VoidSentinel": 3}, "Unlock": {"VoidSentinel": 3}, "Pattern": "bbsrbpbr"},
     "1-4": {"Identity": "Furnace Trail: the first armor. Guards punish bare cannons.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGuard": 4}, "Pattern": "bbarbpfr"},
     "1-5": {"Identity": "The Rift Commander: defend the crash site until Jack returns on the final wave.", "Roster": {"Basic": 4, "VoidHound": 2, "VoidSentinel": 2, "VoidGuard": 2}, "Unlock": {"VoidGolem": 10}, "Pattern": "bbfrbparbse"},
     "2-1": {"Identity": "Reef Outpost: fast and shielded formations.", "Roster": {"Basic": 3, "VoidHound": 3, "VoidSentinel": 1, "VoidGuard": 3}, "Pattern": "bbfrbabr"},

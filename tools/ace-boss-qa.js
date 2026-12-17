@@ -53,6 +53,9 @@
  ok(st.phase==='walk'&&guard<900&&st.nextHail<st.nextRain,'Hailstorm comes first ('+(st.nextHail-st.introUntil).toFixed(1)+' s after the intro), Ice Rain later ('+(st.nextRain-st.introUntil).toFixed(1)+' s)');
  st.nextHail=st.nextRain=A.now+1e5;   // the test triggers each cast itself once the defense is built and measured
  // a defense around him through the real shop; the test keeps him in place and at full HP while towers are measured
+ // a little further along the road, where there is room for six towers (he walks slowly since 2026-12-17)
+  {let best=null;for(let k=.05;k<.7;k+=.02){const q=S.__jack.pointAt(k),got=[];for(let y=q.y-190;y<=q.y+190;y+=12)for(let x=q.x-190;x<=q.x+190;x+=12){const d=Math.hypot(x-q.x,y-q.y);if(d>50&&d<190&&got.every(g=>Math.hypot(g[0]-x,g[1]-y)>104)&&P.validate('StarCannonTower',x,y,{cost:0}).valid)got.push([x,y]);}if(!best||got.length>best.n)best={q,n:got.length};if(got.length>7)break;}
+   const q=best.q;e.setPosition(q.x-e.getWidth()/2,q.y-e.getHeight()/2);e.getVariables().get('Waypoint').setNumber(q.waypoint);}
  const hold={x:e.getX(),y:e.getY()},freeze=()=>{e.setPosition(hold.x,hold.y);if(h.Health()<h.MaxHealth()*.6)h.SetHealth(h.MaxHealth());};
  V.get('Money').setNumber(90000);const shop=S.__towerShopUI,cx=e.getCenterXInScene(),cy=e.getCenterYInScene();
  const sites=(lo,hi)=>{const out=[];for(let y=cy-hi;y<=cy+hi;y+=12)for(let x=cx-hi;x<=cx+hi;x+=12){const d=Math.hypot(x-cx,y-cy);if(d>=lo&&d<=hi)out.push([x,y,d]);}return out.sort((a,b)=>a[2]-b[2]);};
